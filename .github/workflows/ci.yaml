@@ -34,7 +34,7 @@ jobs:
               run: npm run lint
 
             - name: Check code formatting
-              run: format:check
+              run: npm run format:check
 
             - name: Run tests
               run: npm run test -- --passWithNoTests
