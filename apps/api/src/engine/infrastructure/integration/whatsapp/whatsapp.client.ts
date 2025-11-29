@@ -52,11 +52,18 @@ export class WhatsAppClient implements OnModuleInit {
                 },
             );
 
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
             this.logger.debug(`Message sent to ${to}: ${response.data.messages[0].id}`);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+
+            const errorData =
+                error && typeof error === 'object' && 'response' in error
+                    ? (error as { response?: { data?: unknown } }).response?.data
+                    : undefined;
             this.logger.error(
-                `Failed to send WhatsApp message to ${to}: ${error.message}`,
-                error.response?.data,
+                `Failed to send WhatsApp message to ${to}: ${errorMessage}`,
+                errorData,
             );
             throw error;
         }
@@ -67,7 +74,7 @@ export class WhatsAppClient implements OnModuleInit {
      * The Cloud API doesn't support native typing indicators (only Business API On-Premises does)
      * Sending messages with 'typing_indicator' text appears as a visible text message to users
      */
-    async sendTyping(to: string, durationMs: number): Promise<void> {
+    sendTyping(to: string, durationMs: number): void {
         this.logger.debug(
             `Typing indicator disabled for Cloud API (would be ${durationMs}ms for ${to})`,
         );

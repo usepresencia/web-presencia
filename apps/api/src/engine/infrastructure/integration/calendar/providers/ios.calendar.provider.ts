@@ -14,6 +14,7 @@ export class IOSCalendarProvider implements CalendarProvider {
         this.icsUrl = this.configService.get<string>('IOS_CALENDAR_ICS_URL') || '';
     }
 
+    // eslint-disable-next-line @typescript-eslint/require-await
     async isAvailable(): Promise<boolean> {
         return !!this.icsUrl;
     }
@@ -27,13 +28,16 @@ export class IOSCalendarProvider implements CalendarProvider {
 
         try {
             const response = await axios.get(this.icsUrl);
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument
             const jcalData = ICAL.parse(response.data);
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
             const comp = new ICAL.Component(jcalData);
             const vevents = comp.getAllSubcomponents('vevent');
 
             const events: CalendarEvent[] = [];
 
             vevents.forEach((vevent: any) => {
+                // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
                 const event = new ICAL.Event(vevent);
                 const start = event.startDate.toJSDate();
                 const end = event.endDate.toJSDate();
@@ -58,15 +62,18 @@ export class IOSCalendarProvider implements CalendarProvider {
         }
     }
 
-    async createEvent(event: Omit<CalendarEvent, 'id'>): Promise<CalendarEvent> {
+    // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-unused-vars
+    async createEvent(_event: Omit<CalendarEvent, 'id'>): Promise<CalendarEvent> {
         throw new Error('Method not implemented for iOS Calendar (Read-only ICS).');
     }
 
-    async updateEvent(eventId: string, event: Partial<CalendarEvent>): Promise<CalendarEvent> {
+    // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-unused-vars
+    async updateEvent(_eventId: string, _event: Partial<CalendarEvent>): Promise<CalendarEvent> {
         throw new Error('Method not implemented for iOS Calendar (Read-only ICS).');
     }
 
-    async deleteEvent(eventId: string): Promise<void> {
+    // eslint-disable-next-line @typescript-eslint/require-await, @typescript-eslint/no-unused-vars
+    async deleteEvent(_eventId: string): Promise<void> {
         throw new Error('Method not implemented for iOS Calendar (Read-only ICS).');
     }
 }

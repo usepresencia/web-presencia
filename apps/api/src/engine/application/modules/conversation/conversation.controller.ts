@@ -41,13 +41,18 @@ export class ConversationController {
 
         try {
             return await this.conversationWorkflow.processMessage(dto.clientId, dto.message);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            const errorStack = error instanceof Error ? error.stack : undefined;
             this.logger.error(
-                `Error processing message for client ${dto.clientId}: ${error.message}`,
-                error.stack,
+                `Error processing message for client ${dto.clientId}: ${errorMessage}`,
+                errorStack,
             );
 
-            if (error instanceof BadRequestException || error.status) {
+            if (
+                error instanceof BadRequestException ||
+                (error && typeof error === 'object' && 'status' in error)
+            ) {
                 throw error;
             }
             throw new InternalServerErrorException('Failed to process message');

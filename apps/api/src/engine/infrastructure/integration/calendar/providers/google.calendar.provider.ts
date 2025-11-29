@@ -23,6 +23,7 @@ export class GoogleCalendarProvider implements CalendarProvider, OnModuleInit {
             let auth;
             if (credentialsJson) {
                 auth = new google.auth.GoogleAuth({
+                    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
                     credentials: JSON.parse(credentialsJson),
                     scopes: ['https://www.googleapis.com/auth/calendar'],
                 });
@@ -33,6 +34,7 @@ export class GoogleCalendarProvider implements CalendarProvider, OnModuleInit {
             }
 
             const authClient = await auth.getClient();
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             this.calendar = google.calendar({ version: 'v3', auth: authClient as any });
             this.calendarId = this.configService.get<string>('GOOGLE_CALENDAR_ID', 'primary');
             this.logger.log('Google Calendar provider initialized');
@@ -41,6 +43,7 @@ export class GoogleCalendarProvider implements CalendarProvider, OnModuleInit {
         }
     }
 
+    // eslint-disable-next-line @typescript-eslint/require-await
     async isAvailable(): Promise<boolean> {
         return !!this.calendar;
     }
@@ -103,14 +106,18 @@ export class GoogleCalendarProvider implements CalendarProvider, OnModuleInit {
         });
 
         const start = response.data.start?.dateTime || response.data.start?.date;
+
         const end = response.data.end?.dateTime || response.data.end?.date;
 
         return {
             id: response.data.id || 'unknown',
+
             title: response.data.summary || 'No Title',
             startTime: start ? new Date(start) : new Date(),
             endTime: end ? new Date(end) : new Date(),
+
             description: response.data.description || undefined,
+
             location: response.data.location || undefined,
             provider: this.name,
         };
@@ -120,27 +127,37 @@ export class GoogleCalendarProvider implements CalendarProvider, OnModuleInit {
         if (!this.calendar) throw new Error('Google Calendar not initialized');
 
         const requestBody: any = {};
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (event.title) requestBody.summary = event.title;
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (event.description) requestBody.description = event.description;
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (event.location) requestBody.location = event.location;
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (event.startTime) requestBody.start = { dateTime: event.startTime.toISOString() };
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
         if (event.endTime) requestBody.end = { dateTime: event.endTime.toISOString() };
 
         const response = await this.calendar.events.patch({
             calendarId: this.calendarId,
             eventId: eventId,
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             requestBody,
         });
 
         const start = response.data.start?.dateTime || response.data.start?.date;
+
         const end = response.data.end?.dateTime || response.data.end?.date;
 
         return {
             id: response.data.id || 'unknown',
+
             title: response.data.summary || 'No Title',
             startTime: start ? new Date(start) : new Date(),
             endTime: end ? new Date(end) : new Date(),
+
             description: response.data.description || undefined,
+
             location: response.data.location || undefined,
             provider: this.name,
         };

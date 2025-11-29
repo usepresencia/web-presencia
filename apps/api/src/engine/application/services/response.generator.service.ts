@@ -142,8 +142,10 @@ export class ResponseGeneratorService {
             this.registerAssistantMessageSafely(clientId, clean);
 
             return clean;
-        } catch (error: any) {
-            this.logger.error(`Erro ao gerar resposta: ${error.message}`, error.stack);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            const errorStack = error instanceof Error ? error.stack : undefined;
+            this.logger.error(`Erro ao gerar resposta: ${errorMessage}`, errorStack);
 
             const fallback = this.getFallbackResponse(intent, profile);
             this.registerAssistantMessageSafely(clientId, fallback);
@@ -227,9 +229,10 @@ export class ResponseGeneratorService {
     private registerAssistantMessageSafely(clientId: string, text: string): void {
         try {
             this.conversationContextService.addAssistantMessage(clientId, text);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
             this.logger.warn(
-                `Failed to register assistant message for client ${clientId}: ${error.message}`,
+                `Failed to register assistant message for client ${clientId}: ${errorMessage}`,
             );
         }
     }

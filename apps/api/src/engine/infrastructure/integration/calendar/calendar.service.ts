@@ -162,9 +162,6 @@ export class CalendarService {
     private setTime(date: Date, timeStr: string): Date {
         const [hours, minutes] = timeStr.split(':').map(Number);
 
-        const businessConfig = this.dataLoaderService.getBusinessConfig();
-        const timezone = businessConfig.timezone || 'America/Sao_Paulo';
-
         const year = date.getFullYear();
         const month = date.getMonth();
         const day = date.getDate();

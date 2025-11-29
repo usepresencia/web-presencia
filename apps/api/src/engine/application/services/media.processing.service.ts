@@ -40,8 +40,9 @@ export class MediaProcessingService {
 
             this.setCache(hash, transcription);
             return transcription;
-        } catch (error: any) {
-            this.logger.error(`Failed to process audio ${mediaId}: ${error.message}`);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            this.logger.error(`Failed to process audio ${mediaId}: ${errorMessage}`);
             return this.formatErrorMessage(error);
         }
     }
@@ -72,8 +73,9 @@ export class MediaProcessingService {
 
             this.setCache(hash, description);
             return description;
-        } catch (error: any) {
-            this.logger.error(`Failed to process image ${mediaId}: ${error.message}`);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            this.logger.error(`Failed to process image ${mediaId}: ${errorMessage}`);
             return this.formatErrorMessage(error);
         }
     }
@@ -118,8 +120,9 @@ export class MediaProcessingService {
         }, this.CLEANUP_INTERVAL_MS).unref(); // unref to not prevent app exit
     }
 
-    private formatErrorMessage(error: any): string {
-        if (error.message.includes('File size exceeds limit')) {
+    private formatErrorMessage(error: unknown): string {
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        if (errorMessage.includes('File size exceeds limit')) {
             return '[Erro: Arquivo muito grande. Por favor, envie um arquivo menor que 10MB.]';
         }
         return '[Desculpe, não consegui processar esta mídia. Tente novamente ou envie em outro formato.]';

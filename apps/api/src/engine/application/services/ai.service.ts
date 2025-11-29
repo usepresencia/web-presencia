@@ -25,8 +25,9 @@ export class AIService {
             const promptPath = join(__dirname, '../../data/intent.prompt.json');
             const fileContent = readFileSync(promptPath, 'utf-8');
             this.promptConfig = JSON.parse(fileContent) as IntentPromptConfig;
-        } catch (error: any) {
-            throw new Error(`[AIService] Error loading intent prompt config: ${error.message}`);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            throw new Error(`[AIService] Error loading intent prompt config: ${errorMessage}`);
         }
     }
 
@@ -57,8 +58,10 @@ export class AIService {
             const confidence = intent !== Intent.UNKNOWN ? 0.8 : 0.3;
 
             return { intent, confidence };
-        } catch (error: any) {
-            this.logger.error(`Error detecting intent: ${error.message}`, error.stack);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            const errorStack = error instanceof Error ? error.stack : undefined;
+            this.logger.error(`Error detecting intent: ${errorMessage}`, errorStack);
             return { intent: Intent.UNKNOWN, confidence: 0 };
         }
     }
@@ -69,14 +72,15 @@ export class AIService {
         const firstLine = cleanText.split('\n')[0].trim();
         const firstWord = firstLine.split(' ')[0];
 
-        const intentValues = Object.values(Intent);
+        const intentValues = Object.values(Intent) as string[];
         for (const intentValue of intentValues) {
+            const intentStr = String(intentValue);
             if (
-                firstWord === intentValue ||
-                firstLine === intentValue ||
-                cleanText.includes(intentValue)
+                firstWord === intentStr ||
+                firstLine === intentStr ||
+                cleanText.includes(intentStr)
             ) {
-                return intentValue;
+                return intentValue as Intent;
             }
         }
 

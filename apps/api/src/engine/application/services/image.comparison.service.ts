@@ -49,6 +49,7 @@ export class ImageComparisonService {
                 .replace(/```json/g, '')
                 .replace(/```/g, '')
                 .trim();
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
             const serviceIds: string[] = JSON.parse(cleanContent);
 
             return services.filter(s => serviceIds.includes(s.id));

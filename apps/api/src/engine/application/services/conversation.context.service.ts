@@ -35,7 +35,7 @@ export class ConversationContextService implements OnModuleInit, OnModuleDestroy
         const now = Date.now();
         let cleanedCount = 0;
 
-        for (const [clientId, context] of this.memory.entries()) {
+        for (const [, context] of this.memory.entries()) {
             if (context.pendingAppointment) {
                 if (now - context.pendingAppointment.timestamp > this.EXPIRATION_MS) {
                     delete context.pendingAppointment;

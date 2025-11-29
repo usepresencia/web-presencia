@@ -14,9 +14,9 @@ export class CatalogPreprocessorService implements OnModuleInit {
         private readonly openAIClient: OpenAIClient,
     ) {}
 
-    async onModuleInit() {
+    onModuleInit() {
         // Run asynchronously to not block startup
-        this.preprocessCatalog().catch(err =>
+        void this.preprocessCatalog().catch(err =>
             this.logger.error('Failed to preprocess catalog', err),
         );
     }
@@ -47,7 +47,7 @@ export class CatalogPreprocessorService implements OnModuleInit {
                         const response = await axios.get(imagePath, {
                             responseType: 'arraybuffer',
                         });
-                        buffer = Buffer.from(response.data);
+                        buffer = Buffer.from(response.data as ArrayBufferLike);
                     } else {
                         // Resolve path
                         const resolvedPath = path.resolve(process.cwd(), imagePath);
@@ -67,9 +67,10 @@ export class CatalogPreprocessorService implements OnModuleInit {
                     service.imageDescription = description;
                     processedCount++;
                     hasUpdates = true;
-                } catch (error) {
+                } catch (error: unknown) {
+                    const errorMessage = error instanceof Error ? error.message : String(error);
                     this.logger.error(
-                        `Failed to process image for service ${service.name}: ${error}`,
+                        `Failed to process image for service ${service.name}: ${errorMessage}`,
                     );
                 }
             } else {

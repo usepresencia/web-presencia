@@ -152,20 +152,24 @@ export class WhatsAppWebhookController {
     /**
      * RN-002: Validate that message is a valid incoming message (text, image, or audio)
      */
-    private isValidIncomingMessage(message: any): boolean {
+    private isValidIncomingMessage(
+        message: NonNullable<
+            WhatsAppWebhookPayload['entry'][0]['changes'][0]['value']['messages']
+        >[0],
+    ): boolean {
         // Text messages
         if (message.type === 'text') {
-            return !!(message.text && message.text.body && message.text.body.trim().length > 0);
+            return !!(message.text?.body && message.text.body.trim().length > 0);
         }
 
         // Image messages
         if (message.type === 'image') {
-            return !!(message.image && message.image.id);
+            return !!message.image?.id;
         }
 
         // Audio messages
         if (message.type === 'audio') {
-            return !!(message.audio && message.audio.id);
+            return !!message.audio?.id;
         }
 
         return false;
@@ -253,8 +257,9 @@ export class WhatsAppWebhookController {
                 if (message.image?.caption) {
                     text += `\nLegenda do cliente: ${message.image.caption}`;
                 }
-            } catch (error) {
-                this.logger.error(`Error processing image: ${error}`);
+            } catch (error: unknown) {
+                const errorMessage = error instanceof Error ? error.message : String(error);
+                this.logger.error(`Error processing image: ${errorMessage}`);
                 text = '[Erro ao processar imagem do cliente]';
             }
         } else if (message.type === 'audio') {
@@ -264,8 +269,9 @@ export class WhatsAppWebhookController {
             try {
                 const transcription = await this.mediaProcessingService.processUserAudio(mediaId!);
                 text = `[ÁUDIO ENVIADO PELO CLIENTE]\nTranscrição: "${transcription}"`;
-            } catch (error) {
-                this.logger.error(`Error processing audio: ${error}`);
+            } catch (error: unknown) {
+                const errorMessage = error instanceof Error ? error.message : String(error);
+                this.logger.error(`Error processing audio: ${errorMessage}`);
                 text = '[Erro ao processar áudio do cliente]';
             }
         }
@@ -306,7 +312,7 @@ export class WhatsAppWebhookController {
         } else {
             // Start new buffer
             this.messageBuffers.set(from, {
-                timer: null as any, // Will be set immediately below
+                timer: setTimeout(() => {}, 0), // Temporary timer, will be replaced immediately below
                 messages: [text],
                 lastMessageId: message.id,
             });
@@ -317,41 +323,49 @@ export class WhatsAppWebhookController {
         // Wait 10 seconds for more messages before processing
         const buffer = this.messageBuffers.get(from)!;
 
-        buffer.timer = setTimeout(async () => {
+        buffer.timer = setTimeout(() => {
             // Timer expired: Process the accumulated messages
             const accumulatedText = buffer.messages.join(' ');
             this.messageBuffers.delete(from); // Clear buffer immediately
 
-            try {
-                this.logger.log(
-                    `Processing buffered messages from ${from} (${buffer.messages.length} msgs): "${accumulatedText.substring(0, 50)}..."`,
-                );
-
-                // TODO: Pass media information to conversation workflow
-                const response = await this.conversationWorkflowService.processMessage(
-                    from,
-                    accumulatedText,
-                );
-
-                await this.whatsappClient.sendMessage(from, response.response);
-
-                this.logger.log(`Response sent to ${from}`);
-            } catch (error: any) {
-                this.logger.error(
-                    `Error processing buffered messages from ${from}: ${error.message}`,
-                    error.stack,
-                );
-
-                // Try to notify user about the error
+            void (async () => {
                 try {
-                    await this.whatsappClient.sendMessage(
-                        from,
-                        'Perdão pelo engano. Pode repetir pra mim?',
+                    this.logger.log(
+                        `Processing buffered messages from ${from} (${buffer.messages.length} msgs): "${accumulatedText.substring(0, 50)}..."`,
                     );
-                } catch (notifyError: any) {
-                    this.logger.error(`Failed to notify user about error: ${notifyError.message}`);
+
+                    // TODO: Pass media information to conversation workflow
+                    const response = await this.conversationWorkflowService.processMessage(
+                        from,
+                        accumulatedText,
+                    );
+
+                    await this.whatsappClient.sendMessage(from, response.response);
+
+                    this.logger.log(`Response sent to ${from}`);
+                } catch (error: unknown) {
+                    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+                    const errorStack = error instanceof Error ? error.stack : undefined;
+                    this.logger.error(
+                        `Error processing buffered messages from ${from}: ${errorMessage}`,
+                        errorStack,
+                    );
+
+                    // Try to notify user about the error
+                    try {
+                        await this.whatsappClient.sendMessage(
+                            from,
+                            'Perdão pelo engano. Pode repetir pra mim?',
+                        );
+                    } catch (notifyError: unknown) {
+                        const notifyErrorMessage =
+                            notifyError instanceof Error ? notifyError.message : 'Unknown error';
+                        this.logger.error(
+                            `Failed to notify user about error: ${notifyErrorMessage}`,
+                        );
+                    }
                 }
-            }
+            })();
         }, 10000); // 10 seconds debounce window
     }
 }
