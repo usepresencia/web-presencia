@@ -1,0 +1,67 @@
+{
+    "schedule": [
+        {
+            "dayOfWeek": 0,
+            "dayName": "Domingo",
+            "isAvailable": false,
+            "startTime": null,
+            "endTime": null,
+            "breakStart": null,
+            "breakEnd": null
+        },
+        {
+            "dayOfWeek": 1,
+            "dayName": "Segunda-feira",
+            "isAvailable": true,
+            "startTime": "09:00",
+            "endTime": "18:00",
+            "breakStart": "12:00",
+            "breakEnd": "13:00"
+        },
+        {
+            "dayOfWeek": 2,
+            "dayName": "Terça-feira",
+            "isAvailable": true,
+            "startTime": "09:00",
+            "endTime": "18:00",
+            "breakStart": "12:00",
+            "breakEnd": "13:00"
+        },
+        {
+            "dayOfWeek": 3,
+            "dayName": "Quarta-feira",
+            "isAvailable": true,
+            "startTime": "09:00",
+            "endTime": "18:00",
+            "breakStart": "12:00",
+            "breakEnd": "13:00"
+        },
+        {
+            "dayOfWeek": 4,
+            "dayName": "Quinta-feira",
+            "isAvailable": true,
+            "startTime": "09:00",
+            "endTime": "18:00",
+            "breakStart": "12:00",
+            "breakEnd": "13:00"
+        },
+        {
+            "dayOfWeek": 5,
+            "dayName": "Sexta-feira",
+            "isAvailable": true,
+            "startTime": "09:00",
+            "endTime": "18:00",
+            "breakStart": "12:00",
+            "breakEnd": "13:00"
+        },
+        {
+            "dayOfWeek": 6,
+            "dayName": "Sábado",
+            "isAvailable": false,
+            "startTime": null,
+            "endTime": null,
+            "breakStart": null,
+            "breakEnd": null
+        }
+    ]
+}
