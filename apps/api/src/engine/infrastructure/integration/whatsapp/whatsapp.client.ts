@@ -39,7 +39,9 @@ export class WhatsAppClient implements OnModuleInit {
         }
 
         try {
-            this.logger.debug(`Sending message to ${to} via ${this.apiUrl}/${this.phoneNumberId}/messages`);
+            this.logger.debug(
+                `Sending message to ${to} via ${this.apiUrl}/${this.phoneNumberId}/messages`,
+            );
 
             // Timeout de 10 segundos para envio de mensagem
             const response = await Promise.race([
@@ -66,8 +68,16 @@ export class WhatsAppClient implements OnModuleInit {
                 ),
             ]);
 
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            const messageId = response.data.messages[0].id;
+            interface WhatsAppResponse {
+                data: {
+                    messages: Array<{ id: string }>;
+                };
+            }
+            const typedResponse = response as WhatsAppResponse;
+            const messageId = typedResponse.data.messages[0]?.id;
+            if (!messageId) {
+                throw new Error('Message ID not found in response');
+            }
             this.logger.debug(`Message sent to ${to}: ${messageId}`);
             return messageId;
         } catch (error: unknown) {
