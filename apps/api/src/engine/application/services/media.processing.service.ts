@@ -51,8 +51,6 @@ export class MediaProcessingService {
         try {
             let buffer = await this.downloadAndValidateMedia(mediaId);
 
-            // Resize image if too large (simple check by length, but sharp handles it better)
-            // Always resize to max width 1024 to save tokens and processing time
             buffer = await sharp(buffer)
                 .resize(1024, 1024, { fit: 'inside', withoutEnlargement: true })
                 .jpeg({ quality: 80 })
@@ -117,7 +115,7 @@ export class MediaProcessingService {
                     this.cache.delete(key);
                 }
             }
-        }, this.CLEANUP_INTERVAL_MS).unref(); // unref to not prevent app exit
+        }, this.CLEANUP_INTERVAL_MS).unref();
     }
 
     private formatErrorMessage(error: unknown): string {

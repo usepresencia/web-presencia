@@ -14,8 +14,8 @@ import { OpenAIClient } from '@/engine/infrastructure/llm/openai.client';
 import { Module } from '@nestjs/common';
 
 import { ConversationService } from '@/engine/application/services/conversation.service';
-import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 import { forwardRef } from '@nestjs/common';
+import { WhatsAppModule } from '../whatsapp/whatsapp.module';
 
 @Module({
     imports: [IntentModule, CalendarModule, DataModule, forwardRef(() => WhatsAppModule)],

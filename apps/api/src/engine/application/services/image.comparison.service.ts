@@ -20,7 +20,6 @@ export class ImageComparisonService {
             return [];
         }
 
-        // Prepare prompt
         const servicesList = servicesWithImages
             .map(s => `ID: ${s.id}, Name: ${s.name}, Description: ${s.imageDescription}`)
             .join('\n');
@@ -44,13 +43,16 @@ export class ImageComparisonService {
                 temperature: 0.1,
             });
 
-            const content = response.output[0].content[0].text;
+            const content = response.output[0]?.content[0]?.text;
+            if (!content) {
+                this.logger.warn('Empty response from OpenAI');
+                return [];
+            }
             const cleanContent = content
                 .replace(/```json/g, '')
                 .replace(/```/g, '')
                 .trim();
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-            const serviceIds: string[] = JSON.parse(cleanContent);
+            const serviceIds: string[] = JSON.parse(cleanContent) as string[];
 
             return services.filter(s => serviceIds.includes(s.id));
         } catch (error) {

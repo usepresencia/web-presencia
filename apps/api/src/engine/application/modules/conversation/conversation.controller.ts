@@ -33,7 +33,7 @@ export class ConversationController {
     constructor(
         private readonly conversationWorkflow: ConversationWorkflowService,
         private readonly conversationService: ConversationService,
-    ) { }
+    ) {}
 
     @Post('message')
     @HttpCode(HttpStatus.OK)
@@ -95,8 +95,7 @@ export class ConversationController {
         if (!content?.trim()) {
             throw new BadRequestException('Content is required');
         }
-        // Save the manual message
+
         return this.conversationService.addMessage(id, content, 'assistant');
-        // TODO: Here we should also trigger the WhatsApp sending logic
     }
 }

@@ -13,7 +13,7 @@ export class ConversationContextService implements OnModuleInit, OnModuleDestroy
     private readonly logger = new Logger(ConversationContextService.name);
     private memory = new Map<string, ConversationContext>();
     private cleanupInterval?: NodeJS.Timeout;
-    private readonly EXPIRATION_MS = 30 * 60 * 1000; // 30 minutes
+    private readonly EXPIRATION_MS = 30 * 60 * 1000;
 
     onModuleInit() {
         this.cleanupInterval = setInterval(

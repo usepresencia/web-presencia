@@ -15,7 +15,6 @@ export class CatalogPreprocessorService implements OnModuleInit {
     ) {}
 
     onModuleInit() {
-        // Run asynchronously to not block startup
         void this.preprocessCatalog().catch(err =>
             this.logger.error('Failed to preprocess catalog', err),
         );
@@ -36,7 +35,6 @@ export class CatalogPreprocessorService implements OnModuleInit {
                 }
 
                 try {
-                    // We only process the first image for now
                     const imagePath = service.images[0];
 
                     let buffer: Buffer;
@@ -49,7 +47,6 @@ export class CatalogPreprocessorService implements OnModuleInit {
                         });
                         buffer = Buffer.from(response.data as ArrayBufferLike);
                     } else {
-                        // Resolve path
                         const resolvedPath = path.resolve(process.cwd(), imagePath);
                         if (!fs.existsSync(resolvedPath)) {
                             this.logger.warn(
