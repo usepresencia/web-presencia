@@ -1,6 +1,6 @@
-import { AssistantController } from './assistant.controller';
 import { AssistantProfileService } from '@/engine/application/services/assistant-profile.service';
 import { Module } from '@nestjs/common';
+import { AssistantController } from './assistant.controller';
 
 @Module({
     controllers: [AssistantController],
@@ -8,4 +8,3 @@ import { Module } from '@nestjs/common';
     exports: [AssistantProfileService],
 })
 export class AssistantModule {}
-

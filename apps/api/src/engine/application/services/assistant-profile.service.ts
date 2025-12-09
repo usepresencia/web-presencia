@@ -1,15 +1,15 @@
+import { AssistantProfile } from '@/engine/domain/conversation/valueObjects/assistant.profile';
+import { DefaultAssistantProfile } from '@/engine/domain/conversation/valueObjects/assistant.profile.default';
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
-import { AssistantProfile } from '@/engine/domain/conversation/valueObjects/assistant.profile';
-import { DefaultAssistantProfile } from '@/engine/domain/conversation/valueObjects/assistant.profile.default';
 
 @Injectable()
 export class AssistantProfileService implements OnModuleInit {
     private readonly logger = new Logger(AssistantProfileService.name);
     private readonly dataDir = path.resolve(process.cwd(), 'data');
     private readonly profilesFile = path.join(this.dataDir, 'assistant-profiles.json');
-    private profiles: Map<string, AssistantProfile> = new Map(); // profileId -> Profile
+    private profiles: Map<string, AssistantProfile> = new Map();
     private defaultProfileId = 'default';
 
     onModuleInit() {
@@ -26,7 +26,12 @@ export class AssistantProfileService implements OnModuleInit {
     private loadProfiles() {
         try {
             if (fs.existsSync(this.profilesFile)) {
-                const data = JSON.parse(fs.readFileSync(this.profilesFile, 'utf-8'));
+                const fileContent = fs.readFileSync(this.profilesFile, 'utf-8');
+                const data = JSON.parse(fileContent) as {
+                    profiles?: Array<{ id: string; profile: AssistantProfile }>;
+                    defaultProfileId?: string;
+                };
+
                 if (data.profiles && Array.isArray(data.profiles)) {
                     data.profiles.forEach((p: { id: string; profile: AssistantProfile }) => {
                         this.profiles.set(p.id, p.profile);
@@ -37,14 +42,13 @@ export class AssistantProfileService implements OnModuleInit {
                 }
                 this.logger.log(`Loaded ${this.profiles.size} assistant profile(s)`);
             } else {
-                // Criar perfil padrão se não existir
                 this.profiles.set(this.defaultProfileId, DefaultAssistantProfile);
                 this.saveProfiles();
                 this.logger.log('Created default assistant profile');
             }
         } catch (error) {
             this.logger.error('Failed to load assistant profiles', error);
-            // Fallback para perfil padrão
+
             this.profiles.set(this.defaultProfileId, DefaultAssistantProfile);
         }
     }
@@ -65,25 +69,27 @@ export class AssistantProfileService implements OnModuleInit {
         }
     }
 
-    async getDefaultProfile(): Promise<AssistantProfile> {
+    getDefaultProfile(): Promise<AssistantProfile> {
         const profile = this.profiles.get(this.defaultProfileId);
         if (!profile) {
             this.logger.warn('Default profile not found, using DefaultAssistantProfile');
-            return DefaultAssistantProfile;
+            return Promise.resolve(DefaultAssistantProfile);
         }
-        return profile;
+        return Promise.resolve(profile);
     }
 
-    async getProfile(profileId: string): Promise<AssistantProfile | null> {
-        return this.profiles.get(profileId) || null;
+    getProfile(profileId: string): Promise<AssistantProfile | null> {
+        return Promise.resolve(this.profiles.get(profileId) || null);
     }
 
-    async getAllProfiles(): Promise<Array<{ id: string; name: string; isDefault: boolean }>> {
-        return Array.from(this.profiles.entries()).map(([id, profile]) => ({
-            id,
-            name: profile.name,
-            isDefault: id === this.defaultProfileId,
-        }));
+    getAllProfiles(): Promise<Array<{ id: string; name: string; isDefault: boolean }>> {
+        return Promise.resolve(
+            Array.from(this.profiles.entries()).map(([id, profile]) => ({
+                id,
+                name: profile.name,
+                isDefault: id === this.defaultProfileId,
+            })),
+        );
     }
 
     async updateDefaultProfile(profile: Partial<AssistantProfile>): Promise<AssistantProfile> {
@@ -91,7 +97,6 @@ export class AssistantProfileService implements OnModuleInit {
         const updatedProfile: AssistantProfile = {
             ...currentProfile,
             ...profile,
-            // Garantir que arrays e objetos aninhados sejam mesclados corretamente
             linguisticTraits: {
                 ...currentProfile.linguisticTraits,
                 ...(profile.linguisticTraits || {}),
@@ -115,7 +120,7 @@ export class AssistantProfileService implements OnModuleInit {
         return updatedProfile;
     }
 
-    async createProfile(profileId: string, profile: AssistantProfile): Promise<AssistantProfile> {
+    createProfile(profileId: string, profile: AssistantProfile): Promise<AssistantProfile> {
         if (this.profiles.has(profileId)) {
             throw new Error(`Profile with id ${profileId} already exists`);
         }
@@ -124,10 +129,13 @@ export class AssistantProfileService implements OnModuleInit {
         this.saveProfiles();
         this.logger.log(`Created assistant profile: ${profileId}`);
 
-        return profile;
+        return Promise.resolve(profile);
     }
 
-    async updateProfile(profileId: string, profile: Partial<AssistantProfile>): Promise<AssistantProfile> {
+    updateProfile(
+        profileId: string,
+        profile: Partial<AssistantProfile>,
+    ): Promise<AssistantProfile> {
         const currentProfile = this.profiles.get(profileId);
         if (!currentProfile) {
             throw new Error(`Profile with id ${profileId} not found`);
@@ -156,10 +164,10 @@ export class AssistantProfileService implements OnModuleInit {
         this.saveProfiles();
         this.logger.log(`Updated assistant profile: ${profileId}`);
 
-        return updatedProfile;
+        return Promise.resolve(updatedProfile);
     }
 
-    async deleteProfile(profileId: string): Promise<void> {
+    deleteProfile(profileId: string): Promise<void> {
         if (profileId === this.defaultProfileId) {
             throw new Error('Cannot delete default profile');
         }
@@ -171,9 +179,10 @@ export class AssistantProfileService implements OnModuleInit {
         this.profiles.delete(profileId);
         this.saveProfiles();
         this.logger.log(`Deleted assistant profile: ${profileId}`);
+        return Promise.resolve();
     }
 
-    async setDefaultProfile(profileId: string): Promise<void> {
+    setDefaultProfile(profileId: string): Promise<void> {
         if (!this.profiles.has(profileId)) {
             throw new Error(`Profile with id ${profileId} not found`);
         }
@@ -181,6 +190,6 @@ export class AssistantProfileService implements OnModuleInit {
         this.defaultProfileId = profileId;
         this.saveProfiles();
         this.logger.log(`Set default profile to: ${profileId}`);
+        return Promise.resolve();
     }
 }
-

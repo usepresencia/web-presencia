@@ -440,7 +440,7 @@ export class WhatsAppWebhookController implements OnModuleDestroy {
                             .join('\n');
                         text += `\n\n[SISTEMA] Serviços do catálogo visualmente similares:\n${suggestions}`;
                     }
-                } catch (comparisonError) {
+                } catch {
                     this.logger.warn(
                         'Service comparison failed or timed out, continuing without suggestions',
                     );
@@ -556,11 +556,10 @@ export class WhatsAppWebhookController implements OnModuleDestroy {
                     // Atualizar nome do contato se disponível
                     if (bufferContactName) {
                         try {
-                            const conversation =
-                                await this.conversationService.getOrCreateConversation(
-                                    from,
-                                    bufferContactName,
-                                );
+                            await this.conversationService.getOrCreateConversation(
+                                from,
+                                bufferContactName,
+                            );
                             this.logger.debug(
                                 `[WEBHOOK] Contact name updated: ${from} -> ${bufferContactName}`,
                             );

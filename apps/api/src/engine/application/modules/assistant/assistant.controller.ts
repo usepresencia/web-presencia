@@ -75,4 +75,3 @@ export class AssistantController {
         return { success: true };
     }
 }
-

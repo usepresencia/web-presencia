@@ -1,4 +1,3 @@
-import { ConversationService } from '@/engine/application/services/conversation.service';
 import { WhatsAppClient } from '@/engine/infrastructure/integration/whatsapp/whatsapp.client';
 import { Module, forwardRef } from '@nestjs/common';
 import { ConversationModule } from '../conversation/conversation.module';

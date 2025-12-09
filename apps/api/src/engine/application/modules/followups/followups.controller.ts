@@ -3,7 +3,7 @@ import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/
 @Controller('followups')
 export class FollowUpsController {
     @Get()
-    async list() {
+    list() {
         // Mock data - TODO: Integrate with actual follow-ups service
         const mockFollowUps = [
             {
@@ -62,7 +62,7 @@ export class FollowUpsController {
     }
 
     @Get('upcoming')
-    async getUpcoming(@Query('limit') limit: string = '5') {
+    getUpcoming(@Query('limit') limit: string = '5') {
         const mockFollowUps = [
             {
                 id: '1',
@@ -110,22 +110,22 @@ export class FollowUpsController {
     }
 
     @Get(':id')
-    async get(@Param('id') id: string) {
+    get(@Param('id') id: string) {
         return { id, title: 'Follow-up', priority: 'medium' };
     }
 
     @Post()
-    async create(@Body() data: any) {
+    create(@Body() data: Record<string, unknown>) {
         return { id: '1', ...data, createdAt: new Date().toISOString() };
     }
 
     @Put(':id')
-    async update(@Param('id') id: string, @Body() data: any) {
+    update(@Param('id') id: string, @Body() data: Record<string, unknown>) {
         return { id, ...data };
     }
 
     @Delete(':id')
-    async delete(@Param('id') id: string) {
+    delete() {
         return { success: true };
     }
 }

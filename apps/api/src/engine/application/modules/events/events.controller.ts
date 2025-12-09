@@ -3,8 +3,7 @@ import { Body, Controller, Delete, Get, Param, Post, Put, Query } from '@nestjs/
 @Controller('events')
 export class EventsController {
     @Get()
-    async list() {
-        // Mock data - TODO: Integrate with calendar service
+    list() {
         const mockEvents = [
             {
                 id: '1',
@@ -52,7 +51,7 @@ export class EventsController {
     }
 
     @Get('recent')
-    async getRecent(@Query('limit') limit: string = '5') {
+    getRecent(@Query('limit') limit: string = '5') {
         const mockEvents = [
             {
                 id: '1',
@@ -100,7 +99,7 @@ export class EventsController {
     }
 
     @Get('chart')
-    async getChartData(@Query('days') days: string = '7') {
+    getChartData(@Query('days') days: string = '7') {
         // Mock chart data for last 7 days
         const chartData = [
             { date: '2025-11-22', confirmed: 3, scheduled: 0, cancelled: 0 },
@@ -116,22 +115,22 @@ export class EventsController {
     }
 
     @Get(':id')
-    async get(@Param('id') id: string) {
+    get(@Param('id') id: string) {
         return { id, title: 'Event', status: 'scheduled' };
     }
 
     @Post()
-    async create(@Body() data: any) {
+    create(@Body() data: Record<string, unknown>) {
         return { id: '1', ...data, createdAt: new Date().toISOString() };
     }
 
     @Put(':id')
-    async update(@Param('id') id: string, @Body() data: any) {
+    update(@Param('id') id: string, @Body() data: Record<string, unknown>) {
         return { id, ...data };
     }
 
     @Delete(':id')
-    async delete(@Param('id') id: string) {
+    delete() {
         return { success: true };
     }
 }

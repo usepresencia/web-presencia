@@ -9,12 +9,10 @@ export class ContactsController {
     async list() {
         const conversations = await this.conversationService.getAllConversations();
 
-        // Convert conversations to contacts
         return conversations.map(conversation => ({
             id: conversation.id,
             name: conversation.contactName || conversation.clientId,
-            email: `${conversation.clientId}@whatsapp.local`, // Placeholder email
-            status: conversation.status === 'active' ? 'active' : 'inactive',
+            email: `${conversation.clientId}@whatsapp.local`,
             lastActivity: conversation.lastMessageAt.toISOString(),
             createdAt: conversation.createdAt.toISOString(),
         }));
@@ -24,16 +22,14 @@ export class ContactsController {
     async getRecent(@Query('limit') limit: string = '5') {
         const conversations = await this.conversationService.getAllConversations();
 
-        // Sort by lastMessageAt descending and take the limit
         const sortedConversations = conversations
             .sort((a, b) => b.lastMessageAt.getTime() - a.lastMessageAt.getTime())
             .slice(0, parseInt(limit));
 
-        // Convert conversations to contacts
         return sortedConversations.map(conversation => ({
             id: conversation.id,
             name: conversation.contactName || conversation.clientId,
-            email: `${conversation.clientId}@whatsapp.local`, // Placeholder email
+            email: `${conversation.clientId}@whatsapp.local`,
             status: conversation.status === 'active' ? 'active' : 'inactive',
             lastActivity: conversation.lastMessageAt.toISOString(),
             createdAt: conversation.createdAt.toISOString(),
@@ -41,22 +37,22 @@ export class ContactsController {
     }
 
     @Get(':id')
-    async get(@Param('id') id: string) {
+    get(@Param('id') id: string) {
         return { id, name: 'Contact', email: 'contact@example.com', status: 'active' };
     }
 
     @Post()
-    async create(@Body() data: any) {
+    create(@Body() data: Record<string, unknown>) {
         return { id: '1', ...data, createdAt: new Date().toISOString() };
     }
 
     @Put(':id')
-    async update(@Param('id') id: string, @Body() data: any) {
+    update(@Param('id') id: string, @Body() data: Record<string, unknown>) {
         return { id, ...data };
     }
 
     @Delete(':id')
-    async delete(@Param('id') id: string) {
+    delete() {
         return { success: true };
     }
 }

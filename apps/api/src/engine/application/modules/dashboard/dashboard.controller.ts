@@ -3,8 +3,7 @@ import { Controller, Get } from '@nestjs/common';
 @Controller('dashboard')
 export class DashboardController {
     @Get('stats')
-    async getStats() {
-        // Mock data - você pode substituir por dados reais do banco
+    getStats() {
         return {
             confirmed: 18,
             scheduled: 28,
