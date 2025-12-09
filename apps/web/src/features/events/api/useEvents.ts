@@ -1,7 +1,7 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { eventsApi } from '@eiaction/api-client';
+import { useQuery } from '@tanstack/react-query';
 
 export function useEvents() {
     return useQuery({

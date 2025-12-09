@@ -1,7 +1,7 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { followUpsApi } from '@eiaction/api-client';
+import { useQuery } from '@tanstack/react-query';
 
 export function useFollowUps() {
     return useQuery({
