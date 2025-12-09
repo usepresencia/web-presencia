@@ -21,11 +21,21 @@
   {
     "id": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
     "clientId": "554588383189",
+    "autoReplyEnabled": false,
+    "status": "active",
+    "lastMessageAt": "2025-11-30T01:58:00.601Z",
+    "createdAt": "2025-11-29T07:13:31.925Z",
+    "updatedAt": "2025-12-08T23:36:31.113Z",
+    "contactName": "Cesar Pisa"
+  },
+  {
+    "id": "031d6d9e-f841-4620-a4cc-a88c1c6434fe",
+    "clientId": "554598025110",
+    "contactName": "Natan Kainak",
     "autoReplyEnabled": true,
     "status": "active",
-    "lastMessageAt": "2025-11-29T08:39:13.037Z",
-    "createdAt": "2025-11-29T07:13:31.925Z",
-    "updatedAt": "2025-11-29T08:39:13.037Z",
-    "contactName": "Cesar Pisa"
+    "lastMessageAt": "2025-11-29T15:11:33.053Z",
+    "createdAt": "2025-11-29T15:11:31.702Z",
+    "updatedAt": "2025-11-29T15:11:33.053Z"
   }
 ]

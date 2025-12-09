@@ -190,5 +190,125 @@
     "sender": "assistant",
     "intent": "GREETING",
     "createdAt": "2025-11-29T08:39:13.037Z"
+  },
+  {
+    "id": "7b66a2fc-2ec7-4f16-90ae-db582c2a8d0a",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T12:13:45.578Z"
+  },
+  {
+    "id": "55f78913-8e4a-495e-8f47-404fd69694aa",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá, tudo bem? Como posso ajudar hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T12:13:49.556Z"
+  },
+  {
+    "id": "ba1e7885-23eb-4ea2-acee-74f02da6d3fd",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Pode me ajudar?",
+    "sender": "user",
+    "createdAt": "2025-11-29T13:17:40.845Z"
+  },
+  {
+    "id": "c287617a-52f2-40bb-b75b-ff2e78fa0d93",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Claro, estou aqui para ajudar! O que você precisa?",
+    "sender": "assistant",
+    "intent": "UNKNOWN",
+    "createdAt": "2025-11-29T13:17:42.865Z"
+  },
+  {
+    "id": "269197c8-3199-424b-9c8c-c7aa6b2a7116",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T13:29:40.629Z"
+  },
+  {
+    "id": "fa593f05-ba88-4177-8b50-4bfac439e9f9",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá novamente! Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T13:29:41.824Z"
+  },
+  {
+    "id": "d2fe6dcd-6506-4bd9-8aba-6011ed9ff4dc",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T18:10:26.940Z"
+  },
+  {
+    "id": "1fcc024d-b7f4-48a8-9b2b-b94928c88b43",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá! Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T18:10:28.533Z"
+  },
+  {
+    "id": "8983d543-9686-4205-b0b3-8b4ab191243c",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T20:49:48.843Z"
+  },
+  {
+    "id": "3a260c55-0c13-41e1-81d9-c3ed473cad71",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá! Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T20:49:50.099Z"
+  },
+  {
+    "id": "2f88c47f-a593-4dc0-9456-e3b1b5cd5dbb",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-30T01:18:28.658Z"
+  },
+  {
+    "id": "126416ad-efe2-4602-9558-7431bb2cee3b",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá! Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-30T01:18:29.910Z"
+  },
+  {
+    "id": "1e8665a0-1f4c-4b43-a9b6-5a9ca1575be2",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-30T01:57:59.244Z"
+  },
+  {
+    "id": "80722ee1-5331-482c-8ee0-cb1b394a0de2",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá! Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-30T01:58:00.601Z"
+  },
+  {
+    "id": "95c3f696-7a16-4317-8f01-feca6c138786",
+    "conversationId": "031d6d9e-f841-4620-a4cc-a88c1c6434fe",
+    "content": "Boa noite, tudo bem?",
+    "sender": "user",
+    "createdAt": "2025-11-29T15:11:31.704Z"
+  },
+  {
+    "id": "2b3f2aa3-088a-456c-abe2-2f8ef73872ad",
+    "conversationId": "031d6d9e-f841-4620-a4cc-a88c1c6434fe",
+    "content": "Boa noite! Tudo ótimo, obrigada por perguntar. Como posso ajudar você hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T15:11:33.053Z"
   }
 ]
