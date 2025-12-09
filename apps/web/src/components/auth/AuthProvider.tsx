@@ -33,7 +33,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             const response = await authService.login(credentials);
             if (response.success && response.session) {
                 setUser(response.session.user);
-                router.push('/'); // Redirect to dashboard after login
+                router.push('/dashboard');
             }
             return response;
         } finally {

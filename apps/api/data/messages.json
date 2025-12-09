@@ -1,0 +1,194 @@
+[
+  {
+    "id": "95c5e2b5-1577-4a2e-9a07-b3ec0315aa6e",
+    "conversationId": "test-1",
+    "content": "Oii[]",
+    "sender": "assistant",
+    "createdAt": "2025-11-29T06:39:28.302Z"
+  },
+  {
+    "id": "269c70e4-9bbe-42f0-bc28-424569a30156",
+    "conversationId": "test-1",
+    "content": "Teste webhook",
+    "sender": "user",
+    "createdAt": "2025-11-29T06:53:20.706Z"
+  },
+  {
+    "id": "261aa8d3-2565-4410-8951-999791484e7e",
+    "conversationId": "test-1",
+    "content": "Hmm, percebi que outra pessoa acabou de preencher esse horário, me desculpe. Posso te indicar outro horário?",
+    "sender": "assistant",
+    "intent": "CONFIRMATION",
+    "createdAt": "2025-11-29T06:53:20.709Z"
+  },
+  {
+    "id": "53bb6507-84a5-4749-84ae-0fcd87397fbe",
+    "conversationId": "test-1",
+    "content": "Teste webhook 2",
+    "sender": "user",
+    "createdAt": "2025-11-29T06:55:20.421Z"
+  },
+  {
+    "id": "92669f04-0575-44c0-87aa-211ded04e449",
+    "conversationId": "test-1",
+    "content": "Hmm, percebi que outra pessoa acabou de preencher esse horário, me desculpe. Posso te indicar outro horário?",
+    "sender": "assistant",
+    "intent": "CONFIRMATION",
+    "createdAt": "2025-11-29T06:55:20.424Z"
+  },
+  {
+    "id": "6c94b5ed-3f3d-44c9-95e8-0c635160b4d1",
+    "conversationId": "e7bf446d-6e87-4ae4-b954-772fe5ae7fd9",
+    "content": "Hello AI",
+    "sender": "user",
+    "createdAt": "2025-11-29T06:44:02.324Z"
+  },
+  {
+    "id": "223b8127-4e89-4261-85e1-18fd3b41efc3",
+    "conversationId": "e7bf446d-6e87-4ae4-b954-772fe5ae7fd9",
+    "content": "Oii! Bom dia.",
+    "sender": "assistant",
+    "intent": "UNKNOWN",
+    "createdAt": "2025-11-29T06:44:02.950Z"
+  },
+  {
+    "id": "1c8ea928-f7d9-4273-a1e8-aeb8fb1686c2",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T07:13:31.928Z"
+  },
+  {
+    "id": "b64553e4-54c3-47de-a612-a167a311cacd",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oi! Como posso ajudar hoje?",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T07:13:32.275Z"
+  },
+  {
+    "id": "4422d38e-0e5b-42a0-b82d-a8048cc998c9",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T07:14:50.561Z"
+  },
+  {
+    "id": "3ea9f5cc-da4d-4112-b25d-7a47c38ee893",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá, tudo bem?",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T07:14:50.873Z"
+  },
+  {
+    "id": "6c3ed343-3ec8-422a-b7c1-363d6f7ac6ea",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T07:16:24.386Z"
+  },
+  {
+    "id": "624b574c-33c1-4969-bcde-1c1917b7c9f2",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oi! Como posso ajudar hoje?",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T07:16:24.643Z"
+  },
+  {
+    "id": "cbdedb47-40a1-463d-8e31-755d249810ac",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T07:49:47.302Z"
+  },
+  {
+    "id": "2538d64b-c8ff-44a7-b87b-a008d2b42ca8",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá, tudo bem? Como posso ajudar hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T07:49:48.513Z"
+  },
+  {
+    "id": "92b3a99e-2da9-4c27-a938-a77f570fba0e",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá, tudo bem? Como posso ajudar hoje? 😊",
+    "sender": "assistant",
+    "createdAt": "2025-11-29T07:49:49.904Z"
+  },
+  {
+    "id": "0448cd04-465f-4349-b17b-5f48b155c55f",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá",
+    "sender": "assistant",
+    "createdAt": "2025-11-29T08:08:46.369Z"
+  },
+  {
+    "id": "da328ad6-0864-48e2-92e7-aa9908798fd1",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Me ouve",
+    "sender": "assistant",
+    "createdAt": "2025-11-29T08:14:27.036Z"
+  },
+  {
+    "id": "5bed1c18-ec4a-469e-a78b-d8ff81e631e7",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Sim",
+    "sender": "user",
+    "createdAt": "2025-11-29T08:14:42.861Z"
+  },
+  {
+    "id": "d2faa2de-da1a-4a3b-997f-ab2115a70bed",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Mudou meu nome?",
+    "sender": "user",
+    "createdAt": "2025-11-29T08:19:19.067Z"
+  },
+  {
+    "id": "c38d6109-af39-4276-884e-4dc965a67a83",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Perdão, deixa eu verificar de novo. Pode me lembrar qual era o nome que você gostaria de usar? 😊",
+    "sender": "assistant",
+    "intent": "UNKNOWN",
+    "createdAt": "2025-11-29T08:19:21.365Z"
+  },
+  {
+    "id": "7b9b9dc4-a81a-4c3b-8917-fa4a927436a5",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Perdão, deixa eu verificar de novo. Pode me lembrar qual era o nome que você gostaria de usar? 😊",
+    "sender": "assistant",
+    "createdAt": "2025-11-29T08:19:22.165Z"
+  },
+  {
+    "id": "17a007ed-1637-470c-81b2-b58327dd092d",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T08:27:40.461Z"
+  },
+  {
+    "id": "56841453-6727-43bc-b620-e4d9f701a230",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Olá! Tudo bem? Como posso ajudar hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T08:27:41.808Z"
+  },
+  {
+    "id": "87a0cd91-3fd1-4ddd-87bc-9f2a5a0939f6",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oii",
+    "sender": "user",
+    "createdAt": "2025-11-29T08:39:12.126Z"
+  },
+  {
+    "id": "db9c5b63-9b25-4bbd-8314-9fda57613a8a",
+    "conversationId": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "content": "Oi! Como posso ajudar hoje? 😊",
+    "sender": "assistant",
+    "intent": "GREETING",
+    "createdAt": "2025-11-29T08:39:13.037Z"
+  }
+]

@@ -1,12 +1,16 @@
+import { ConversationService } from '@/engine/application/services/conversation.service';
 import { ConversationWorkflowService } from '@/engine/application/services/conversation.workflow.service';
 import {
     BadRequestException,
     Body,
     Controller,
+    Get,
     HttpCode,
     HttpStatus,
     InternalServerErrorException,
     Logger,
+    NotFoundException,
+    Param,
     Post,
 } from '@nestjs/common';
 
@@ -26,7 +30,10 @@ export class WhatsAppResponseDTO {
 export class ConversationController {
     private readonly logger = new Logger(ConversationController.name);
 
-    constructor(private readonly conversationWorkflow: ConversationWorkflowService) {}
+    constructor(
+        private readonly conversationWorkflow: ConversationWorkflowService,
+        private readonly conversationService: ConversationService,
+    ) { }
 
     @Post('message')
     @HttpCode(HttpStatus.OK)
@@ -57,5 +64,39 @@ export class ConversationController {
             }
             throw new InternalServerErrorException('Failed to process message');
         }
+    }
+
+    @Get()
+    async getConversations() {
+        return this.conversationService.getAllConversations();
+    }
+
+    @Get(':id')
+    async getConversation(@Param('id') id: string) {
+        const conversation = await this.conversationService.getConversation(id);
+        if (!conversation) {
+            throw new NotFoundException('Conversation not found');
+        }
+        return conversation;
+    }
+
+    @Get(':id/messages')
+    async getMessages(@Param('id') id: string) {
+        return this.conversationService.getMessages(id);
+    }
+
+    @Post(':id/toggle-auto-reply')
+    async toggleAutoReply(@Param('id') id: string, @Body('enabled') enabled: boolean) {
+        return this.conversationService.toggleAutoReply(id, enabled);
+    }
+
+    @Post(':id/message')
+    async sendManualMessage(@Param('id') id: string, @Body('content') content: string) {
+        if (!content?.trim()) {
+            throw new BadRequestException('Content is required');
+        }
+        // Save the manual message
+        return this.conversationService.addMessage(id, content, 'assistant');
+        // TODO: Here we should also trigger the WhatsApp sending logic
     }
 }

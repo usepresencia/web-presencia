@@ -27,33 +27,49 @@ export class WhatsAppClient implements OnModuleInit {
         );
     }
 
-    async sendMessage(to: string, message: string): Promise<void> {
+    async sendMessage(to: string, message: string): Promise<string> {
         if (!this.phoneNumberId || !this.accessToken) {
             this.logger.warn('WhatsApp not configured. Message not sent.');
-            return;
+            throw new Error('WhatsApp not configured');
+        }
+
+        if (!message || message.trim().length === 0) {
+            this.logger.warn(`Attempted to send empty message to ${to}. Message not sent.`);
+            throw new Error('Empty message');
         }
 
         try {
-            const response = await axios.post(
-                `${this.apiUrl}/${this.phoneNumberId}/messages`,
-                {
-                    messaging_product: 'whatsapp',
-                    to: to,
-                    type: 'text',
-                    text: {
-                        body: message,
+            this.logger.debug(`Sending message to ${to} via ${this.apiUrl}/${this.phoneNumberId}/messages`);
+
+            // Timeout de 10 segundos para envio de mensagem
+            const response = await Promise.race([
+                axios.post(
+                    `${this.apiUrl}/${this.phoneNumberId}/messages`,
+                    {
+                        messaging_product: 'whatsapp',
+                        to: to,
+                        type: 'text',
+                        text: {
+                            body: message,
+                        },
                     },
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${this.accessToken}`,
-                        'Content-Type': 'application/json',
+                    {
+                        headers: {
+                            Authorization: `Bearer ${this.accessToken}`,
+                            'Content-Type': 'application/json',
+                        },
+                        timeout: 10000, // 10 segundos
                     },
-                },
-            );
+                ),
+                new Promise<never>((_, reject) =>
+                    setTimeout(() => reject(new Error('Request timeout')), 10000),
+                ),
+            ]);
 
             // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-            this.logger.debug(`Message sent to ${to}: ${response.data.messages[0].id}`);
+            const messageId = response.data.messages[0].id;
+            this.logger.debug(`Message sent to ${to}: ${messageId}`);
+            return messageId;
         } catch (error: unknown) {
             const errorMessage = error instanceof Error ? error.message : 'Unknown error';
 
@@ -61,10 +77,20 @@ export class WhatsAppClient implements OnModuleInit {
                 error && typeof error === 'object' && 'response' in error
                     ? (error as { response?: { data?: unknown } }).response?.data
                     : undefined;
-            this.logger.error(
-                `Failed to send WhatsApp message to ${to}: ${errorMessage}`,
-                errorData,
-            );
+
+            // Log detalhado do erro
+            if (error && typeof error === 'object' && 'response' in error) {
+                const httpError = error as { response?: { status?: number; statusText?: string } };
+                this.logger.error(
+                    `Failed to send WhatsApp message to ${to}: ${errorMessage} (HTTP ${httpError.response?.status} ${httpError.response?.statusText})`,
+                    errorData,
+                );
+            } else {
+                this.logger.error(
+                    `Failed to send WhatsApp message to ${to}: ${errorMessage}`,
+                    errorData,
+                );
+            }
             throw error;
         }
     }
