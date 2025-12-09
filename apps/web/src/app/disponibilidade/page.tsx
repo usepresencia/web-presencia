@@ -81,11 +81,11 @@ export default function DisponibilidadePage() {
                     prev.map(slot =>
                         slot.id === editingSlot.id
                             ? {
-                                ...slot,
-                                startTime: formData.startTime,
-                                endTime: formData.endTime,
-                                timezone: formData.timezone,
-                            }
+                                  ...slot,
+                                  startTime: formData.startTime,
+                                  endTime: formData.endTime,
+                                  timezone: formData.timezone,
+                              }
                             : slot,
                     ),
                 );
@@ -353,20 +353,22 @@ export default function DisponibilidadePage() {
                                                     <div className="mb-3 flex items-center gap-2">
                                                         <Clock className="h-4 w-4 text-gray-400 dark:text-[#a8998a]" />
                                                         <span
-                                                            className={`text-sm font-medium ${slot.isActive
+                                                            className={`text-sm font-medium ${
+                                                                slot.isActive
                                                                     ? 'text-gray-700'
                                                                     : 'text-gray-400 line-through'
-                                                                }`}
+                                                            }`}
                                                         >
                                                             {slot.startTime} - {slot.endTime}
                                                         </span>
                                                     </div>
                                                     <div className="mb-4">
                                                         <span
-                                                            className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${slot.isActive
+                                                            className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
+                                                                slot.isActive
                                                                     ? 'bg-orange-100 text-orange-700'
                                                                     : 'bg-gray-100 text-gray-500'
-                                                                }`}
+                                                            }`}
                                                         >
                                                             {slot.isActive ? 'Active' : 'Inactive'}
                                                         </span>
@@ -376,10 +378,11 @@ export default function DisponibilidadePage() {
                                                             onClick={() =>
                                                                 handleToggleActive(slot.id)
                                                             }
-                                                            className={`rounded-lg p-1.5 transition-colors ${slot.isActive
+                                                            className={`rounded-lg p-1.5 transition-colors ${
+                                                                slot.isActive
                                                                     ? 'bg-orange-100 text-orange-600 hover:bg-orange-200'
                                                                     : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
-                                                                }`}
+                                                            }`}
                                                             title={
                                                                 slot.isActive
                                                                     ? 'Desativar temporariamente'

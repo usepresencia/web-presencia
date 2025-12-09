@@ -1,5 +1,5 @@
-import { UpcomingFollowUps } from '@/features/followups/components/UpcomingFollowUps';
 import { ContactActivity } from '@/features/contacts/components/ContactActivity';
+import { UpcomingFollowUps } from '@/features/followups/components/UpcomingFollowUps';
 
 export function SidebarSection() {
     return (

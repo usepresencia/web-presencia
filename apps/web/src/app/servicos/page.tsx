@@ -2,6 +2,7 @@
 
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { Briefcase, Clock, Edit, Eye, Plus, Trash2 } from 'lucide-react';
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 interface Service {
@@ -194,10 +195,11 @@ export default function ServicosPage() {
                                     {/* Image */}
                                     {service.image && (
                                         <div className="relative h-48 w-full overflow-hidden">
-                                            <img
+                                            <Image
                                                 src={service.image}
                                                 alt={service.name}
-                                                className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                                                fill
+                                                className="object-cover transition-transform group-hover:scale-105"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                                         </div>
@@ -221,10 +223,11 @@ export default function ServicosPage() {
                                         {/* Tags */}
                                         <div className="mb-3 flex flex-wrap gap-2">
                                             <span
-                                                className={`rounded-full px-3 py-1 text-xs font-medium ${service.isActive
+                                                className={`rounded-full px-3 py-1 text-xs font-medium ${
+                                                    service.isActive
                                                         ? 'bg-orange-100 text-orange-700'
                                                         : 'bg-gray-100 text-gray-500'
-                                                    }`}
+                                                }`}
                                             >
                                                 {service.isActive ? 'Active' : 'Inactive'}
                                             </span>
@@ -253,10 +256,11 @@ export default function ServicosPage() {
                                         <div className="flex items-center justify-end gap-2 border-t border-gray-100 pt-4">
                                             <button
                                                 onClick={() => handleToggleActive(service.id)}
-                                                className={`rounded-lg p-2 transition-colors ${service.isActive
+                                                className={`rounded-lg p-2 transition-colors ${
+                                                    service.isActive
                                                         ? 'bg-orange-100 text-orange-600 hover:bg-orange-200'
                                                         : 'bg-gray-100 text-gray-400 hover:bg-gray-200'
-                                                    }`}
+                                                }`}
                                                 title={
                                                     service.isActive
                                                         ? 'Desativar serviço'

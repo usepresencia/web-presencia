@@ -1,10 +1,10 @@
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { Metadata } from 'next';
 import { DashboardHeader } from './_components/DashboardHeader';
 import { StatsCards } from './_components/StatsCards';
 import { EventsSection } from './_sections/EventsSection';
 import { SidebarSection } from './_sections/SidebarSection';
-import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
-import { DashboardLayout } from '@/components/layout/DashboardLayout';
-import { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Dashboard - NeuroFlow',

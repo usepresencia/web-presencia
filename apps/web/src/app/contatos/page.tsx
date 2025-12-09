@@ -163,10 +163,11 @@ export default function ContatosPage() {
                                                 {contact.name}
                                             </h3>
                                             <span
-                                                className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${contact.status === 'active'
+                                                className={`mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
+                                                    contact.status === 'active'
                                                         ? 'bg-green-100 text-green-700'
                                                         : 'bg-gray-100 text-gray-700'
-                                                    }`}
+                                                }`}
                                             >
                                                 {contact.status === 'active'
                                                     ? 'active'
