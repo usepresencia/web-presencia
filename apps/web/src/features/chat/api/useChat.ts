@@ -1,5 +1,5 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { conversationApi } from '@eiaction/api-client';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useConversations() {
     return useQuery({
@@ -14,14 +14,18 @@ export function useChat(conversationId: string | null) {
 
     const messagesQuery = useQuery({
         queryKey: ['messages', conversationId],
-        queryFn: () => conversationId ? conversationApi.getMessages(conversationId) : Promise.resolve([]),
+        queryFn: () =>
+            conversationId ? conversationApi.getMessages(conversationId) : Promise.resolve([]),
         enabled: !!conversationId,
         refetchInterval: 3000, // Polling for real-time updates
     });
 
     const conversationQuery = useQuery({
         queryKey: ['conversation', conversationId],
-        queryFn: () => conversationId ? conversationApi.getConversation(conversationId) : Promise.resolve(null),
+        queryFn: () =>
+            conversationId
+                ? conversationApi.getConversation(conversationId)
+                : Promise.resolve(null),
         enabled: !!conversationId,
     });
 
