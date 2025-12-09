@@ -1,5 +1,5 @@
-import { apiClient } from './client';
 import type { FollowUpDTO } from '@eiaction/types';
+import { apiClient } from './client';
 
 export const followUpsApi = {
     async list(): Promise<FollowUpDTO[]> {

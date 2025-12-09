@@ -1,9 +1,9 @@
+export { assistantApi } from './assistant';
+export type { AssistantProfileDTO, AssistantProfileListItem } from './assistant';
 export { apiClient } from './client';
-export { eventsApi } from './events';
 export { contactsApi } from './contacts';
+export { conversationApi } from './conversation';
+export type { ConversationDTO, MessageDTO } from './conversation';
+export { eventsApi } from './events';
 export { followUpsApi } from './followups';
 export { statsApi } from './stats';
-export { conversationApi } from './conversation';
-export { assistantApi } from './assistant';
-export type { ConversationDTO, MessageDTO } from './conversation';
-export type { AssistantProfileDTO, AssistantProfileListItem } from './assistant';

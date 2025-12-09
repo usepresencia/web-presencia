@@ -34,7 +34,9 @@ export const conversationApi = {
     },
 
     toggleAutoReply: async (id: string, enabled: boolean): Promise<ConversationDTO> => {
-        return apiClient.post<ConversationDTO>(`/conversation/${id}/toggle-auto-reply`, { enabled });
+        return apiClient.post<ConversationDTO>(`/conversation/${id}/toggle-auto-reply`, {
+            enabled,
+        });
     },
 
     sendMessage: async (id: string, content: string): Promise<MessageDTO> => {

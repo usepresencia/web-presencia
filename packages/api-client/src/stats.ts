@@ -1,5 +1,5 @@
-import { apiClient } from './client';
 import type { DashboardStatsDTO } from '@eiaction/types';
+import { apiClient } from './client';
 
 export const statsApi = {
     async getStats(): Promise<DashboardStatsDTO> {

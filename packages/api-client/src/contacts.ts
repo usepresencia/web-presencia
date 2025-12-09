@@ -1,5 +1,5 @@
-import { apiClient } from './client';
 import type { ContactDTO } from '@eiaction/types';
+import { apiClient } from './client';
 
 export const contactsApi = {
     async list(): Promise<ContactDTO[]> {

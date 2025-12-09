@@ -1,5 +1,5 @@
-import { apiClient } from './client';
 import type { EventDTO, EventsChartDataDTO } from '@eiaction/types';
+import { apiClient } from './client';
 
 export const eventsApi = {
     async list(): Promise<EventDTO[]> {
