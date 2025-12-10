@@ -13,8 +13,12 @@ import { CalendarModule } from '@/engine/infrastructure/integration/calendar/cal
 import { OpenAIClient } from '@/engine/infrastructure/llm/openai.client';
 import { Module } from '@nestjs/common';
 
+import { ConversationService } from '@/engine/application/services/conversation.service';
+import { forwardRef } from '@nestjs/common';
+import { WhatsAppModule } from '../whatsapp/whatsapp.module';
+
 @Module({
-    imports: [IntentModule, CalendarModule, DataModule],
+    imports: [IntentModule, CalendarModule, DataModule, forwardRef(() => WhatsAppModule)],
     controllers: [ConversationController],
     providers: [
         OpenAIClient,
@@ -26,6 +30,7 @@ import { Module } from '@nestjs/common';
         AppointmentService,
         CatalogPreprocessorService,
         ImageComparisonService,
+        ConversationService,
     ],
     exports: [
         ConversationContextService,
@@ -33,6 +38,11 @@ import { Module } from '@nestjs/common';
         ConversationWorkflowService,
         OpenAIClient,
         ImageComparisonService,
+        ConversationService,
     ],
 })
-export class ConversationModule {}
+export class ConversationModule {
+    constructor() {
+        console.log('ConversationModule initialized');
+    }
+}

@@ -27,37 +27,80 @@ export class WhatsAppClient implements OnModuleInit {
         );
     }
 
-    async sendMessage(to: string, message: string): Promise<void> {
+    async sendMessage(to: string, message: string): Promise<string> {
         if (!this.phoneNumberId || !this.accessToken) {
             this.logger.warn('WhatsApp not configured. Message not sent.');
-            return;
+            throw new Error('WhatsApp not configured');
+        }
+
+        if (!message || message.trim().length === 0) {
+            this.logger.warn(`Attempted to send empty message to ${to}. Message not sent.`);
+            throw new Error('Empty message');
         }
 
         try {
-            const response = await axios.post(
-                `${this.apiUrl}/${this.phoneNumberId}/messages`,
-                {
-                    messaging_product: 'whatsapp',
-                    to: to,
-                    type: 'text',
-                    text: {
-                        body: message,
-                    },
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${this.accessToken}`,
-                        'Content-Type': 'application/json',
-                    },
-                },
+            this.logger.debug(
+                `Sending message to ${to} via ${this.apiUrl}/${this.phoneNumberId}/messages`,
             );
 
-            this.logger.debug(`Message sent to ${to}: ${response.data.messages[0].id}`);
-        } catch (error: any) {
-            this.logger.error(
-                `Failed to send WhatsApp message to ${to}: ${error.message}`,
-                error.response?.data,
-            );
+            // Timeout de 10 segundos para envio de mensagem
+            const response = await Promise.race([
+                axios.post(
+                    `${this.apiUrl}/${this.phoneNumberId}/messages`,
+                    {
+                        messaging_product: 'whatsapp',
+                        to: to,
+                        type: 'text',
+                        text: {
+                            body: message,
+                        },
+                    },
+                    {
+                        headers: {
+                            Authorization: `Bearer ${this.accessToken}`,
+                            'Content-Type': 'application/json',
+                        },
+                        timeout: 10000, // 10 segundos
+                    },
+                ),
+                new Promise<never>((_, reject) =>
+                    setTimeout(() => reject(new Error('Request timeout')), 10000),
+                ),
+            ]);
+
+            interface WhatsAppResponse {
+                data: {
+                    messages: Array<{ id: string }>;
+                };
+            }
+            const typedResponse = response as WhatsAppResponse;
+            const messageId = typedResponse.data.messages[0]?.id;
+            if (!messageId) {
+                throw new Error('Message ID not found in response');
+            }
+            this.logger.debug(`Message sent to ${to}: ${messageId}`);
+            return messageId;
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+
+            const errorData =
+                error && typeof error === 'object' && 'response' in error
+                    ? (error as { response?: { data?: unknown } }).response?.data
+                    : undefined;
+
+            // Log detalhado do erro
+            if (error && typeof error === 'object' && 'response' in error) {
+                const httpError = error as { response?: { status?: number; statusText?: string } };
+                this.logger.error(
+                    `Failed to send WhatsApp message to ${to}: ${errorMessage} (HTTP ${httpError.response?.status} ${httpError.response?.statusText})`,
+                    errorData,
+                );
+            } else {
+                this.logger.error(
+                    `Failed to send WhatsApp message to ${to}: ${errorMessage}`,
+                    errorData,
+                );
+            }
             throw error;
         }
     }
@@ -67,7 +110,7 @@ export class WhatsAppClient implements OnModuleInit {
      * The Cloud API doesn't support native typing indicators (only Business API On-Premises does)
      * Sending messages with 'typing_indicator' text appears as a visible text message to users
      */
-    async sendTyping(to: string, durationMs: number): Promise<void> {
+    sendTyping(to: string, durationMs: number): void {
         this.logger.debug(
             `Typing indicator disabled for Cloud API (would be ${durationMs}ms for ${to})`,
         );

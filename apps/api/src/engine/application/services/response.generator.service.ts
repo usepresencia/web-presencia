@@ -41,7 +41,6 @@ export class ResponseGeneratorService {
 
         let systemPrompt = this.promptBuilderService.buildSystemPrompt(profile, intent);
 
-        // Inject Catalog for INFO intent or service inquiries
         if (intent === Intent.INFO || this.isServiceInquiry(message)) {
             const catalog = this.formatCatalog();
             systemPrompt += `\n\nCATÁLOGO DE SERVIÇOS:\n${catalog}\nIMPORTANTE: Use EXCLUSIVAMENTE estas informações para responder perguntas sobre preços, duração e detalhes dos serviços. Se o cliente perguntar sobre algo que não está no catálogo, diga educadamente que não oferecemos esse serviço. Use as descrições visuais para enriquecer a resposta se o cliente perguntar sobre estilos ou detalhes.`;
@@ -74,10 +73,9 @@ export class ResponseGeneratorService {
                             `Availability fetch failed, retry ${retryCount}/${maxRetries}`,
                             error,
                         );
-                        await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1s before retry
+                        await new Promise(resolve => setTimeout(resolve, 1000));
                     } else {
                         this.logger.error('Error fetching availability after retries', error);
-                        // Natural language error - Lucy's tone
                         systemPrompt += `\n\nDIGA AO CLIENTE: "Só um momentinho que vou conferir a agenda... Deixa eu ver aqui..." e tente ajudar de forma natural.`;
                         break;
                     }
@@ -108,8 +106,6 @@ export class ResponseGeneratorService {
                     offeredSlots: slots,
                     timestamp: Date.now(),
                 });
-            } else if (retryCount > maxRetries) {
-                // Failed after retries - already added message above
             } else {
                 systemPrompt += `\n\nNAO HA HORARIOS DISPONIVEIS HOJE. Informe isso ao cliente de forma natural e sugira verificar outro dia.`;
             }
@@ -142,8 +138,10 @@ export class ResponseGeneratorService {
             this.registerAssistantMessageSafely(clientId, clean);
 
             return clean;
-        } catch (error: any) {
-            this.logger.error(`Erro ao gerar resposta: ${error.message}`, error.stack);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            const errorStack = error instanceof Error ? error.stack : undefined;
+            this.logger.error(`Erro ao gerar resposta: ${errorMessage}`, errorStack);
 
             const fallback = this.getFallbackResponse(intent, profile);
             this.registerAssistantMessageSafely(clientId, fallback);
@@ -227,9 +225,10 @@ export class ResponseGeneratorService {
     private registerAssistantMessageSafely(clientId: string, text: string): void {
         try {
             this.conversationContextService.addAssistantMessage(clientId, text);
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
             this.logger.warn(
-                `Failed to register assistant message for client ${clientId}: ${error.message}`,
+                `Failed to register assistant message for client ${clientId}: ${errorMessage}`,
             );
         }
     }

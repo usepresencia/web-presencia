@@ -2,7 +2,7 @@ import { Intent } from '@/engine/application/modules/intent/intent.enum';
 import { IntentStrategy } from '@/engine/application/modules/intent/intent.strategy.interface';
 
 export class GreetingStrategy implements IntentStrategy {
-    async matches(message: string): Promise<boolean> {
+    matches(message: string): boolean {
         const normalized = this.normalize(message);
         const keywords = [
             'oi',

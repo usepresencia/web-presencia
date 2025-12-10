@@ -1,0 +1,18 @@
+[
+    {
+        "id": "1",
+        "email": "admin@neuroflow.com",
+        "username": "admin",
+        "password": "21642580",
+        "role": "admin",
+        "name": "Admin User"
+    },
+    {
+        "id": "2",
+        "email": "user@neuroflow.com",
+        "username": "user",
+        "password": "user123",
+        "role": "common",
+        "name": "User Common"
+    }
+]

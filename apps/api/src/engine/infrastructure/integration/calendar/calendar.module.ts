@@ -15,7 +15,9 @@ class CalendarInitializer implements OnModuleInit {
         private readonly iosProvider: IOSCalendarProvider,
     ) {}
 
-    onModuleInit() {
+    async onModuleInit() {
+        await Promise.all([this.googleProvider.onModuleInit()]);
+
         this.calendarService.registerProvider(this.googleProvider);
         this.calendarService.registerProvider(this.iosProvider);
         this.logger.log('Calendar providers registered successfully');

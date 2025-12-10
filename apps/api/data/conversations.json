@@ -1,0 +1,41 @@
+[
+  {
+    "id": "test-1",
+    "clientId": "5511999999999",
+    "contactName": "Cliente Teste",
+    "autoReplyEnabled": true,
+    "status": "active",
+    "lastMessageAt": "2025-11-29T06:55:20.424Z",
+    "createdAt": "2023-11-29T09:00:00.000Z",
+    "updatedAt": "2025-11-29T06:55:20.424Z"
+  },
+  {
+    "id": "e7bf446d-6e87-4ae4-b954-772fe5ae7fd9",
+    "clientId": "test-client-1",
+    "autoReplyEnabled": true,
+    "status": "active",
+    "lastMessageAt": "2025-11-29T06:44:02.951Z",
+    "createdAt": "2025-11-29T06:44:02.323Z",
+    "updatedAt": "2025-11-29T06:46:18.145Z"
+  },
+  {
+    "id": "e6ce13f4-d63d-4355-9e78-13e8570310fa",
+    "clientId": "554588383189",
+    "autoReplyEnabled": false,
+    "status": "active",
+    "lastMessageAt": "2025-11-30T01:58:00.601Z",
+    "createdAt": "2025-11-29T07:13:31.925Z",
+    "updatedAt": "2025-12-08T23:36:31.113Z",
+    "contactName": "Cesar Pisa"
+  },
+  {
+    "id": "031d6d9e-f841-4620-a4cc-a88c1c6434fe",
+    "clientId": "554598025110",
+    "contactName": "Natan Kainak",
+    "autoReplyEnabled": true,
+    "status": "active",
+    "lastMessageAt": "2025-11-29T15:11:33.053Z",
+    "createdAt": "2025-11-29T15:11:31.702Z",
+    "updatedAt": "2025-11-29T15:11:33.053Z"
+  }
+]

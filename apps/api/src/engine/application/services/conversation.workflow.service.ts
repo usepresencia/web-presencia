@@ -1,6 +1,7 @@
 import { Intent } from '@/engine/application/modules/intent/intent.enum';
 import { IntentInterpreterService } from '@/engine/application/modules/intent/intent.interpreter.service';
 import { ConversationContextService } from '@/engine/application/services/conversation.context.service';
+import { ConversationService } from '@/engine/application/services/conversation.service';
 import { ResponseGeneratorService } from '@/engine/application/services/response.generator.service';
 import { BadRequestException, Injectable, Logger } from '@nestjs/common';
 
@@ -19,9 +20,14 @@ export class ConversationWorkflowService {
         private readonly intentInterpreterService: IntentInterpreterService,
         private readonly contextService: ConversationContextService,
         private readonly responseGenerator: ResponseGeneratorService,
+        private readonly conversationService: ConversationService,
     ) {}
 
     async processMessage(clientId: string, message: string): Promise<ConversationResult> {
+        this.logger.debug(
+            `Processing message from client: ${clientId}, message: "${message.substring(0, 50)}..."`,
+        );
+
         if (!clientId?.trim()) {
             throw new BadRequestException('clientId is required and cannot be empty');
         }
@@ -32,6 +38,23 @@ export class ConversationWorkflowService {
 
         const normalizedClientId = clientId.trim();
         const normalizedMessage = message.trim();
+
+        const conversation =
+            await this.conversationService.getOrCreateConversation(normalizedClientId);
+
+        await this.conversationService.addMessage(conversation.id, normalizedMessage, 'user');
+
+        if (!conversation.autoReplyEnabled) {
+            this.logger.log(
+                `Auto-reply disabled for client ${normalizedClientId}. Message saved but not processed by AI.`,
+            );
+            return {
+                clientId: normalizedClientId,
+                response: '',
+                intent: Intent.UNKNOWN,
+                timestamp: new Date().toISOString(),
+            };
+        }
 
         const intent = await this.intentInterpreterService.interpret(normalizedMessage);
         this.logger.debug(`Intent detected: ${intent} for client: ${normalizedClientId}`);
@@ -44,6 +67,8 @@ export class ConversationWorkflowService {
 
         const response = await this.responseGenerator.generateResponse(context);
         this.logger.debug(`Response generated for client: ${normalizedClientId}`);
+
+        await this.conversationService.addMessage(conversation.id, response, 'assistant', intent);
 
         return {
             clientId: normalizedClientId,

@@ -24,13 +24,14 @@ export class WhatsAppMediaService {
                 },
             });
 
+            // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment
             const mediaUrl = urlResponse.data.url;
             if (!mediaUrl) {
                 throw new Error(`Failed to get media URL for ID: ${mediaId}`);
             }
 
             // 2. Download Media Content
-            const mediaResponse = await axios.get(mediaUrl, {
+            const mediaResponse = await axios.get(mediaUrl as string, {
                 headers: {
                     Authorization: `Bearer ${this.accessToken}`,
                 },
@@ -38,8 +39,9 @@ export class WhatsAppMediaService {
             });
 
             return Buffer.from(mediaResponse.data);
-        } catch (error: any) {
-            this.logger.error(`Failed to download media ${mediaId}: ${error.message}`);
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+            this.logger.error(`Failed to download media ${mediaId}: ${errorMessage}`);
             throw error;
         }
     }
