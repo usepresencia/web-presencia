@@ -1,0 +1,185 @@
+/**
+ * AgendaFlow – estilos globais (base, componentes, utilitários).
+ * Tokens de design em theme.css.
+ *
+ * @author agendaflow.com.br
+ */
+@import './theme.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'react-day-picker/style.css';
+
+/* ========== Base ========== */
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ========== Gradientes ========== */
+.text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, #232624 0%, #2E3C37 50%, #36403a 100%);
+}
+
+.text-gradient-light {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-image: linear-gradient(135deg, #F6F4EF 0%, #FFFFFF 100%);
+}
+
+.bg-primary-gradient {
+    background-image: linear-gradient(135deg, #232624 0%, #2E3C37 50%, #36403a 100%);
+}
+
+/* ========== Sombras ========== */
+.shadow-card {
+    box-shadow: var(--shadow-card);
+}
+
+.shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+}
+
+/* ========== Glow ========== */
+.glow-accent {
+    box-shadow: var(--glow-accent);
+}
+
+.glow-accent-strong {
+    box-shadow: var(--glow-accent-strong);
+}
+
+/* ========== Padrões ========== */
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(rgba(46, 60, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 60, 55, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.bg-grid-pattern-light {
+    background-image:
+        linear-gradient(rgba(46, 60, 55, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(46, 60, 55, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* Dot pattern */
+.bg-dot-pattern {
+    background-image: radial-gradient(circle, rgba(46, 60, 55, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* ========== Glass morphism ========== */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ========== Borda em gradiente (primary + coral) ========== */
+.border-gradient {
+    position: relative;
+}
+
+.border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(46, 60, 55, 0.3), rgba(230, 124, 116, 0.2), rgba(46, 60, 55, 0.2));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* ========== Scrollbar ========== */
+.scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+/* ========== React Day Picker ========== */
+.rdp-root {
+    --rdp-accent-color: var(--primary);
+    --rdp-accent-background-color: var(--muted);
+    --rdp-day_button-border-radius: var(--radius);
+    --rdp-day_button-border: 1px solid var(--input);
+    --rdp-selected-border: 1px solid var(--primary);
+    --rdp-range_middle-background-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    --rdp-range_middle-color: var(--foreground);
+    --rdp-range_start-background: var(--primary);
+    --rdp-range_start-color: var(--primary-foreground);
+    --rdp-range_end-background: var(--primary);
+    --rdp-range_end-color: var(--primary-foreground);
+    --rdp-today-color: var(--primary);
+    font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Hover*/
+.rdp-root .rdp-day:not(.rdp-range_start):not(.rdp-range_middle):not(.rdp-range_end):not(.rdp-hover-end) .rdp-day_button:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+/* Período selecionado */
+.rdp-root .rdp-range_start .rdp-day_button,
+.rdp-root .rdp-range_middle .rdp-day_button,
+.rdp-root .rdp-range_end .rdp-day_button {
+    border-radius: var(--radius);
+}
+.rdp-root .rdp-range_start,
+.rdp-root .rdp-range_middle,
+.rdp-root .rdp-range_end {
+    border-radius: var(--radius);
+}
+
+/* Remove borda extra quando rdp-selected coexiste com range start/end */
+.rdp-root .rdp-range_start.rdp-selected .rdp-day_button,
+.rdp-root .rdp-range_end.rdp-selected .rdp-day_button {
+    border: none;
+}
+
+/* Hover preview */
+.rdp-root .rdp-hover-middle .rdp-day_button {
+    background-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    border-radius: var(--radius);
+}
+
+/* Hover preview – dia final sob o cursor */
+.rdp-root .rdp-hover-end .rdp-day_button {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: var(--radius);
+    border: none;
+}
