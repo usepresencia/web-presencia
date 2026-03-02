@@ -52,7 +52,5 @@ export const TOTAL_STEPS = REVIEW_STEPS.length + 1; // +1 for summary step
 export function getSignalsFromStepAnswers(
     stepAnswers: (ProfessionalSignalType | null)[],
 ): ProfessionalSignalType[] {
-    return stepAnswers.filter(
-        (s): s is ProfessionalSignalType => s != null,
-    );
+    return stepAnswers.filter((s): s is ProfessionalSignalType => s != null);
 }

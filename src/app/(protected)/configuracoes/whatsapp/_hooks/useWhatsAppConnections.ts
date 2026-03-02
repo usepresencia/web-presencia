@@ -6,10 +6,7 @@
  */
 'use client';
 
-import {
-    whatsappApi,
-    type WhatsAppConnectionListItem,
-} from '@/lib/api-client';
+import { whatsappApi, type WhatsAppConnectionListItem } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
@@ -127,7 +124,7 @@ export function useWhatsAppConnections() {
                     const next = list.find(c => c.isDefault) ?? list[0];
                     setSelectedId(next?.id ?? null);
                 }
-            }             catch (err) {
+            } catch (err) {
                 handleError(err, { toast: true, message: WhatsAppMessages.disconnectError });
             }
         },
@@ -135,7 +132,12 @@ export function useWhatsAppConnections() {
     );
 
     const handleEmbeddedSignupSuccess = useCallback(
-        async (payload: { code: string; waba_id: string; phone_number_id: string; connection_type?: 'coex' | 'embedded_signup' }) => {
+        async (payload: {
+            code: string;
+            waba_id: string;
+            phone_number_id: string;
+            connection_type?: 'coex' | 'embedded_signup';
+        }) => {
             try {
                 await whatsappApi.createConnection(payload);
                 showToast({
@@ -158,7 +160,7 @@ export function useWhatsAppConnections() {
     );
 
     const selectedConnection = selectedId
-        ? connections.find(c => c.id === selectedId) ?? null
+        ? (connections.find(c => c.id === selectedId) ?? null)
         : null;
 
     return {

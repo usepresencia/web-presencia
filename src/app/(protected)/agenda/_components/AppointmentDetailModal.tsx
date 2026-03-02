@@ -6,20 +6,17 @@
  */
 'use client';
 
-import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import Image from 'next/image';
-import {
-    professionalApi,
-    type ProfessionalAppointmentDTO,
-} from '@/lib/api-client';
-import { formatApiTime, formatApiDateLong } from '@/app/(protected)/_utils/format-api-date';
+import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { STAGE_LABELS } from '@/app/(protected)/contatos/_utils/constants';
 import type { ProfessionalContactStage } from '@/lib/api-client';
-import { Calendar, MapPin, Heart, Scissors, XCircle, X } from 'lucide-react';
+import { professionalApi, type ProfessionalAppointmentDTO } from '@/lib/api-client';
+import { showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { showToast } from '@/lib/errors/handler';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Calendar, Heart, MapPin, Scissors, X, XCircle } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
 
 function getInitials(name: string | null | undefined): string {
     if (!name || !name.trim()) return '?';
@@ -101,20 +98,20 @@ export function AppointmentDetailModal({
             onClick={onClose}
         >
             <div
-                className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-primary/15 bg-card shadow-lg"
+                className="border-primary/15 bg-card relative w-full max-w-lg overflow-hidden rounded-2xl border shadow-lg"
                 onClick={e => e.stopPropagation()}
             >
                 <button
                     type="button"
                     onClick={onClose}
-                    className="absolute right-3 top-3 z-10 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10 rounded-lg p-1.5 transition-colors"
                     aria-label="Fechar"
                 >
                     <X className="h-5 w-5" />
                 </button>
 
                 {isLoading ? (
-                    <div className="h-64 animate-pulse rounded-2xl bg-muted/30 p-4" />
+                    <div className="bg-muted/30 h-64 animate-pulse rounded-2xl p-4" />
                 ) : isError || !appointment ? (
                     <div className="space-y-4 p-6">
                         <p id="appointment-detail-title" className="text-destructive">
@@ -164,8 +161,7 @@ function AppointmentDetailCard({
     isCancelling,
     primaryAction,
 }: AppointmentDetailCardProps) {
-    const displayName =
-        appointment.clientName ?? appointment.contactName ?? 'Cliente';
+    const displayName = appointment.clientName ?? appointment.contactName ?? 'Cliente';
     const serviceName = appointment.serviceName ?? 'Serviço';
     const avatarUrl = appointment.contactAvatarUrl;
     const stage = appointment.contactStage;
@@ -177,9 +173,9 @@ function AppointmentDetailCard({
 
     return (
         <>
-            <div className="relative border-b border-primary/10 bg-gradient-to-b from-primary/5 to-transparent pt-8 pb-4">
+            <div className="border-primary/10 from-primary/5 relative border-b bg-gradient-to-b to-transparent pt-8 pb-4">
                 <div className="flex flex-col items-center px-4">
-                    <div className="relative -mt-2 flex h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 border-card bg-muted shadow-md">
+                    <div className="border-card bg-muted relative -mt-2 flex h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 shadow-md">
                         {avatarUrl ? (
                             <Image
                                 src={avatarUrl}
@@ -189,51 +185,51 @@ function AppointmentDetailCard({
                                 sizes="80px"
                             />
                         ) : (
-                            <span className="flex h-full w-full items-center justify-center text-2xl font-semibold text-primary">
+                            <span className="text-primary flex h-full w-full items-center justify-center text-2xl font-semibold">
                                 {getInitials(displayName)}
                             </span>
                         )}
                     </div>
-                    <h2 id="appointment-detail-title" className="mt-3 text-xl font-bold text-foreground">
+                    <h2
+                        id="appointment-detail-title"
+                        className="text-foreground mt-3 text-xl font-bold"
+                    >
                         {displayName}
                     </h2>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-                        <Heart className="h-4 w-4 text-primary/70" />
+                    <p className="text-muted-foreground mt-1 flex items-center gap-1.5 text-sm">
+                        <Heart className="text-primary/70 h-4 w-4" />
                         {stageLabel(stage)}
                     </p>
                 </div>
             </div>
 
             <div className="space-y-4 p-4">
-                <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
+                <div className="text-muted-foreground flex items-start gap-3 text-sm">
+                    <Calendar className="text-primary/70 mt-0.5 h-4 w-4 shrink-0" />
                     <span>
                         {formatApiTime(dateTime)}, {formatApiDateLong(dateTime)}
                     </span>
                 </div>
                 {address?.trim() ? (
-                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary/70" />
+                    <div className="text-muted-foreground flex items-start gap-3 text-sm">
+                        <MapPin className="text-primary/70 mt-0.5 h-4 w-4 shrink-0" />
                         <span>{address.trim()}</span>
                     </div>
                 ) : null}
-                <div className="border-t border-primary/10 pt-3 text-sm">
-                    <p className="flex items-center gap-2 font-medium text-foreground">
-                        <Scissors className="h-4 w-4 shrink-0 text-primary/70" />
+                <div className="border-primary/10 border-t pt-3 text-sm">
+                    <p className="text-foreground flex items-center gap-2 font-medium">
+                        <Scissors className="text-primary/70 h-4 w-4 shrink-0" />
                         {serviceName} · {formatPrice(priceCents)}
                     </p>
-                    <p className="mt-0.5 text-muted-foreground">
+                    <p className="text-muted-foreground mt-0.5">
                         {appointment.notes?.trim() || '—'}
                     </p>
                 </div>
             </div>
 
-            <div className="border-t border-primary/10 p-4">
+            <div className="border-primary/10 border-t p-4">
                 {primaryAction ? (
-                    <Button
-                        className="w-full"
-                        onClick={primaryAction.onClick}
-                    >
+                    <Button className="w-full" onClick={primaryAction.onClick}>
                         {primaryAction.label}
                     </Button>
                 ) : (

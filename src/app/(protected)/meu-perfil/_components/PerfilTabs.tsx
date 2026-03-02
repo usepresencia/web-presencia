@@ -6,13 +6,13 @@
  */
 'use client';
 
-import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { professionalApi, type ProfessionalProfile } from '@/lib/api-client';
+import { handleError, showToast } from '@/lib/errors/handler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/lib/ui/tabs';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { BiografiaForm } from './BiografiaForm';
 import { EnderecoForm } from './EnderecoForm';
-import { handleError, showToast } from '@/lib/errors/handler';
 
 const TABS = [
     { id: 'biografia', label: 'Biografia' },
@@ -71,25 +71,21 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
     const profileData = (profile ?? {}) as ProfessionalProfile;
 
     return (
-        <div className={`flex flex-col ${embedded ? '' : 'border border-primary/15 bg-card'}`}>
+        <div className={`flex flex-col ${embedded ? '' : 'border-primary/15 bg-card border'}`}>
             <Tabs
                 value={activeTab}
                 onValueChange={v => setActiveTab(v as TabId)}
-                className="flex flex-col flex-1 min-h-0 w-full"
+                className="flex min-h-0 w-full flex-1 flex-col"
             >
                 <div className="flex-shrink-0 px-4 pt-4 pb-0 sm:px-6">
-                    <TabsList className="h-auto min-w-0 flex-1 justify-start gap-1 rounded-none bg-transparent px-0 py-0 text-foreground">
+                    <TabsList className="text-foreground h-auto min-w-0 flex-1 justify-start gap-1 rounded-none bg-transparent px-0 py-0">
                         {TABS.map(tab => (
-                            <TabsTrigger
-                                key={tab.id}
-                                value={tab.id}
-                                className={triggerClassName}
-                            >
+                            <TabsTrigger key={tab.id} value={tab.id} className={triggerClassName}>
                                 {tab.label}
                             </TabsTrigger>
                         ))}
                     </TabsList>
-                    <div className="h-px w-[60%] bg-primary/30" aria-hidden />
+                    <div className="bg-primary/30 h-px w-[60%]" aria-hidden />
                 </div>
 
                 <div className="flex-1 overflow-y-auto">

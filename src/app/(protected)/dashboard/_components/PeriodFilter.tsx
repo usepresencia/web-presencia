@@ -6,12 +6,12 @@
  */
 'use client';
 
-import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 import { format } from 'date-fns';
 import { Calendar } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { DayPicker, rangeIncludesDate, type DateRange } from 'react-day-picker';
 import { ptBR } from 'react-day-picker/locale';
+import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 
 export type PeriodOption = 'today' | '7days' | '15days' | 'custom';
 
@@ -86,9 +86,7 @@ export function PeriodFilter() {
                 setDraftEnd('');
             } else {
                 const [start, end] =
-                    dayStr < draftStart
-                        ? [dayStr, draftStart]
-                        : [draftStart, dayStr];
+                    dayStr < draftStart ? [dayStr, draftStart] : [draftStart, dayStr];
                 setDraftStart(start);
                 setDraftEnd(end);
             }
@@ -96,11 +94,7 @@ export function PeriodFilter() {
         [draftStart, draftEnd],
     );
 
-    const isPeriodValid = !!(
-        draftStart &&
-        draftEnd &&
-        draftStart <= draftEnd
-    );
+    const isPeriodValid = !!(draftStart && draftEnd && draftStart <= draftEnd);
 
     const handleApplyCustom = () => {
         if (isPeriodValid) {
@@ -112,15 +106,11 @@ export function PeriodFilter() {
     };
 
     const customLabel =
-        period === 'custom' && customStart && customEnd
-            ? periodDisplayLabel
-            : PERIOD_LABELS.custom;
+        period === 'custom' && customStart && customEnd ? periodDisplayLabel : PERIOD_LABELS.custom;
 
     return (
         <div className="relative flex flex-wrap items-center justify-end gap-3">
-            <span className="text-sm font-medium text-muted-foreground">
-                Período:
-            </span>
+            <span className="text-muted-foreground text-sm font-medium">Período:</span>
             <div className="flex flex-wrap items-center gap-2">
                 {(['today', '7days', '15days'] as const).map(option => {
                     const isActive = period === option && !isCustomOpen;
@@ -134,7 +124,7 @@ export function PeriodFilter() {
                             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                                 isActive
                                     ? 'bg-primary-gradient text-primary-foreground shadow-sm'
-                                    : 'border border-input bg-card text-foreground hover:bg-muted'
+                                    : 'border-input bg-card text-foreground hover:bg-muted border'
                             }`}
                         >
                             {label}
@@ -149,13 +139,10 @@ export function PeriodFilter() {
                         className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                             period === 'custom'
                                 ? 'bg-primary-gradient text-primary-foreground shadow-sm'
-                                : 'border border-input bg-card text-foreground hover:bg-muted'
+                                : 'border-input bg-card text-foreground hover:bg-muted border'
                         }`}
                     >
-                        <Calendar
-                            className="h-4 w-4 shrink-0"
-                            aria-hidden
-                        />
+                        <Calendar className="h-4 w-4 shrink-0" aria-hidden />
                         {customLabel}
                     </button>
 
@@ -166,11 +153,8 @@ export function PeriodFilter() {
                                 aria-hidden
                                 onClick={() => setIsCustomOpen(false)}
                             />
-                            <div className="absolute right-0 top-full z-20 mt-2 rounded-lg border border-input bg-card p-4 shadow-lg">
-                                <div
-                                    className="rdp-root"
-                                    onMouseLeave={() => setHoveredDay(null)}
-                                >
+                            <div className="border-input bg-card absolute top-full right-0 z-20 mt-2 rounded-lg border p-4 shadow-lg">
+                                <div className="rdp-root" onMouseLeave={() => setHoveredDay(null)}>
                                     <DayPicker
                                         modifiers={{
                                             selected: draftRange ?? false,
@@ -193,20 +177,15 @@ export function PeriodFilter() {
                                         onDayClick={handleDayClick}
                                         onDayMouseEnter={day => setHoveredDay(day)}
                                         locale={ptBR}
-                                        defaultMonth={
-                                            draftRange?.from ??
-                                            new Date()
-                                        }
+                                        defaultMonth={draftRange?.from ?? new Date()}
                                         numberOfMonths={1}
                                     />
                                 </div>
                                 <div className="flex justify-end gap-2 pt-2">
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setIsCustomOpen(false)
-                                        }
-                                        className="rounded-lg border border-input px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"
+                                        onClick={() => setIsCustomOpen(false)}
+                                        className="border-input text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium"
                                     >
                                         Cancelar
                                     </button>
@@ -214,7 +193,7 @@ export function PeriodFilter() {
                                         type="button"
                                         onClick={handleApplyCustom}
                                         disabled={!isPeriodValid}
-                                        className="rounded-lg bg-primary-gradient px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 disabled:opacity-50"
+                                        className="bg-primary-gradient text-primary-foreground rounded-lg px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90 disabled:opacity-50"
                                     >
                                         Aplicar
                                     </button>

@@ -29,14 +29,14 @@ export function ImagePreview({
             <img
                 src={previewUrl}
                 alt="Preview"
-                className="h-40 w-auto max-w-full rounded-lg border border-primary/15 object-cover"
+                className="border-primary/15 h-40 w-auto max-w-full rounded-lg border object-cover"
             />
             {!disabled && (
                 <button
                     type="button"
                     onClick={onRemove}
                     disabled={uploading}
-                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 disabled:opacity-50"
+                    className="absolute top-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/50 text-white transition-colors hover:bg-black/70 disabled:opacity-50"
                     title="Remover imagem (exclui da nuvem)"
                     aria-label="Remover imagem"
                 >
@@ -49,7 +49,7 @@ export function ImagePreview({
                         type="button"
                         onClick={onReplace}
                         disabled={uploading}
-                        className="flex items-center gap-2 rounded-lg border border-primary/15 bg-card px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-50"
+                        className="border-primary/15 bg-card text-foreground hover:bg-muted flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50"
                     >
                         {uploading ? (
                             <>
@@ -67,7 +67,7 @@ export function ImagePreview({
                         type="button"
                         onClick={onRemove}
                         disabled={uploading}
-                        className="flex items-center gap-2 rounded-lg border border-primary/15 bg-card px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
+                        className="border-primary/15 bg-card text-foreground hover:bg-destructive/10 hover:text-destructive flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50"
                     >
                         <X className="h-4 w-4" />
                         Remover imagem

@@ -8,9 +8,9 @@
 'use client';
 
 import { cn } from '@/lib/ui/_utils/cn';
+import { AnimatePresence, motion } from 'framer-motion';
 import Link, { type LinkProps } from 'next/link';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 
 export interface SidebarLinkConfig {
     label: string;
@@ -123,15 +123,13 @@ export function DesktopSidebar({
             <motion.div
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
-                className={cn(
-                    'relative hidden h-full flex-shrink-0 md:flex',
-                )}
+                className={cn('relative hidden h-full flex-shrink-0 md:flex')}
                 animate={{ width: animate ? (hovered ? 300 : 72) : 300 }}
                 transition={{ duration: 0.3, ease: easeInOut }}
             >
                 <motion.div
                     className={cn(
-                        'relative flex h-full flex-col overflow-hidden bg-card px-4 py-4',
+                        'bg-card relative flex h-full flex-col overflow-hidden px-4 py-4',
                         className,
                     )}
                     animate={{
@@ -147,17 +145,13 @@ export function DesktopSidebar({
     );
 }
 
-export function MobileSidebar({
-    className,
-    children,
-    ...props
-}: React.ComponentProps<'div'>) {
+export function MobileSidebar({ className, children, ...props }: React.ComponentProps<'div'>) {
     const { open, setOpen } = useSidebar();
     return (
         <>
             <div
                 className={cn(
-                    'flex h-10 w-full flex-row items-center justify-between border-b border-border-light bg-card px-4 py-4 md:hidden',
+                    'border-border-light bg-card flex h-10 w-full flex-row items-center justify-between border-b px-4 py-4 md:hidden',
                 )}
                 {...props}
             >
@@ -165,7 +159,7 @@ export function MobileSidebar({
                     <button
                         type="button"
                         onClick={() => setOpen(!open)}
-                        className="rounded-lg p-2 text-foreground hover:bg-muted"
+                        className="text-foreground hover:bg-muted rounded-lg p-2"
                         aria-label={open ? 'Fechar menu' : 'Abrir menu'}
                     >
                         <svg
@@ -204,13 +198,13 @@ export function MobileSidebar({
                             exit={{ x: '-100%', opacity: 0 }}
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
                             className={cn(
-                                'fixed inset-0 z-[100] flex h-full w-full flex-col justify-between bg-card p-10 md:hidden',
+                                'bg-card fixed inset-0 z-[100] flex h-full w-full flex-col justify-between p-10 md:hidden',
                                 className,
                             )}
                         >
                             <button
                                 type="button"
-                                className="absolute right-10 top-10 z-50 text-foreground hover:text-muted-foreground"
+                                className="text-foreground hover:text-muted-foreground absolute top-10 right-10 z-50"
                                 onClick={() => setOpen(false)}
                                 aria-label="Fechar menu"
                             >
@@ -255,7 +249,8 @@ export function SidebarLink({
             href={link.href}
             className={cn(
                 'group/sidebar flex items-center justify-start gap-2 rounded-lg px-2 py-2',
-                active && 'rounded-lg bg-primary-gradient text-primary-foreground [&_svg]:text-primary-foreground',
+                active &&
+                    'bg-primary-gradient text-primary-foreground [&_svg]:text-primary-foreground rounded-lg',
                 !active && 'text-foreground hover:bg-muted',
                 className,
             )}
@@ -267,7 +262,7 @@ export function SidebarLink({
                     display: animate ? (open ? 'inline-block' : 'none') : 'inline-block',
                     opacity: animate ? (open ? 1 : 0) : 1,
                 }}
-                className="whitespace-pre text-sm transition duration-150 group-hover/sidebar:translate-x-1 inline-block !p-0 !m-0"
+                className="!m-0 inline-block !p-0 text-sm whitespace-pre transition duration-150 group-hover/sidebar:translate-x-1"
             >
                 {link.label}
             </motion.span>

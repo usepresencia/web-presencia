@@ -6,9 +6,9 @@
  */
 'use client';
 
+import { formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { AppointmentStatusBadge } from '@/app/(protected)/dashboard/_components/AppointmentStatusBadge';
 import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
-import { formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { Clock, Timer } from 'lucide-react';
 
 function getAppointmentDetails(apt: ProfessionalAppointmentDTO) {
@@ -67,16 +67,16 @@ export function AppointmentCard({ appointment, onSelect }: AppointmentCardProps)
         <button
             type="button"
             onClick={onSelect}
-            className="w-full rounded-xl border border-primary/15 bg-card p-4 text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="border-primary/15 bg-card focus-visible:ring-primary w-full rounded-xl border p-4 text-left shadow-sm transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2"
         >
             <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">
+                <div className="bg-primary/15 text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
                     {initials}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-foreground">{displayName}</p>
-                    <p className="text-sm text-muted-foreground">{displayService}</p>
-                    <div className="mt-2 flex flex-nowrap items-center gap-3 text-xs text-muted-foreground sm:flex-wrap sm:text-sm">
+                    <p className="text-foreground font-semibold">{displayName}</p>
+                    <p className="text-muted-foreground text-sm">{displayService}</p>
+                    <div className="text-muted-foreground mt-2 flex flex-nowrap items-center gap-3 text-xs sm:flex-wrap sm:text-sm">
                         <span className="flex shrink-0 items-center gap-1">
                             <Clock className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                             {formatTime(appointment.dateTime)}
@@ -85,12 +85,10 @@ export function AppointmentCard({ appointment, onSelect }: AppointmentCardProps)
                             <Timer className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
                             {formatDuration(duration)}
                         </span>
-                        <span className="min-w-0 shrink-0 truncate">
-                            {formatPrice(priceCents)}
-                        </span>
+                        <span className="min-w-0 shrink-0 truncate">{formatPrice(priceCents)}</span>
                     </div>
                     {appointment.notes?.trim() ? (
-                        <p className="mt-2 rounded-lg bg-muted/50 px-2 py-1.5 text-xs text-muted-foreground">
+                        <p className="bg-muted/50 text-muted-foreground mt-2 rounded-lg px-2 py-1.5 text-xs">
                             {appointment.notes.trim()}
                         </p>
                     ) : null}

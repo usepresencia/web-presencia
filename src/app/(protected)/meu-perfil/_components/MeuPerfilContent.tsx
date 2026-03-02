@@ -6,12 +6,12 @@
  */
 'use client';
 
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useAuth } from '@/lib/providers/AuthProvider';
 import { professionalApi } from '@/lib/api-client';
-import { MeuPerfilSidebar } from './MeuPerfilSidebar';
+import { useAuth } from '@/lib/providers/AuthProvider';
+import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { MeuPerfilDetailPanel } from './MeuPerfilDetailPanel';
+import { MeuPerfilSidebar } from './MeuPerfilSidebar';
 import { ProfilePhotoModal } from './ProfilePhotoModal';
 
 export function MeuPerfilContent() {
@@ -24,17 +24,17 @@ export function MeuPerfilContent() {
     });
 
     return (
-        <div className="flex h-full flex-col bg-muted">
+        <div className="bg-muted flex h-full flex-col">
             <ProfilePhotoModal
                 open={photoModalOpen}
                 onClose={() => setPhotoModalOpen(false)}
                 profile={profile ?? null}
             />
 
-            <div className="relative z-20 border-b border-border-light bg-card p-6 shadow-sm">
+            <div className="border-border-light bg-card relative z-20 border-b p-6 shadow-sm">
                 <div className="min-w-0">
-                    <h1 className="text-2xl font-bold text-foreground">Meu Perfil</h1>
-                    <p className="mt-1 text-sm text-muted-foreground">
+                    <h1 className="text-foreground text-2xl font-bold">Meu Perfil</h1>
+                    <p className="text-muted-foreground mt-1 text-sm">
                         Configure aqui as informações da sua conta.
                     </p>
                 </div>

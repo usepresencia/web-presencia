@@ -8,10 +8,10 @@
 'use client';
 
 import { cn } from '@/lib/ui/_utils/cn';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 
 export type DropdownMenuProps = {
     options: {
@@ -81,8 +81,8 @@ export function DropdownMenu({
                     exit={{ y: -4, scale: 0.98, opacity: 0 }}
                     transition={{ duration: 0.15, ease: 'easeOut' }}
                     className={cn(
-                        'fixed z-[100] min-w-[12rem] w-full max-w-[12rem] rounded-xl border border-primary/15',
-                        'bg-card p-1 text-primary shadow-md',
+                        'border-primary/15 fixed z-[100] w-full max-w-[12rem] min-w-[12rem] rounded-xl border',
+                        'bg-card text-primary p-1 shadow-md',
                     )}
                     style={{
                         top: position.top,
@@ -122,9 +122,7 @@ export function DropdownMenu({
                             </motion.button>
                         ))
                     ) : (
-                        <div className="px-3 py-2 text-xs text-muted-foreground">
-                            Nenhuma opção
-                        </div>
+                        <div className="text-muted-foreground px-3 py-2 text-xs">Nenhuma opção</div>
                     )}
                 </motion.div>
             )}
@@ -143,8 +141,8 @@ export function DropdownMenu({
                 }}
                 onClick={e => e.stopPropagation()}
                 className={cn(
-                    'inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-medium transition-colors',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                    'inline-flex items-center justify-center rounded-xl text-sm font-medium whitespace-nowrap transition-colors',
+                    'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
                     'hover:bg-accent hover:text-accent-foreground',
                     sizeClasses,
                     triggerClassName,
@@ -162,8 +160,7 @@ export function DropdownMenu({
                 )}
             </button>
 
-            {typeof document !== 'undefined' &&
-                createPortal(dropdownContent, document.body)}
+            {typeof document !== 'undefined' && createPortal(dropdownContent, document.body)}
         </div>
     );
 }

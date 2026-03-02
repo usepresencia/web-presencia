@@ -6,9 +6,9 @@
  */
 'use client';
 
+import { Calendar, CheckCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
 import { DashboardLoading } from './DashboardLoading';
-import { Calendar, CheckCircle, CheckCircle2, XCircle } from 'lucide-react';
 
 export function StatsCards() {
     const { data: stats, isLoading } = useProfessionalAppointmentStats();
@@ -55,16 +55,14 @@ export function StatsCards() {
                 return (
                     <div
                         key={card.label}
-                        className="rounded-xl border border-primary/15 bg-card p-6 shadow-sm"
+                        className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm"
                     >
                         <div className={`mb-2 inline-flex rounded-lg ${card.iconBg} p-3`}>
                             <Icon className={`h-6 w-6 ${card.iconColor}`} />
                         </div>
                         <div className="mt-2">
-                            <p className="text-4xl font-bold text-foreground">
-                                {card.value}
-                            </p>
-                            <p className="mt-1 text-sm font-medium text-muted-foreground">
+                            <p className="text-foreground text-4xl font-bold">{card.value}</p>
+                            <p className="text-muted-foreground mt-1 text-sm font-medium">
                                 {card.label}
                             </p>
                         </div>

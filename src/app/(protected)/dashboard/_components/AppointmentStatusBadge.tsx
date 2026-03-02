@@ -16,12 +16,7 @@ const STATUS_LABELS: Record<string, string> = {
     cancelled: 'Cancelado',
 };
 
-const STATUS_VARIANT = [
-    'pending',
-    'confirmed',
-    'finalized',
-    'cancelled',
-] as const;
+const STATUS_VARIANT = ['pending', 'confirmed', 'finalized', 'cancelled'] as const;
 type StatusVariant = (typeof STATUS_VARIANT)[number];
 
 function isStatusVariant(status: string): status is StatusVariant {

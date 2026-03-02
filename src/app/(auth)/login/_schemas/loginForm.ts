@@ -13,7 +13,9 @@ export const loginFormSchema = z.object({
 
 export type LoginFormSchema = z.infer<typeof loginFormSchema>;
 
-export function validateLoginForm(data: LoginFormSchema): { success: true } | { success: false; message: string } {
+export function validateLoginForm(
+    data: LoginFormSchema,
+): { success: true } | { success: false; message: string } {
     const result = loginFormSchema.safeParse(data);
     if (result.success) return { success: true };
     const first = result.error.issues[0];

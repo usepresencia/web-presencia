@@ -8,7 +8,7 @@ import { Skeleton } from '@/lib/ui/Skeleton';
 
 export function DashboardLoading() {
     return (
-        <div className="rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
+        <div className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm">
             <Skeleton className="mb-4 h-5 w-40" />
             <Skeleton className="mb-3 h-4 w-full" />
             <Skeleton className="mb-3 h-4 w-full" />

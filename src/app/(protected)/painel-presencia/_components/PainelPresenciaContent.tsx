@@ -47,11 +47,11 @@ export function PainelPresenciaContent() {
     if (loadError && !profile) {
         return (
             <div className="flex h-full flex-col items-center justify-center gap-4 p-8">
-                <p className="text-center text-muted-foreground">{loadError}</p>
+                <p className="text-muted-foreground text-center">{loadError}</p>
                 <button
                     type="button"
                     onClick={() => loadInitial()}
-                    className="rounded-lg bg-primary-gradient px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                    className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
                 >
                     Tentar novamente
                 </button>
@@ -69,14 +69,14 @@ export function PainelPresenciaContent() {
 
     if (profileList.length === 0 && !loading && !isCreatingNewProfile) {
         return (
-            <div className="flex h-full flex-col bg-muted">
+            <div className="bg-muted flex h-full flex-col">
                 <PainelPresenciaHeader />
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-                    <p className="text-center text-muted-foreground">Nenhum perfil disponível.</p>
+                    <p className="text-muted-foreground text-center">Nenhum perfil disponível.</p>
                     <button
                         type="button"
                         onClick={startCreateMode}
-                        className="rounded-lg bg-primary-gradient px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                        className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
                     >
                         Criar primeiro perfil
                     </button>
@@ -94,10 +94,10 @@ export function PainelPresenciaContent() {
     }
 
     return (
-        <div className="flex h-full flex-col min-h-0 bg-muted">
+        <div className="bg-muted flex h-full min-h-0 flex-col">
             <PainelPresenciaHeader />
 
-            <div className="relative z-0 flex flex-1 min-h-0 flex-col md:flex-row">
+            <div className="relative z-0 flex min-h-0 flex-1 flex-col md:flex-row">
                 <ProfileListSidebar
                     profileList={profileList}
                     selectedProfileId={selectedProfileId}
@@ -107,7 +107,7 @@ export function PainelPresenciaContent() {
                     onCreateProfile={startCreateMode}
                 />
 
-                <div className="flex flex-1 flex-col min-h-0">
+                <div className="flex min-h-0 flex-1 flex-col">
                     <ProfileFormTabs
                         profile={profile}
                         updateField={updateField}

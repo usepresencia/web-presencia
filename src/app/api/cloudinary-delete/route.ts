@@ -4,8 +4,8 @@
  * @module cloudinary-delete
  * @author agendaflow.com.br
  */
-import { NextResponse } from 'next/server';
 import { getServerCloudinaryEnv } from '@/lib/env';
+import { NextResponse } from 'next/server';
 
 /**
  * Extrai o public_id de uma URL do Cloudinary (com ou sem transformações).
@@ -59,12 +59,18 @@ export async function POST(request: Request) {
     }
 
     if (!url.includes('res.cloudinary.com') || !url.includes(cloudName)) {
-        return NextResponse.json({ error: 'URL não é do Cloudinary deste projeto' }, { status: 400 });
+        return NextResponse.json(
+            { error: 'URL não é do Cloudinary deste projeto' },
+            { status: 400 },
+        );
     }
 
     const publicId = getPublicIdFromUrl(url);
     if (!publicId) {
-        return NextResponse.json({ error: 'Não foi possível extrair public_id da URL' }, { status: 400 });
+        return NextResponse.json(
+            { error: 'Não foi possível extrair public_id da URL' },
+            { status: 400 },
+        );
     }
 
     const timestamp = Math.floor(Date.now() / 1000);
@@ -74,7 +80,10 @@ export async function POST(request: Request) {
         timestamp: String(timestamp),
     });
     const toSign = params.toString();
-    const signature = crypto.createHash('sha1').update(toSign + apiSecret).digest('hex');
+    const signature = crypto
+        .createHash('sha1')
+        .update(toSign + apiSecret)
+        .digest('hex');
 
     const formData = new URLSearchParams();
     formData.set('public_id', publicId);

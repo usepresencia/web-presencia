@@ -14,7 +14,7 @@ export function AgendaSkeleton() {
             {Array.from({ length: 5 }).map((_, i) => (
                 <div
                     key={i}
-                    className="flex gap-4 rounded-xl border border-primary/15 bg-card p-4 shadow-sm"
+                    className="border-primary/15 bg-card flex gap-4 rounded-xl border p-4 shadow-sm"
                 >
                     <Skeleton className="h-12 w-12 shrink-0 rounded-full" />
                     <div className="min-w-0 flex-1 space-y-2">

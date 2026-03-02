@@ -8,22 +8,22 @@
  */
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import type { ProfessionalProfile } from '@/lib/api-client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { professionalApi } from '@/lib/api-client';
 import {
-    uploadImage,
     deleteCloudinaryImage,
     getOptimizedImageUrl,
     isCloudinaryUrl,
+    uploadImage,
     validateImageFile,
 } from '@/app/(protected)/servicos/_utils/cloudinary';
-import { Button } from '@/lib/ui/button';
-import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import type { ProfessionalProfile } from '@/lib/api-client';
+import { professionalApi } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
-import { Loader2, Trash2, ImagePlus } from 'lucide-react';
+import { Button } from '@/lib/ui/button';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -127,11 +127,14 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
                 onClick={onClose}
             >
                 <div
-                    className="flex max-h-[90vh] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-xl border bg-card p-6 shadow-lg"
+                    className="bg-card flex max-h-[90vh] w-full max-w-md flex-col gap-4 overflow-y-auto rounded-xl border p-6 shadow-lg"
                     onClick={e => e.stopPropagation()}
                 >
                     <div className="flex items-center justify-between">
-                        <h2 id="photo-modal-title" className="text-lg font-semibold text-foreground">
+                        <h2
+                            id="photo-modal-title"
+                            className="text-foreground text-lg font-semibold"
+                        >
                             Alterar foto de perfil
                         </h2>
                         <Button
@@ -158,10 +161,10 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
                             type="button"
                             onClick={() => inputRef.current?.click()}
                             disabled={uploading}
-                            className="group relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-primary/20 bg-muted/30 transition-colors hover:border-primary/40 hover:bg-muted/50 disabled:opacity-50"
+                            className="group border-primary/20 bg-muted/30 hover:border-primary/40 hover:bg-muted/50 relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-2 border-dashed transition-colors disabled:opacity-50"
                         >
                             {uploading ? (
-                                <Loader2 className="h-10 w-10 animate-spin text-muted-foreground" />
+                                <Loader2 className="text-muted-foreground h-10 w-10 animate-spin" />
                             ) : previewUrl ? (
                                 <>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -189,14 +192,16 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
                                     </span>
                                 </>
                             ) : (
-                                <ImagePlus className="h-12 w-12 text-muted-foreground" />
+                                <ImagePlus className="text-muted-foreground h-12 w-12" />
                             )}
                         </button>
                         {!previewUrl && !uploading && (
-                            <p className="text-sm text-muted-foreground">Clique para escolher a foto</p>
+                            <p className="text-muted-foreground text-sm">
+                                Clique para escolher a foto
+                            </p>
                         )}
                         {uploadError && (
-                            <p className="text-sm text-destructive" role="alert">
+                            <p className="text-destructive text-sm" role="alert">
                                 {uploadError}
                             </p>
                         )}

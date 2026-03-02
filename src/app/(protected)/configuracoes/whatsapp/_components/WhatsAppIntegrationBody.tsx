@@ -31,7 +31,7 @@ export function WhatsAppIntegrationBody() {
 
     if (loading && connections.length === 0) {
         return (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
                 <div className="flex flex-1 items-center justify-center p-8">
                     <p className="text-muted-foreground">Carregando…</p>
                 </div>
@@ -41,13 +41,13 @@ export function WhatsAppIntegrationBody() {
 
     if (loadError && connections.length === 0) {
         return (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-                    <p className="text-center text-muted-foreground">{loadError}</p>
+                    <p className="text-muted-foreground text-center">{loadError}</p>
                     <button
                         type="button"
                         onClick={() => loadInitial()}
-                        className="rounded-lg bg-primary-gradient px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                        className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
                     >
                         Tentar novamente
                     </button>
@@ -57,7 +57,7 @@ export function WhatsAppIntegrationBody() {
     }
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 border-primary/15 bg-card shadow-sm">
+        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
             <WhatsAppDetailPanel
                 connections={connections}
                 isAddMode={isAddMode}

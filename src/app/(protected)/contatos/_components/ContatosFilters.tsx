@@ -40,13 +40,13 @@ export function ContatosFilters({
     return (
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+                <Search className="text-muted-foreground absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2" />
                 <input
                     type="text"
                     placeholder="Buscar por nome, telefone ou e-mail..."
                     value={search}
                     onChange={e => onSearchChange(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-10 py-2.5 text-sm text-foreground placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                    className="text-foreground focus:border-accent focus:ring-accent/20 w-full rounded-lg border border-gray-300 bg-white px-10 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:outline-none"
                 />
             </div>
             <DropdownMenu
@@ -66,7 +66,7 @@ export function ContatosFilters({
                 placeholder="Tag..."
                 value={tag}
                 onChange={e => onTagChange(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-foreground placeholder-gray-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:w-40"
+                className="text-foreground focus:border-accent focus:ring-accent/20 w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm placeholder-gray-400 focus:ring-2 focus:outline-none sm:w-40"
             />
         </div>
     );

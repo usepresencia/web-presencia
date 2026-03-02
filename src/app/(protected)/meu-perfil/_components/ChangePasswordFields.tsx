@@ -7,16 +7,12 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { showToast } from '@/lib/errors/handler';
 import { getFirebaseAuth } from '@/lib/firebase/config';
-import {
-    EmailAuthProvider,
-    reauthenticateWithCredential,
-    updatePassword,
-} from 'firebase/auth';
 import { Button } from '@/lib/ui/button';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
-import { showToast } from '@/lib/errors/handler';
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
+import { useState } from 'react';
 
 interface ChangePasswordFieldsProps {
     onClose: () => void;
@@ -100,7 +96,10 @@ export function ChangePasswordFields({ onClose }: ChangePasswordFieldsProps) {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="mt-3 space-y-4 rounded-lg border border-primary/15 bg-muted/30 p-4">
+        <form
+            onSubmit={handleSubmit}
+            className="border-primary/15 bg-muted/30 mt-3 space-y-4 rounded-lg border p-4"
+        >
             <div>
                 <label htmlFor="inline-current-password" className={labelClass}>
                     Senha atual

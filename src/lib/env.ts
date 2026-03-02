@@ -67,7 +67,9 @@ export function getServerCloudinaryEnv(): {
     const schema = z.object({
         CLOUDINARY_API_KEY: z.string().min(1, 'CLOUDINARY_API_KEY é obrigatório no servidor'),
         CLOUDINARY_API_SECRET: z.string().min(1, 'CLOUDINARY_API_SECRET é obrigatório no servidor'),
-        NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1, 'NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME é obrigatório'),
+        NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z
+            .string()
+            .min(1, 'NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME é obrigatório'),
     });
     const result = schema.safeParse({
         CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
@@ -76,7 +78,9 @@ export function getServerCloudinaryEnv(): {
     });
     if (!result.success) {
         const first = result.error.issues[0];
-        throw new Error(first?.message ?? 'Configuração Cloudinary incompleta. Configure no .env do servidor.');
+        throw new Error(
+            first?.message ?? 'Configuração Cloudinary incompleta. Configure no .env do servidor.',
+        );
     }
     return {
         apiKey: result.data.CLOUDINARY_API_KEY,

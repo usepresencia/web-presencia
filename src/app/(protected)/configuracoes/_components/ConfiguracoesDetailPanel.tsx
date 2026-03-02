@@ -7,10 +7,10 @@
 
 'use client';
 
+import { CalendarioIntegrationBody } from '../calendario/_components/CalendarioIntegrationBody';
+import { WhatsAppIntegrationBody } from '../whatsapp/_components/WhatsAppIntegrationBody';
 import type { ConfiguracoesSectionId } from './ConfiguracoesSidebar';
 import { NotificacoesDetailPanel } from './NotificacoesDetailPanel';
-import { WhatsAppIntegrationBody } from '../whatsapp/_components/WhatsAppIntegrationBody';
-import { CalendarioIntegrationBody } from '../calendario/_components/CalendarioIntegrationBody';
 
 interface ConfiguracoesDetailPanelProps {
     sectionId: ConfiguracoesSectionId | null;
@@ -19,7 +19,7 @@ interface ConfiguracoesDetailPanelProps {
 export function ConfiguracoesDetailPanel({ sectionId }: ConfiguracoesDetailPanelProps) {
     if (!sectionId) {
         return (
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
                 <div className="flex flex-1 items-center justify-center p-8">
                     <p className="text-muted-foreground">
                         Selecione uma integração na lista ao lado.
@@ -39,7 +39,7 @@ export function ConfiguracoesDetailPanel({ sectionId }: ConfiguracoesDetailPanel
 
     if (sectionId === 'notificacoes') {
         return (
-            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
                 <NotificacoesDetailPanel />
             </div>
         );

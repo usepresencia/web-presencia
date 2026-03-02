@@ -6,8 +6,8 @@
  */
 'use client';
 
-import { toDateOnlyString, WEEKDAY_LABELS } from '../_utils/agenda';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { toDateOnlyString, WEEKDAY_LABELS } from '../_utils/agenda';
 
 interface AgendaDateStripProps {
     weekDays: Date[];
@@ -29,11 +29,11 @@ export function AgendaDateStrip({
     onNext,
 }: AgendaDateStripProps) {
     return (
-        <div className="flex min-w-0 items-center gap-1 rounded-xl border border-primary/15 bg-card px-2 py-3 shadow-sm sm:gap-2 sm:px-4">
+        <div className="border-primary/15 bg-card flex min-w-0 items-center gap-1 rounded-xl border px-2 py-3 shadow-sm sm:gap-2 sm:px-4">
             <button
                 type="button"
                 onClick={onPrev}
-                className="shrink-0 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0 rounded-lg p-2 transition-colors"
                 aria-label="Semana anterior"
             >
                 <ChevronLeft className="h-5 w-5" />
@@ -65,7 +65,7 @@ export function AgendaDateStrip({
             <button
                 type="button"
                 onClick={onNext}
-                className="shrink-0 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground shrink-0 rounded-lg p-2 transition-colors"
                 aria-label="Próxima semana"
             >
                 <ChevronRight className="h-5 w-5" />

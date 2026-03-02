@@ -6,12 +6,7 @@
  */
 import { apiClient } from './client';
 
-export type ProfessionalContactStage =
-    | 'new'
-    | 'engaged'
-    | 'customer'
-    | 'loyal'
-    | 'inactive';
+export type ProfessionalContactStage = 'new' | 'engaged' | 'customer' | 'loyal' | 'inactive';
 
 export interface ProfessionalContactDTO {
     id: string;
@@ -71,9 +66,7 @@ export async function getProfessionalContacts(
     if (params?.limit != null) searchParams.set('limit', String(params.limit));
     if (params?.cursor) searchParams.set('cursor', params.cursor);
     const query = searchParams.toString();
-    const endpoint = query
-        ? `/professional/me/contacts?${query}`
-        : '/professional/me/contacts';
+    const endpoint = query ? `/professional/me/contacts?${query}` : '/professional/me/contacts';
     const data = await apiClient.get<ProfessionalContactDTO[] | ProfessionalContactsListResponse>(
         endpoint,
     );
@@ -99,10 +92,7 @@ export async function patchProfessionalContact(
     id: string,
     body: ProfessionalContactPatchBody,
 ): Promise<ProfessionalContactDTO> {
-    return apiClient.patch<ProfessionalContactDTO>(
-        `/professional/me/contacts/${id}`,
-        body,
-    );
+    return apiClient.patch<ProfessionalContactDTO>(`/professional/me/contacts/${id}`, body);
 }
 
 /**

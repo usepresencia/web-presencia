@@ -23,20 +23,10 @@ export function useAgendaDay() {
     const [selectedDate, setSelectedDateState] = useState<Date>(getInitialDate);
     const [filter, setFilter] = useState<AgendaFilter>('all');
 
-    const { dateFrom, dateTo } = useMemo(
-        () => getDayRange(selectedDate),
-        [selectedDate],
-    );
+    const { dateFrom, dateTo } = useMemo(() => getDayRange(selectedDate), [selectedDate]);
 
     const { data: appointments = [], isLoading } = useQuery({
-        queryKey: [
-            'professional',
-            'appointments',
-            'agenda-day',
-            dateFrom,
-            dateTo,
-            filter,
-        ],
+        queryKey: ['professional', 'appointments', 'agenda-day', dateFrom, dateTo, filter],
         queryFn: async () => {
             const params = {
                 dateFrom,
@@ -47,10 +37,7 @@ export function useAgendaDay() {
         },
     });
 
-    const weekDays = useMemo(
-        () => getWeekDaysAround(selectedDate),
-        [selectedDate],
-    );
+    const weekDays = useMemo(() => getWeekDaysAround(selectedDate), [selectedDate]);
 
     const setSelectedDate = useCallback((date: Date) => {
         const d = new Date(date);

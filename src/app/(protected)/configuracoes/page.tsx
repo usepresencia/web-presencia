@@ -4,7 +4,11 @@ import { ConfiguracoesContent } from './_components/ConfiguracoesContent';
 
 export default function ConfiguracoesPage() {
     return (
-        <Suspense fallback={<div className="flex h-full items-center justify-center bg-muted">Carregando…</div>}>
+        <Suspense
+            fallback={
+                <div className="bg-muted flex h-full items-center justify-center">Carregando…</div>
+            }
+        >
             <ConfiguracoesContent />
         </Suspense>
     );

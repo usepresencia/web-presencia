@@ -79,10 +79,7 @@ export const conversationApi = {
     },
 
     toggleAutoReply: async (id: string): Promise<ToggleAutoReplyResponse> => {
-        return apiClient.post<ToggleAutoReplyResponse>(
-            `/conversation/${id}/toggle-auto-reply`,
-            {},
-        );
+        return apiClient.post<ToggleAutoReplyResponse>(`/conversation/${id}/toggle-auto-reply`, {});
     },
 
     sendMessage: async (
@@ -94,9 +91,6 @@ export const conversationApi = {
             fromProfessional?: boolean;
         },
     ): Promise<SendMessageResponse> => {
-        return apiClient.post<SendMessageResponse>(
-            `/conversation/${id}/message`,
-            body,
-        );
+        return apiClient.post<SendMessageResponse>(`/conversation/${id}/message`, body);
     },
 };

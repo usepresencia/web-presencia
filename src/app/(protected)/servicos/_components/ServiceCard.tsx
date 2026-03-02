@@ -7,9 +7,9 @@
 
 'use client';
 
-import { getOptimizedImageUrl } from '../_utils/cloudinary';
 import type { ProfessionalServiceDTO } from '@/lib/api-client';
 import { Clock, Edit, Eye, Trash2 } from 'lucide-react';
+import { getOptimizedImageUrl } from '../_utils/cloudinary';
 
 interface ServiceCardProps {
     service: ProfessionalServiceDTO;
@@ -29,7 +29,7 @@ export function ServiceCard({
     onDelete,
 }: ServiceCardProps) {
     return (
-        <div className="group relative overflow-hidden rounded-xl border border-primary/15 bg-card shadow-sm">
+        <div className="group border-primary/15 bg-card relative overflow-hidden rounded-xl border shadow-sm">
             {service.imageUrl && (
                 <div className="relative h-48 w-full overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,9 +45,7 @@ export function ServiceCard({
             <div className="p-6">
                 <div className="mb-4 flex items-start gap-3">
                     <div className="flex-1">
-                        <h3 className="text-lg font-semibold text-foreground">
-                            {service.name}
-                        </h3>
+                        <h3 className="text-foreground text-lg font-semibold">{service.name}</h3>
                     </div>
                 </div>
 
@@ -64,22 +62,20 @@ export function ServiceCard({
                 </div>
 
                 {service.description && (
-                    <p className="mb-4 text-sm text-muted-foreground">
-                        {service.description}
-                    </p>
+                    <p className="text-muted-foreground mb-4 text-sm">{service.description}</p>
                 )}
 
-                <div className="mb-4 flex items-center justify-between border-t border-primary/15 pt-4">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <div className="border-primary/15 mb-4 flex items-center justify-between border-t pt-4">
+                    <div className="text-muted-foreground flex items-center gap-2 text-sm">
                         <Clock className="h-4 w-4" />
                         <span>{formatDuration(service.durationMinutes)}</span>
                     </div>
-                    <div className="text-lg font-semibold text-foreground">
+                    <div className="text-foreground text-lg font-semibold">
                         {formatPrice(service.price)}
                     </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 border-t border-primary/15 pt-4">
+                <div className="border-primary/15 flex items-center justify-end gap-2 border-t pt-4">
                     <button
                         type="button"
                         onClick={() => onToggleActive(service)}
@@ -88,18 +84,14 @@ export function ServiceCard({
                                 ? 'bg-accent/10 text-accent hover:opacity-90'
                                 : 'bg-muted text-muted-foreground hover:bg-muted/80'
                         }`}
-                        title={
-                            service.isActive
-                                ? 'Desativar serviço'
-                                : 'Ativar serviço'
-                        }
+                        title={service.isActive ? 'Desativar serviço' : 'Ativar serviço'}
                     >
                         <Eye className="h-4 w-4" />
                     </button>
                     <button
                         type="button"
                         onClick={() => onEdit(service)}
-                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-lg p-2 transition-colors"
                         title="Editar"
                     >
                         <Edit className="h-4 w-4" />
@@ -107,7 +99,7 @@ export function ServiceCard({
                     <button
                         type="button"
                         onClick={() => onDelete(service.id)}
-                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive rounded-lg p-2 transition-colors"
                         title="Excluir"
                     >
                         <Trash2 className="h-4 w-4" />

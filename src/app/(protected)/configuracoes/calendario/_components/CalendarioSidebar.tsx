@@ -6,8 +6,8 @@
  */
 'use client';
 
-import type { CalendarConnectionListItem } from '../_hooks/useCalendarioConnections';
 import { Calendar } from 'lucide-react';
+import type { CalendarConnectionListItem } from '../_hooks/useCalendarioConnections';
 
 interface CalendarioSidebarProps {
     connections: CalendarConnectionListItem[];
@@ -25,40 +25,38 @@ export function CalendarioSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal */}
-            <div className="flex flex-shrink-0 flex-col border-b border-border-light bg-card md:hidden">
+            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
-                        <Calendar className="h-5 w-5 shrink-0 text-info" />
-                        <h2 className="text-base font-semibold text-foreground">
-                            Calendários
-                        </h2>
+                        <Calendar className="text-info h-5 w-5 shrink-0" />
+                        <h2 className="text-foreground text-base font-semibold">Calendários</h2>
                     </div>
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="shrink-0 rounded-lg bg-primary-gradient px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
                     >
                         + Conectar calendário
                     </button>
                 </div>
                 {connections.length > 0 && (
                     <div className="overflow-x-auto">
-                        <div className="flex flex-nowrap gap-2 px-4 pb-3 pt-1">
+                        <div className="flex flex-nowrap gap-2 px-4 pt-1 pb-3">
                             {connections.map(item => (
                                 <button
                                     key={item.id}
                                     type="button"
                                     onClick={() => onSelect(item.id)}
-                                    className={`flex min-w-[160px] max-w-[200px] flex-shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
+                                    className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
                                         selectedId === item.id
                                             ? 'border-accent bg-secondary'
                                             : 'border-border-light bg-muted'
                                     }`}
                                 >
-                                    <span className="truncate text-sm font-semibold text-foreground">
+                                    <span className="text-foreground truncate text-sm font-semibold">
                                         {item.name}
                                     </span>
-                                    <span className="mt-0.5 text-xs text-muted-foreground">
+                                    <span className="text-muted-foreground mt-0.5 text-xs">
                                         Google Calendar
                                     </span>
                                 </button>
@@ -69,18 +67,16 @@ export function CalendarioSidebar({
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="hidden w-80 flex-shrink-0 border-r border-border-light bg-muted md:block">
+            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
-                        <Calendar className="h-5 w-5 shrink-0 text-info" />
-                        <h2 className="text-lg font-semibold text-foreground">
-                            Calendários
-                        </h2>
+                        <Calendar className="text-info h-5 w-5 shrink-0" />
+                        <h2 className="text-foreground text-lg font-semibold">Calendários</h2>
                     </div>
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="mb-6 w-full rounded-lg bg-primary-gradient px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
                     >
                         + Conectar Google Calendar
                     </button>
@@ -99,18 +95,16 @@ export function CalendarioSidebar({
                                     }`}
                                 >
                                     <div className="mb-1 flex items-center gap-2">
-                                        <span className="font-semibold text-foreground">
+                                        <span className="text-foreground font-semibold">
                                             {item.name}
                                         </span>
                                         {item.isDefault && (
-                                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                                            <span className="bg-muted text-foreground rounded-full px-2 py-0.5 text-xs font-medium">
                                                 Padrão
                                             </span>
                                         )}
                                     </div>
-                                    <p className="text-xs text-muted-foreground">
-                                        Google Calendar
-                                    </p>
+                                    <p className="text-muted-foreground text-xs">Google Calendar</p>
                                 </button>
                             ))}
                         </div>

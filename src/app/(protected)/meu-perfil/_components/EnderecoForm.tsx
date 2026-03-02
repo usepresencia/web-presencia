@@ -7,18 +7,18 @@
  */
 'use client';
 
-import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
     professionalApi,
-    type ProfessionalAddressDTO,
     type CreateAddressBody,
+    type ProfessionalAddressDTO,
 } from '@/lib/api-client';
-import { inputClass, labelClass } from '@/lib/ui/form-styles';
+import { handleError, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { handleError, showToast } from '@/lib/errors/handler';
+import { inputClass, labelClass } from '@/lib/ui/form-styles';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 
 function formatAddressLine(addr: ProfessionalAddressDTO): string {
     const streetPart = [addr.street, addr.number].filter(Boolean).join(', ');
@@ -178,8 +178,8 @@ export function EnderecoForm() {
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="mb-3 text-lg font-semibold text-foreground">Endereços</h3>
-                <p className="mb-4 text-sm text-muted-foreground">
+                <h3 className="text-foreground mb-3 text-lg font-semibold">Endereços</h3>
+                <p className="text-muted-foreground mb-4 text-sm">
                     Endereços do seu estabelecimento ou de atendimento.
                 </p>
 
@@ -203,7 +203,7 @@ export function EnderecoForm() {
                             if (hasFormValues && street.trim() && city.trim() && state.trim())
                                 setSaveConfirmOpen(true);
                         }}
-                        className="mb-6 space-y-4 rounded-xl border border-primary/15 bg-muted/30 p-4"
+                        className="border-primary/15 bg-muted/30 mb-6 space-y-4 rounded-xl border p-4"
                     >
                         <div>
                             <label htmlFor="addr-label" className={labelClass}>
@@ -318,7 +318,9 @@ export function EnderecoForm() {
                                     id="addr-state"
                                     type="text"
                                     value={state}
-                                    onChange={e => setState(e.target.value.slice(0, 2).toUpperCase())}
+                                    onChange={e =>
+                                        setState(e.target.value.slice(0, 2).toUpperCase())
+                                    }
                                     placeholder="UF"
                                     maxLength={2}
                                     className={inputClass}
@@ -343,12 +345,7 @@ export function EnderecoForm() {
                                     state.trim() &&
                                     setSaveConfirmOpen(true)
                                 }
-                                disabled={
-                                    saving ||
-                                    !street.trim() ||
-                                    !city.trim() ||
-                                    !state.trim()
-                                }
+                                disabled={saving || !street.trim() || !city.trim() || !state.trim()}
                             >
                                 {saving ? 'Salvando…' : 'Salvar'}
                             </Button>
@@ -357,13 +354,11 @@ export function EnderecoForm() {
                 )}
 
                 {isLoading ? (
-                    <p className="text-sm text-muted-foreground">Carregando endereços…</p>
+                    <p className="text-muted-foreground text-sm">Carregando endereços…</p>
                 ) : addresses.length === 0 && !showForm ? (
-                    <div className="rounded-xl border border-primary/15 bg-card py-8 text-center">
-                        <MapPin className="mx-auto mb-2 h-10 w-10 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground">
-                            Nenhum endereço cadastrado.
-                        </p>
+                    <div className="border-primary/15 bg-card rounded-xl border py-8 text-center">
+                        <MapPin className="text-muted-foreground mx-auto mb-2 h-10 w-10" />
+                        <p className="text-muted-foreground text-sm">Nenhum endereço cadastrado.</p>
                         <Button
                             type="button"
                             variant="outline"
@@ -380,9 +375,9 @@ export function EnderecoForm() {
                         {addresses.map(addr => (
                             <li
                                 key={addr.id}
-                                className="flex flex-col gap-2 rounded-xl border border-primary/15 bg-card p-4 sm:flex-row sm:items-center sm:justify-between"
+                                className="border-primary/15 bg-card flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between"
                             >
-                                <p className="min-w-0 text-sm text-foreground">
+                                <p className="text-foreground min-w-0 text-sm">
                                     {formatAddressLine(addr)}
                                 </p>
                                 <div className="flex shrink-0 gap-2">

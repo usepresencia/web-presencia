@@ -44,14 +44,10 @@ export const DEFAULT_START = '09:00';
 export const DEFAULT_END = '18:00';
 
 export function isDayOpen(windows: DayWindow[]): boolean {
-    return windows.some(
-        w => Boolean(w.startTime.trim() && w.endTime.trim()),
-    );
+    return windows.some(w => Boolean(w.startTime.trim() && w.endTime.trim()));
 }
 
 export function formatWindowsSummary(windows: DayWindow[]): string {
-    const valid = windows.filter(
-        w => w.startTime.trim() && w.endTime.trim(),
-    );
+    const valid = windows.filter(w => w.startTime.trim() && w.endTime.trim());
     return valid.map(w => `${w.startTime}–${w.endTime}`).join(', ');
 }

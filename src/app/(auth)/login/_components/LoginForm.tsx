@@ -7,13 +7,13 @@
 
 'use client';
 
-import { Skeleton } from '@/lib/ui/Skeleton';
 import { showToast } from '@/lib/errors/handler';
 import { Auth as AuthMessages } from '@/lib/errors/messages';
-import { validateLoginForm } from '../_schemas/loginForm';
+import { useAuth } from '@/lib/providers/AuthProvider';
+import { Skeleton } from '@/lib/ui/Skeleton';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import React, { useState } from 'react';
-import { useAuth } from '@/lib/providers/AuthProvider';
+import { validateLoginForm } from '../_schemas/loginForm';
 
 export function LoginForm() {
     const { login, isLoading } = useAuth();
@@ -47,10 +47,10 @@ export function LoginForm() {
     return (
         <div className="w-full max-w-md space-y-8">
             <div className="text-center md:text-left">
-                <h2 className="mt-6 text-3xl font-bold tracking-tight text-foreground">
+                <h2 className="text-foreground mt-6 text-3xl font-bold tracking-tight">
                     Bem-vindo de volta!
                 </h2>
-                <p className="mt-2 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-2 text-sm">
                     Acesse sua conta para continuar.
                 </p>
             </div>
@@ -60,14 +60,14 @@ export function LoginForm() {
                     <div>
                         <label
                             htmlFor="email"
-                            className="block text-sm font-medium text-foreground"
+                            className="text-foreground block text-sm font-medium"
                         >
                             E-mail ou Usuário
                         </label>
                         <div className="relative mt-1 rounded-md shadow-sm">
                             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                 <Mail
-                                    className="h-5 w-5 text-muted-foreground"
+                                    className="text-muted-foreground h-5 w-5"
                                     aria-hidden="true"
                                 />
                             </div>
@@ -79,7 +79,7 @@ export function LoginForm() {
                                 required
                                 value={emailOrUsername}
                                 onChange={e => setEmailOrUsername(e.target.value)}
-                                className="block w-full rounded-md border-0 py-2.5 pl-10 text-foreground ring-1 ring-inset ring-input placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent focus:ring-opacity-50 sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="seu.email@exemplo.com"
                             />
                         </div>
@@ -89,15 +89,12 @@ export function LoginForm() {
                         <div className="flex items-center justify-between">
                             <label
                                 htmlFor="password"
-                                className="block text-sm font-medium text-foreground"
+                                className="text-foreground block text-sm font-medium"
                             >
                                 Senha
                             </label>
                             <div className="text-sm">
-                                <a
-                                    href="#"
-                                    className="font-medium text-accent hover:opacity-80"
-                                >
+                                <a href="#" className="text-accent font-medium hover:opacity-80">
                                     Esqueceu a senha?
                                 </a>
                             </div>
@@ -105,7 +102,7 @@ export function LoginForm() {
                         <div className="relative mt-1 rounded-md shadow-sm">
                             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
                                 <Lock
-                                    className="h-5 w-5 text-muted-foreground"
+                                    className="text-muted-foreground h-5 w-5"
                                     aria-hidden="true"
                                 />
                             </div>
@@ -117,12 +114,12 @@ export function LoginForm() {
                                 required
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
-                                className="block w-full rounded-md border-0 py-2.5 pl-10 pr-10 text-foreground ring-1 ring-inset ring-input placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent focus:ring-opacity-50 sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="digite sua senha"
                             />
                             <button
                                 type="button"
-                                className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground"
+                                className="text-muted-foreground absolute inset-y-0 right-0 flex items-center pr-3"
                                 onClick={() => setShowPassword(!showPassword)}
                             >
                                 {showPassword ? (
@@ -136,12 +133,10 @@ export function LoginForm() {
                 </div>
 
                 {error && (
-                    <div className="rounded-md bg-secondary p-4 ring-1 ring-destructive/30">
+                    <div className="bg-secondary ring-destructive/30 rounded-md p-4 ring-1">
                         <div className="flex">
                             <div className="ml-3">
-                                <h3 className="text-sm font-medium text-destructive">
-                                    {error}
-                                </h3>
+                                <h3 className="text-destructive text-sm font-medium">{error}</h3>
                             </div>
                         </div>
                     </div>
@@ -151,7 +146,7 @@ export function LoginForm() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="flex w-full justify-center rounded-md bg-primary-gradient px-3 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading ? (
                             <Skeleton className="h-5 w-20 rounded bg-white/30" />
@@ -161,9 +156,9 @@ export function LoginForm() {
                     </button>
                 </div>
 
-                <div className="text-center text-sm text-muted-foreground">
+                <div className="text-muted-foreground text-center text-sm">
                     Não tem uma conta?{' '}
-                    <a href="#" className="font-semibold text-accent hover:opacity-80">
+                    <a href="#" className="text-accent font-semibold hover:opacity-80">
                         Cadastre-se!
                     </a>
                 </div>

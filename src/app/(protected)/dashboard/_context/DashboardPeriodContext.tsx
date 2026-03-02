@@ -6,7 +6,6 @@
  */
 'use client';
 
-import type { PeriodOption } from '../_components/PeriodFilter';
 import {
     differenceInCalendarDays,
     differenceInMonths,
@@ -16,6 +15,7 @@ import {
 } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { createContext, useContext, useMemo, useState } from 'react';
+import type { PeriodOption } from '../_components/PeriodFilter';
 
 /**
  * Retorna a data no fuso local como yyyy-MM-dd (para comparar período de um único dia).
@@ -83,8 +83,7 @@ export function getPeriodDisplayLabel(
         const todayMonth = today.getMonth();
         const todayYear = today.getFullYear();
         const sameMonthYear =
-            from.getMonth() === to.getMonth() &&
-            from.getFullYear() === to.getFullYear();
+            from.getMonth() === to.getMonth() && from.getFullYear() === to.getFullYear();
         const dayCount = differenceInCalendarDays(to, from) + 1;
 
         // Este mês: 16–31 dias contidos no mês atual
@@ -102,9 +101,7 @@ export function getPeriodDisplayLabel(
         const isLastMonth =
             sameMonthYear &&
             ((fromMonth === todayMonth - 1 && from.getFullYear() === todayYear) ||
-                (todayMonth === 0 &&
-                    fromMonth === 11 &&
-                    from.getFullYear() === todayYear - 1));
+                (todayMonth === 0 && fromMonth === 11 && from.getFullYear() === todayYear - 1));
         if (isLastMonth) {
             return 'No mês passado';
         }
@@ -169,28 +166,12 @@ export function getPeriodDisplayLabel(
 }
 
 function startOfDayISO(date: Date): string {
-    const d = new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate(),
-        0,
-        0,
-        0,
-        0,
-    );
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0, 0, 0);
     return d.toISOString();
 }
 
 function endOfDayISO(date: Date): string {
-    const d = new Date(
-        date.getFullYear(),
-        date.getMonth(),
-        date.getDate(),
-        23,
-        59,
-        59,
-        999,
-    );
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59, 999);
     return d.toISOString();
 }
 
@@ -259,14 +240,9 @@ export interface DashboardPeriodContextValue {
     periodDisplayLabel: string;
 }
 
-const DashboardPeriodContext =
-    createContext<DashboardPeriodContextValue | undefined>(undefined);
+const DashboardPeriodContext = createContext<DashboardPeriodContextValue | undefined>(undefined);
 
-export function DashboardPeriodProvider({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export function DashboardPeriodProvider({ children }: { children: React.ReactNode }) {
     const [period, setPeriod] = useState<PeriodOption>('today');
     const [customStart, setCustomStart] = useState<string>('');
     const [customEnd, setCustomEnd] = useState<string>('');
@@ -308,18 +284,14 @@ export function DashboardPeriodProvider({
     );
 
     return (
-        <DashboardPeriodContext.Provider value={value}>
-            {children}
-        </DashboardPeriodContext.Provider>
+        <DashboardPeriodContext.Provider value={value}>{children}</DashboardPeriodContext.Provider>
     );
 }
 
 export function useDashboardPeriod(): DashboardPeriodContextValue {
     const ctx = useContext(DashboardPeriodContext);
     if (ctx === undefined) {
-        throw new Error(
-            'useDashboardPeriod must be used within DashboardPeriodProvider',
-        );
+        throw new Error('useDashboardPeriod must be used within DashboardPeriodProvider');
     }
     return ctx;
 }

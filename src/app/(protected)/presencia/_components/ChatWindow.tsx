@@ -184,14 +184,14 @@ export function ChatWindow({
         format(new Date(a.createdAt), 'HH:mm') === format(new Date(b.createdAt), 'HH:mm');
 
     return (
-        <div className="flex h-full flex-col bg-background">
-            <header className="flex flex-shrink-0 items-center justify-between border-b border-border-light px-6 py-4 bg-card relative z-10 isolate">
+        <div className="bg-background flex h-full flex-col">
+            <header className="border-border-light bg-card relative isolate z-10 flex flex-shrink-0 items-center justify-between border-b px-6 py-4">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-secondary text-accent font-semibold">
+                    <div className="bg-secondary text-accent flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-semibold">
                         {displayName.substring(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
-                        <h3 className="font-semibold text-foreground truncate">{displayName}</h3>
+                        <h3 className="text-foreground truncate font-semibold">{displayName}</h3>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
                             {headerTags.length > 0 ? (
                                 headerTags.map(tag => (
@@ -207,12 +207,12 @@ export function ChatWindow({
                                     </span>
                                 ))
                             ) : (
-                                <span className="text-xs text-muted-foreground">Sem tags</span>
+                                <span className="text-muted-foreground text-xs">Sem tags</span>
                             )}
                         </div>
                     </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2 text-muted-foreground relative z-20">
+                <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
                     <DropdownMenu
                         triggerSize="icon"
                         hideChevron
@@ -225,9 +225,9 @@ export function ChatWindow({
                 </div>
             </header>
 
-            <div className="flex-1 overflow-y-auto bg-muted/30 p-6 scrollbar-none">
+            <div className="bg-muted/30 scrollbar-none flex-1 overflow-y-auto p-6">
                 {messages.length === 0 ? (
-                    <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+                    <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
                         Sem mensagens
                     </div>
                 ) : (
@@ -240,10 +240,9 @@ export function ChatWindow({
                             const sameSenderAsNext = next?.sender === msg.sender;
                             const isFirstInGroup = !sameSenderAsPrev;
                             const isLastInMinute =
-                                !next ||
-                                next.sender !== msg.sender ||
-                                !sameMinute(msg, next);
-                            const spacingClass = index === 0 ? '' : sameSenderAsPrev ? 'mt-1.5' : 'mt-6';
+                                !next || next.sender !== msg.sender || !sameMinute(msg, next);
+                            const spacingClass =
+                                index === 0 ? '' : sameSenderAsPrev ? 'mt-1.5' : 'mt-6';
 
                             return (
                                 <div
@@ -254,19 +253,21 @@ export function ChatWindow({
                                         className={`flex max-w-[70%] flex-col ${isFromProfessional ? 'items-end' : 'items-start'}`}
                                     >
                                         {isFirstInGroup && (
-                                            <span className="mb-1 px-1 text-xs font-medium text-muted-foreground">
+                                            <span className="text-muted-foreground mb-1 px-1 text-xs font-medium">
                                                 {isFromProfessional ? 'Você' : displayName}
                                             </span>
                                         )}
                                         <div
                                             className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                                                 isFromProfessional
-                                                    ? 'rounded-tr-none bg-accent text-accent-foreground border border-primary/15'
-                                                    : 'rounded-tl-none bg-card text-foreground border border-primary/15'
+                                                    ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
+                                                    : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                             }`}
                                         >
                                             {msg.contentText && (
-                                                <p className="whitespace-pre-wrap break-words">{msg.contentText}</p>
+                                                <p className="break-words whitespace-pre-wrap">
+                                                    {msg.contentText}
+                                                </p>
                                             )}
                                             {msg.contentImageUrl && (
                                                 <div className="mt-2">
@@ -285,12 +286,14 @@ export function ChatWindow({
                                             <div
                                                 className={`mt-1 flex items-center gap-1 px-1 ${!isFromProfessional ? 'flex-row-reverse' : ''}`}
                                             >
-                                                <span className="text-[10px] text-muted-foreground">
-                                                    {format(new Date(msg.createdAt), 'HH:mm', { locale: ptBR })}
+                                                <span className="text-muted-foreground text-[10px]">
+                                                    {format(new Date(msg.createdAt), 'HH:mm', {
+                                                        locale: ptBR,
+                                                    })}
                                                 </span>
                                                 {isFromProfessional && (
                                                     <span title="Lida">
-                                                        <CheckCheck className="h-3 w-3 text-info" />
+                                                        <CheckCheck className="text-info h-3 w-3" />
                                                     </span>
                                                 )}
                                             </div>
@@ -304,24 +307,26 @@ export function ChatWindow({
                 <div ref={messagesEndRef} className="h-4" />
             </div>
 
-            <div className="flex-shrink-0 border-t border-border-light bg-card p-4">
+            <div className="border-border-light bg-card flex-shrink-0 border-t p-4">
                 <div className="mb-3 flex items-center gap-2">
                     <button
                         type="button"
                         onClick={() => toggleAutoReply.mutate()}
-                        className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 ${
+                        className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
                             conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
                         }`}
                     >
                         <span
-                            className={`inline-block h-3 w-3 transform rounded-full bg-card transition-transform ${
+                            className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
                                 conversation.autoReplyEnabled ? 'translate-x-5' : 'translate-x-1'
                             }`}
                         />
                     </button>
                     <span
                         className={`flex items-center gap-1.5 text-xs font-medium ${
-                            conversation.autoReplyEnabled ? 'text-foreground' : 'text-muted-foreground'
+                            conversation.autoReplyEnabled
+                                ? 'text-foreground'
+                                : 'text-muted-foreground'
                         }`}
                     >
                         {conversation.autoReplyEnabled && <span className="text-accent">⚡</span>}
@@ -329,10 +334,10 @@ export function ChatWindow({
                     </span>
                 </div>
 
-                <div className="relative flex items-center gap-2 rounded-xl bg-muted p-2 ring-1 ring-transparent focus-within:ring-accent/20 focus-within:bg-card transition-all">
+                <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">
                     <button
                         type="button"
-                        className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                        className="text-muted-foreground hover:text-foreground p-2 transition-colors"
                         aria-label="Anexar"
                     >
                         <Paperclip className="h-5 w-5" />
@@ -348,11 +353,11 @@ export function ChatWindow({
                                 ? 'Desative a resposta automática para digitar...'
                                 : 'Digite uma mensagem...'
                         }
-                        className="flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground disabled:cursor-default"
+                        className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
                     />
                     <button
                         type="button"
-                        className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                        className="text-muted-foreground hover:text-foreground p-2 transition-colors"
                         aria-label="Emoji"
                     >
                         <Smile className="h-5 w-5" />
@@ -361,14 +366,14 @@ export function ChatWindow({
                         <button
                             type="button"
                             onClick={handleSend}
-                            className="rounded-lg bg-accent p-2 text-accent-foreground hover:opacity-90 transition-opacity shadow-sm"
+                            className="bg-accent text-accent-foreground rounded-lg p-2 shadow-sm transition-opacity hover:opacity-90"
                         >
                             <Send className="h-4 w-4" />
                         </button>
                     ) : (
                         <button
                             type="button"
-                            className="p-2 text-muted-foreground hover:text-foreground transition-colors"
+                            className="text-muted-foreground hover:text-foreground p-2 transition-colors"
                             aria-label="Áudio"
                         >
                             <Mic className="h-5 w-5" />

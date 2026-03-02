@@ -83,7 +83,16 @@ export function WhatsAppEmbeddedSignupStep({
     const handleLaunchSignup = useCallback(() => {
         setLoading(true);
         setError(null);
-        const FB = (window as unknown as { FB?: { login: (cb: (r: { authResponse?: unknown }) => void, opts: { config_id?: string }) => void } }).FB;
+        const FB = (
+            window as unknown as {
+                FB?: {
+                    login: (
+                        cb: (r: { authResponse?: unknown }) => void,
+                        opts: { config_id?: string },
+                    ) => void;
+                };
+            }
+        ).FB;
         if (!FB) {
             setError(WhatsAppMessages.sdkNotLoaded);
             setLoading(false);
@@ -93,7 +102,11 @@ export function WhatsAppEmbeddedSignupStep({
             response => {
                 setLoading(false);
                 if (response.authResponse) {
-                    const auth = response.authResponse as { code?: string; waba_id?: string; phone_number_id?: string };
+                    const auth = response.authResponse as {
+                        code?: string;
+                        waba_id?: string;
+                        phone_number_id?: string;
+                    };
                     if (auth.code && auth.waba_id && auth.phone_number_id) {
                         onSuccess({
                             code: auth.code,
@@ -115,28 +128,26 @@ export function WhatsAppEmbeddedSignupStep({
             <div
                 ref={containerRef}
                 id="whatsapp-embedded-signup-container"
-                className="min-h-[280px] rounded-lg border border-border-light bg-muted/20 p-6"
+                className="border-border-light bg-muted/20 min-h-[280px] rounded-lg border p-6"
             >
                 {loading && (
                     <div className="flex flex-col items-center justify-center gap-2 py-8">
-                        <p className="text-sm font-medium text-foreground">
-                            Conectando…
-                        </p>
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-foreground text-sm font-medium">Conectando…</p>
+                        <p className="text-muted-foreground text-xs">
                             Aguardando confirmação da Meta.
                         </p>
                     </div>
                 )}
                 {!loading && error && (
-                    <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-                        <p className="text-sm text-destructive">{error}</p>
+                    <div className="border-destructive/30 bg-destructive/5 rounded-lg border p-4">
+                        <p className="text-destructive text-sm">{error}</p>
                     </div>
                 )}
                 {!loading && !error && hasAppId && sdkReady && (
                     <div className="flex flex-col items-center gap-4">
-                        <p className="text-sm text-muted-foreground">
-                            Clique para abrir o fluxo de conexão da Meta (login e
-                            seleção do número).
+                        <p className="text-muted-foreground text-sm">
+                            Clique para abrir o fluxo de conexão da Meta (login e seleção do
+                            número).
                         </p>
                         <Button
                             type="button"
@@ -149,17 +160,11 @@ export function WhatsAppEmbeddedSignupStep({
                 )}
                 {!loading && !error && (!hasAppId || !sdkReady) && (
                     <div className="space-y-4">
-                        <p className="text-sm text-muted-foreground">
-                            {!hasAppId
-                                ? WhatsAppMessages.sdkNotLoaded
-                                : 'Carregando SDK da Meta…'}
+                        <p className="text-muted-foreground text-sm">
+                            {!hasAppId ? WhatsAppMessages.sdkNotLoaded : 'Carregando SDK da Meta…'}
                         </p>
                         {!hasAppId && (
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={handleSimulateSuccess}
-                            >
+                            <Button type="button" variant="outline" onClick={handleSimulateSuccess}>
                                 Simular conexão (dev)
                             </Button>
                         )}

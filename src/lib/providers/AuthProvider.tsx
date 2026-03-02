@@ -10,8 +10,13 @@
 import { apiClient, authApi } from '@/lib/api-client';
 import { authService } from '@/lib/auth/auth.service';
 import { authStorage } from '@/lib/auth/auth.storage';
-import type { AuthContextType, AuthResponse, LoginCredentials } from '@/lib/auth/auth.types';
-import type { Session, User } from '@/lib/auth/auth.types';
+import type {
+    AuthContextType,
+    AuthResponse,
+    LoginCredentials,
+    Session,
+    User,
+} from '@/lib/auth/auth.types';
 import { getFirebaseAuth } from '@/lib/firebase/config';
 import { onAuthStateChanged } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -27,9 +32,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         apiClient.setAuthTokenGetter(authService.getAuthToken);
-        apiClient.setTenantIdGetter(
-            () => authStorage.getSession()?.currentTenantId ?? null,
-        );
+        apiClient.setTenantIdGetter(() => authStorage.getSession()?.currentTenantId ?? null);
     }, []);
 
     useEffect(() => {
@@ -44,8 +47,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                         const stored = authStorage.getSession();
                         sessionData = {
                             ...sessionData,
-                            currentTenantId:
-                                stored?.currentTenantId ?? sessionData.currentTenantId,
+                            currentTenantId: stored?.currentTenantId ?? sessionData.currentTenantId,
                         };
                         authStorage.setSession(sessionData);
                     } catch {

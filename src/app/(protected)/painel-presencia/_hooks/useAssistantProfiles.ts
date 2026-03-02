@@ -152,9 +152,7 @@ export function useAssistantProfiles() {
                 const defaultItem = list.find(p => p.isDefault);
                 const newDefaultId = defaultItem?.id ?? list[0]?.id ?? null;
                 if (selectedProfileId === id) {
-                    const data = newDefaultId
-                        ? await assistantApi.getProfile(newDefaultId)
-                        : null;
+                    const data = newDefaultId ? await assistantApi.getProfile(newDefaultId) : null;
                     setProfile(normalizeProfile(data));
                     setSelectedProfileId(newDefaultId);
                 }
@@ -220,19 +218,10 @@ export function useAssistantProfiles() {
         } finally {
             setSaving(false);
         }
-    }, [
-        profile,
-        selectedProfileId,
-        defaultProfileId,
-        isCreatingNewProfile,
-        fetchProfileList,
-    ]);
+    }, [profile, selectedProfileId, defaultProfileId, isCreatingNewProfile, fetchProfileList]);
 
     const updateField = useCallback(
-        <K extends keyof AssistantProfileDTO>(
-            field: K,
-            value: AssistantProfileDTO[K],
-        ) => {
+        <K extends keyof AssistantProfileDTO>(field: K, value: AssistantProfileDTO[K]) => {
             if (!profile) return;
             setProfile(prev => (prev ? { ...prev, [field]: value } : prev));
         },
@@ -240,10 +229,7 @@ export function useAssistantProfiles() {
     );
 
     const updateLinguisticTrait = useCallback(
-        (
-            trait: keyof AssistantProfileDTO['linguisticTraits'],
-            value: string[],
-        ) => {
+        (trait: keyof AssistantProfileDTO['linguisticTraits'], value: string[]) => {
             if (!profile) return;
             const base = profile.linguisticTraits ?? defaultProfilePayload.linguisticTraits;
             setProfile({

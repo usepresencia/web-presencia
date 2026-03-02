@@ -43,7 +43,7 @@ export function ImageDropzone({
                 const file = e.dataTransfer.files?.[0];
                 if (file) onDrop(file);
             }}
-            className={`flex min-h-[120px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-primary/15 bg-card/50 p-6 transition-colors ${
+            className={`border-primary/15 bg-card/50 flex min-h-[120px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors ${
                 disabled || uploading
                     ? 'cursor-not-allowed opacity-60'
                     : 'hover:border-accent/30 hover:bg-card'
@@ -59,13 +59,13 @@ export function ImageDropzone({
             />
             {uploading ? (
                 <>
-                    <Loader2 className="mb-2 h-10 w-10 animate-spin text-muted-foreground" />
-                    <p className="text-sm text-muted-foreground">Enviando...</p>
+                    <Loader2 className="text-muted-foreground mb-2 h-10 w-10 animate-spin" />
+                    <p className="text-muted-foreground text-sm">Enviando...</p>
                 </>
             ) : (
                 <>
-                    <ImagePlus className="mb-2 h-10 w-10 text-muted-foreground" />
-                    <p className="text-center text-sm text-muted-foreground">
+                    <ImagePlus className="text-muted-foreground mb-2 h-10 w-10" />
+                    <p className="text-muted-foreground text-center text-sm">
                         Arraste uma imagem ou clique para escolher
                     </p>
                 </>

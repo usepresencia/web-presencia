@@ -14,7 +14,9 @@ export const newAppointmentPayloadSchema = z.object({
 
 export type NewAppointmentPayload = z.infer<typeof newAppointmentPayloadSchema>;
 
-export function validateNewAppointmentPayload(data: unknown): { success: true; data: NewAppointmentPayload } | { success: false; message: string } {
+export function validateNewAppointmentPayload(
+    data: unknown,
+): { success: true; data: NewAppointmentPayload } | { success: false; message: string } {
     const result = newAppointmentPayloadSchema.safeParse(data);
     if (result.success) return { success: true, data: result.data };
     const first = result.error.issues[0];

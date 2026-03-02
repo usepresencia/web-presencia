@@ -34,15 +34,15 @@ export function WhatsAppMethodChoice({
                             : 'border-border-light bg-muted/30 hover:border-primary/30 hover:bg-muted/50'
                     }`}
                 >
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-success-muted">
-                        <Smartphone className="h-5 w-5 text-success" />
+                    <div className="bg-success-muted mb-3 flex h-10 w-10 items-center justify-center rounded-lg">
+                        <Smartphone className="text-success h-5 w-5" />
                     </div>
-                    <h4 className="font-semibold text-foreground">
+                    <h4 className="text-foreground font-semibold">
                         Usar meu número do WhatsApp Business.
                     </h4>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        Mantenha o WhatsApp Business no celular e use o Presencia ao
-                        mesmo tempo. Ideal para quem já atende pelo app.
+                    <p className="text-muted-foreground mt-1 text-sm">
+                        Mantenha o WhatsApp Business no celular e use o Presencia ao mesmo tempo.
+                        Ideal para quem já atende pelo app.
                     </p>
                 </button>
 
@@ -55,15 +55,15 @@ export function WhatsAppMethodChoice({
                             : 'border-border-light bg-muted/30 hover:border-primary/30 hover:bg-muted/50'
                     }`}
                 >
-                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-success-muted">
-                        <Smartphone className="h-5 w-5 text-success" />
+                    <div className="bg-success-muted mb-3 flex h-10 w-10 items-center justify-center rounded-lg">
+                        <Smartphone className="text-success h-5 w-5" />
                     </div>
-                    <h4 className="font-semibold text-foreground">
+                    <h4 className="text-foreground font-semibold">
                         Número exclusivo para o Presencia.
                     </h4>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        Um número só para automação. Não é possivel usar o app no celular
-                        para este número.
+                    <p className="text-muted-foreground mt-1 text-sm">
+                        Um número só para automação. Não é possivel usar o app no celular para este
+                        número.
                     </p>
                 </button>
             </div>

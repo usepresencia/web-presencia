@@ -28,13 +28,12 @@ export function ProfileListSidebar({
     onDeleteProfile,
     onCreateProfile,
 }: ProfileListSidebarProps) {
-    const [profileToDelete, setProfileToDelete] =
-        useState<AssistantProfileListItem | null>(null);
+    const [profileToDelete, setProfileToDelete] = useState<AssistantProfileListItem | null>(null);
 
     return (
         <>
             {/* Mobile: faixa horizontal com scroll */}
-            <div className="flex flex-shrink-0 flex-col border-b border-border-light bg-white md:hidden">
+            <div className="border-border-light flex flex-shrink-0 flex-col border-b bg-white md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <img
@@ -42,27 +41,28 @@ export function ProfileListSidebar({
                             alt="Presencia"
                             className="h-5 w-5 shrink-0 object-contain"
                         />
-                        <h2 className="text-base font-semibold text-foreground">
+                        <h2 className="text-foreground text-base font-semibold">
                             Perfis de Assistente
                         </h2>
                     </div>
                     <button
                         type="button"
                         onClick={onCreateProfile}
-                        className="shrink-0 rounded-lg bg-primary-gradient px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
                     >
                         + Novo Perfil
                     </button>
                 </div>
                 <div className="overflow-x-auto">
-                    <div className="flex flex-nowrap gap-2 px-4 pb-3 pt-1">
+                    <div className="flex flex-nowrap gap-2 px-4 pt-1 pb-3">
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex min-w-[160px] max-w-[200px] flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${selectedProfileId === item.id
+                                className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                    selectedProfileId === item.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted'
-                                    }`}
+                                }`}
                             >
                                 <button
                                     type="button"
@@ -70,11 +70,11 @@ export function ProfileListSidebar({
                                     className="w-full text-left"
                                 >
                                     <div className="flex flex-wrap items-center gap-1.5">
-                                        <span className="truncate text-sm font-semibold text-foreground">
+                                        <span className="text-foreground truncate text-sm font-semibold">
                                             {item.name}
                                         </span>
                                         {item.isDefault && (
-                                            <span className="rounded-full bg-muted px-1.5 py-0.5 text-xs font-medium text-foreground">
+                                            <span className="bg-muted text-foreground rounded-full px-1.5 py-0.5 text-xs font-medium">
                                                 Default
                                             </span>
                                         )}
@@ -88,7 +88,7 @@ export function ProfileListSidebar({
                                                 e.stopPropagation();
                                                 onSetDefault(item.id);
                                             }}
-                                            className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                                            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-1"
                                             title="Definir como padrão"
                                         >
                                             <Star className="h-3.5 w-3.5" />
@@ -100,7 +100,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="rounded p-1 text-gray-500 hover:bg-destructive/10 hover:text-destructive"
+                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1 text-gray-500"
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />
@@ -113,7 +113,7 @@ export function ProfileListSidebar({
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="hidden w-80 flex-shrink-0 border-r border-border-light bg-muted md:block">
+            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
                         <img
@@ -121,14 +121,14 @@ export function ProfileListSidebar({
                             alt="Presencia"
                             className="h-5 w-5 shrink-0 object-contain"
                         />
-                        <h2 className="text-lg font-semibold text-foreground">
+                        <h2 className="text-foreground text-lg font-semibold">
                             Perfis de Assistente
                         </h2>
                     </div>
                     <button
                         type="button"
                         onClick={onCreateProfile}
-                        className="mb-6 w-full rounded-lg bg-primary-gradient px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
                     >
                         + Novo Perfil
                     </button>
@@ -137,10 +137,11 @@ export function ProfileListSidebar({
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`rounded-lg border p-4 transition-colors ${selectedProfileId === item.id
+                                className={`rounded-lg border p-4 transition-colors ${
+                                    selectedProfileId === item.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted hover:bg-muted'
-                                    }`}
+                                }`}
                             >
                                 <button
                                     type="button"
@@ -148,11 +149,11 @@ export function ProfileListSidebar({
                                     className="w-full text-left"
                                 >
                                     <div className="mb-1 flex items-center gap-2">
-                                        <span className="font-semibold text-foreground">
+                                        <span className="text-foreground font-semibold">
                                             {item.name}
                                         </span>
                                         {item.isDefault && (
-                                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                                            <span className="bg-muted text-foreground rounded-full px-2 py-0.5 text-xs font-medium">
                                                 Default
                                             </span>
                                         )}
@@ -166,7 +167,7 @@ export function ProfileListSidebar({
                                                 e.stopPropagation();
                                                 onSetDefault(item.id);
                                             }}
-                                            className="rounded p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
+                                            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-1.5"
                                             title="Definir como padrão"
                                         >
                                             <Star className="h-4 w-4" />
@@ -178,7 +179,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="rounded p-1.5 text-gray-500 hover:bg-destructive/10 hover:text-destructive"
+                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1.5 text-gray-500"
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-4 w-4" />

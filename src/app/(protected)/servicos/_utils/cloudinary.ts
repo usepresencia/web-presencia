@@ -26,9 +26,7 @@ export function validateImageFile(file: File): string | null {
 function getCloudName(): string {
     const name = env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
     if (!name) {
-        throw new Error(
-            'NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME não está definido. Configure em .env.',
-        );
+        throw new Error('NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME não está definido. Configure em .env.');
     }
     return name;
 }
@@ -47,10 +45,7 @@ function getUploadPreset(): string {
  * Faz upload de uma imagem para o Cloudinary (preset unsigned).
  * Retorna a URL segura (secure_url). Opcionalmente envia folder no FormData.
  */
-export async function uploadImage(
-    file: File,
-    options?: { folder?: string },
-): Promise<string> {
+export async function uploadImage(file: File, options?: { folder?: string }): Promise<string> {
     const err = validateImageFile(file);
     if (err) throw new Error(err);
 
@@ -123,18 +118,14 @@ export async function deleteCloudinaryImage(url: string): Promise<void> {
     }
 }
 
-const CLOUDINARY_RES_REGEX =
-    /^https?:\/\/res\.cloudinary\.com\/([^/]+)\/image\/upload\/(.+)$/;
+const CLOUDINARY_RES_REGEX = /^https?:\/\/res\.cloudinary\.com\/([^/]+)\/image\/upload\/(.+)$/;
 
 /**
  * Retorna URL otimizada para exibição (Cloudinary): injeta transformações de
  * entrega (largura, crop, f_auto, q_auto). Para URLs que não são Cloudinary,
  * retorna a URL sem alteração.
  */
-export function getOptimizedImageUrl(
-    url: string,
-    options?: { width?: number },
-): string {
+export function getOptimizedImageUrl(url: string, options?: { width?: number }): string {
     if (!url || typeof url !== 'string') return url;
 
     const match = url.match(CLOUDINARY_RES_REGEX);

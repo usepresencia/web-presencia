@@ -27,7 +27,7 @@ export function NotificationToggle({ enabled, onToggle }: NotificationToggleProp
                     e.stopPropagation();
                     onToggle();
                 }}
-                className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${enabled ? 'bg-primary' : 'bg-muted'}`}
+                className={`focus:ring-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${enabled ? 'bg-primary' : 'bg-muted'}`}
             >
                 <span
                     className="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition"

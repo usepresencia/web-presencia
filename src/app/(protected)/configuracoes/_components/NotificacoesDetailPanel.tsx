@@ -18,26 +18,26 @@ export function NotificacoesDetailPanel() {
     return (
         <>
             <div className="px-4 pt-4 pb-0 sm:px-6">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h3 className="text-foreground text-lg font-semibold">
                     Configurações de Notificação
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-1 text-sm">
                     Configure como você recebe lembretes e notificações
                 </p>
-                <div className="mt-4 h-px w-[60%] bg-primary/30" aria-hidden />
+                <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
             </div>
             <div className="px-4 py-6 sm:px-8">
                 <div className="space-y-4">
-                    <div className="flex items-center justify-between rounded-lg border border-primary/10 bg-background/50 p-4">
+                    <div className="border-primary/10 bg-background/50 flex items-center justify-between rounded-lg border p-4">
                         <div className="flex items-start gap-4">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-info-muted">
-                                <Calendar className="h-5 w-5 text-info" />
+                            <div className="bg-info-muted flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+                                <Calendar className="text-info h-5 w-5" />
                             </div>
                             <div>
-                                <h4 className="text-base font-semibold text-foreground">
+                                <h4 className="text-foreground text-base font-semibold">
                                     Lembretes de Confirmação de Evento
                                 </h4>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="text-muted-foreground mt-1 text-sm">
                                     Enviar lembretes para confirmar eventos próximos
                                 </p>
                             </div>
@@ -48,16 +48,16 @@ export function NotificacoesDetailPanel() {
                         />
                     </div>
 
-                    <div className="flex items-center justify-between rounded-lg border border-primary/10 bg-background/50 p-4">
+                    <div className="border-primary/10 bg-background/50 flex items-center justify-between rounded-lg border p-4">
                         <div className="flex items-start gap-4">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success-muted">
-                                <Bell className="h-5 w-5 text-success" />
+                            <div className="bg-success-muted flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
+                                <Bell className="text-success h-5 w-5" />
                             </div>
                             <div>
-                                <h4 className="text-base font-semibold text-foreground">
+                                <h4 className="text-foreground text-base font-semibold">
                                     Mudanças de Status de Evento
                                 </h4>
-                                <p className="mt-1 text-sm text-muted-foreground">
+                                <p className="text-muted-foreground mt-1 text-sm">
                                     Receba atualizações quando o status do evento mudar
                                 </p>
                             </div>

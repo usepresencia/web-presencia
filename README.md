@@ -40,12 +40,11 @@ cp .env.example .env.local
 
 Edite `.env.local`. As principais variáveis:
 
-
-| Variável                  | Uso                                                                  |
-| ---------------------------- | ---------------------------------------------------------------------- |
+| Variável                   | Uso                                                                  |
+| -------------------------- | -------------------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL`      | URL base da API (ex.:`http://localhost:3333/api/v1` ou tunnel ngrok) |
-| `NEXT_PUBLIC_FIREBASE_*`   | Projeto Firebase (autenticação)                                    |
-| `NEXT_PUBLIC_CLOUDINARY_*` | Upload de imagens (serviços, foto de perfil)                        |
+| `NEXT_PUBLIC_FIREBASE_*`   | Projeto Firebase (autenticação)                                      |
+| `NEXT_PUBLIC_CLOUDINARY_*` | Upload de imagens (serviços, foto de perfil)                         |
 | `NEXT_PUBLIC_META_APP_ID`  | WhatsApp Embedded Signup (opcional)                                  |
 
 Detalhes e variáveis opcionais estão em `.env.example`. **Nunca commitar `.env.local`.**
@@ -62,13 +61,12 @@ Acesse [http://localhost:3000](http://localhost:3000). A tela de login usa Fireb
 
 ## Scripts disponíveis
 
-
-| Comando         | Descrição                                 |
-| ----------------- | --------------------------------------------- |
-| `npm run dev`   | Servidor de desenvolvimento (hot reload)    |
-| `npm run build` | Build de produção                         |
+| Comando         | Descrição                                |
+| --------------- | ---------------------------------------- |
+| `npm run dev`   | Servidor de desenvolvimento (hot reload) |
+| `npm run build` | Build de produção                        |
 | `npm run start` | Servidor de produção (rodar após`build`) |
-| `npm run lint`  | Verificação ESLint                        |
+| `npm run lint`  | Verificação ESLint                       |
 
 ---
 
@@ -107,4 +105,4 @@ O deploy de produção é feito em **VPS (OVH Cloud)** via pipeline de CD. Confi
 
 ---
 
-*Documento de uso interno. Última atualização em relação à estrutura e scripts do projeto.*
+_Documento de uso interno. Última atualização em relação à estrutura e scripts do projeto._

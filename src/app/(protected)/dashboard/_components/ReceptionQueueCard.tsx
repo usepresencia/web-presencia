@@ -6,14 +6,11 @@
  */
 'use client';
 
-import {
-    DashboardTimelineCard,
-    TimelineItem,
-} from './DashboardTimelineCard';
-import { DashboardLoading } from './DashboardLoading';
-import { useAutomationActivity } from '../_hooks/useAutomationActivity';
 import { formatOccurredAt } from '@/app/(protected)/_utils/format-api-date';
 import { Inbox } from 'lucide-react';
+import { useAutomationActivity } from '../_hooks/useAutomationActivity';
+import { DashboardLoading } from './DashboardLoading';
+import { DashboardTimelineCard, TimelineItem } from './DashboardTimelineCard';
 
 export function ReceptionQueueCard() {
     const { automationActivity, isLoading } = useAutomationActivity();
@@ -30,14 +27,14 @@ export function ReceptionQueueCard() {
             emptyMessage="Nenhuma atividade recente"
             isEmpty={events.length === 0}
         >
-            <div className="relative border-l-2 border-accent/30 pl-4">
+            <div className="border-accent/30 relative border-l-2 pl-4">
                 {events.map((event, index) => (
                     <TimelineItem key={event.id ?? `activity-${index}`}>
                         <>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-muted-foreground text-xs">
                                 {formatOccurredAt(event.occurredAt)}
                             </p>
-                            <p className="mt-0.5 font-medium text-foreground">
+                            <p className="text-foreground mt-0.5 font-medium">
                                 {event.description}
                             </p>
                         </>

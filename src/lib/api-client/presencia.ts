@@ -40,16 +40,12 @@ export const presenciaApi = {
      * GET /presencia/metrics
      * Métricas do Presencia para o tenant. Query opcionais: dateFrom, dateTo (yyyy-MM-dd).
      */
-    async getMetrics(
-        params?: PresenciaMetricsParams,
-    ): Promise<PresenciaMetricsDTO> {
+    async getMetrics(params?: PresenciaMetricsParams): Promise<PresenciaMetricsDTO> {
         const searchParams = new URLSearchParams();
         if (params?.dateFrom) searchParams.set('dateFrom', params.dateFrom);
         if (params?.dateTo) searchParams.set('dateTo', params.dateTo);
         const query = searchParams.toString();
-        const endpoint = query
-            ? `/presencia/metrics?${query}`
-            : '/presencia/metrics';
+        const endpoint = query ? `/presencia/metrics?${query}` : '/presencia/metrics';
         return apiClient.get<PresenciaMetricsDTO>(endpoint);
     },
 };
