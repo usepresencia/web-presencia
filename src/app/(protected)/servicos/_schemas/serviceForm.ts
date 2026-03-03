@@ -17,7 +17,9 @@ export const serviceFormSchema = z.object({
 
 export type ServiceFormSchema = z.infer<typeof serviceFormSchema>;
 
-export function validateServiceForm(data: ServiceFormSchema): { success: true } | { success: false; message: string } {
+export function validateServiceForm(
+    data: ServiceFormSchema,
+): { success: true } | { success: false; message: string } {
     const result = serviceFormSchema.safeParse(data);
     if (result.success) return { success: true };
     const first = result.error.issues[0];

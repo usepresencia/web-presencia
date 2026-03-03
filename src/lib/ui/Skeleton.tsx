@@ -7,13 +7,5 @@
 import { cn } from '@/lib/ui/_utils/cn';
 
 export function Skeleton({ className }: { className?: string }) {
-    return (
-        <div
-            className={cn(
-                'animate-pulse rounded-md bg-muted',
-                className,
-            )}
-            aria-hidden
-        />
-    );
+    return <div className={cn('bg-muted animate-pulse rounded-md', className)} aria-hidden />;
 }

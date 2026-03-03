@@ -6,13 +6,13 @@
  */
 'use client';
 
-import { useState, useEffect } from 'react';
-import type { User } from '@/lib/auth/auth.types';
 import type { ProfessionalProfile } from '@/lib/api-client';
-import { inputClass, labelClass } from '@/lib/ui/form-styles';
+import type { User } from '@/lib/auth/auth.types';
 import { Button } from '@/lib/ui/button';
-import { ChangePasswordModal } from './ChangePasswordModal';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import { inputClass, labelClass } from '@/lib/ui/form-styles';
+import { useEffect, useState } from 'react';
+import { ChangePasswordModal } from './ChangePasswordModal';
 
 interface DadosPessoaisFormProps {
     user: User | null;
@@ -66,8 +66,8 @@ export function DadosPessoaisForm({ user, profile, onSave, saving }: DadosPessoa
     return (
         <div className="space-y-6">
             <div>
-                <h3 className="mb-3 text-lg font-semibold text-foreground">Dados pessoais</h3>
-                <p className="mb-4 text-sm text-muted-foreground">
+                <h3 className="text-foreground mb-3 text-lg font-semibold">Dados pessoais</h3>
+                <p className="text-muted-foreground mb-4 text-sm">
                     Informações da sua conta. O e-mail não pode ser alterado aqui.
                 </p>
 
@@ -109,9 +109,9 @@ export function DadosPessoaisForm({ user, profile, onSave, saving }: DadosPessoa
                             type="email"
                             value={email}
                             readOnly
-                            className={inputClass + ' cursor-default bg-muted/50'}
+                            className={inputClass + ' bg-muted/50 cursor-default'}
                         />
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="text-muted-foreground mt-1 text-xs">
                             Entre em contato para alterar seu e-mail.
                         </p>
                     </div>
@@ -119,11 +119,11 @@ export function DadosPessoaisForm({ user, profile, onSave, saving }: DadosPessoa
                     <div>
                         <label className={labelClass}>Senha</label>
                         <div className="flex items-center gap-3">
-                            <span className="text-sm text-muted-foreground">••••••••</span>
+                            <span className="text-muted-foreground text-sm">••••••••</span>
                             <button
                                 type="button"
                                 onClick={() => setChangePasswordOpen(true)}
-                                className="cursor-pointer border-none bg-transparent p-0 font-inherit text-primary no-underline hover:underline focus:underline focus:outline-none"
+                                className="font-inherit text-primary cursor-pointer border-none bg-transparent p-0 no-underline hover:underline focus:underline focus:outline-none"
                             >
                                 Alterar senha
                             </button>
@@ -150,10 +150,7 @@ export function DadosPessoaisForm({ user, profile, onSave, saving }: DadosPessoa
                 </form>
             </div>
 
-            <ChangePasswordModal
-                open={changePasswordOpen}
-                onOpenChange={setChangePasswordOpen}
-            />
+            <ChangePasswordModal open={changePasswordOpen} onOpenChange={setChangePasswordOpen} />
 
             <ConfirmationDialog
                 open={cancelConfirmOpen}

@@ -6,12 +6,12 @@
  */
 'use client';
 
-import { MeuPerfilMetrics } from './MeuPerfilMetrics';
 import { AvaliacoesPendentesTable } from './AvaliacoesPendentesTable';
+import { MeuPerfilMetrics } from './MeuPerfilMetrics';
 
 export function MeuPerfilDetailPanel() {
     return (
-        <div className="flex min-h-0 flex-1 flex-col border-l-0 border-primary/15 bg-card shadow-sm">
+        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border-l-0 shadow-sm">
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6">
                 <MeuPerfilMetrics />
                 <div className="flex-1">

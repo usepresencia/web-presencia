@@ -6,16 +6,13 @@
  */
 'use client';
 
-import { AppointmentStatusBadge } from './AppointmentStatusBadge';
-import {
-    DashboardTimelineCard,
-    TimelineItem,
-} from './DashboardTimelineCard';
-import { DashboardLoading } from './DashboardLoading';
+import { formatApiDateShort, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
-import { useUpcomingAppointments } from '../_hooks/useUpcomingAppointments';
-import { formatApiTime, formatApiDateShort } from '@/app/(protected)/_utils/format-api-date';
 import { CalendarClock } from 'lucide-react';
+import { useUpcomingAppointments } from '../_hooks/useUpcomingAppointments';
+import { AppointmentStatusBadge } from './AppointmentStatusBadge';
+import { DashboardLoading } from './DashboardLoading';
+import { DashboardTimelineCard, TimelineItem } from './DashboardTimelineCard';
 
 const LIMIT = 5;
 
@@ -34,7 +31,7 @@ export function UpcomingAppointments() {
             emptyMessage="Nenhum atendimento agendado."
             isEmpty={appointments.length === 0}
         >
-            <div className="relative border-l-2 border-accent/30 pl-4">
+            <div className="border-accent/30 relative border-l-2 pl-4">
                 {appointments.map((apt: ProfessionalAppointmentDTO) => {
                     const { serviceName, contactName, priceCents } = apt;
                     const valueFormatted =
@@ -47,15 +44,15 @@ export function UpcomingAppointments() {
                             trailing={<AppointmentStatusBadge status={apt.status} />}
                         >
                             <>
-                                <p className="text-xs text-muted-foreground">
+                                <p className="text-muted-foreground text-xs">
                                     {formatApiDateShort(apt.dateTime)}
                                     {' • '}
                                     {formatApiTime(apt.dateTime)}
                                 </p>
-                                <p className="mt-0.5 font-medium text-foreground">
+                                <p className="text-foreground mt-0.5 font-medium">
                                     {serviceName ?? contactName ?? 'Agendamento'}
                                 </p>
-                                <p className="mt-0.5 text-sm text-muted-foreground">
+                                <p className="text-muted-foreground mt-0.5 text-sm">
                                     {contactName ? `por ${contactName}` : ''}
                                     {contactName && valueFormatted ? ' • ' : ''}
                                     {valueFormatted ?? ''}

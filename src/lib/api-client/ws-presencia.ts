@@ -37,15 +37,12 @@ export function getPresenciaWsUrl(token: string, tenantId: string): string {
     return `${base}/ws/presencia?${params.toString()}`;
 }
 
-export function parsePresenciaMessage(
-    data: string,
-): PresenciaNewMessageEvent | null {
+export function parsePresenciaMessage(data: string): PresenciaNewMessageEvent | null {
     try {
         const parsed = JSON.parse(data) as { event?: string; data?: unknown };
         if (parsed.event === 'new_message' && parsed.data) {
             return parsed as PresenciaNewMessageEvent;
         }
-    } catch {
-    }
+    } catch {}
     return null;
 }

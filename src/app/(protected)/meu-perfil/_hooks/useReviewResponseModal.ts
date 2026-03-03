@@ -7,13 +7,13 @@
  */
 'use client';
 
-import { useState, useCallback } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { professionalApi, type ProfessionalSignalType } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useState } from 'react';
 import {
-    REVIEW_STEPS,
     getSignalsFromStepAnswers,
+    REVIEW_STEPS,
     TOTAL_STEPS,
 } from '../_utils/review-response-steps';
 
@@ -22,10 +22,7 @@ export interface UseReviewResponseModalParams {
     onSuccess?: () => void;
 }
 
-export function useReviewResponseModal({
-    appointmentId,
-    onSuccess,
-}: UseReviewResponseModalParams) {
+export function useReviewResponseModal({ appointmentId, onSuccess }: UseReviewResponseModalParams) {
     const queryClient = useQueryClient();
     const [stepIndex, setStepIndex] = useState(0);
     const [answers, setAnswers] = useState<(ProfessionalSignalType | null)[]>(

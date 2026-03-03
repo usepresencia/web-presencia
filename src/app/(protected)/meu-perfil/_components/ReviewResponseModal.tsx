@@ -8,16 +8,16 @@
  */
 'use client';
 
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { MessageSquare, Send, X, XCircle } from 'lucide-react';
+import { showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { showToast } from '@/lib/errors/handler';
+import { AnimatePresence, motion } from 'framer-motion';
+import { MessageSquare, Send, X, XCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useReviewResponseModal } from '../_hooks/useReviewResponseModal';
 import { REVIEW_STEPS, getSignalsFromStepAnswers } from '../_utils/review-response-steps';
-import { ReviewResponseStep } from './ReviewResponseStep';
 import { ReviewResponseProgress } from './ReviewResponseProgress';
+import { ReviewResponseStep } from './ReviewResponseStep';
 
 interface ReviewResponseModalProps {
     open: boolean;
@@ -102,35 +102,35 @@ export function ReviewResponseModal({
             onClick={handleClose}
         >
             <div
-                className="relative w-full max-w-md overflow-hidden rounded-2xl border border-primary/15 bg-card shadow-lg"
+                className="border-primary/15 bg-card relative w-full max-w-md overflow-hidden rounded-2xl border shadow-lg"
                 onClick={e => e.stopPropagation()}
             >
                 <button
                     type="button"
                     onClick={handleClose}
-                    className="absolute right-3 top-3 z-10 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                    className="text-muted-foreground hover:bg-muted hover:text-foreground absolute top-3 right-3 z-10 rounded-lg p-1.5 transition-colors"
                     aria-label="Fechar"
                 >
                     <X className="h-5 w-5" />
                 </button>
 
-                <div className="border-b border-primary/10 bg-gradient-to-b from-primary/5 to-transparent p-4 pt-8">
+                <div className="border-primary/10 from-primary/5 border-b bg-gradient-to-b to-transparent p-4 pt-8">
                     <h2
                         id="review-response-modal-title"
-                        className="flex items-center gap-2 text-lg font-semibold text-foreground"
+                        className="text-foreground flex items-center gap-2 text-lg font-semibold"
                     >
-                        <MessageSquare className="h-5 w-5 text-primary" />
+                        <MessageSquare className="text-primary h-5 w-5" />
                         Responder avaliação
                     </h2>
                     {(serviceName || clientName) && (
-                        <p className="mt-1 text-sm text-muted-foreground">
+                        <p className="text-muted-foreground mt-1 text-sm">
                             {[serviceName, clientName].filter(Boolean).join(' · ')}
                         </p>
                     )}
                     <ReviewResponseProgress
                         currentStep={stepIndex}
                         totalSteps={totalSteps}
-                        className="mt-2 text-xs text-muted-foreground"
+                        className="text-muted-foreground mt-2 text-xs"
                     />
                 </div>
 
@@ -163,15 +163,15 @@ export function ReviewResponseModal({
                                 transition={{ duration: 0.25, ease: 'easeOut' }}
                                 className="space-y-3"
                             >
-                                <h3 className="text-base font-medium text-foreground">Resumo</h3>
+                                <h3 className="text-foreground text-base font-medium">Resumo</h3>
                                 {summaryLabels.length > 0 ? (
-                                    <ul className="list-inside list-disc text-sm text-muted-foreground">
+                                    <ul className="text-muted-foreground list-inside list-disc text-sm">
                                         {summaryLabels.map((label, i) => (
                                             <li key={i}>{label}</li>
                                         ))}
                                     </ul>
                                 ) : (
-                                    <p className="text-sm text-muted-foreground">
+                                    <p className="text-muted-foreground text-sm">
                                         Nenhuma opção selecionada. Enviar mesmo assim registra a
                                         avaliação.
                                     </p>
@@ -181,7 +181,7 @@ export function ReviewResponseModal({
                     </AnimatePresence>
                 </div>
 
-                <div className="flex justify-between gap-2 border-t border-primary/10 p-4">
+                <div className="border-primary/10 flex justify-between gap-2 border-t p-4">
                     <div>
                         {canGoBack && (
                             <Button variant="outline" onClick={goBack} type="button">
@@ -190,7 +190,11 @@ export function ReviewResponseModal({
                         )}
                     </div>
                     <div className="flex gap-2">
-                        <Button variant="outline" onClick={() => setConfirmCancelOpen(true)} type="button">
+                        <Button
+                            variant="outline"
+                            onClick={() => setConfirmCancelOpen(true)}
+                            type="button"
+                        >
                             Cancelar
                         </Button>
                         {canGoNext && !isSummaryStep && (

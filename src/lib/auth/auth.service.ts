@@ -5,12 +5,11 @@
  * @author agendaflow.com.br
  */
 import { authApi } from '@/lib/api-client';
-import type { Session } from './auth.types';
-import { authStorage } from './auth.storage';
-import type { AuthResponse, LoginCredentials } from './auth.types';
+import { Auth as AuthMessages } from '@/lib/errors/messages';
 import { getFirebaseAuth } from '@/lib/firebase/config';
 import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { Auth as AuthMessages } from '@/lib/errors/messages';
+import { authStorage } from './auth.storage';
+import type { AuthResponse, LoginCredentials, Session } from './auth.types';
 
 export const authService = {
     login: async (credentials: LoginCredentials): Promise<AuthResponse> => {

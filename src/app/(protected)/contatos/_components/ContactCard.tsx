@@ -7,7 +7,7 @@
 'use client';
 
 import type { ProfessionalContactDTO } from '@/lib/api-client';
-import { STAGE_LABELS } from '../_utils/constants';
+import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import {
     CalendarPlus,
     Edit,
@@ -19,7 +19,7 @@ import {
     UserPlus,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { DropdownMenu } from '@/lib/ui/dropdown-menu';
+import { STAGE_LABELS } from '../_utils/constants';
 
 interface ContactCardProps {
     contact: ProfessionalContactDTO;
@@ -83,15 +83,15 @@ export function ContactCard({
         },
         isInactive
             ? {
-                label: 'Reativar contato',
-                onClick: () => onReactivate?.(contact),
-                Icon: <UserPlus className="h-4 w-4" />,
-            }
+                  label: 'Reativar contato',
+                  onClick: () => onReactivate?.(contact),
+                  Icon: <UserPlus className="h-4 w-4" />,
+              }
             : {
-                label: 'Excluir contato',
-                onClick: () => onDelete?.(contact),
-                Icon: <Trash2 className="h-4 w-4" />,
-            },
+                  label: 'Excluir contato',
+                  onClick: () => onDelete?.(contact),
+                  Icon: <Trash2 className="h-4 w-4" />,
+              },
         {
             label: hasConversation ? 'Abrir Presencia' : 'Sem conversa ainda',
             onClick: handleOpenPresencia,
@@ -105,7 +105,7 @@ export function ContactCard({
 
     return (
         <div className="relative rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
-            <div className="absolute right-4 top-4 flex flex-wrap justify-end gap-2">
+            <div className="absolute top-4 right-4 flex flex-wrap justify-end gap-2">
                 <div className="hidden flex-wrap gap-2 min-[1400px]:flex">
                     <button
                         type="button"
@@ -146,7 +146,7 @@ export function ContactCard({
                         type="button"
                         onClick={handleOpenPresencia}
                         disabled={!hasConversation}
-                        className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
+                        className="text-muted-foreground hover:bg-muted hover:text-accent rounded-lg p-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                         title={hasConversation ? 'Abrir Presencia' : 'Sem conversa ainda'}
                     >
                         <MessageSquare className="h-4 w-4" />
@@ -166,10 +166,8 @@ export function ContactCard({
                     {getInitials(contact.name)}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <h3 className="text-lg font-semibold text-foreground">
-                        {displayName}
-                    </h3>
-                    <span className="mt-1 inline-block rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                    <h3 className="text-foreground text-lg font-semibold">{displayName}</h3>
+                    <span className="bg-muted text-foreground mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-medium">
                         {stageLabel}
                     </span>
                 </div>
@@ -178,18 +176,18 @@ export function ContactCard({
             <div className="space-y-2">
                 {contact.email ? (
                     <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <Mail className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <Mail className="text-muted-foreground h-4 w-4 shrink-0" />
                         <span className="truncate">{contact.email}</span>
                     </div>
                 ) : null}
                 {contact.phoneE164 ? (
                     <div className="flex items-center gap-2 text-sm text-gray-600">
-                        <Phone className="h-4 w-4 shrink-0 text-muted-foreground" />
+                        <Phone className="text-muted-foreground h-4 w-4 shrink-0" />
                         <span>{contact.phoneE164}</span>
                     </div>
                 ) : null}
                 {contact.lastMessagePreview ? (
-                    <p className="mt-2 truncate text-xs text-muted-foreground">
+                    <p className="text-muted-foreground mt-2 truncate text-xs">
                         {contact.lastMessagePreview}
                     </p>
                 ) : null}
@@ -200,7 +198,7 @@ export function ContactCard({
                     {contact.tags.map(t => (
                         <span
                             key={t}
-                            className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground"
+                            className="bg-muted text-foreground rounded-full px-2.5 py-1 text-xs font-medium"
                         >
                             {t}
                         </span>

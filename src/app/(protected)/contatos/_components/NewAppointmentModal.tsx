@@ -7,22 +7,18 @@
 
 'use client';
 
-import type {
-    ProfessionalContactDTO,
-    ProfessionalServiceDTO,
-} from '@/lib/api-client';
+import { getDayRange } from '@/app/(protected)/agenda/_utils/agenda';
+import type { ProfessionalContactDTO, ProfessionalServiceDTO } from '@/lib/api-client';
 import { professionalApi } from '@/lib/api-client';
 import { dismissToasts, handleError, showLoadingToast, showToast } from '@/lib/errors/handler';
 import { Appointment as AppointmentMessages } from '@/lib/errors/messages';
-import { validateNewAppointmentPayload } from '../_schemas/newAppointment';
-import { useRouter } from 'next/navigation';
-import { getDayRange } from '@/app/(protected)/agenda/_utils/agenda';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronLeft, Clock, Scissors } from 'lucide-react';
+import { ChevronLeft, Clock, Scissors, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { ptBR } from 'react-day-picker/locale';
-import { X } from 'lucide-react';
+import { validateNewAppointmentPayload } from '../_schemas/newAppointment';
 import {
     getConflictingAppointment,
     timeToMinutes,
@@ -46,8 +42,7 @@ interface NewAppointmentModalProps {
     onSuccess?: () => void;
 }
 
-const delayMs = (ms: number) =>
-    new Promise<void>(r => setTimeout(r, ms));
+const delayMs = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
 export function NewAppointmentModal({
     open,
@@ -57,8 +52,7 @@ export function NewAppointmentModal({
 }: NewAppointmentModalProps) {
     const router = useRouter();
     const [step, setStep] = useState<1 | 2 | 3>(1);
-    const [selectedService, setSelectedService] =
-        useState<ProfessionalServiceDTO | null>(null);
+    const [selectedService, setSelectedService] = useState<ProfessionalServiceDTO | null>(null);
     const [selectedDate, setSelectedDate] = useState<Date | null>(null);
     const [selectedSlot, setSelectedSlot] = useState<AvailableSlot | null>(null);
     const [showCustomTime, setShowCustomTime] = useState(false);
@@ -248,12 +242,10 @@ export function NewAppointmentModal({
     if (!open) return null;
 
     const displayName = contact.name ?? 'Sem nome';
-    const weekdayName =
-        selectedDate != null
-            ? WEEKDAY_NAMES[selectedDate.getDay()]
-            : '';
+    const weekdayName = selectedDate != null ? WEEKDAY_NAMES[selectedDate.getDay()] : '';
     const dayOfMonth = selectedDate != null ? selectedDate.getDate() : 0;
-    const monthName = selectedDate != null ? selectedDate.toLocaleString('pt-BR', { month: 'long' }) : '';
+    const monthName =
+        selectedDate != null ? selectedDate.toLocaleString('pt-BR', { month: 'long' }) : '';
     const preposition =
         selectedDate != null
             ? selectedDate.getDay() >= 1 && selectedDate.getDay() <= 5
@@ -263,9 +255,9 @@ export function NewAppointmentModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-[26rem] rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
+            <div className="border-primary/15 bg-card w-full max-w-[26rem] rounded-xl border p-6 shadow-sm">
                 <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-xl font-bold text-foreground">
+                    <h2 className="text-foreground text-xl font-bold">
                         {step === 1 && 'Escolher serviço'}
                         {step === 2 && 'Escolher data e horário'}
                         {step === 3 && 'Confirmar agendamento'}
@@ -273,7 +265,7 @@ export function NewAppointmentModal({
                     <button
                         type="button"
                         onClick={handleClose}
-                        className="rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground rounded-lg p-1 transition-colors"
                         aria-label="Fechar"
                     >
                         <X className="h-5 w-5" />
@@ -283,11 +275,9 @@ export function NewAppointmentModal({
                 {step === 1 && (
                     <>
                         {loadingServices ? (
-                            <p className="text-sm text-muted-foreground">
-                                Carregando serviços…
-                            </p>
+                            <p className="text-muted-foreground text-sm">Carregando serviços…</p>
                         ) : services.length === 0 ? (
-                            <p className="text-sm text-muted-foreground">
+                            <p className="text-muted-foreground text-sm">
                                 {AppointmentMessages.noServices}
                             </p>
                         ) : (
@@ -297,14 +287,14 @@ export function NewAppointmentModal({
                                         <button
                                             type="button"
                                             onClick={() => handleSelectService(service)}
-                                            className="flex w-full items-center gap-3 rounded-lg border border-primary/15 bg-muted/30 px-4 py-3 text-left transition-colors hover:bg-muted/60"
+                                            className="border-primary/15 bg-muted/30 hover:bg-muted/60 flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left transition-colors"
                                         >
-                                            <Scissors className="h-5 w-5 shrink-0 text-muted-foreground" />
+                                            <Scissors className="text-muted-foreground h-5 w-5 shrink-0" />
                                             <div className="min-w-0 flex-1">
-                                                <span className="font-medium text-foreground">
+                                                <span className="text-foreground font-medium">
                                                     {service.name}
                                                 </span>
-                                                <span className="ml-2 text-sm text-muted-foreground">
+                                                <span className="text-muted-foreground ml-2 text-sm">
                                                     {service.durationMinutes} min
                                                 </span>
                                             </div>
@@ -317,7 +307,7 @@ export function NewAppointmentModal({
                             <button
                                 type="button"
                                 onClick={handleClose}
-                                className="rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                             >
                                 Cancelar
                             </button>
@@ -327,7 +317,7 @@ export function NewAppointmentModal({
 
                 {step === 2 && selectedService && (
                     <>
-                        <div className="mb-4 flex items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-sm text-muted-foreground">
+                        <div className="bg-muted/50 text-muted-foreground mb-4 flex items-center gap-2 rounded-lg px-3 py-2 text-sm">
                             <Scissors className="h-4 w-4" />
                             {selectedService.name} ({selectedService.durationMinutes} min)
                         </div>
@@ -355,13 +345,13 @@ export function NewAppointmentModal({
                         </div>
                         {selectedDate && !showCustomTime && (
                             <div>
-                                <label className="mb-1.5 block text-sm font-medium text-foreground">
+                                <label className="text-foreground mb-1.5 block text-sm font-medium">
                                     Horários disponíveis
                                 </label>
                                 {slots.length === 0 ? (
-                                        <p className="text-sm text-muted-foreground">
-                                            {AppointmentMessages.noSlots}
-                                        </p>
+                                    <p className="text-muted-foreground text-sm">
+                                        {AppointmentMessages.noSlots}
+                                    </p>
                                 ) : (
                                     <div className="grid grid-cols-4 gap-2">
                                         {slots.map(slot => (
@@ -369,7 +359,7 @@ export function NewAppointmentModal({
                                                 key={slot.dateTime}
                                                 type="button"
                                                 onClick={() => handleSelectSlot(slot)}
-                                                className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-primary/15 bg-card px-3 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+                                                className="border-primary/15 bg-card text-foreground hover:bg-accent hover:text-accent-foreground flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium shadow-sm transition-colors"
                                             >
                                                 <Clock className="h-3.5 w-3.5" />
                                                 {slot.time}
@@ -383,25 +373,25 @@ export function NewAppointmentModal({
                             <div className="mb-4 flex justify-center">
                                 <div className="grid w-full max-w-[17.5rem] grid-cols-2 gap-2">
                                     <div className="min-w-0">
-                                        <label className="mb-1 block text-xs font-medium text-primary">
+                                        <label className="text-primary mb-1 block text-xs font-medium">
                                             Começo
                                         </label>
                                         <input
                                             type="time"
                                             value={customStart}
                                             onChange={e => setCustomStart(e.target.value)}
-                                            className="w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                            className="border-input bg-background text-foreground focus:border-primary focus:ring-primary/20 w-full min-w-0 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                                         />
                                     </div>
                                     <div className="min-w-0">
-                                        <label className="mb-1 block text-xs font-medium text-primary">
+                                        <label className="text-primary mb-1 block text-xs font-medium">
                                             Fim
                                         </label>
                                         <input
                                             type="time"
                                             value={customEnd}
                                             onChange={e => setCustomEnd(e.target.value)}
-                                            className="w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                            className="border-input bg-background text-foreground focus:border-primary focus:ring-primary/20 w-full min-w-0 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                                         />
                                     </div>
                                 </div>
@@ -419,7 +409,7 @@ export function NewAppointmentModal({
                                     setCustomStart('');
                                     setCustomEnd('');
                                 }}
-                                className="flex items-center gap-1 rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                className="border-primary/15 bg-card text-foreground hover:bg-muted flex items-center gap-1 rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                             >
                                 <ChevronLeft className="h-4 w-4" />
                                 Voltar
@@ -431,7 +421,7 @@ export function NewAppointmentModal({
                                             type="button"
                                             onClick={handleUseCustomTime}
                                             disabled={!customStart.trim()}
-                                            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:opacity-90 disabled:opacity-50"
+                                            className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition-colors hover:opacity-90 disabled:opacity-50"
                                         >
                                             Usar este horário
                                         </button>
@@ -442,7 +432,7 @@ export function NewAppointmentModal({
                                                 setCustomStart('');
                                                 setCustomEnd('');
                                             }}
-                                            className="rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                            className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                                         >
                                             Cancelar
                                         </button>
@@ -455,14 +445,14 @@ export function NewAppointmentModal({
                                                 setShowCustomTime(true);
                                                 setSelectedSlot(null);
                                             }}
-                                            className="rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                            className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                                         >
                                             Personalizado
                                         </button>
                                         <button
                                             type="button"
                                             onClick={handleClose}
-                                            className="rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                            className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                                         >
                                             Cancelar
                                         </button>
@@ -476,9 +466,8 @@ export function NewAppointmentModal({
                 {step === 3 && selectedService && selectedSlot && selectedDate && (
                     <>
                         <p className="text-foreground">
-                            Confirmar agendamento para {displayName} às{' '}
-                            {selectedSlot.time}h {preposition} {weekdayName},{' '}
-                            {dayOfMonth} de {monthName}.
+                            Confirmar agendamento para {displayName} às {selectedSlot.time}h{' '}
+                            {preposition} {weekdayName}, {dayOfMonth} de {monthName}.
                         </p>
                         <div className="mt-6 flex justify-between">
                             <button
@@ -487,7 +476,7 @@ export function NewAppointmentModal({
                                     setStep(2);
                                     setSelectedSlot(null);
                                 }}
-                                className="flex items-center gap-1 rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                                className="border-primary/15 bg-card text-foreground hover:bg-muted flex items-center gap-1 rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                             >
                                 <ChevronLeft className="h-4 w-4" />
                                 Voltar
@@ -495,7 +484,7 @@ export function NewAppointmentModal({
                             <button
                                 type="button"
                                 onClick={handleConfirm}
-                                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:opacity-90"
+                                className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition-colors hover:opacity-90"
                             >
                                 Confirmar agendamento
                             </button>

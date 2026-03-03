@@ -19,11 +19,7 @@ interface DayRowCardProps {
     isExpanded: boolean;
     onToggleExpand: () => void;
     onOpenClosedChange: (open: boolean) => void;
-    onUpdateWindow: (
-        dayOfWeek: number,
-        windowIndex: number,
-        patch: Partial<DayWindow>,
-    ) => void;
+    onUpdateWindow: (dayOfWeek: number, windowIndex: number, patch: Partial<DayWindow>) => void;
     onAddWindow: (dayOfWeek: number) => void;
     onRemoveWindow: (dayOfWeek: number, windowIndex: number) => void;
 }
@@ -42,9 +38,9 @@ export function DayRowCard({
     onRemoveWindow,
 }: DayRowCardProps) {
     return (
-        <div className="rounded-xl border border-primary/15 bg-card shadow-sm">
+        <div className="border-primary/15 bg-card rounded-xl border shadow-sm">
             <div
-                className="flex cursor-pointer flex-col gap-2 p-4 transition-colors hover:bg-muted/30"
+                className="hover:bg-muted/30 flex cursor-pointer flex-col gap-2 p-4 transition-colors"
                 onClick={onToggleExpand}
                 role="button"
                 tabIndex={0}
@@ -56,9 +52,7 @@ export function DayRowCard({
                 }}
             >
                 <div className="flex items-center gap-3">
-                    <span className="min-w-0 text-base font-semibold text-foreground">
-                        {label}
-                    </span>
+                    <span className="text-foreground min-w-0 text-base font-semibold">{label}</span>
                     <div
                         className="ml-auto flex shrink-0"
                         onClick={e => e.stopPropagation()}
@@ -78,13 +72,11 @@ export function DayRowCard({
                                 },
                             ]}
                         >
-                            <span className="truncate">
-                                {open ? 'Aberto' : 'Fechado'}
-                            </span>
+                            <span className="truncate">{open ? 'Aberto' : 'Fechado'}</span>
                         </DropdownMenu>
                     </div>
                 </div>
-                <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
+                <span className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-sm">
                     {open && summary ? (
                         <>
                             <Clock className="h-4 w-4 shrink-0" />
@@ -96,67 +88,52 @@ export function DayRowCard({
 
             {isExpanded && (
                 <div
-                    className="border-t border-primary/10 bg-muted/20 p-4"
+                    className="border-primary/10 bg-muted/20 border-t p-4"
                     onClick={e => e.stopPropagation()}
                 >
                     <div className="flex flex-col gap-4">
                         {windows.map((win, windowIndex) => (
                             <div
                                 key={windowIndex}
-                                className="flex flex-wrap items-end gap-2 rounded-lg border border-primary/10 bg-background/50 p-4"
+                                className="border-primary/10 bg-background/50 flex flex-wrap items-end gap-2 rounded-lg border p-4"
                             >
                                 <div className="grid w-full grid-cols-[auto_auto] gap-1 sm:w-auto">
                                     <div className="min-w-0">
-                                        <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                                        <label className="text-muted-foreground mb-1 block text-xs font-medium">
                                             Abre
                                         </label>
                                         <input
                                             type="time"
                                             value={win.startTime}
                                             onChange={e =>
-                                                onUpdateWindow(
-                                                    dayOfWeek,
-                                                    windowIndex,
-                                                    {
-                                                        startTime:
-                                                            e.target.value,
-                                                    },
-                                                )
+                                                onUpdateWindow(dayOfWeek, windowIndex, {
+                                                    startTime: e.target.value,
+                                                })
                                             }
-                                            className="w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                            className="border-input bg-background text-foreground focus:border-primary focus:ring-primary/20 w-full min-w-0 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                                         />
                                     </div>
                                     <div className="min-w-0">
-                                        <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                                        <label className="text-muted-foreground mb-1 block text-xs font-medium">
                                             Fecha
                                         </label>
                                         <input
                                             type="time"
                                             value={win.endTime}
                                             onChange={e =>
-                                                onUpdateWindow(
-                                                    dayOfWeek,
-                                                    windowIndex,
-                                                    {
-                                                        endTime: e.target
-                                                            .value,
-                                                    },
-                                                )
+                                                onUpdateWindow(dayOfWeek, windowIndex, {
+                                                    endTime: e.target.value,
+                                                })
                                             }
-                                            className="w-full min-w-0 rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                                            className="border-input bg-background text-foreground focus:border-primary focus:ring-primary/20 w-full min-w-0 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                                         />
                                     </div>
                                 </div>
                                 {windows.length > 1 ? (
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            onRemoveWindow(
-                                                dayOfWeek,
-                                                windowIndex,
-                                            )
-                                        }
-                                        className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                                        onClick={() => onRemoveWindow(dayOfWeek, windowIndex)}
+                                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive rounded-lg p-2 transition-colors"
                                         title="Remover janela"
                                     >
                                         <Trash2 className="h-5 w-5" />
@@ -169,7 +146,7 @@ export function DayRowCard({
                         <button
                             type="button"
                             onClick={() => onAddWindow(dayOfWeek)}
-                            className="inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-card px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-primary/10"
+                            className="border-primary/20 bg-card text-foreground hover:bg-primary/10 inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
                         >
                             <Plus className="h-4 w-4" />
                             Adicionar expediente

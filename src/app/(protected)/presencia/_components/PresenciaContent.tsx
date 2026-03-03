@@ -7,17 +7,6 @@
 
 'use client';
 
-import { handleError, showToast } from '@/lib/errors/handler';
-import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
-import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { useQueryClient } from '@tanstack/react-query';
-import { Save, UserMinus, XCircle } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { usePresenciaWebSocket } from '../_hooks/usePresenciaWebSocket';
-import { PresenciaEmptyState } from './PresenciaEmptyState';
-import { PresenciaNewConversationModal } from './PresenciaNewConversationModal';
-import { PresenciaSidebar } from './PresenciaSidebar';
-import { ChatWindow } from './ChatWindow';
 import {
     ContactFormModal,
     contactToFormData,
@@ -26,19 +15,26 @@ import {
     type ContactFormData,
     type ContactFormMode,
 } from '@/app/(protected)/contatos/_components/ContactFormModal';
-import { validateContactForm } from '@/app/(protected)/contatos/_schemas/contactForm';
 import { NewAppointmentModal } from '@/app/(protected)/contatos/_components/NewAppointmentModal';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { validateContactForm } from '@/app/(protected)/contatos/_schemas/contactForm';
+import type { ProfessionalContactDTO, ProfessionalContactPatchBody } from '@/lib/api-client';
 import {
-    patchProfessionalContact,
     createProfessionalContact,
+    patchProfessionalContact,
     professionalContactsApi,
 } from '@/lib/api-client';
-import type {
-    ProfessionalContactDTO,
-    ProfessionalContactPatchBody,
-} from '@/lib/api-client';
+import { handleError, showToast } from '@/lib/errors/handler';
+import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { Save, UserMinus, XCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { usePresenciaWebSocket } from '../_hooks/usePresenciaWebSocket';
+import { ChatWindow } from './ChatWindow';
+import { PresenciaEmptyState } from './PresenciaEmptyState';
+import { PresenciaNewConversationModal } from './PresenciaNewConversationModal';
+import { PresenciaSidebar } from './PresenciaSidebar';
 
 const defaultFormData: ContactFormData = {
     name: '',
@@ -59,14 +55,17 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
     usePresenciaWebSocket(true);
     const conversationId = conversationIdProp ?? null;
     const [newConversationModalOpen, setNewConversationModalOpen] = useState(false);
-    const [contactForAppointment, setContactForAppointment] = useState<ProfessionalContactDTO | null>(null);
+    const [contactForAppointment, setContactForAppointment] =
+        useState<ProfessionalContactDTO | null>(null);
     const [showContactModal, setShowContactModal] = useState(false);
     const [modalMode, setModalMode] = useState<ContactFormMode>('edit');
     const [editingContact, setEditingContact] = useState<ProfessionalContactDTO | null>(null);
     const [formData, setFormData] = useState<ContactFormData>(defaultFormData);
     const [showSaveConfirm, setShowSaveConfirm] = useState(false);
     const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-    const [contactToInactivate, setContactToInactivate] = useState<ProfessionalContactDTO | null>(null);
+    const [contactToInactivate, setContactToInactivate] = useState<ProfessionalContactDTO | null>(
+        null,
+    );
 
     const { data: contactsList = [] } = useQuery({
         queryKey: ['professional', 'contacts', 'for-presencia'],
@@ -126,19 +125,16 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
         }
     }, [resolvedContact]);
 
-    const handleOpenLinkContact = useCallback(
-        (payload: { name: string; phoneE164: string }) => {
-            setModalMode('create');
-            setEditingContact(null);
-            setFormData({
-                ...defaultFormData,
-                name: payload.name.trim(),
-                phoneE164: payload.phoneE164.trim(),
-            });
-            setShowContactModal(true);
-        },
-        [],
-    );
+    const handleOpenLinkContact = useCallback((payload: { name: string; phoneE164: string }) => {
+        setModalMode('create');
+        setEditingContact(null);
+        setFormData({
+            ...defaultFormData,
+            name: payload.name.trim(),
+            phoneE164: payload.phoneE164.trim(),
+        });
+        setShowContactModal(true);
+    }, []);
 
     const handleInactivateContact = useCallback(() => {
         if (resolvedContact) setContactToInactivate(resolvedContact);
@@ -306,14 +302,14 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
               : 'As alterações do contato serão atualizadas.';
 
     return (
-        <div className="p-4 h-full">
-            <div className="flex h-full overflow-hidden rounded-xl border border-primary/15 bg-card shadow-sm">
+        <div className="h-full p-4">
+            <div className="border-primary/15 bg-card flex h-full overflow-hidden rounded-xl border shadow-sm">
                 <PresenciaSidebar
                     selectedId={conversationId}
                     onSelect={handleSelectConversation}
                     onOpenNewConversation={() => setNewConversationModalOpen(true)}
                 />
-                <div className="flex-1 flex flex-col min-h-0 bg-background">
+                <div className="bg-background flex min-h-0 flex-1 flex-col">
                     {conversationId ? (
                         <ChatWindow
                             conversationId={conversationId}
@@ -392,7 +388,9 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
                     onOpenChange={open => !open && setContactForAppointment(null)}
                     contact={contactForAppointment}
                     onSuccess={() => {
-                        queryClient.invalidateQueries({ queryKey: ['professional', 'appointments'] });
+                        queryClient.invalidateQueries({
+                            queryKey: ['professional', 'appointments'],
+                        });
                     }}
                 />
             )}

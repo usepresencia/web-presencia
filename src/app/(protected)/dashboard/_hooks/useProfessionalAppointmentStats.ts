@@ -6,9 +6,9 @@
  */
 'use client';
 
-import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 import { professionalApi } from '@/lib/api-client';
 import { useQuery } from '@tanstack/react-query';
+import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 
 /**
  * Retorna stats de agendamentos (pending, confirmed, finalized, cancelled, remainingHours)
@@ -19,7 +19,6 @@ export function useProfessionalAppointmentStats() {
 
     return useQuery({
         queryKey: ['professional', 'appointments', 'stats', dateFrom, dateTo],
-        queryFn: () =>
-            professionalApi.getMyAppointmentStats({ dateFrom, dateTo }),
+        queryFn: () => professionalApi.getMyAppointmentStats({ dateFrom, dateTo }),
     });
 }

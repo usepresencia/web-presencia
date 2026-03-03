@@ -7,16 +7,18 @@
  */
 'use client';
 
-import { useAuth } from '@/lib/providers/AuthProvider';
 import type { Tenant } from '@/lib/auth/auth.types';
+import { useAuth } from '@/lib/providers/AuthProvider';
+import { cn } from '@/lib/ui/_utils/cn';
 import {
-    Sidebar as SidebarPrimitive,
     SidebarBody,
     SidebarLink,
+    Sidebar as SidebarPrimitive,
     useSidebar,
     type SidebarLinkConfig,
 } from '@/lib/ui/sidebar';
 import { useQueryClient } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import {
     Briefcase,
@@ -32,8 +34,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { cn } from '@/lib/ui/_utils/cn';
 
 function getTenantId(t: Tenant): string {
     return t.tenantId ?? t.id;
@@ -49,25 +49,29 @@ const menuItems: {
     section: string;
     items: ({ label: string; href: string } & MenuItemIcon)[];
 }[] = [
-        {
-            section: 'PRINCIPAL',
-            items: [
-                { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
-                { iconSrc: '/icon-logo-presencia-v1.0.png', label: 'Presencia', href: '/presencia' },
-                { icon: Users, label: 'Contatos', href: '/contatos' },
-                { icon: Calendar, label: 'Agenda', href: '/agenda' },
-            ],
-        },
-        {
-            section: 'CONFIGURAÇÃO',
-            items: [
-                { icon: Briefcase, label: 'Serviços', href: '/servicos' },
-                { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
-                { iconSrc: '/icon-logo-presencia-v1.0.png', label: 'Painel Presencia', href: '/painel-presencia' },
-                { icon: Settings, label: 'Configurações', href: '/configuracoes' },
-            ],
-        },
-    ];
+    {
+        section: 'PRINCIPAL',
+        items: [
+            { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
+            { iconSrc: '/icon-logo-presencia-v1.0.png', label: 'Presencia', href: '/presencia' },
+            { icon: Users, label: 'Contatos', href: '/contatos' },
+            { icon: Calendar, label: 'Agenda', href: '/agenda' },
+        ],
+    },
+    {
+        section: 'CONFIGURAÇÃO',
+        items: [
+            { icon: Briefcase, label: 'Serviços', href: '/servicos' },
+            { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
+            {
+                iconSrc: '/icon-logo-presencia-v1.0.png',
+                label: 'Painel Presencia',
+                href: '/painel-presencia',
+            },
+            { icon: Settings, label: 'Configurações', href: '/configuracoes' },
+        ],
+    },
+];
 
 interface SidebarProps {
     mobileOpen?: boolean;
@@ -78,11 +82,8 @@ interface SidebarProps {
 function SidebarHeader() {
     const { open } = useSidebar();
     return (
-        <div className="border-b border-border-light pb-4">
-            <div className={cn(
-                'flex items-center gap-3',
-                !open && 'justify-center',
-            )}>
+        <div className="border-border-light border-b pb-4">
+            <div className={cn('flex items-center gap-3', !open && 'justify-center')}>
                 <Image
                     src="/icon-logo-v1.0.png"
                     alt="AgendaFlow"
@@ -122,7 +123,7 @@ function SidebarSectionTitle({ title }: { title: string }) {
     const show = !animate || open;
     if (!show) return null;
     return (
-        <h3 className="mb-2 px-0 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <h3 className="text-muted-foreground mb-2 px-0 text-xs font-semibold tracking-wider uppercase">
             {title}
         </h3>
     );
@@ -158,7 +159,7 @@ function SidebarTenant() {
                     <button
                         type="button"
                         onClick={() => setTenantDropdownOpen(prev => !prev)}
-                        className="flex w-full items-center gap-0.5 text-left text-xs text-muted-foreground hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground flex w-full items-center gap-0.5 text-left text-xs"
                         title="Trocar ambiente"
                     >
                         <span className="truncate">{tenantName}</span>
@@ -176,13 +177,13 @@ function SidebarTenant() {
                                 aria-hidden
                                 onClick={() => setTenantDropdownOpen(false)}
                             />
-                            <div className="absolute left-0 top-full z-20 mt-1 max-h-40 min-w-[140px] overflow-y-auto rounded-lg border border-border-light bg-card py-1 shadow-lg">
+                            <div className="border-border-light bg-card absolute top-full left-0 z-20 mt-1 max-h-40 min-w-[140px] overflow-y-auto rounded-lg border py-1 shadow-lg">
                                 {otherTenants.map(t => (
                                     <button
                                         key={getTenantId(t)}
                                         type="button"
                                         onClick={() => handleSelectTenant(getTenantId(t))}
-                                        className="w-full px-3 py-2 text-left text-xs text-foreground hover:bg-muted"
+                                        className="text-foreground hover:bg-muted w-full px-3 py-2 text-left text-xs"
                                     >
                                         {getTenantLabel(t)}
                                     </button>
@@ -192,7 +193,7 @@ function SidebarTenant() {
                     )}
                 </>
             ) : (
-                <p className="text-xs text-muted-foreground">{tenantName}</p>
+                <p className="text-muted-foreground text-xs">{tenantName}</p>
             )}
         </div>
     );
@@ -208,24 +209,31 @@ function getRoleLabel(role: string | undefined): string {
     return ROLE_LABELS[role] ?? role;
 }
 
-function ProfileFooter({ user, onLogout }: { user: ReturnType<typeof useAuth>['user']; onLogout: () => void }) {
+function ProfileFooter({
+    user,
+    onLogout,
+}: {
+    user: ReturnType<typeof useAuth>['user'];
+    onLogout: () => void;
+}) {
     const { open } = useSidebar();
     const roleLabel = getRoleLabel(user?.role);
 
-    const avatar = user?.avatarUrl ?? user?.avatar ? (
-        <Image
-            src={user!.avatarUrl ?? user!.avatar ?? ''}
-            alt={user?.name ?? 'Avatar'}
-            width={40}
-            height={40}
-            className="h-10 w-10 shrink-0 rounded-full object-cover"
-            unoptimized
-        />
-    ) : (
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-gradient font-semibold text-primary-foreground">
-            {user?.name?.charAt(0).toUpperCase() || 'U'}
-        </div>
-    );
+    const avatar =
+        (user?.avatarUrl ?? user?.avatar) ? (
+            <Image
+                src={user!.avatarUrl ?? user!.avatar ?? ''}
+                alt={user?.name ?? 'Avatar'}
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
+                unoptimized
+            />
+        ) : (
+            <div className="bg-primary-gradient text-primary-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold">
+                {user?.name?.charAt(0).toUpperCase() || 'U'}
+            </div>
+        );
 
     if (!open) {
         return (
@@ -236,17 +244,17 @@ function ProfileFooter({ user, onLogout }: { user: ReturnType<typeof useAuth>['u
     }
 
     return (
-        <div className="flex items-center gap-3 rounded-lg bg-muted p-3">
+        <div className="bg-muted flex items-center gap-3 rounded-lg p-3">
             <Link
                 href="/meu-perfil"
                 className="flex min-w-0 flex-1 items-center gap-3 rounded-md hover:opacity-90"
             >
                 {avatar}
                 <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-foreground">
+                    <p className="text-foreground truncate text-sm font-medium">
                         {user?.name || 'User'}
                     </p>
-                    <p className="text-xs text-muted-foreground">{roleLabel}</p>
+                    <p className="text-muted-foreground text-xs">{roleLabel}</p>
                 </div>
             </Link>
             <button
@@ -255,7 +263,7 @@ function ProfileFooter({ user, onLogout }: { user: ReturnType<typeof useAuth>['u
                     e.preventDefault();
                     onLogout();
                 }}
-                className="shrink-0 text-muted-foreground hover:text-foreground"
+                className="text-muted-foreground hover:text-foreground shrink-0"
                 title="Sair"
             >
                 <LogOut className="h-5 w-5" />
@@ -296,13 +304,9 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
     });
 
     return (
-        <SidebarPrimitive
-            open={mobileOpen}
-            setOpen={handleSetOpen}
-            animate={true}
-        >
+        <SidebarPrimitive open={mobileOpen} setOpen={handleSetOpen} animate={true}>
             <SidebarBody className="flex flex-col justify-between gap-4">
-                <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
+                <div className="flex flex-1 flex-col overflow-x-hidden overflow-y-auto">
                     <SidebarHeader />
                     <nav className="mt-6 flex flex-col gap-1">
                         {menuItems.map(section => (
@@ -312,7 +316,8 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                                     {section.items.map(item => {
                                         const isActive =
                                             pathname === item.href ||
-                                            (item.href === '/presencia' && pathname.startsWith('/presencia'));
+                                            (item.href === '/presencia' &&
+                                                pathname.startsWith('/presencia'));
                                         return (
                                             <SidebarLink
                                                 key={item.href}
@@ -327,9 +332,9 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                         ))}
                     </nav>
                 </div>
-                <div className="border-t border-border-light pt-4">
+                <div className="border-border-light border-t pt-4">
                     <ProfileFooter user={user} onLogout={handleLogout} />
-                    <p className="mt-2 text-center text-xs text-muted-foreground">
+                    <p className="text-muted-foreground mt-2 text-center text-xs">
                         v{process.env.NEXT_PUBLIC_APP_VERSION ?? '0.0.0'}
                     </p>
                 </div>

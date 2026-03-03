@@ -6,8 +6,8 @@
  */
 'use client';
 
-import { getOptimizedImageUrl } from '../_utils/cloudinary';
 import { useImageUpload } from '../_hooks/useImageUpload';
+import { getOptimizedImageUrl } from '../_utils/cloudinary';
 import { ImageDropzone } from './ImageDropzone';
 import { ImagePreview } from './ImagePreview';
 
@@ -70,9 +70,7 @@ export function ImageUpload({
     return (
         <div className="space-y-2">
             {label && (
-                <label className="mb-1.5 block text-sm font-medium text-foreground">
-                    {label}
-                </label>
+                <label className="text-foreground mb-1.5 block text-sm font-medium">{label}</label>
             )}
 
             {previewUrl ? (
@@ -103,7 +101,7 @@ export function ImageUpload({
                                 setUrlInputValue(value);
                                 setShowUrlInput(true);
                             }}
-                            className="text-sm text-muted-foreground underline hover:text-foreground"
+                            className="text-muted-foreground hover:text-foreground text-sm underline"
                         >
                             ou colar URL
                         </button>
@@ -114,12 +112,12 @@ export function ImageUpload({
                                 value={urlInputValue}
                                 onChange={e => setUrlInputValue(e.target.value)}
                                 placeholder="https://..."
-                                className="min-w-0 flex-1 rounded-lg border border-primary/15 bg-card px-3 py-2 text-sm text-foreground placeholder-muted-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                                className="border-primary/15 bg-card text-foreground placeholder-muted-foreground focus:border-accent focus:ring-accent/20 min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus:ring-2 focus:outline-none"
                             />
                             <button
                                 type="button"
                                 onClick={handlePasteUrl}
-                                className="rounded-lg border border-primary/15 bg-card px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+                                className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-3 py-2 text-sm font-medium"
                             >
                                 Usar
                             </button>
@@ -129,7 +127,7 @@ export function ImageUpload({
                                     setShowUrlInput(false);
                                     setUrlInputValue('');
                                 }}
-                                className="rounded-lg px-2 text-sm text-muted-foreground hover:text-foreground"
+                                className="text-muted-foreground hover:text-foreground rounded-lg px-2 text-sm"
                             >
                                 Cancelar
                             </button>
@@ -139,7 +137,7 @@ export function ImageUpload({
             )}
 
             {error && (
-                <p className="text-sm text-destructive" role="alert">
+                <p className="text-destructive text-sm" role="alert">
                     {error}
                 </p>
             )}

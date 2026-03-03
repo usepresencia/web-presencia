@@ -10,9 +10,12 @@ import type { ProfessionalContactDTO, ProfessionalContactStage } from '@/lib/api
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { User, Trash2, Save, XCircle } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
+import { Save, Trash2, User, XCircle } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { useProfessionalContacts } from '../_hooks/useProfessionalContacts';
+import { validateContactForm } from '../_schemas/contactForm';
+import { ContactCard } from './ContactCard';
 import {
     ContactFormModal,
     contactToFormData,
@@ -21,13 +24,10 @@ import {
     type ContactFormData,
     type ContactFormMode,
 } from './ContactFormModal';
-import { validateContactForm } from '../_schemas/contactForm';
-import { ContactCard } from './ContactCard';
-import { NewAppointmentModal } from './NewAppointmentModal';
 import { ContatosFilters } from './ContatosFilters';
 import { ContatosHeader } from './ContatosHeader';
 import { ContatosSkeleton } from './ContatosSkeleton';
-import { useProfessionalContacts } from '../_hooks/useProfessionalContacts';
+import { NewAppointmentModal } from './NewAppointmentModal';
 
 const defaultFormData: ContactFormData = {
     name: '',
@@ -46,8 +46,7 @@ export function ContatosContent() {
     const [modalMode, setModalMode] = useState<ContactFormMode>('create');
     const [editingContact, setEditingContact] = useState<ProfessionalContactDTO | null>(null);
     const [formData, setFormData] = useState<ContactFormData>(defaultFormData);
-    const [contactToDelete, setContactToDelete] =
-        useState<ProfessionalContactDTO | null>(null);
+    const [contactToDelete, setContactToDelete] = useState<ProfessionalContactDTO | null>(null);
     const [showSaveConfirm, setShowSaveConfirm] = useState(false);
     const [showCancelConfirm, setShowCancelConfirm] = useState(false);
     const [contactForAppointment, setContactForAppointment] =
@@ -80,7 +79,7 @@ export function ContatosContent() {
         setModalMode('reactivate');
         setEditingContact(contact);
         const data = contactToFormData(contact);
-        data.stage = 'new'; 
+        data.stage = 'new';
         setFormData(data);
         setShowContactModal(true);
     }, []);
@@ -181,14 +180,7 @@ export function ContatosContent() {
                 });
             }
         }
-    }, [
-        modalMode,
-        formData,
-        editingContact,
-        createContact,
-        patchContact,
-        handleCloseModal,
-    ]);
+    }, [modalMode, formData, editingContact, createContact, patchContact, handleCloseModal]);
 
     const handleSubmit = useCallback(
         (e: React.FormEvent) => {
@@ -231,7 +223,7 @@ export function ContatosContent() {
     }, [performSave]);
 
     return (
-        <div className="flex h-full flex-col bg-muted">
+        <div className="bg-muted flex h-full flex-col">
             <ContatosHeader onAddContact={handleAddContact} />
 
             <div className="flex-1 overflow-y-auto p-8">
@@ -250,7 +242,7 @@ export function ContatosContent() {
                         <button
                             type="button"
                             onClick={() => refetch()}
-                            className="mt-2 text-sm text-accent hover:underline"
+                            className="text-accent mt-2 text-sm hover:underline"
                         >
                             Tentar novamente
                         </button>
@@ -259,7 +251,7 @@ export function ContatosContent() {
                     <ContatosSkeleton />
                 ) : contacts.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12">
-                        <User className="mb-4 h-12 w-12 text-muted-foreground" />
+                        <User className="text-muted-foreground mb-4 h-12 w-12" />
                         <p className="text-muted-foreground">
                             {search || stage || tag
                                 ? 'Nenhum contato encontrado com esses filtros'
@@ -335,7 +327,9 @@ export function ContatosContent() {
                     onOpenChange={open => !open && setContactForAppointment(null)}
                     contact={contactForAppointment}
                     onSuccess={() => {
-                        queryClient.invalidateQueries({ queryKey: ['professional', 'appointments'] });
+                        queryClient.invalidateQueries({
+                            queryKey: ['professional', 'appointments'],
+                        });
                     }}
                 />
             )}

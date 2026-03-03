@@ -6,16 +6,12 @@
  */
 'use client';
 
-import { useState } from 'react';
+import { showToast } from '@/lib/errors/handler';
 import { getFirebaseAuth } from '@/lib/firebase/config';
-import {
-    EmailAuthProvider,
-    reauthenticateWithCredential,
-    updatePassword,
-} from 'firebase/auth';
 import { Button } from '@/lib/ui/button';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
-import { showToast } from '@/lib/errors/handler';
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
+import { useState } from 'react';
 
 interface ChangePasswordModalProps {
     open: boolean;
@@ -110,13 +106,13 @@ export function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalP
             onClick={() => onOpenChange(false)}
         >
             <div
-                className="w-full max-w-md rounded-xl border border-primary/15 bg-card p-6 shadow-lg"
+                className="border-primary/15 bg-card w-full max-w-md rounded-xl border p-6 shadow-lg"
                 onClick={e => e.stopPropagation()}
             >
-                <h2 id="change-password-title" className="text-lg font-semibold text-foreground">
+                <h2 id="change-password-title" className="text-foreground text-lg font-semibold">
                     Alterar senha
                 </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="text-muted-foreground mt-1 text-sm">
                     A senha é gerenciada pelo Firebase. Digite a senha atual e a nova senha.
                 </p>
 

@@ -8,13 +8,13 @@
  */
 'use client';
 
-import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { professionalApi, type PendingClientReviewDTO } from '@/lib/api-client';
 import { formatApiDateTimeLong } from '@/app/(protected)/_utils/format-api-date';
-import { ClipboardList, MoreHorizontal, CalendarCheck, MessageSquare } from 'lucide-react';
-import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { AppointmentDetailModal } from '@/app/(protected)/agenda/_components/AppointmentDetailModal';
+import { professionalApi, type PendingClientReviewDTO } from '@/lib/api-client';
+import { DropdownMenu } from '@/lib/ui/dropdown-menu';
+import { useQuery } from '@tanstack/react-query';
+import { CalendarCheck, ClipboardList, MessageSquare, MoreHorizontal } from 'lucide-react';
+import { useState } from 'react';
 import { ReviewResponseModal } from './ReviewResponseModal';
 
 export function AvaliacoesPendentesTable() {
@@ -29,24 +29,22 @@ export function AvaliacoesPendentesTable() {
     return (
         <div className="space-y-4">
             <div>
-                <h3 className="text-lg font-semibold text-foreground">
-                    Avaliações pendentes
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h3 className="text-foreground text-lg font-semibold">Avaliações pendentes</h3>
+                <p className="text-muted-foreground mt-1 text-sm">
                     Atendimentos finalizados em que você ainda não enviou sinal. Use o menu para ver
                     detalhes ou responder.
                 </p>
             </div>
 
-            <div className="rounded-md border border-primary/15">
+            <div className="border-primary/15 rounded-md border">
                 {isLoading ? (
                     <div className="flex flex-col items-center justify-center py-12">
-                        <p className="text-sm text-muted-foreground">Carregando…</p>
+                        <p className="text-muted-foreground text-sm">Carregando…</p>
                     </div>
                 ) : items.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-12">
-                        <ClipboardList className="mb-3 h-12 w-12 text-muted-foreground" />
-                        <p className="text-sm text-muted-foreground">
+                        <ClipboardList className="text-muted-foreground mb-3 h-12 w-12" />
+                        <p className="text-muted-foreground text-sm">
                             Nenhum atendimento aguardando avaliação.
                         </p>
                     </div>
@@ -54,39 +52,41 @@ export function AvaliacoesPendentesTable() {
                     <div className="w-full overflow-auto">
                         <div className="min-w-[32rem] text-sm">
                             <div
-                                className="grid w-full border-b border-primary/15 bg-muted/50"
+                                className="border-primary/15 bg-muted/50 grid w-full border-b"
                                 style={{
-                                    gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)',
+                                    gridTemplateColumns:
+                                        'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)',
                                 }}
                             >
-                                <div className="min-w-0 px-4 py-3 font-medium text-foreground">
+                                <div className="text-foreground min-w-0 px-4 py-3 font-medium">
                                     Serviço
                                 </div>
-                                <div className="min-w-0 px-4 py-3 text-center font-medium text-foreground">
+                                <div className="text-foreground min-w-0 px-4 py-3 text-center font-medium">
                                     Ocorreu
                                 </div>
-                                <div className="min-w-0 px-4 py-3 text-center font-medium text-foreground">
+                                <div className="text-foreground min-w-0 px-4 py-3 text-center font-medium">
                                     Cliente
                                 </div>
-                                <div className="min-w-0 px-4 py-3 text-center font-medium text-foreground">
+                                <div className="text-foreground min-w-0 px-4 py-3 text-center font-medium">
                                     Ação
                                 </div>
                             </div>
                             {items.map((row: PendingClientReviewDTO) => (
                                 <div
                                     key={row.appointmentId}
-                                    className="grid w-full border-b border-primary/10"
+                                    className="border-primary/10 grid w-full border-b"
                                     style={{
-                                        gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)',
+                                        gridTemplateColumns:
+                                            'minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)',
                                     }}
                                 >
-                                    <div className="min-w-0 px-4 py-3 text-foreground">
+                                    <div className="text-foreground min-w-0 px-4 py-3">
                                         {row.serviceName ?? '—'}
                                     </div>
-                                    <div className="min-w-0 px-4 py-3 text-center text-muted-foreground">
+                                    <div className="text-muted-foreground min-w-0 px-4 py-3 text-center">
                                         {formatApiDateTimeLong(row.date ?? '')}
                                     </div>
-                                    <div className="min-w-0 px-4 py-3 text-center text-foreground">
+                                    <div className="text-foreground min-w-0 px-4 py-3 text-center">
                                         {row.clientName ?? '—'}
                                     </div>
                                     <div className="min-w-0 px-4 py-3 text-center">
@@ -94,7 +94,8 @@ export function AvaliacoesPendentesTable() {
                                             options={[
                                                 {
                                                     label: 'Detalhes do agendamento',
-                                                    onClick: () => setDetailAppointmentId(row.appointmentId),
+                                                    onClick: () =>
+                                                        setDetailAppointmentId(row.appointmentId),
                                                     Icon: <CalendarCheck className="h-4 w-4" />,
                                                 },
                                                 {
@@ -126,7 +127,9 @@ export function AvaliacoesPendentesTable() {
                               label: 'Realizar Avaliação',
                               onClick: () => {
                                   setDetailAppointmentId(null);
-                                  const row = items.find(r => r.appointmentId === detailAppointmentId);
+                                  const row = items.find(
+                                      r => r.appointmentId === detailAppointmentId,
+                                  );
                                   if (row) setResponderRow(row);
                               },
                           }

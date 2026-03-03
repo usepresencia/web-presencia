@@ -7,10 +7,10 @@
 
 'use client';
 
-import { ImageUpload } from './ImageUpload';
 import type { ProfessionalServiceDTO } from '@/lib/api-client';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { X } from 'lucide-react';
+import { ImageUpload } from './ImageUpload';
 
 export interface ServiceFormData {
     name: string;
@@ -47,15 +47,15 @@ export function ServiceFormModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-2xl rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
+            <div className="border-primary/15 bg-card w-full max-w-2xl rounded-xl border p-6 shadow-sm">
                 <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-2xl font-bold text-foreground">
+                    <h2 className="text-foreground text-2xl font-bold">
                         {editingService ? 'Editar Serviço' : 'Adicionar Serviço'}
                     </h2>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-muted-foreground transition-colors hover:text-foreground"
+                        className="text-muted-foreground hover:text-foreground rounded-lg p-1 transition-colors"
                         aria-label="Fechar"
                     >
                         <X className="h-5 w-5" />
@@ -131,7 +131,9 @@ export function ServiceFormModal({
                             onBeforeRemove={onDeleteImage}
                             deferUpload
                             pendingFile={formData.pendingImageFile ?? null}
-                            onPendingFileChange={file => onFormDataChange({ pendingImageFile: file ?? null })}
+                            onPendingFileChange={file =>
+                                onFormDataChange({ pendingImageFile: file ?? null })
+                            }
                         />
                     </div>
 
@@ -141,14 +143,12 @@ export function ServiceFormModal({
                                 type="checkbox"
                                 id="form-isActive"
                                 checked={formData.isActive}
-                                onChange={e =>
-                                    onFormDataChange({ isActive: e.target.checked })
-                                }
-                                className="h-4 w-4 rounded border-primary/15 text-primary focus:ring-primary"
+                                onChange={e => onFormDataChange({ isActive: e.target.checked })}
+                                className="border-primary/15 text-primary focus:ring-primary h-4 w-4 rounded"
                             />
                             <label
                                 htmlFor="form-isActive"
-                                className="text-sm font-medium text-foreground"
+                                className="text-foreground text-sm font-medium"
                             >
                                 Serviço ativo
                             </label>
@@ -159,13 +159,13 @@ export function ServiceFormModal({
                         <button
                             type="button"
                             onClick={onClose}
-                            className="rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted"
+                            className="border-primary/15 bg-card text-foreground hover:bg-muted rounded-lg border px-4 py-2 text-sm font-medium shadow-sm transition-colors"
                         >
                             Cancelar
                         </button>
                         <button
                             type="submit"
-                            className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:opacity-90"
+                            className="bg-primary text-primary-foreground rounded-lg px-4 py-2 text-sm font-semibold shadow-sm transition-colors hover:opacity-90"
                         >
                             {editingService ? 'Salvar Alterações' : 'Criar Serviço'}
                         </button>

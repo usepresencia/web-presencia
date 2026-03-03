@@ -4,9 +4,9 @@
  * @module firebase/config
  * @author agendaflow.com.br
  */
+import { env } from '@/lib/env';
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import { getAuth, type Auth } from 'firebase/auth';
-import { env } from '@/lib/env';
 
 const apiKey = env.NEXT_PUBLIC_FIREBASE_API_KEY;
 if (!apiKey || apiKey === 'your_api_key_here') {

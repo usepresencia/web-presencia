@@ -7,10 +7,10 @@
 
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { toast as sonnerToast } from 'sonner';
 import Toaster, { type ToasterProps, type ToasterRef } from '@/lib/ui/toast';
 import { setToastDismiss, setToastShow } from '@/lib/ui/toast-registry';
+import { useEffect, useRef } from 'react';
+import { toast as sonnerToast } from 'sonner';
 
 export function ToastProvider() {
     const toasterRef = useRef<ToasterRef>(null);

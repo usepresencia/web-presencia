@@ -5,7 +5,6 @@
  * @author agendaflow.com.br
  */
 
-import { authStorage } from '@/lib/auth/auth.storage';
 import { getBaseURL } from './config';
 
 class ApiClient {
@@ -61,7 +60,9 @@ class ApiClient {
             const err = fetchError instanceof Error ? fetchError : new Error(String(fetchError));
             const msg = err.message || '';
             const isAbort = msg.includes('abort') || err.name === 'AbortError';
-            const rethrow = new Error(isAbort ? 'Request timeout' : 'Network error') as Error & { status?: number };
+            const rethrow = new Error(isAbort ? 'Request timeout' : 'Network error') as Error & {
+                status?: number;
+            };
             rethrow.status = isAbort ? 408 : 0;
             throw rethrow;
         } finally {
@@ -90,15 +91,19 @@ class ApiClient {
             return undefined as T;
         }
         if (text.trimStart().startsWith('<')) {
-            const error = new Error('Invalid response (HTML). Check API URL.') as Error & { status?: number };
-            if (process.env.NODE_ENV === 'development') console.warn('[ApiClient] HTML response, URL:', url);
+            const error = new Error('Invalid response (HTML). Check API URL.') as Error & {
+                status?: number;
+            };
+            if (process.env.NODE_ENV === 'development')
+                console.warn('[ApiClient] HTML response, URL:', url);
             throw error;
         }
         try {
             return JSON.parse(text) as T;
         } catch {
             const error = new Error('Invalid response (not JSON).') as Error & { status?: number };
-            if (process.env.NODE_ENV === 'development') console.warn('[ApiClient] Invalid JSON, URL:', url);
+            if (process.env.NODE_ENV === 'development')
+                console.warn('[ApiClient] Invalid JSON, URL:', url);
             throw error;
         }
     }

@@ -42,16 +42,12 @@ export function ServicesGrid({
     onToggleActive,
     onDelete,
 }: ServicesGridProps) {
-    const filtered = services.filter(s =>
-        s.name.toLowerCase().includes(searchQuery.toLowerCase()),
-    );
+    const filtered = services.filter(s => s.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
     if (loading) {
         return (
             <div className="flex items-center justify-center py-12">
-                <p className="text-muted-foreground">
-                    Carregando serviços...
-                </p>
+                <p className="text-muted-foreground">Carregando serviços...</p>
             </div>
         );
     }
@@ -59,11 +55,9 @@ export function ServicesGrid({
     if (filtered.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-12">
-                <Briefcase className="mb-4 h-12 w-12 text-muted-foreground" />
+                <Briefcase className="text-muted-foreground mb-4 h-12 w-12" />
                 <p className="text-muted-foreground">
-                    {searchQuery
-                        ? 'Nenhum serviço encontrado'
-                        : 'Nenhum serviço cadastrado'}
+                    {searchQuery ? 'Nenhum serviço encontrado' : 'Nenhum serviço cadastrado'}
                 </p>
             </div>
         );

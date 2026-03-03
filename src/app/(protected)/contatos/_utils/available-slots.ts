@@ -28,10 +28,7 @@ const DEFAULT_APPOINTMENT_DURATION_MINUTES = 60;
  * Retorna o fim de um agendamento em minutos desde meia-noite do dia.
  * Usa durationMinutes do DTO se existir; senão usa DEFAULT_APPOINTMENT_DURATION_MINUTES.
  */
-function getAppointmentEndMinutes(
-    date: Date,
-    appointment: ProfessionalAppointmentDTO,
-): number {
+function getAppointmentEndMinutes(date: Date, appointment: ProfessionalAppointmentDTO): number {
     const start = new Date(appointment.dateTime);
     const duration = appointment.durationMinutes ?? DEFAULT_APPOINTMENT_DURATION_MINUTES;
     const end = new Date(start.getTime() + duration * 60 * 1000);

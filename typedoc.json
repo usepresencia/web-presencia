@@ -1,0 +1,13 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "entryPoints": ["./src"],
+    "entryPointStrategy": "expand",
+    "out": "docs",
+    "exclude": ["**/node_modules/**", "**/.next/**", "**/*.spec.ts", "**/*.test.ts"],
+    "excludePrivate": true,
+    "excludeProtected": false,
+    "readme": "README.md",
+    "plugin": [],
+    "name": "AgendaFlow",
+    "includeVersion": true
+}

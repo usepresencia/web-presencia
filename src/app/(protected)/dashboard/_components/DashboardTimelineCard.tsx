@@ -28,14 +28,14 @@ export function DashboardTimelineCard({
     children,
 }: DashboardTimelineCardProps) {
     return (
-        <div className="rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
+        <div className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm">
             <div className="mb-6 flex items-center gap-2">
-                <Icon className="h-5 w-5 text-muted-foreground" />
-                <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+                <Icon className="text-muted-foreground h-5 w-5" />
+                <h3 className="text-foreground text-lg font-semibold">{title}</h3>
             </div>
             <div className="space-y-0">
                 {isEmpty ? (
-                    <p className="text-sm text-muted-foreground">{emptyMessage}</p>
+                    <p className="text-muted-foreground text-sm">{emptyMessage}</p>
                 ) : (
                     children
                 )}
@@ -58,7 +58,7 @@ export function TimelineItem({
     return (
         <div className="relative -left-[23px] flex gap-3 pb-5 last:pb-0">
             <div
-                className="mt-1.5 h-3 w-3 shrink-0 rounded-full border-2 border-primary/30 bg-card"
+                className="border-primary/30 bg-card mt-1.5 h-3 w-3 shrink-0 rounded-full border-2"
                 aria-hidden
             />
             <div className="min-w-0 flex-1 pt-0.5">{children}</div>

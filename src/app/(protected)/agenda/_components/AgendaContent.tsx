@@ -6,6 +6,7 @@
  */
 'use client';
 
+import { Calendar } from 'lucide-react';
 import { useState } from 'react';
 import { useAgendaDay } from '../_hooks/useAgendaDay';
 import { AgendaDateStrip } from './AgendaDateStrip';
@@ -13,7 +14,6 @@ import { AgendaDayHeader } from './AgendaDayHeader';
 import { AgendaSkeleton } from './AgendaSkeleton';
 import { AppointmentCard } from './AppointmentCard';
 import { AppointmentDetailModal } from './AppointmentDetailModal';
-import { Calendar } from 'lucide-react';
 
 export function AgendaContent() {
     const [selectedAppointmentId, setSelectedAppointmentId] = useState<string | null>(null);
@@ -49,11 +49,9 @@ export function AgendaContent() {
             {loading ? (
                 <AgendaSkeleton />
             ) : appointments.length === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-xl border border-primary/15 bg-card py-16 shadow-sm">
-                    <Calendar className="mb-4 h-12 w-12 text-muted-foreground" />
-                    <p className="text-muted-foreground">
-                        Nenhum agendamento para este dia.
-                    </p>
+                <div className="border-primary/15 bg-card flex flex-col items-center justify-center rounded-xl border py-16 shadow-sm">
+                    <Calendar className="text-muted-foreground mb-4 h-12 w-12" />
+                    <p className="text-muted-foreground">Nenhum agendamento para este dia.</p>
                 </div>
             ) : (
                 <div className="space-y-4">

@@ -64,7 +64,8 @@ export const WhatsApp = {
     connectError: 'Não foi possível conectar. Verifique se o número está elegível para a API.',
     connectSuccess: 'Número conectado com sucesso.',
     saveConnectionError: 'Falha ao salvar conexão.',
-    sdkNotLoaded: 'Integração com WhatsApp não está configurada. Configure o App ID da Meta no .env.',
+    sdkNotLoaded:
+        'Integração com WhatsApp não está configurada. Configure o App ID da Meta no .env.',
 } as const;
 
 /** Integração Calendário. */

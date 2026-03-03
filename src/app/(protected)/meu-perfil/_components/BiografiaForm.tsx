@@ -6,12 +6,12 @@
  */
 'use client';
 
-import { useState, useEffect } from 'react';
 import type { ProfessionalProfile } from '@/lib/api-client';
 import { useAuth } from '@/lib/providers/AuthProvider';
-import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import { inputClass, labelClass } from '@/lib/ui/form-styles';
+import { useEffect, useState } from 'react';
 import { ChangePasswordFields } from './ChangePasswordFields';
 
 const textareaClass =
@@ -124,9 +124,9 @@ export function BiografiaForm({ profile, onSave, saving }: BiografiaFormProps) {
                             type="email"
                             value={email}
                             readOnly
-                            className={inputClass + ' cursor-default bg-muted/50'}
+                            className={inputClass + ' bg-muted/50 cursor-default'}
                         />
-                        <p className="mt-1 text-xs text-muted-foreground">
+                        <p className="text-muted-foreground mt-1 text-xs">
                             Entre em contato para alterar seu e-mail.
                         </p>
                     </div>
@@ -135,7 +135,7 @@ export function BiografiaForm({ profile, onSave, saving }: BiografiaFormProps) {
                         <button
                             type="button"
                             onClick={() => setShowPasswordFields(prev => !prev)}
-                            className="cursor-pointer border-none bg-transparent p-0 font-inherit text-primary no-underline hover:underline focus:underline focus:outline-none"
+                            className="font-inherit text-primary cursor-pointer border-none bg-transparent p-0 no-underline hover:underline focus:underline focus:outline-none"
                         >
                             {showPasswordFields ? 'Ocultar' : 'Alterar senha'}
                         </button>

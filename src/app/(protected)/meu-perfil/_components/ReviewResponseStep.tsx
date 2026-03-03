@@ -31,10 +31,10 @@ export function ReviewResponseStep({
 }: ReviewResponseStepProps) {
     return (
         <div className="space-y-4">
-            <h3 className="text-base font-medium text-foreground">
+            <h3 className="text-foreground text-base font-medium">
                 {question}
                 {optional && (
-                    <span className="ml-1.5 text-sm font-normal text-muted-foreground">
+                    <span className="text-muted-foreground ml-1.5 text-sm font-normal">
                         (opcional)
                     </span>
                 )}

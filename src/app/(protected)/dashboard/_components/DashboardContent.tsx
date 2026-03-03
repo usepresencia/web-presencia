@@ -6,13 +6,13 @@
  */
 'use client';
 
-import { ReceptionQueueCard } from './ReceptionQueueCard';
-import { RecentAppointments } from './RecentAppointments';
-import { UpcomingAppointments } from './UpcomingAppointments';
 import { DashboardPeriodProvider } from '../_context/DashboardPeriodContext';
 import { DailyOverviewCard } from './DailyOverviewCard';
 import { DashboardHeader } from './DashboardHeader';
+import { RecentAppointments } from './RecentAppointments';
+import { ReceptionQueueCard } from './ReceptionQueueCard';
 import { StatsCards } from './StatsCards';
+import { UpcomingAppointments } from './UpcomingAppointments';
 
 export function DashboardContent() {
     return (

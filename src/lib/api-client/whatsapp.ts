@@ -55,10 +55,7 @@ export const whatsappApi = {
     createConnection: async (
         body: PostWhatsAppConnectionBody,
     ): Promise<WhatsAppConnectionListItem> => {
-        const res = await apiClient.post<WhatsAppConnectionListItem>(
-            '/whatsapp/connections',
-            body,
-        );
+        const res = await apiClient.post<WhatsAppConnectionListItem>('/whatsapp/connections', body);
         return res as WhatsAppConnectionListItem;
     },
 
@@ -66,10 +63,7 @@ export const whatsappApi = {
         id: string,
         body: PatchWhatsAppConnectionBody,
     ): Promise<WhatsAppConnectionListItem> => {
-        return apiClient.patch<WhatsAppConnectionListItem>(
-            `/whatsapp/connections/${id}`,
-            body,
-        );
+        return apiClient.patch<WhatsAppConnectionListItem>(`/whatsapp/connections/${id}`, body);
     },
 
     deleteConnection: async (id: string): Promise<void> => {

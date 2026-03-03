@@ -8,11 +8,11 @@
 
 import type { WhatsAppConnectionListItem } from '@/lib/api-client';
 import { Button } from '@/lib/ui/button';
-import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
 import { Check, Smartphone } from 'lucide-react';
+import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
+import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
-import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
 
 interface WhatsAppDetailPanelProps {
     connections: WhatsAppConnectionListItem[];
@@ -64,22 +64,22 @@ export function WhatsAppDetailPanel({
 }: WhatsAppDetailPanelProps) {
     if (connections.length === 0 && !isAddMode) {
         return (
-            <div className="flex min-h-0 flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-success-muted">
-                        <WhatsAppIcon className="h-8 w-8 text-success" />
+                    <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-xl">
+                        <WhatsAppIcon className="text-success h-8 w-8" />
                     </div>
-                    <p className="text-center text-muted-foreground">
+                    <p className="text-muted-foreground text-center">
                         Conecte seu primeiro número WhatsApp para o Presencia começar a trabalhar.
                     </p>
-                    <p className="text-center text-sm text-muted-foreground">
-                        Escolha entre usar o mesmo número do WhatsApp Business ou com um
-                        número exclusivo para o Presencia.
+                    <p className="text-muted-foreground text-center text-sm">
+                        Escolha entre usar o mesmo número do WhatsApp Business ou com um número
+                        exclusivo para o Presencia.
                     </p>
                     <Button
                         type="button"
                         onClick={onStartAdd}
-                        className="rounded-lg bg-primary-gradient px-6 py-2.5 text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient rounded-lg px-6 py-2.5 text-white shadow-sm hover:opacity-90"
                     >
                         Conectar seu primeiro número WhatsApp
                     </Button>
@@ -91,16 +91,15 @@ export function WhatsAppDetailPanel({
     if (isAddMode) {
         if (wizardStep === 'method') {
             return (
-                <div className="flex flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <div className="px-4 pt-4 pb-0 sm:px-6">
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="text-foreground text-lg font-semibold">
                             Como deseja conectar?
                         </h3>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            Escolha o tipo de conexão com o
-                            WhatsApp.
+                        <p className="text-muted-foreground mt-1 text-sm">
+                            Escolha o tipo de conexão com o WhatsApp.
                         </p>
-                        <div className="h-px mt-4 w-[60%] bg-primary/30" aria-hidden />
+                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
                     </div>
                     <div className="flex-1 px-4 py-6 sm:px-8">
                         <WhatsAppMethodChoice
@@ -116,16 +115,16 @@ export function WhatsAppDetailPanel({
 
         if (wizardStep === 'connect') {
             return (
-                <div className="flex flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <div className="px-4 pt-4 pb-0 sm:px-6">
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="text-foreground text-lg font-semibold">
                             Conecte com o WhatsApp
                         </h3>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                            Você será redirecionado para a Meta para fazer login
-                            e escolher o número. Não compartilhamos sua senha.
+                        <p className="text-muted-foreground mt-1 text-sm">
+                            Você será redirecionado para a Meta para fazer login e escolher o
+                            número. Não compartilhamos sua senha.
                         </p>
-                        <div className="h-px mt-4 w-[60%] bg-primary/30" aria-hidden />
+                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
                     </div>
                     <div className="flex-1 px-4 py-6 sm:px-8">
                         <WhatsAppEmbeddedSignupStep
@@ -141,29 +140,28 @@ export function WhatsAppDetailPanel({
         if (wizardStep === 'result') {
             const isSuccess = resultStatus === 'success';
             return (
-                <div className="flex flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                         {isSuccess ? (
-                            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-success-muted">
-                                <Check className="h-8 w-8 text-success" />
+                            <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-full">
+                                <Check className="text-success h-8 w-8" />
                             </div>
                         ) : (
-                            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
-                                <Smartphone className="h-8 w-8 text-destructive" />
+                            <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
+                                <Smartphone className="text-destructive h-8 w-8" />
                             </div>
                         )}
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="text-foreground text-lg font-semibold">
                             {isSuccess ? 'Pronto, número conectado' : 'Não foi possível conectar'}
                         </h3>
-                        <p className="text-center text-sm text-muted-foreground">
-                            {resultMessage || (isSuccess ? 'O número está disponível no Presencia.' : 'Verifique se o número está elegível para a API e tente novamente.')}
+                        <p className="text-muted-foreground text-center text-sm">
+                            {resultMessage ||
+                                (isSuccess
+                                    ? 'O número está disponível no Presencia.'
+                                    : 'Verifique se o número está elegível para a API e tente novamente.')}
                         </p>
                         <div className="flex gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={onExitAddMode}
-                            >
+                            <Button type="button" variant="outline" onClick={onExitAddMode}>
                                 {isSuccess ? 'Voltar às conexões' : 'Cancelar'}
                             </Button>
                             {!isSuccess && (
@@ -193,37 +191,35 @@ export function WhatsAppDetailPanel({
 
     if (selectedConnection) {
         return (
-            <div className="flex flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+            <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                 <div className="px-4 pt-4 pb-0 sm:px-6">
-                    <h3 className="text-lg font-semibold text-foreground">
-                        Detalhes da conexão
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                        Informações desta conexão.
-                    </p>
-                    <div className="h-px mt-4 w-[60%] bg-primary/30" aria-hidden />
+                    <h3 className="text-foreground text-lg font-semibold">Detalhes da conexão</h3>
+                    <p className="text-muted-foreground mt-1 text-sm">Informações desta conexão.</p>
+                    <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
                 </div>
                 <div className="px-4 py-6 sm:px-8">
                     <div className="space-y-4">
                         <div>
-                            <p className="text-sm font-medium text-muted-foreground">Número</p>
-                            <p className="text-foreground">{selectedConnection.phoneNumberMasked}</p>
+                            <p className="text-muted-foreground text-sm font-medium">Número</p>
+                            <p className="text-foreground">
+                                {selectedConnection.phoneNumberMasked}
+                            </p>
                         </div>
                         <div>
-                            <p className="text-sm font-medium text-muted-foreground">Tipo</p>
+                            <p className="text-muted-foreground text-sm font-medium">Tipo</p>
                             <p className="text-foreground">
                                 {connectionTypeLabel(selectedConnection.connectionType)}
                             </p>
                         </div>
                         <div>
-                            <p className="text-sm font-medium text-muted-foreground">Status</p>
+                            <p className="text-muted-foreground text-sm font-medium">Status</p>
                             <p className="text-foreground">
                                 {statusLabel(selectedConnection.status)}
                             </p>
                         </div>
                         {selectedConnection.displayName && (
                             <div>
-                                <p className="text-sm font-medium text-muted-foreground">Nome</p>
+                                <p className="text-muted-foreground text-sm font-medium">Nome</p>
                                 <p className="text-foreground">{selectedConnection.displayName}</p>
                             </div>
                         )}
@@ -234,7 +230,7 @@ export function WhatsAppDetailPanel({
     }
 
     return (
-        <div className="flex flex-1 flex-col border border-l-0 border-primary/15 bg-card shadow-sm">
+        <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
             <div className="flex flex-1 items-center justify-center p-8">
                 <p className="text-muted-foreground">
                     Selecione uma conexão ou adicione um número.

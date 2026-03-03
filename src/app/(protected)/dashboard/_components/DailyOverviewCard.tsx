@@ -6,9 +6,9 @@
  */
 'use client';
 
+import { Banknote } from 'lucide-react';
 import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
-import { Banknote } from 'lucide-react';
 
 function isSingleDay(dateFrom: string, dateTo: string): boolean {
     return dateFrom.slice(0, 10) === dateTo.slice(0, 10);
@@ -37,28 +37,27 @@ export function DailyOverviewCard() {
 
     if (isLoading) {
         return (
-            <div className="rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
-                <div className="mb-4 h-6 w-48 animate-pulse rounded bg-muted" />
-                <div className="mb-2 h-4 w-full animate-pulse rounded bg-muted" />
-                <div className="mb-4 h-6 w-full animate-pulse rounded bg-muted" />
-                <div className="h-5 w-32 animate-pulse rounded bg-muted" />
+            <div className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm">
+                <div className="bg-muted mb-4 h-6 w-48 animate-pulse rounded" />
+                <div className="bg-muted mb-2 h-4 w-full animate-pulse rounded" />
+                <div className="bg-muted mb-4 h-6 w-full animate-pulse rounded" />
+                <div className="bg-muted h-5 w-32 animate-pulse rounded" />
             </div>
         );
     }
 
     return (
-        <div className="rounded-xl border border-primary/15 bg-card p-6 shadow-sm">
-            <h3 className="mb-6 text-lg font-semibold capitalize text-foreground">
+        <div className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm">
+            <h3 className="text-foreground mb-6 text-lg font-semibold capitalize">
                 {periodDisplayLabel}
             </h3>
-            <div className="mb-4 flex items-center justify-between text-sm text-muted-foreground">
+            <div className="text-muted-foreground mb-4 flex items-center justify-between text-sm">
                 <span>Horas restantes: {formatHours(remainingHours)}</span>
             </div>
-            <div className="flex items-center gap-2 text-foreground">
-                <Banknote className="h-5 w-5 text-muted-foreground" />
+            <div className="text-foreground flex items-center gap-2">
+                <Banknote className="text-muted-foreground h-5 w-5" />
                 <span className="text-sm font-medium">
-                    {singleDay ? 'Previsto hoje' : 'Previsto no período'}: R${' '}
-                    {revenueFormatted}
+                    {singleDay ? 'Previsto hoje' : 'Previsto no período'}: R$ {revenueFormatted}
                 </span>
             </div>
         </div>

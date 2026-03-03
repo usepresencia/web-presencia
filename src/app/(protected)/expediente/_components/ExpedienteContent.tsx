@@ -6,21 +6,11 @@
  */
 'use client';
 
-import { useState } from 'react';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipProvider,
-    TooltipTrigger,
-} from '@/lib/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/lib/ui/tooltip';
+import { useState } from 'react';
 import { useAvailability } from '../_hooks/useAvailability';
-import {
-    DAY_LABELS,
-    DAYS_ORDER,
-    formatWindowsSummary,
-    isDayOpen,
-} from '../_utils/availability';
+import { DAY_LABELS, DAYS_ORDER, formatWindowsSummary, isDayOpen } from '../_utils/availability';
 import { DayRowCard } from './DayRowCard';
 import { ExpedienteHeader } from './ExpedienteHeader';
 import { ExpedienteSkeleton } from './ExpedienteSkeleton';
@@ -48,7 +38,7 @@ export function ExpedienteContent() {
     };
 
     return (
-        <div className="flex h-full flex-col bg-muted">
+        <div className="bg-muted flex h-full flex-col">
             <ExpedienteHeader
                 onSave={() => setConfirmSaveOpen(true)}
                 saving={saving}
@@ -68,11 +58,11 @@ export function ExpedienteContent() {
             <div className="flex-1 overflow-y-auto p-4 sm:p-8">
                 <div className="mx-auto max-w-3xl space-y-3 sm:space-y-4">
                     {!loading && (
-                        <div className="flex items-center justify-between rounded-xl border border-primary/15 bg-card px-4 py-3 shadow-sm">
+                        <div className="border-primary/15 bg-card flex items-center justify-between rounded-xl border px-4 py-3 shadow-sm">
                             <TooltipProvider delayDuration={300}>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <span className="cursor-help text-sm font-medium text-foreground">
+                                        <span className="text-foreground cursor-help text-sm font-medium">
                                             Ativar encaixe estendido
                                         </span>
                                     </TooltipTrigger>
@@ -87,7 +77,7 @@ export function ExpedienteContent() {
                                 aria-checked={allowOverrun}
                                 aria-label="Ativar encaixe estendido"
                                 onClick={() => setAllowOverrun(prev => !prev)}
-                                className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
+                                className={`focus:ring-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
                             >
                                 <span
                                     className="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition"
@@ -104,34 +94,30 @@ export function ExpedienteContent() {
                         <ExpedienteSkeleton />
                     ) : (
                         DAYS_ORDER.map(dayOfWeek => {
-                                const windows = dayRows[dayOfWeek] ?? [];
-                                const label = DAY_LABELS[dayOfWeek];
-                                const open = isDayOpen(windows);
-                                const isExpanded = expandedDay === dayOfWeek;
-                                const summary = formatWindowsSummary(windows);
-                                return (
-                                    <DayRowCard
-                                        key={dayOfWeek}
-                                        dayOfWeek={dayOfWeek}
-                                        label={label}
-                                        windows={windows}
-                                        open={open}
-                                        summary={summary}
-                                        isExpanded={isExpanded}
-                                        onToggleExpand={() =>
-                                            setExpandedDay(
-                                                isExpanded ? null : dayOfWeek,
-                                            )
-                                        }
-                                        onOpenClosedChange={open =>
-                                            setDayOpenClosed(dayOfWeek, open)
-                                        }
-                                        onUpdateWindow={updateWindow}
-                                        onAddWindow={addWindow}
-                                        onRemoveWindow={removeWindow}
-                                    />
-                                );
-                            })
+                            const windows = dayRows[dayOfWeek] ?? [];
+                            const label = DAY_LABELS[dayOfWeek];
+                            const open = isDayOpen(windows);
+                            const isExpanded = expandedDay === dayOfWeek;
+                            const summary = formatWindowsSummary(windows);
+                            return (
+                                <DayRowCard
+                                    key={dayOfWeek}
+                                    dayOfWeek={dayOfWeek}
+                                    label={label}
+                                    windows={windows}
+                                    open={open}
+                                    summary={summary}
+                                    isExpanded={isExpanded}
+                                    onToggleExpand={() =>
+                                        setExpandedDay(isExpanded ? null : dayOfWeek)
+                                    }
+                                    onOpenClosedChange={open => setDayOpenClosed(dayOfWeek, open)}
+                                    onUpdateWindow={updateWindow}
+                                    onAddWindow={addWindow}
+                                    onRemoveWindow={removeWindow}
+                                />
+                            );
+                        })
                     )}
                 </div>
             </div>

@@ -7,11 +7,7 @@
 
 'use client';
 
-import { deleteCloudinaryImage, uploadImage } from '../_utils/cloudinary';
-import {
-    professionalApi,
-    type ProfessionalServiceDTO,
-} from '@/lib/api-client';
+import { professionalApi, type ProfessionalServiceDTO } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -19,13 +15,11 @@ import { CircleAlert, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useServices } from '../_hooks/useServices';
 import { validateServiceForm } from '../_schemas/serviceForm';
+import { deleteCloudinaryImage, uploadImage } from '../_utils/cloudinary';
+import { ServiceFormModal, type ServiceFormData } from './ServiceFormModal';
+import { ServicesGrid } from './ServicesGrid';
 import { ServicosFilters } from './ServicosFilters';
 import { ServicosHeader } from './ServicosHeader';
-import {
-    ServiceFormModal,
-    type ServiceFormData,
-} from './ServiceFormModal';
-import { ServicesGrid } from './ServicesGrid';
 
 const defaultFormData: ServiceFormData = {
     name: '',
@@ -43,8 +37,7 @@ export function ServicosContent() {
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [showModal, setShowModal] = useState(false);
-    const [editingService, setEditingService] =
-        useState<ProfessionalServiceDTO | null>(null);
+    const [editingService, setEditingService] = useState<ProfessionalServiceDTO | null>(null);
     const [formData, setFormData] = useState<ServiceFormData>(defaultFormData);
     const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
     const [confirmDeactivateId, setConfirmDeactivateId] = useState<string | null>(null);
@@ -201,7 +194,7 @@ export function ServicosContent() {
     };
 
     return (
-        <div className="flex h-full flex-col bg-muted">
+        <div className="bg-muted flex h-full flex-col">
             <ServicosHeader onAddService={() => handleOpenModal()} />
 
             <div className="flex-1 overflow-y-auto p-8">

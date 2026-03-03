@@ -36,15 +36,16 @@ export function LoginCarousel({ messages }: LoginCarouselProps) {
                 {messages.map((message, index) => (
                     <div
                         key={`${index}-${message.title}`}
-                        className={`absolute inset-0 flex w-full flex-col transition-all duration-500 ease-in-out ${index === currentIndex
-                                ? 'opacity-100 translate-x-0'
-                                : 'opacity-0 translate-x-8'
-                            }`}
+                        className={`absolute inset-0 flex w-full flex-col transition-all duration-500 ease-in-out ${
+                            index === currentIndex
+                                ? 'translate-x-0 opacity-100'
+                                : 'translate-x-8 opacity-0'
+                        }`}
                     >
-                        <h1 className="mb-3 shrink-0 text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl md:leading-tight">
+                        <h1 className="text-foreground mb-3 shrink-0 text-4xl leading-tight font-bold tracking-tight md:text-5xl md:leading-tight">
                             {message.title}
                         </h1>
-                        <p className="min-h-0 flex-1 text-lg leading-snug text-muted-foreground">
+                        <p className="text-muted-foreground min-h-0 flex-1 text-lg leading-snug">
                             {message.text}
                         </p>
                     </div>
@@ -56,10 +57,11 @@ export function LoginCarousel({ messages }: LoginCarouselProps) {
                     <button
                         key={index}
                         onClick={() => setCurrentIndex(index)}
-                        className={`h-2 rounded-full transition-all duration-300 ${index === currentIndex
-                                ? 'w-8 bg-primary-gradient'
-                                : 'w-2 bg-input hover:bg-border'
-                            }`}
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                            index === currentIndex
+                                ? 'bg-primary-gradient w-8'
+                                : 'bg-input hover:bg-border w-2'
+                        }`}
                         aria-label={`Go to slide ${index + 1}`}
                     />
                 ))}

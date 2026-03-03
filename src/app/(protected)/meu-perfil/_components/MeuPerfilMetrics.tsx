@@ -7,12 +7,12 @@
  */
 'use client';
 
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { format, startOfDay, endOfDay, startOfMonth, endOfMonth, subDays } from 'date-fns';
 import { presenciaApi } from '@/lib/api-client';
-import { AlertCircle, CheckCircle2, Clock, ChevronDown, Zap } from 'lucide-react';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
+import { useQuery } from '@tanstack/react-query';
+import { endOfDay, endOfMonth, format, startOfDay, startOfMonth, subDays } from 'date-fns';
+import { AlertCircle, CheckCircle2, ChevronDown, Clock, Zap } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 type PeriodOption = 'today' | '7days' | '15days' | 'month';
 
@@ -78,7 +78,7 @@ export function MeuPerfilMetrics() {
         return (
             <div className="mb-6">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold text-foreground">Métricas Presencia</h3>
+                    <h3 className="text-foreground text-lg font-semibold">Métricas Presencia</h3>
                     <DropdownMenu
                         hideChevron
                         triggerSize="default"
@@ -98,7 +98,7 @@ export function MeuPerfilMetrics() {
                     {[1, 2, 3, 4].map(i => (
                         <div
                             key={i}
-                            className="h-24 animate-pulse rounded-xl border border-primary/15 bg-card"
+                            className="border-primary/15 bg-card h-24 animate-pulse rounded-xl border"
                         />
                     ))}
                 </div>
@@ -143,7 +143,7 @@ export function MeuPerfilMetrics() {
     return (
         <div className="mb-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-foreground">Métricas Presencia</h3>
+                <h3 className="text-foreground text-lg font-semibold">Métricas Presencia</h3>
                 <DropdownMenu
                     hideChevron
                     triggerSize="default"
@@ -165,13 +165,13 @@ export function MeuPerfilMetrics() {
                     return (
                         <div
                             key={card.label}
-                            className="rounded-xl border border-primary/15 bg-card p-4 shadow-sm"
+                            className="border-primary/15 bg-card rounded-xl border p-4 shadow-sm"
                         >
                             <div className={`mb-2 inline-flex rounded-lg ${card.iconBg} p-2`}>
                                 <Icon className={`h-5 w-5 ${card.iconColor}`} />
                             </div>
-                            <p className="text-2xl font-bold text-foreground">{card.value}</p>
-                            <p className="text-sm font-medium text-muted-foreground">
+                            <p className="text-foreground text-2xl font-bold">{card.value}</p>
+                            <p className="text-muted-foreground text-sm font-medium">
                                 {card.label}
                             </p>
                         </div>

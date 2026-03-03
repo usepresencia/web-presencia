@@ -27,9 +27,7 @@ function mapConnectionToListItem(
     connection: import('@/lib/api-client').GoogleCalendarConnection,
 ): CalendarConnectionListItem {
     const name =
-        connection.calendarId === 'primary'
-            ? 'Google Calendar (principal)'
-            : connection.calendarId;
+        connection.calendarId === 'primary' ? 'Google Calendar (principal)' : connection.calendarId;
     return {
         id: connection.id,
         name,
@@ -65,7 +63,9 @@ export function useCalendarioConnections() {
     const loadError = error ? CalendarMessages.loadError : null;
 
     const loadInitial = useCallback(() => {
-        queryClient.invalidateQueries({ queryKey: ['professional', 'google-calendar', 'connections'] });
+        queryClient.invalidateQueries({
+            queryKey: ['professional', 'google-calendar', 'connections'],
+        });
     }, [queryClient]);
 
     useEffect(() => {
@@ -79,7 +79,7 @@ export function useCalendarioConnections() {
     }, []);
 
     const selectedConnection = selectedId
-        ? connections.find(c => c.id === selectedId) ?? null
+        ? (connections.find(c => c.id === selectedId) ?? null)
         : null;
 
     return {

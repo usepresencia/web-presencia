@@ -29,7 +29,14 @@ export function useProfessionalContacts(params: UseProfessionalContactsParams = 
     const queryClient = useQueryClient();
 
     const query = useQuery({
-        queryKey: ['professional', 'contacts', params.search ?? '', params.stage ?? '', params.tag ?? '', params.cursor ?? ''],
+        queryKey: [
+            'professional',
+            'contacts',
+            params.search ?? '',
+            params.stage ?? '',
+            params.tag ?? '',
+            params.cursor ?? '',
+        ],
         queryFn: () => getProfessionalContacts(params),
     });
 

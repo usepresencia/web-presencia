@@ -21,8 +21,18 @@ export function formatApiTime(isoString: string): string {
  * e.g. "2026-02-24T13:30:00.000Z" → "24 fev 2026"
  */
 const MONTH_ABBR = [
-    'jan', 'fev', 'mar', 'abr', 'mai', 'jun',
-    'jul', 'ago', 'set', 'out', 'nov', 'dez',
+    'jan',
+    'fev',
+    'mar',
+    'abr',
+    'mai',
+    'jun',
+    'jul',
+    'ago',
+    'set',
+    'out',
+    'nov',
+    'dez',
 ];
 
 export function formatApiDateLong(isoString: string): string {
@@ -93,4 +103,3 @@ export function formatOccurredAt(isoString: string): string {
         return '';
     }
 }
-

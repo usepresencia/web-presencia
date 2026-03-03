@@ -6,9 +6,9 @@
  */
 'use client';
 
-import { uploadImage, validateImageFile } from '../_utils/cloudinary';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { useEffect, useRef, useState } from 'react';
+import { uploadImage, validateImageFile } from '../_utils/cloudinary';
 
 export interface UseImageUploadOptions {
     value: string;

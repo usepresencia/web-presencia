@@ -8,10 +8,11 @@
 
 import {
     professionalApi,
-    type AvailabilityResponse,
     type AvailabilityItemDto,
+    type AvailabilityResponse,
 } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
+import { useCallback, useEffect, useState } from 'react';
 import {
     buildDayRowsFromAvailability,
     DAY_LABELS,
@@ -19,7 +20,6 @@ import {
     DEFAULT_START,
     type DayWindow,
 } from '../_utils/availability';
-import { useCallback, useEffect, useState } from 'react';
 
 export function useAvailability() {
     const [availability, setAvailability] = useState<AvailabilityResponse[]>([]);
@@ -55,11 +55,7 @@ export function useAvailability() {
         loadAvailability();
     }, [loadAvailability]);
 
-    const updateWindow = (
-        dayOfWeek: number,
-        windowIndex: number,
-        patch: Partial<DayWindow>,
-    ) => {
+    const updateWindow = (dayOfWeek: number, windowIndex: number, patch: Partial<DayWindow>) => {
         setDayRows(prev => {
             const list = [...(prev[dayOfWeek] ?? [])];
             list[windowIndex] = { ...list[windowIndex], ...patch };
@@ -79,9 +75,7 @@ export function useAvailability() {
 
     const removeWindow = (dayOfWeek: number, windowIndex: number) => {
         setDayRows(prev => {
-            const list = (prev[dayOfWeek] ?? []).filter(
-                (_, i) => i !== windowIndex,
-            );
+            const list = (prev[dayOfWeek] ?? []).filter((_, i) => i !== windowIndex);
             if (list.length === 0) {
                 list.push({ startTime: '', endTime: '' });
             }

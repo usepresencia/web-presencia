@@ -285,10 +285,7 @@ export const professionalApi = {
      * Cancelar agendamento (status → cancelled).
      */
     async cancelAppointment(id: string): Promise<void> {
-        await apiClient.post<void>(
-            `/professional/me/appointments/${id}/cancel`,
-            {},
-        );
+        await apiClient.post<void>(`/professional/me/appointments/${id}/cancel`, {});
     },
 
     /**
@@ -296,10 +293,7 @@ export const professionalApi = {
      * Finalizar atendimento (status → finalized). Uso exclusivo do presença (TODO).
      */
     async finalizeAppointment(id: string): Promise<void> {
-        await apiClient.post<void>(
-            `/professional/me/appointments/${id}/finalize`,
-            {},
-        );
+        await apiClient.post<void>(`/professional/me/appointments/${id}/finalize`, {});
     },
 
     /**
@@ -307,9 +301,7 @@ export const professionalApi = {
      * Lista atendimentos finalizados em que o profissional ainda não enviou sinal (avaliações pendentes).
      */
     async getPendingClientReviews(): Promise<PendingClientReviewDTO[]> {
-        return apiClient.get<PendingClientReviewDTO[]>(
-            '/professional/me/pending-client-reviews',
-        );
+        return apiClient.get<PendingClientReviewDTO[]>('/professional/me/pending-client-reviews');
     },
 
     /**
@@ -317,10 +309,7 @@ export const professionalApi = {
      * Enviar sinal do profissional para o atendimento (ex.: avaliação).
      */
     async sendAppointmentSignal(id: string, body?: SubmitSignalBody): Promise<void> {
-        await apiClient.post<void>(
-            `/professional/me/appointments/${id}/signal`,
-            body ?? {},
-        );
+        await apiClient.post<void>(`/professional/me/appointments/${id}/signal`, body ?? {});
     },
 
     /**
@@ -364,17 +353,12 @@ export const professionalApi = {
      * GET /professional/me/slots
      * Horários disponíveis para um dia. date obrigatório (YYYY-MM-DD); serviceId opcional (duração do serviço).
      */
-    async getMySlots(
-        date: string,
-        serviceId?: string,
-    ): Promise<AvailableSlotsResponse> {
+    async getMySlots(date: string, serviceId?: string): Promise<AvailableSlotsResponse> {
         const searchParams = new URLSearchParams();
         searchParams.set('date', date);
         if (serviceId) searchParams.set('serviceId', serviceId);
         const query = searchParams.toString();
-        return apiClient.get<AvailableSlotsResponse>(
-            `/professional/me/slots?${query}`,
-        );
+        return apiClient.get<AvailableSlotsResponse>(`/professional/me/slots?${query}`);
     },
 
     /**
@@ -389,9 +373,7 @@ export const professionalApi = {
      * PUT /professional/me/availability
      * Upsert por dayOfWeek. Retorna array completo após o save.
      */
-    async putMyAvailability(
-        items: AvailabilityItemDto[],
-    ): Promise<AvailabilityResponse[]> {
+    async putMyAvailability(items: AvailabilityItemDto[]): Promise<AvailabilityResponse[]> {
         return apiClient.put<AvailabilityResponse[]>('/professional/me/availability', {
             items,
         });
@@ -409,9 +391,7 @@ export const professionalApi = {
      * PATCH /professional/me
      * Atualização parcial do perfil.
      */
-    async patchMyProfile(
-        body: Partial<ProfessionalProfile>,
-    ): Promise<ProfessionalProfile> {
+    async patchMyProfile(body: Partial<ProfessionalProfile>): Promise<ProfessionalProfile> {
         return apiClient.patch<ProfessionalProfile>('/professional/me', body);
     },
 
@@ -439,10 +419,7 @@ export const professionalApi = {
         id: string,
         body: Partial<CreateAddressBody>,
     ): Promise<ProfessionalAddressDTO> {
-        return apiClient.patch<ProfessionalAddressDTO>(
-            `/professional/me/addresses/${id}`,
-            body,
-        );
+        return apiClient.patch<ProfessionalAddressDTO>(`/professional/me/addresses/${id}`, body);
     },
 
     /**
@@ -458,12 +435,7 @@ export const professionalApi = {
      * Cria agendamento manual (contato + serviço + data/hora).
      * Integrar quando o backend expor o endpoint.
      */
-    async createAppointment(
-        body: CreateAppointmentBody,
-    ): Promise<CreateAppointmentResponse> {
-        return apiClient.post<CreateAppointmentResponse>(
-            '/professional/me/appointments',
-            body,
-        );
+    async createAppointment(body: CreateAppointmentBody): Promise<CreateAppointmentResponse> {
+        return apiClient.post<CreateAppointmentResponse>('/professional/me/appointments', body);
     },
 };

@@ -7,14 +7,11 @@
 
 'use client';
 
+import { getPresenciaWsUrl, parsePresenciaMessage } from '@/lib/api-client/ws-presencia';
+import { authService } from '@/lib/auth/auth.service';
+import { useAuth } from '@/lib/providers/AuthProvider';
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/lib/providers/AuthProvider';
-import { authService } from '@/lib/auth/auth.service';
-import {
-    getPresenciaWsUrl,
-    parsePresenciaMessage,
-} from '@/lib/api-client/ws-presencia';
 
 /**
  * Conecta ao WebSocket Presencia e invalida mensagens/conversas ao receber new_message.
@@ -25,9 +22,7 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
     const { session } = useAuth();
     const [connected, setConnected] = useState(false);
     const wsRef = useRef<WebSocket | null>(null);
-    const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-        null,
-    );
+    const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const connect = useCallback(() => {
         if (!enabled || !session?.currentTenantId) return;
