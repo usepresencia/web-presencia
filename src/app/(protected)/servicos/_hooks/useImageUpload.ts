@@ -49,6 +49,7 @@ export function useImageUpload({
         const url = URL.createObjectURL(pendingFile);
         setPendingPreviewUrl(url);
         return () => URL.revokeObjectURL(url);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pendingFile]);
 
     const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -79,7 +80,7 @@ export function useImageUpload({
             }
             const url = await uploadImage(file, folder ? { folder } : undefined);
             onChange(url);
-        } catch (err) {
+        } catch {
             setError(ServicesMessages.uploadError);
         } finally {
             setUploading(false);

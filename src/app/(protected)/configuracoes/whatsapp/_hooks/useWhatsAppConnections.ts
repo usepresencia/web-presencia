@@ -56,7 +56,7 @@ export function useWhatsAppConnections() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [selectedId]);
 
     useEffect(() => {
         loadInitial();

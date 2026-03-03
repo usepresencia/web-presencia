@@ -15,7 +15,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MessageSquare, Send, X, XCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useReviewResponseModal } from '../_hooks/useReviewResponseModal';
-import { REVIEW_STEPS, getSignalsFromStepAnswers } from '../_utils/review-response-steps';
+import { REVIEW_STEPS } from '../_utils/review-response-steps';
 import { ReviewResponseProgress } from './ReviewResponseProgress';
 import { ReviewResponseStep } from './ReviewResponseStep';
 
@@ -88,7 +88,6 @@ export function ReviewResponseModal({
 
     if (!open) return null;
 
-    const signals = getSignalsFromStepAnswers(answers);
     const summaryLabels = REVIEW_STEPS.flatMap((step, i) =>
         answers[i] ? [step.options.find(o => o.value === answers[i])?.label ?? answers[i]] : [],
     );

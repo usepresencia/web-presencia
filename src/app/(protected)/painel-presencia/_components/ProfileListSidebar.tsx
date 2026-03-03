@@ -9,6 +9,7 @@
 import type { AssistantProfileListItem } from '@/lib/api-client';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { Star, Trash2 } from 'lucide-react';
+import Image from 'next/image';
 import { useState } from 'react';
 
 interface ProfileListSidebarProps {
@@ -36,9 +37,11 @@ export function ProfileListSidebar({
             <div className="border-border-light flex flex-shrink-0 flex-col border-b bg-white md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
-                        <img
+                        <Image
                             src="/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
+                            width={20}
+                            height={20}
                             className="h-5 w-5 shrink-0 object-contain"
                         />
                         <h2 className="text-foreground text-base font-semibold">
@@ -116,9 +119,11 @@ export function ProfileListSidebar({
             <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
-                        <img
+                        <Image
                             src="/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
+                            width={20}
+                            height={20}
                             className="h-5 w-5 shrink-0 object-contain"
                         />
                         <h2 className="text-foreground text-lg font-semibold">

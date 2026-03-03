@@ -117,12 +117,20 @@ export function ContactFormModal({
 
     const isEdit = mode === 'edit';
     const isCreateOrReactivate = mode === 'create' || mode === 'reactivate';
+    const hasExistingContact = !!contact;
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div className="border-primary/15 bg-card w-full max-w-lg rounded-xl border p-6 shadow-sm">
                 <div className="mb-6 flex items-center justify-between">
-                    <h2 className="text-foreground text-2xl font-bold">{title}</h2>
+                    <div>
+                        <h2 className="text-foreground text-2xl font-bold">{title}</h2>
+                        {hasExistingContact && mode !== 'create' && (
+                            <p className="text-muted-foreground mt-1 text-sm">
+                                Contato atual: {contact?.name || 'Sem nome'}
+                            </p>
+                        )}
+                    </div>
                     <button
                         type="button"
                         onClick={onClose}

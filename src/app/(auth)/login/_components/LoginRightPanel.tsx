@@ -14,7 +14,7 @@ import { LoginForm } from './LoginForm';
 import { TenantSelector } from './TenantSelector';
 
 export function LoginRightPanel() {
-    const { isAuthenticated, session, currentTenantId, isLoading } = useAuth();
+    const { isAuthenticated, currentTenantId, isLoading } = useAuth();
     const router = useRouter();
 
     useEffect(() => {

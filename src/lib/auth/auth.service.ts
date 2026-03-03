@@ -24,7 +24,7 @@ export const authService = {
             const session = await authApi.postSession(idToken);
             authStorage.setSession(session);
             return { success: true, session };
-        } catch (error) {
+        } catch {
             return {
                 success: false,
                 error: AuthMessages.invalidCredentials,

@@ -40,8 +40,7 @@ export function useAvailability() {
             try {
                 const profile = await professionalApi.getMyProfile();
                 setAllowOverrun(profile.allowOverrun ?? false);
-            } catch (profileError) {
-                // Profile endpoint pode não existir ainda (ex.: 404); mantém allowOverrun false
+            } catch {
                 setAllowOverrun(false);
             }
         } catch (error) {

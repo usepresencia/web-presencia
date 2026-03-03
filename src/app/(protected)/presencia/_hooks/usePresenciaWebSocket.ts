@@ -11,7 +11,7 @@ import { getPresenciaWsUrl, parsePresenciaMessage } from '@/lib/api-client/ws-pr
 import { authService } from '@/lib/auth/auth.service';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useQueryClient } from '@tanstack/react-query';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
  * Conecta ao WebSocket Presencia e invalida mensagens/conversas ao receber new_message.
@@ -24,36 +24,36 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
     const wsRef = useRef<WebSocket | null>(null);
     const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-    const connect = useCallback(() => {
+    useEffect(() => {
         if (!enabled || !session?.currentTenantId) return;
 
-        authService.getAuthToken().then(token => {
-            if (!token) return;
-            const url = getPresenciaWsUrl(token, session.currentTenantId!);
-            const ws = new WebSocket(url);
-            wsRef.current = ws;
+        const connect = () => {
+            authService.getAuthToken().then(token => {
+                if (!token) return;
+                const url = getPresenciaWsUrl(token, session.currentTenantId!);
+                const ws = new WebSocket(url);
+                wsRef.current = ws;
 
-            ws.onopen = () => setConnected(true);
-            ws.onclose = () => {
-                setConnected(false);
-                wsRef.current = null;
-                if (enabled && session?.currentTenantId) {
-                    reconnectTimeoutRef.current = setTimeout(() => connect(), 3000);
-                }
-            };
-            ws.onerror = () => {};
-            ws.onmessage = event => {
-                const payload = parsePresenciaMessage(event.data);
-                if (payload?.event === 'new_message' && payload.data) {
-                    const { conversationId } = payload.data;
-                    queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
-                    queryClient.invalidateQueries({ queryKey: ['conversations'] });
-                }
-            };
-        });
-    }, [enabled, session?.currentTenantId, queryClient]);
+                ws.onopen = () => setConnected(true);
+                ws.onclose = () => {
+                    setConnected(false);
+                    wsRef.current = null;
+                    if (enabled && session?.currentTenantId) {
+                        reconnectTimeoutRef.current = setTimeout(connect, 3000);
+                    }
+                };
+                ws.onerror = () => {};
+                ws.onmessage = event => {
+                    const payload = parsePresenciaMessage(event.data);
+                    if (payload?.event === 'new_message' && payload.data) {
+                        const { conversationId } = payload.data;
+                        queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
+                        queryClient.invalidateQueries({ queryKey: ['conversations'] });
+                    }
+                };
+            });
+        };
 
-    useEffect(() => {
         connect();
         return () => {
             if (reconnectTimeoutRef.current) {
@@ -66,7 +66,7 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
             }
             setConnected(false);
         };
-    }, [connect]);
+    }, [enabled, session?.currentTenantId, queryClient]);
 
     return { connected };
 }

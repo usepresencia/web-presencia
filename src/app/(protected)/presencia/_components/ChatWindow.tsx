@@ -27,7 +27,7 @@ import {
     UserPlus,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useChat } from '../_hooks/useChat';
 
 interface ChatWindowProps {
@@ -79,106 +79,93 @@ export function ChatWindow({
     const hasContact = !!resolvedContact;
     const isInactive = resolvedContact?.stage === 'inactive';
 
-    const headerTags = useMemo(() => {
+    const headerTags = (() => {
         const list = [...tags];
         if (conversation.autoReplyEnabled) list.push('Presencia ativo');
         return list;
-    }, [tags, conversation.autoReplyEnabled]);
+    })();
 
-    const dropdownOptions = useMemo(
-        () => [
-            ...(!hasContact
-                ? [
-                      {
-                          label: 'Vincular contato',
-                          onClick: () =>
-                              onLinkContact?.({
-                                  name: displayName,
-                                  phoneE164: conversation.clientIdentifier,
-                              }),
-                          Icon: <Link2 className="h-4 w-4" />,
-                          disabled: false,
-                      },
-                  ]
-                : []),
-            {
-                label: 'Agendamento manual',
-                onClick: () => {
-                    if (!hasContact) {
-                        showToast({
-                            title: 'Contato não vinculado',
-                            message: 'Vincule um contato para agendar.',
-                            variant: 'warning',
-                        });
-                        return;
-                    }
-                    onNewAppointment?.();
-                },
-                Icon: <CalendarPlus className="h-4 w-4" />,
-                disabled: false,
-            },
-            {
-                label: 'Editar',
-                onClick: () => {
-                    if (!hasContact) {
-                        showToast({
-                            title: 'Contato não vinculado',
-                            message: 'Vincule um contato para editar.',
-                            variant: 'warning',
-                        });
-                        return;
-                    }
-                    onEditContact?.();
-                },
-                Icon: <Edit className="h-4 w-4" />,
-                disabled: false,
-            },
-            isInactive
-                ? {
-                      label: 'Reativar contato',
-                      onClick: () => {
-                          if (!hasContact) {
-                              showToast({
-                                  title: 'Contato não vinculado',
-                                  message: 'Vincule um contato para reativar.',
-                                  variant: 'warning',
-                              });
-                              return;
-                          }
-                          onReactivateContact?.();
-                      },
-                      Icon: <UserPlus className="h-4 w-4" />,
-                      disabled: false,
-                  }
-                : {
-                      label: 'Inativar contato',
-                      onClick: () => {
-                          if (!hasContact) {
-                              showToast({
-                                  title: 'Contato não vinculado',
-                                  message: 'Vincule um contato para inativar.',
-                                  variant: 'warning',
-                              });
-                              return;
-                          }
-                          onInactivateContact?.();
-                      },
-                      Icon: <UserMinus className="h-4 w-4" />,
+    const dropdownOptions = [
+        ...(!hasContact
+            ? [
+                  {
+                      label: 'Vincular contato',
+                      onClick: () =>
+                          onLinkContact?.({
+                              name: displayName,
+                              phoneE164: conversation.clientIdentifier,
+                          }),
+                      Icon: <Link2 className="h-4 w-4" />,
                       disabled: false,
                   },
-        ],
-        [
-            hasContact,
-            isInactive,
-            displayName,
-            conversation.clientIdentifier,
-            onLinkContact,
-            onNewAppointment,
-            onEditContact,
-            onInactivateContact,
-            onReactivateContact,
-        ],
-    );
+              ]
+            : []),
+        {
+            label: 'Agendamento manual',
+            onClick: () => {
+                if (!hasContact) {
+                    showToast({
+                        title: 'Contato não vinculado',
+                        message: 'Vincule um contato para agendar.',
+                        variant: 'warning',
+                    });
+                    return;
+                }
+                onNewAppointment?.();
+            },
+            Icon: <CalendarPlus className="h-4 w-4" />,
+            disabled: false,
+        },
+        {
+            label: 'Editar',
+            onClick: () => {
+                if (!hasContact) {
+                    showToast({
+                        title: 'Contato não vinculado',
+                        message: 'Vincule um contato para editar.',
+                        variant: 'warning',
+                    });
+                    return;
+                }
+                onEditContact?.();
+            },
+            Icon: <Edit className="h-4 w-4" />,
+            disabled: false,
+        },
+        isInactive
+            ? {
+                  label: 'Reativar contato',
+                  onClick: () => {
+                      if (!hasContact) {
+                          showToast({
+                              title: 'Contato não vinculado',
+                              message: 'Vincule um contato para reativar.',
+                              variant: 'warning',
+                          });
+                          return;
+                      }
+                      onReactivateContact?.();
+                  },
+                  Icon: <UserPlus className="h-4 w-4" />,
+                  disabled: false,
+              }
+            : {
+                  label: 'Inativar contato',
+                  onClick: () => {
+                      if (!hasContact) {
+                          showToast({
+                              title: 'Contato não vinculado',
+                              message: 'Vincule um contato para inativar.',
+                              variant: 'warning',
+                          });
+                          return;
+                      }
+                      onInactivateContact?.();
+                  },
+                  Icon: <UserMinus className="h-4 w-4" />,
+                  disabled: false,
+              },
+    ];
 
     const sameMinute = (a: { createdAt: string }, b: { createdAt: string }) =>
         format(new Date(a.createdAt), 'HH:mm') === format(new Date(b.createdAt), 'HH:mm');
@@ -237,7 +224,6 @@ export function ChatWindow({
                             const prev = messages[index - 1];
                             const next = messages[index + 1];
                             const sameSenderAsPrev = prev?.sender === msg.sender;
-                            const sameSenderAsNext = next?.sender === msg.sender;
                             const isFirstInGroup = !sameSenderAsPrev;
                             const isLastInMinute =
                                 !next || next.sender !== msg.sender || !sameMinute(msg, next);
