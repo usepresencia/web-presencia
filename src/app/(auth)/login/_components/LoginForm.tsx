@@ -94,7 +94,10 @@ export function LoginForm() {
                                 Senha
                             </label>
                             <div className="text-sm">
-                                <a href="#" className="text-accent font-medium hover:opacity-80">
+                                <a
+                                    href="https://use.agendaflow.com.br/recover-password"
+                                    className="text-accent font-medium hover:opacity-80"
+                                >
                                     Esqueceu a senha?
                                 </a>
                             </div>
@@ -158,7 +161,10 @@ export function LoginForm() {
 
                 <div className="text-muted-foreground text-center text-sm">
                     Não tem uma conta?{' '}
-                    <a href="#" className="text-accent font-semibold hover:opacity-80">
+                    <a
+                        href="https://use.agendaflow.com.br/checkout"
+                        className="text-accent font-semibold hover:opacity-80"
+                    >
                         Cadastre-se!
                     </a>
                 </div>
