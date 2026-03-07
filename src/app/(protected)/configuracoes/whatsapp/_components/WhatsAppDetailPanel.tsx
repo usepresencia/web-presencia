@@ -1,0 +1,241 @@
+/**
+ * Painel de detalhe: estado vazio, wizard (escolha do método → integração → resultado) ou detalhe da conexão.
+ *
+ * @module WhatsAppDetailPanel
+ * @author agendaflow.com.br
+ */
+'use client';
+
+import type { WhatsAppConnectionListItem } from '@/lib/api-client';
+import { Button } from '@/lib/ui/button';
+import { Check, Smartphone } from 'lucide-react';
+import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
+import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
+import { WhatsAppIcon } from './WhatsAppIcon';
+import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
+
+interface WhatsAppDetailPanelProps {
+    connections: WhatsAppConnectionListItem[];
+    isAddMode: boolean;
+    wizardStep: WizardStep;
+    resultStatus: ResultStatus;
+    resultMessage: string;
+    selectedConnection: WhatsAppConnectionListItem | null;
+    onStartAdd: () => void;
+    onWizardStep: (step: WizardStep) => void;
+    onExitAddMode: () => void;
+    onEmbeddedSignupSuccess: (payload: {
+        code: string;
+        waba_id: string;
+        phone_number_id: string;
+        connection_type?: 'coex' | 'embedded_signup';
+    }) => Promise<void>;
+    selectedMethod: 'coex' | 'embedded_signup' | null;
+    onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
+}
+
+function connectionTypeLabel(type: string): string {
+    return type === 'coex' ? 'CoEx' : 'Exclusivo';
+}
+
+function statusLabel(status: string): string {
+    const map: Record<string, string> = {
+        pending_verification: 'Verificação pendente',
+        connected: 'Conectado',
+        disconnected: 'Desconectado',
+        error: 'Erro',
+    };
+    return map[status] ?? status;
+}
+
+export function WhatsAppDetailPanel({
+    connections,
+    isAddMode,
+    wizardStep,
+    resultStatus,
+    resultMessage,
+    selectedConnection,
+    onStartAdd,
+    onWizardStep,
+    onExitAddMode,
+    onEmbeddedSignupSuccess,
+    selectedMethod,
+    onSelectMethod,
+}: WhatsAppDetailPanelProps) {
+    if (connections.length === 0 && !isAddMode) {
+        return (
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
+                    <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-xl">
+                        <WhatsAppIcon className="text-success h-8 w-8" />
+                    </div>
+                    <p className="text-muted-foreground text-center">
+                        Conecte seu primeiro número WhatsApp para o Presencia começar a trabalhar.
+                    </p>
+                    <p className="text-muted-foreground text-center text-sm">
+                        Escolha entre usar o mesmo número do WhatsApp Business ou com um número
+                        exclusivo para o Presencia.
+                    </p>
+                    <Button
+                        type="button"
+                        onClick={onStartAdd}
+                        className="bg-primary-gradient rounded-lg px-6 py-2.5 text-white shadow-sm hover:opacity-90"
+                    >
+                        Conectar seu primeiro número WhatsApp
+                    </Button>
+                </div>
+            </div>
+        );
+    }
+
+    if (isAddMode) {
+        if (wizardStep === 'method') {
+            return (
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                    <div className="px-4 pt-4 pb-0 sm:px-6">
+                        <h3 className="text-foreground text-lg font-semibold">
+                            Como deseja conectar?
+                        </h3>
+                        <p className="text-muted-foreground mt-1 text-sm">
+                            Escolha o tipo de conexão com o WhatsApp.
+                        </p>
+                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                    </div>
+                    <div className="flex-1 px-4 py-6 sm:px-8">
+                        <WhatsAppMethodChoice
+                            selectedMethod={selectedMethod}
+                            onSelectMethod={onSelectMethod}
+                            onNext={() => onWizardStep('connect')}
+                            onCancel={onExitAddMode}
+                        />
+                    </div>
+                </div>
+            );
+        }
+
+        if (wizardStep === 'connect') {
+            return (
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                    <div className="px-4 pt-4 pb-0 sm:px-6">
+                        <h3 className="text-foreground text-lg font-semibold">
+                            Conecte com o WhatsApp
+                        </h3>
+                        <p className="text-muted-foreground mt-1 text-sm">
+                            Você será redirecionado para a Meta para fazer login e escolher o
+                            número. Não compartilhamos sua senha.
+                        </p>
+                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                    </div>
+                    <div className="flex-1 px-4 py-6 sm:px-8">
+                        <WhatsAppEmbeddedSignupStep
+                            connectionType={selectedMethod ?? 'embedded_signup'}
+                            onSuccess={onEmbeddedSignupSuccess}
+                            onBack={() => onWizardStep('method')}
+                        />
+                    </div>
+                </div>
+            );
+        }
+
+        if (wizardStep === 'result') {
+            const isSuccess = resultStatus === 'success';
+            return (
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                    <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
+                        {isSuccess ? (
+                            <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-full">
+                                <Check className="text-success h-8 w-8" />
+                            </div>
+                        ) : (
+                            <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
+                                <Smartphone className="text-destructive h-8 w-8" />
+                            </div>
+                        )}
+                        <h3 className="text-foreground text-lg font-semibold">
+                            {isSuccess ? 'Pronto, número conectado' : 'Não foi possível conectar'}
+                        </h3>
+                        <p className="text-muted-foreground text-center text-sm">
+                            {resultMessage ||
+                                (isSuccess
+                                    ? 'O número está disponível no Presencia.'
+                                    : 'Verifique se o número está elegível para a API e tente novamente.')}
+                        </p>
+                        <div className="flex gap-2">
+                            <Button type="button" variant="outline" onClick={onExitAddMode}>
+                                {isSuccess ? 'Voltar às conexões' : 'Cancelar'}
+                            </Button>
+                            {!isSuccess && (
+                                <Button
+                                    type="button"
+                                    onClick={() => onWizardStep('method')}
+                                    className="bg-primary-gradient text-white hover:opacity-90"
+                                >
+                                    Tentar novamente
+                                </Button>
+                            )}
+                            {isSuccess && (
+                                <Button
+                                    type="button"
+                                    onClick={onStartAdd}
+                                    className="bg-primary-gradient text-white hover:opacity-90"
+                                >
+                                    Adicionar outro número
+                                </Button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+    }
+
+    if (selectedConnection) {
+        return (
+            <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                <div className="px-4 pt-4 pb-0 sm:px-6">
+                    <h3 className="text-foreground text-lg font-semibold">Detalhes da conexão</h3>
+                    <p className="text-muted-foreground mt-1 text-sm">Informações desta conexão.</p>
+                    <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                </div>
+                <div className="px-4 py-6 sm:px-8">
+                    <div className="space-y-4">
+                        <div>
+                            <p className="text-muted-foreground text-sm font-medium">Número</p>
+                            <p className="text-foreground">
+                                {selectedConnection.phoneNumberMasked}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-sm font-medium">Tipo</p>
+                            <p className="text-foreground">
+                                {connectionTypeLabel(selectedConnection.connectionType)}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-sm font-medium">Status</p>
+                            <p className="text-foreground">
+                                {statusLabel(selectedConnection.status)}
+                            </p>
+                        </div>
+                        {selectedConnection.displayName && (
+                            <div>
+                                <p className="text-muted-foreground text-sm font-medium">Nome</p>
+                                <p className="text-foreground">{selectedConnection.displayName}</p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+            <div className="flex flex-1 items-center justify-center p-8">
+                <p className="text-muted-foreground">
+                    Selecione uma conexão ou adicione um número.
+                </p>
+            </div>
+        </div>
+    );
+}

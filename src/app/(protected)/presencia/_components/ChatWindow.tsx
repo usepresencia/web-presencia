@@ -1,0 +1,372 @@
+/**
+ * Janela de chat do Presencia com listagem de mensagens e envio.
+ *
+ * @module ChatWindow
+ * @author agendaflow.com.br
+ */
+
+'use client';
+
+import type { ProfessionalContactDTO } from '@/lib/api-client';
+import type { ConversationDetail } from '@/lib/api-client/conversation';
+import { showToast } from '@/lib/errors/handler';
+import { DropdownMenu } from '@/lib/ui/dropdown-menu';
+import { format } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
+import {
+    CalendarPlus,
+    CheckCheck,
+    Edit,
+    Link2,
+    Mic,
+    MoreVertical,
+    Paperclip,
+    Send,
+    Smile,
+    UserMinus,
+    UserPlus,
+} from 'lucide-react';
+import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { useChat } from '../_hooks/useChat';
+
+interface ChatWindowProps {
+    conversationId: string;
+    /** Contato resolvido para exibir tags no header e habilitar ações do dropdown. */
+    resolvedContact?: ProfessionalContactDTO | null;
+    onNewAppointment?: () => void;
+    onEditContact?: () => void;
+    onInactivateContact?: () => void;
+    onReactivateContact?: () => void;
+    /** Abre o modal para cadastrar/vincular o contato da conversa na lista de contatos. */
+    onLinkContact?: (payload: { name: string; phoneE164: string }) => void;
+}
+
+export function ChatWindow({
+    conversationId,
+    resolvedContact = null,
+    onNewAppointment,
+    onEditContact,
+    onInactivateContact,
+    onReactivateContact,
+    onLinkContact,
+}: ChatWindowProps) {
+    const { messages, conversation, toggleAutoReply, sendMessage } = useChat(conversationId);
+    const [inputValue, setInputValue] = useState('');
+    const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    const scrollToBottom = () => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    useEffect(() => {
+        scrollToBottom();
+    }, [messages]);
+
+    const handleSend = () => {
+        if (!inputValue.trim()) return;
+        sendMessage.mutate(inputValue);
+        setInputValue('');
+    };
+
+    if (!conversation) return null;
+
+    const displayName =
+        resolvedContact?.name?.trim() ||
+        (conversation as ConversationDetail & { contactName?: string }).contactName ||
+        conversation.clientIdentifier;
+    const tags = resolvedContact?.tags ?? [];
+    const hasContact = !!resolvedContact;
+    const isInactive = resolvedContact?.stage === 'inactive';
+
+    const headerTags = (() => {
+        const list = [...tags];
+        if (conversation.autoReplyEnabled) list.push('Presencia ativo');
+        return list;
+    })();
+
+    const dropdownOptions = [
+        ...(!hasContact
+            ? [
+                  {
+                      label: 'Vincular contato',
+                      onClick: () =>
+                          onLinkContact?.({
+                              name: displayName,
+                              phoneE164: conversation.clientIdentifier,
+                          }),
+                      Icon: <Link2 className="h-4 w-4" />,
+                      disabled: false,
+                  },
+              ]
+            : []),
+        {
+            label: 'Agendamento manual',
+            onClick: () => {
+                if (!hasContact) {
+                    showToast({
+                        title: 'Contato não vinculado',
+                        message: 'Vincule um contato para agendar.',
+                        variant: 'warning',
+                    });
+                    return;
+                }
+                onNewAppointment?.();
+            },
+            Icon: <CalendarPlus className="h-4 w-4" />,
+            disabled: false,
+        },
+        {
+            label: 'Editar',
+            onClick: () => {
+                if (!hasContact) {
+                    showToast({
+                        title: 'Contato não vinculado',
+                        message: 'Vincule um contato para editar.',
+                        variant: 'warning',
+                    });
+                    return;
+                }
+                onEditContact?.();
+            },
+            Icon: <Edit className="h-4 w-4" />,
+            disabled: false,
+        },
+        isInactive
+            ? {
+                  label: 'Reativar contato',
+                  onClick: () => {
+                      if (!hasContact) {
+                          showToast({
+                              title: 'Contato não vinculado',
+                              message: 'Vincule um contato para reativar.',
+                              variant: 'warning',
+                          });
+                          return;
+                      }
+                      onReactivateContact?.();
+                  },
+                  Icon: <UserPlus className="h-4 w-4" />,
+                  disabled: false,
+              }
+            : {
+                  label: 'Inativar contato',
+                  onClick: () => {
+                      if (!hasContact) {
+                          showToast({
+                              title: 'Contato não vinculado',
+                              message: 'Vincule um contato para inativar.',
+                              variant: 'warning',
+                          });
+                          return;
+                      }
+                      onInactivateContact?.();
+                  },
+                  Icon: <UserMinus className="h-4 w-4" />,
+                  disabled: false,
+              },
+    ];
+
+    const sameMinute = (a: { createdAt: string }, b: { createdAt: string }) =>
+        format(new Date(a.createdAt), 'HH:mm') === format(new Date(b.createdAt), 'HH:mm');
+
+    return (
+        <div className="bg-background flex h-full flex-col">
+            <header className="border-border-light bg-card relative isolate z-10 flex flex-shrink-0 items-center justify-between border-b px-6 py-4">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="bg-secondary text-accent flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-semibold">
+                        {displayName.substring(0, 2).toUpperCase()}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                        <h3 className="text-foreground truncate font-semibold">{displayName}</h3>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                            {headerTags.length > 0 ? (
+                                headerTags.map(tag => (
+                                    <span
+                                        key={tag}
+                                        className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                                            tag === 'Presencia ativo'
+                                                ? 'bg-accent text-accent-foreground'
+                                                : 'bg-muted text-foreground'
+                                        }`}
+                                    >
+                                        {tag}
+                                    </span>
+                                ))
+                            ) : (
+                                <span className="text-muted-foreground text-xs">Sem tags</span>
+                            )}
+                        </div>
+                    </div>
+                </div>
+                <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
+                    <DropdownMenu
+                        triggerSize="icon"
+                        hideChevron
+                        triggerClassName="p-2 text-foreground hover:bg-primary hover:text-primary-foreground rounded-full transition-colors"
+                        disabledOptionCursor="default"
+                        options={dropdownOptions}
+                    >
+                        <MoreVertical className="h-5 w-5" />
+                    </DropdownMenu>
+                </div>
+            </header>
+
+            <div className="bg-muted/30 scrollbar-none flex-1 overflow-y-auto p-6">
+                {messages.length === 0 ? (
+                    <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
+                        Sem mensagens
+                    </div>
+                ) : (
+                    <div className="flex flex-col gap-y-1">
+                        {messages.map((msg, index) => {
+                            const isFromProfessional = msg.sender === 'professional';
+                            const prev = messages[index - 1];
+                            const next = messages[index + 1];
+                            const sameSenderAsPrev = prev?.sender === msg.sender;
+                            const isFirstInGroup = !sameSenderAsPrev;
+                            const isLastInMinute =
+                                !next || next.sender !== msg.sender || !sameMinute(msg, next);
+                            const spacingClass =
+                                index === 0 ? '' : sameSenderAsPrev ? 'mt-1.5' : 'mt-6';
+
+                            return (
+                                <div
+                                    key={msg.id}
+                                    className={`flex w-full ${isFromProfessional ? 'justify-end' : 'justify-start'} ${spacingClass}`}
+                                >
+                                    <div
+                                        className={`flex max-w-[70%] flex-col ${isFromProfessional ? 'items-end' : 'items-start'}`}
+                                    >
+                                        {isFirstInGroup && (
+                                            <span className="text-muted-foreground mb-1 px-1 text-xs font-medium">
+                                                {isFromProfessional ? 'Você' : displayName}
+                                            </span>
+                                        )}
+                                        <div
+                                            className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                                                isFromProfessional
+                                                    ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
+                                                    : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
+                                            }`}
+                                        >
+                                            {msg.contentText && (
+                                                <p className="break-words whitespace-pre-wrap">
+                                                    {msg.contentText}
+                                                </p>
+                                            )}
+                                            {msg.contentImageUrl && (
+                                                <div className="mt-2">
+                                                    <Image
+                                                        src={msg.contentImageUrl}
+                                                        alt=""
+                                                        width={192}
+                                                        height={192}
+                                                        className="max-h-48 max-w-full rounded object-cover"
+                                                        unoptimized
+                                                    />
+                                                </div>
+                                            )}
+                                        </div>
+                                        {isLastInMinute && (
+                                            <div
+                                                className={`mt-1 flex items-center gap-1 px-1 ${!isFromProfessional ? 'flex-row-reverse' : ''}`}
+                                            >
+                                                <span className="text-muted-foreground text-[10px]">
+                                                    {format(new Date(msg.createdAt), 'HH:mm', {
+                                                        locale: ptBR,
+                                                    })}
+                                                </span>
+                                                {isFromProfessional && (
+                                                    <span title="Lida">
+                                                        <CheckCheck className="text-info h-3 w-3" />
+                                                    </span>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+                <div ref={messagesEndRef} className="h-4" />
+            </div>
+
+            <div className="border-border-light bg-card flex-shrink-0 border-t p-4">
+                <div className="mb-3 flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => toggleAutoReply.mutate()}
+                        className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+                            conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
+                        }`}
+                    >
+                        <span
+                            className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
+                                conversation.autoReplyEnabled ? 'translate-x-5' : 'translate-x-1'
+                            }`}
+                        />
+                    </button>
+                    <span
+                        className={`flex items-center gap-1.5 text-xs font-medium ${
+                            conversation.autoReplyEnabled
+                                ? 'text-foreground'
+                                : 'text-muted-foreground'
+                        }`}
+                    >
+                        {conversation.autoReplyEnabled && <span className="text-accent">⚡</span>}
+                        Resposta automática
+                    </span>
+                </div>
+
+                <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">
+                    <button
+                        type="button"
+                        className="text-muted-foreground hover:text-foreground p-2 transition-colors"
+                        aria-label="Anexar"
+                    >
+                        <Paperclip className="h-5 w-5" />
+                    </button>
+                    <input
+                        type="text"
+                        value={inputValue}
+                        onChange={e => setInputValue(e.target.value)}
+                        onKeyDown={e => e.key === 'Enter' && handleSend()}
+                        disabled={conversation.autoReplyEnabled}
+                        placeholder={
+                            conversation.autoReplyEnabled
+                                ? 'Desative a resposta automática para digitar...'
+                                : 'Digite uma mensagem...'
+                        }
+                        className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
+                    />
+                    <button
+                        type="button"
+                        className="text-muted-foreground hover:text-foreground p-2 transition-colors"
+                        aria-label="Emoji"
+                    >
+                        <Smile className="h-5 w-5" />
+                    </button>
+                    {inputValue ? (
+                        <button
+                            type="button"
+                            onClick={handleSend}
+                            className="bg-accent text-accent-foreground rounded-lg p-2 shadow-sm transition-opacity hover:opacity-90"
+                        >
+                            <Send className="h-4 w-4" />
+                        </button>
+                    ) : (
+                        <button
+                            type="button"
+                            className="text-muted-foreground hover:text-foreground p-2 transition-colors"
+                            aria-label="Áudio"
+                        >
+                            <Mic className="h-5 w-5" />
+                        </button>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}

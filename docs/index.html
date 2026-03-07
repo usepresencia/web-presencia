@@ -1,0 +1,105 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>AgendaFlow - v0.0.1</title><meta name="description" content="Documentation for AgendaFlow"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script><script async src="assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar"><div class="tsd-toolbar-contents container"><a href="index.html" class="title">AgendaFlow - v0.0.1</a><div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/><ul role="listbox" id="tsd-search-results"></ul><div id="tsd-search-status" aria-live="polite" aria-atomic="true"><div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header><div class="container container-main"><div class="col-content"><div class="tsd-page-title"><h1>AgendaFlow - v0.0.1</h1></div><div class="tsd-panel tsd-typography"><h1 id="agendaflow-gestor-de-audiência" class="tsd-anchor-link">AgendaFlow – Gestor de Audiência<a href="#agendaflow-gestor-de-audiência" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><strong>Projeto interno.</strong> Código e documentação são de uso restrito a colaboradores da empresa. Não divulgar fora do ambiente corporativo.</p>
+<hr>
+<h2 id="sobre-o-projeto" class="tsd-anchor-link">Sobre o projeto<a href="#sobre-o-projeto" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>O <strong>AgendaFlow</strong> é o frontend web do sistema de gestão de atendimento. Permite ao profissional gerenciar agenda, contatos, serviços, expediente, integrações (calendário, WhatsApp) e o painel de presença (atendimento em tempo real).</p>
+<ul>
+<li><strong>Stack:</strong> Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Firebase (auth), TanStack Query.</li>
+<li><strong>Repositório:</strong> monorepo com apenas o app web nesta raiz; a API é um projeto separado.</li>
+</ul>
+<hr>
+<h2 id="requisitos" class="tsd-anchor-link">Requisitos<a href="#requisitos" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><strong>Node.js</strong> 22 (recomendado via <code>nvm</code> ou instalador oficial)</li>
+<li><strong>npm</strong> 10+</li>
+</ul>
+<hr>
+<h2 id="desenvolvimento-local" class="tsd-anchor-link">Desenvolvimento local<a href="#desenvolvimento-local" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="1-clonar-e-instalar" class="tsd-anchor-link">1. Clonar e instalar<a href="#1-clonar-e-instalar" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">git</span><span class="hl-1"> </span><span class="hl-2">clone</span><span class="hl-1"> &lt;</span><span class="hl-2">url-do-repositorio-intern</span><span class="hl-1">o&gt; </span><span class="hl-2">web-agendaflow</span><br/><span class="hl-0">cd</span><span class="hl-1"> </span><span class="hl-2">web-agendaflow</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">ci</span>
+</code><button type="button">Copy</button></pre>
+
+<h3 id="2-variáveis-de-ambiente" class="tsd-anchor-link">2. Variáveis de ambiente<a href="#2-variáveis-de-ambiente" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>Copie o exemplo e preencha com os valores do ambiente de desenvolvimento (obtenha com a equipe ou no 1Password/cofre interno):</p>
+<pre><code class="bash"><span class="hl-0">cp</span><span class="hl-1"> </span><span class="hl-2">.env.example</span><span class="hl-1"> </span><span class="hl-2">.env.local</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Edite <code>.env.local</code>. As principais variáveis:</p>
+<table>
+<thead>
+<tr>
+<th>Variável</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEXT_PUBLIC_API_URL</code></td>
+<td>URL base da API (ex.:<code>http://localhost:3333/api/v1</code> ou tunnel ngrok)</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_FIREBASE_*</code></td>
+<td>Projeto Firebase (autenticação)</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_CLOUDINARY_*</code></td>
+<td>Upload de imagens (serviços, foto de perfil)</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_META_APP_ID</code></td>
+<td>WhatsApp Embedded Signup (opcional)</td>
+</tr>
+</tbody>
+</table>
+<p>Detalhes e variáveis opcionais estão em <code>.env.example</code>. <strong>Nunca commitar <code>.env.local</code>.</strong></p>
+<h3 id="3-subir-o-app" class="tsd-anchor-link">3. Subir o app<a href="#3-subir-o-app" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">dev</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Acesse <a href="http://localhost:3000">http://localhost:3000</a>. A tela de login usa Firebase; é necessário que a API de backend esteja rodando e acessível na URL configurada em <code>NEXT_PUBLIC_API_URL</code>.</p>
+<hr>
+<h2 id="scripts-disponíveis" class="tsd-anchor-link">Scripts disponíveis<a href="#scripts-disponíveis" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Servidor de desenvolvimento (hot reload)</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Build de produção</td>
+</tr>
+<tr>
+<td><code>npm run start</code></td>
+<td>Servidor de produção (rodar após<code>build</code>)</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Verificação ESLint</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="estrutura-do-projeto-resumo" class="tsd-anchor-link">Estrutura do projeto (resumo)<a href="#estrutura-do-projeto-resumo" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code><span class="hl-3">src</span><span class="hl-1">/</span><br/><span class="hl-1">├── </span><span class="hl-3">app</span><span class="hl-1">/                    # </span><span class="hl-3">App</span><span class="hl-1"> </span><span class="hl-0">Router</span><span class="hl-1"> (</span><span class="hl-3">Next</span><span class="hl-1">.</span><span class="hl-3">js</span><span class="hl-1">)</span><br/><span class="hl-1">│   ├── (</span><span class="hl-3">auth</span><span class="hl-1">)/             # </span><span class="hl-3">Rotas</span><span class="hl-1"> </span><span class="hl-0">públicas</span><span class="hl-1"> (</span><span class="hl-3">ex</span><span class="hl-1">.: </span><span class="hl-3">login</span><span class="hl-1">)</span><br/><span class="hl-1">│   ├── (</span><span class="hl-3">protected</span><span class="hl-1">)/        # </span><span class="hl-3">Rotas</span><span class="hl-1"> </span><span class="hl-0">autenticadas</span><span class="hl-1"> (</span><span class="hl-3">dashboard</span><span class="hl-1">, </span><span class="hl-3">agenda</span><span class="hl-1">, </span><span class="hl-3">presença</span><span class="hl-1">, </span><span class="hl-3">etc</span><span class="hl-1">.)</span><br/><span class="hl-1">│   ├── </span><span class="hl-3">api</span><span class="hl-1">/                # </span><span class="hl-4">API</span><span class="hl-1"> </span><span class="hl-0">routes</span><span class="hl-1"> (</span><span class="hl-3">ex</span><span class="hl-1">.: </span><span class="hl-3">proxy</span><span class="hl-1"> </span><span class="hl-3">Cloudinary</span><span class="hl-1"> </span><span class="hl-5">delete</span><span class="hl-1">)</span><br/><span class="hl-1">│   ├── </span><span class="hl-3">layout</span><span class="hl-1">.</span><span class="hl-3">tsx</span><br/><span class="hl-1">│   └── </span><span class="hl-3">page</span><span class="hl-1">.</span><span class="hl-3">tsx</span><br/><span class="hl-1">├── </span><span class="hl-3">lib</span><span class="hl-1">/                    # </span><span class="hl-3">Clientes</span><span class="hl-1">, </span><span class="hl-3">env</span><span class="hl-1">, </span><span class="hl-3">auth</span><span class="hl-1">, </span><span class="hl-3">providers</span><span class="hl-1">, </span><span class="hl-4">UI</span><span class="hl-1"> </span><span class="hl-3">base</span><br/><span class="hl-1">│   ├── </span><span class="hl-3">api</span><span class="hl-1">-</span><span class="hl-3">client</span><span class="hl-1">/         # </span><span class="hl-3">Cliente</span><span class="hl-1"> </span><span class="hl-4">HTTP</span><span class="hl-1"> </span><span class="hl-3">e</span><span class="hl-1"> </span><span class="hl-3">módulos</span><span class="hl-1"> </span><span class="hl-3">por</span><span class="hl-1"> </span><span class="hl-3">domínio</span><br/><span class="hl-1">│   ├── </span><span class="hl-3">env</span><span class="hl-1">.</span><span class="hl-3">ts</span><span class="hl-1">              # </span><span class="hl-3">Validação</span><span class="hl-1"> </span><span class="hl-3">de</span><span class="hl-1"> </span><span class="hl-3">variáveis</span><span class="hl-1"> </span><span class="hl-3">de</span><span class="hl-1"> </span><span class="hl-0">ambiente</span><span class="hl-1"> (</span><span class="hl-3">Zod</span><span class="hl-1">)</span><br/><span class="hl-1">│   ├── </span><span class="hl-3">providers</span><span class="hl-1">/          # </span><span class="hl-3">AuthProvider</span><span class="hl-1">, </span><span class="hl-3">QueryProvider</span><br/><span class="hl-1">│   └── </span><span class="hl-3">ui</span><span class="hl-1">/                 # </span><span class="hl-3">Componentes</span><span class="hl-1"> </span><span class="hl-3">de</span><span class="hl-1"> </span><span class="hl-4">UI</span><span class="hl-1"> </span><span class="hl-3">compartilhados</span><br/><span class="hl-1">└── ...</span>
+</code><button>Copy</button></pre>
+
+<p>A autenticação é feita via Firebase; o layout <code>(protected)</code> redireciona para <code>/login</code> quando não houver sessão ou tenant.</p>
+<hr>
+<h2 id="deploy" class="tsd-anchor-link">Deploy<a href="#deploy" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>O deploy de produção é feito em <strong>VPS (OVH Cloud)</strong> via pipeline de CD. Configuração de ambiente e secrets ficam no repositório (GitHub Actions) e no servidor; documentação operacional com a equipe de infra/DevOps.</p>
+<hr>
+<h2 id="dúvidas-e-suporte" class="tsd-anchor-link">Dúvidas e suporte<a href="#dúvidas-e-suporte" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><strong>Configuração de ambiente (env, API, Firebase, Cloudinary):</strong> contate a equipe de desenvolvimento ou consulte o cofre de secrets interno.</li>
+<li><strong>Acesso ao repositório:</strong> apenas funcionários com permissão; em caso de necessidade, falar com o responsável pelo repositório.</li>
+</ul>
+<hr>
+<p><em>Documento de uso interno. Última atualização em relação à estrutura e scripts do projeto.</em></p>
+</div></div><div class="col-sidebar"><div class="page-menu"><div class="tsd-navigation settings"><details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>Settings</h3></summary><div class="tsd-accordion-details"><div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span><ul id="tsd-filter-options"><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li><li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div><div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div><details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg><h3>On This Page</h3></summary><div class="tsd-accordion-details"><a href="#agendaflow-gestor-de-audiência"><span>Agenda<wbr/>Flow – <wbr/>Gestor de <wbr/>Audiência</span></a><ul><li><a href="#sobre-o-projeto"><span>Sobre o projeto</span></a></li><li><a href="#requisitos"><span>Requisitos</span></a></li><li><a href="#desenvolvimento-local"><span>Desenvolvimento local</span></a></li><li><ul><li><a href="#1-clonar-e-instalar"><span>1. <wbr/>Clonar e instalar</span></a></li><li><a href="#2-variáveis-de-ambiente"><span>2. <wbr/>Variáveis de ambiente</span></a></li><li><a href="#3-subir-o-app"><span>3. <wbr/>Subir o app</span></a></li></ul></li><li><a href="#scripts-disponíveis"><span>Scripts disponíveis</span></a></li><li><a href="#estrutura-do-projeto-resumo"><span>Estrutura do projeto (resumo)</span></a></li><li><a href="#deploy"><span>Deploy</span></a></li><li><a href="#dúvidas-e-suporte"><span>Dúvidas e suporte</span></a></li></ul></div></details></div><div class="site-menu"><nav class="tsd-navigation"><a href="modules.html">AgendaFlow - v0.0.1</a><ul class="tsd-small-nested-navigation" id="tsd-nav-container"><li>Loading...</li></ul></nav></div></div></div><footer><p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer><div class="overlay"></div></body></html>

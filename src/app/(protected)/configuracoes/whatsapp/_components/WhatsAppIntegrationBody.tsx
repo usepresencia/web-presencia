@@ -1,0 +1,77 @@
+/**
+ * Corpo da integração WhatsApp (sem header): apenas painel de detalhe.
+ * Para ser usado dentro do container direito de /configuracoes.
+ *
+ * @module WhatsAppIntegrationBody
+ * @author agendaflow.com.br
+ */
+'use client';
+
+import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
+import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
+
+export function WhatsAppIntegrationBody() {
+    const {
+        connections,
+        selectedConnection,
+        loading,
+        loadError,
+        loadInitial,
+        isAddMode,
+        wizardStep,
+        resultStatus,
+        resultMessage,
+        setWizardStep,
+        startAddMode,
+        exitAddMode,
+        handleEmbeddedSignupSuccess,
+        selectedMethod,
+        setSelectedMethod,
+    } = useWhatsAppConnections();
+
+    if (loading && connections.length === 0) {
+        return (
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
+                <div className="flex flex-1 items-center justify-center p-8">
+                    <p className="text-muted-foreground">Carregando…</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (loadError && connections.length === 0) {
+        return (
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
+                    <p className="text-muted-foreground text-center">{loadError}</p>
+                    <button
+                        type="button"
+                        onClick={() => loadInitial()}
+                        className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                    >
+                        Tentar novamente
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
+            <WhatsAppDetailPanel
+                connections={connections}
+                isAddMode={isAddMode}
+                wizardStep={wizardStep}
+                resultStatus={resultStatus}
+                resultMessage={resultMessage}
+                selectedConnection={selectedConnection}
+                onStartAdd={startAddMode}
+                onWizardStep={setWizardStep}
+                onExitAddMode={exitAddMode}
+                onEmbeddedSignupSuccess={handleEmbeddedSignupSuccess}
+                selectedMethod={selectedMethod}
+                onSelectMethod={setSelectedMethod}
+            />
+        </div>
+    );
+}

@@ -1,0 +1,125 @@
+/**
+ * Design tokens AgendaFlow – :root e @theme Tailwind v4.
+ *
+ * @author agendaflow.com.br
+ */
+
+:root {
+    /* AppColors */
+    --background: #f6f4ef; /* beige */
+    --foreground: #2e3c37; /* primary / textPrimary */
+
+    /* Card colors */
+    --card: #ffffff; /* cardBackground */
+    --card-foreground: #2e3c37;
+
+    /* Popover colors */
+    --popover: #ffffff;
+    --popover-foreground: #2e3c37;
+
+    /* Primary */
+    --primary: #2e3c37;
+    --primary-foreground: #ffffff; /* textOnPrimary */
+
+    /* Secondary */
+    --secondary: #f5e5e3; /* sponsorBackground - light coral */
+    --secondary-foreground: #2e3c37;
+
+    /* Muted colors */
+    --muted: #f6f4ef; /* badgeBackground */
+    --muted-foreground: #9e9e9e; /* iconPlaceholder */
+
+    /* Accent */
+    --accent: #e67c74;
+    --accent-foreground: #ffffff;
+
+    /* Destructive / Error */
+    --destructive: #e67c74;
+    --destructive-foreground: #ffffff;
+
+    /* Border and input */
+    --border: #2e3c37; /* borderPrimary*/
+    --input: rgba(46, 60, 55, 0.2);
+    --ring: #2e3c37;
+
+    /* Border radius */
+    --radius: 0.75rem;
+
+    /* Sidebar colors */
+    --sidebar-background: #2e3c37;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #3d7a5c;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #36403a; /* gradientEnd */
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: rgba(46, 60, 55, 0.3);
+    --sidebar-ring: #3d7a5c;
+
+    /* Tokens adicionais (AppColors) */
+    --badge-background: #f6f4ef;
+    --badge-text: #2e3c37;
+    --badge-border: rgba(46, 60, 55, 0.2);
+    --sponsor-background: #e8f0ed;
+    --rating-star: #ffb800;
+    --shadow-card-color: rgba(0, 0, 0, 0.1); /* shadowCard */
+
+    /* Status / semantic colors */
+    --success: #22c55e;
+    --success-foreground: #ffffff;
+    --success-muted: #dcfce7;
+    --info: #3b82f6;
+    --info-foreground: #ffffff;
+    --info-muted: #dbeafe;
+    --warning: #f59e0b;
+    --warning-foreground: #ffffff;
+    --warning-muted: #fef3c7;
+
+    /* Border light (bordas sutis para cards e divisores) */
+    --border-light: rgba(46, 60, 55, 0.1);
+
+    /* Chat bubble (mensagem enviada pelo profissional) */
+    --chat-bubble-sent: #18181b;
+    --chat-bubble-sent-foreground: #9e9e9e;
+
+    /* Tech tokens */
+    --glow-accent: 0 0 40px rgba(61, 122, 92, 0.2);
+    --glow-accent-strong: 0 0 80px rgba(61, 122, 92, 0.3);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+@theme {
+    --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-success-muted: var(--success-muted);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-info-muted: var(--info-muted);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning-muted: var(--warning-muted);
+    --color-border-light: var(--border-light);
+    --color-chat-bubble-sent: var(--chat-bubble-sent);
+    --color-chat-bubble-sent-foreground: var(--chat-bubble-sent-foreground);
+}
