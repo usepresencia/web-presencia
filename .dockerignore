@@ -1,0 +1,11 @@
+node_modules
+.next
+.git
+*.md
+.husky
+.cursor
+coverage
+*.log
+.env*.local
+npm-debug.log*
+.DS_Store

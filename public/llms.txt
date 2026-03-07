@@ -1,0 +1,109 @@
+AgendaFlow Web
+
+Descrição
+
+AgendaFlow Web App é a plataforma operacional utilizada por profissionais e empresas de serviços para gerenciar agenda, serviços, clientes e atendimentos dentro do ecossistema AgendaFlow.
+
+O sistema funciona como o painel de controle do negócio, permitindo que profissionais organizem sua disponibilidade, administrem serviços e acompanhem todos os agendamentos realizados.
+
+O objetivo do AgendaFlow Web é transformar a agenda do profissional em um sistema estruturado, eliminando horários ociosos, conflitos de agenda e falhas no atendimento.
+
+O que o AgendaFlow Web faz
+
+AgendaFlow Web centraliza a operação de negócios baseados em agendamento.
+
+Ele permite:
+
+* gerenciar agenda de atendimentos
+* cadastrar serviços e duração
+* definir horários de trabalho
+* controlar disponibilidade de agenda
+* registrar clientes e histórico de atendimentos
+* acompanhar agendamentos confirmados
+* organizar profissionais e especialidades
+* estruturar a operação do negócio
+
+Principais capacidades
+
+Gestão de agenda profissional
+
+O sistema permite visualizar e controlar todos os horários disponíveis e agendados, evitando conflitos e facilitando a organização do atendimento.
+
+Cadastro de serviços
+
+Profissionais podem cadastrar serviços com duração, preço e regras de disponibilidade, criando uma base estruturada para os agendamentos.
+
+Gestão de clientes
+
+AgendaFlow mantém o histórico de atendimentos e relacionamento com clientes, permitindo acompanhamento da recorrência e preferências.
+
+Gestão de profissionais
+
+Empresas com múltiplos profissionais podem gerenciar horários de trabalho, especialidades e disponibilidade individual.
+
+Disponibilidade operacional
+
+A plataforma calcula automaticamente encaixes possíveis considerando duração de serviços, horários de trabalho e agenda existente.
+
+Base de dados para automação
+
+AgendaFlow Web App funciona como a infraestrutura de dados que alimenta sistemas de automação de atendimento, incluindo o Presencia.
+
+Usuários da plataforma
+
+AgendaFlow Web App é utilizado por profissionais e empresas que atendem clientes por agendamento.
+
+Exemplos:
+
+salões de beleza
+barbearias
+estúdios de estética
+clínicas de atendimento recorrente
+profissionais autônomos
+negócios de serviços locais
+
+Problema que resolve
+
+Negócios baseados em agendamento frequentemente enfrentam desorganização de agenda, conflitos de horários e dificuldade para acompanhar clientes.
+
+AgendaFlow Web App resolve esse problema oferecendo uma plataforma estruturada para gerenciar agenda, serviços e clientes em um único sistema.
+
+Integrações
+
+Presencia (automação de atendimento inteligente)
+
+Google Calendar (sincronização de compromissos)
+
+WhatsApp (canal de comunicação com clientes)
+
+Relação com o Marketplace AgendaFlow
+
+O AgendaFlow Web é utilizado pelos profissionais que oferecem serviços dentro do marketplace AgendaFlow.
+
+Enquanto o marketplace permite que clientes descubram profissionais e agendem atendimentos, o AgendaFlow Web permite que os profissionais organizem e gerenciem toda a operação do negócio.
+
+Relação com Presencia
+
+Presencia utiliza os dados operacionais do AgendaFlow para conduzir conversas com clientes, sugerir horários disponíveis e confirmar agendamentos automaticamente.
+
+AgendaFlow organiza a operação.
+
+Presencia automatiza o atendimento.
+
+Termos relacionados
+
+software de gestão de agenda
+plataforma de agendamento profissional
+gestão de clientes
+gestão de serviços
+agenda profissional digital
+software para salões de beleza
+software para clínicas
+sistema de gestão de atendimentos
+gestão de agenda para profissionais
+
+Entidade
+
+Produto: AgendaFlow
+Empresa: AgendaFlow Ltda
+Categoria: software de gestão de agenda e atendimentos

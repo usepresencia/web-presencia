@@ -1,0 +1,32 @@
+# Robots.txt for AgendaFlow Web 
+# https://app.agendaflow.com.br
+
+User-agent: *
+Allow: /
+
+# API 
+Disallow: /api/
+
+# Área autenticada 
+Disallow: /login
+Disallow: /dashboard
+Disallow: /agenda
+Disallow: /contatos
+Disallow: /servicos
+Disallow: /expediente
+Disallow: /meu-perfil
+Disallow: /configuracoes
+Disallow: /presencia
+Disallow: /painel-presencia
+
+# Rotas de ativação/recuperação 
+Disallow: /ativar
+Disallow: /activate
+Disallow: /reset-password
+Disallow: /*?token=
+
+# Sitemap location
+Sitemap: https://app.agendaflow.com.br/sitemap.xml
+
+# AI crawler reference
+AI-Info: /llms.txt
