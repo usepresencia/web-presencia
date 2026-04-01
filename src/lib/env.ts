@@ -19,7 +19,6 @@ const clientSchema = z.object({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().optional(),
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: z.string().optional(),
     NEXT_PUBLIC_META_APP_ID: z.string().optional(),
-    NEXT_PUBLIC_FACEBOOK_APP_ID: z.string().optional(),
 });
 
 const parsed = clientSchema.safeParse({
@@ -33,7 +32,6 @@ const parsed = clientSchema.safeParse({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET,
     NEXT_PUBLIC_META_APP_ID: process.env.NEXT_PUBLIC_META_APP_ID,
-    NEXT_PUBLIC_FACEBOOK_APP_ID: process.env.NEXT_PUBLIC_FACEBOOK_APP_ID,
 });
 
 if (!parsed.success) {
@@ -45,14 +43,18 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 
-/** URL base da API (client e server). */
+/**
+ * URL base da API — retorna caminho relativo proxied via next.config.ts rewrites.
+ * O browser chama `/api/v1/*` na mesma origem do app; o Next.js server encaminha para o backend.
+ * O valor real do backend é lido de `NEXT_PUBLIC_API_URL` exclusivamente pelo servidor (next.config.ts).
+ */
 export function getApiBaseUrl(): string {
-    return env.NEXT_PUBLIC_API_URL;
+    return '/api/v1';
 }
 
 /** App ID da Meta para WhatsApp Embedded Signup (pode ser META ou FACEBOOK). */
 export function getMetaAppId(): string {
-    return env.NEXT_PUBLIC_META_APP_ID ?? env.NEXT_PUBLIC_FACEBOOK_APP_ID ?? '';
+    return env.NEXT_PUBLIC_META_APP_ID ?? '';
 }
 
 /**
