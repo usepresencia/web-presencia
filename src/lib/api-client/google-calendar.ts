@@ -9,7 +9,7 @@ import { apiClient } from './client';
 
 /** Resposta GET /professional/me/google-calendar/auth-url */
 export interface GoogleCalendarAuthUrlResponse {
-    authUrl: string;
+    url: string;
 }
 
 /** Conexão retornada por GET /professional/me/google-calendar/connections */
@@ -36,7 +36,7 @@ export const googleCalendarApi = {
         const data = await apiClient.get<GoogleCalendarAuthUrlResponse>(
             '/professional/me/google-calendar/auth-url',
         );
-        return data.authUrl;
+        return data.url;
     },
 
     /**

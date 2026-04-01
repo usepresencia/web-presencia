@@ -5,13 +5,34 @@
  * @author agendaflow.com.br
  */
 
+export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT';
+
+export type ApiSessionResponse =
+    | { status: 'not_activated' }
+    | {
+          user: {
+              id: string;
+              firebaseUid: string;
+              email: string | null;
+              name: string | null;
+              avatarUrl: string | null;
+              isFounder: boolean;
+          };
+          tenants: Array<{
+              tenantId: string;
+              tenantName: string;
+              tenantSlug: string | null;
+              role: MembershipRole;
+              isActive: boolean;
+              joinedAt: string | null;
+          }>;
+          isFirstLogin: boolean;
+      };
+
 export interface User {
     id: string;
     email: string;
-    username: string;
-    role: 'admin' | 'user';
     name?: string;
-    avatar?: string;
     avatarUrl?: string;
 }
 
@@ -20,11 +41,11 @@ export interface Tenant {
     id: string;
     type?: 'Professional' | 'Client';
     name?: string;
-    tenantId?: string;
-    tenantName?: string;
+    tenantId: string;
+    tenantName: string;
     tenantSlug?: string;
-    role?: string;
-    isActive?: boolean;
+    role: MembershipRole;
+    isActive: boolean;
     joinedAt?: string;
 }
 
@@ -34,12 +55,7 @@ export interface Session {
     expiresAt: number;
     tenants?: Tenant[];
     currentTenantId?: string;
-}
-
-export interface AuthState {
-    user: User | null;
-    isAuthenticated: boolean;
-    isLoading: boolean;
+    isFirstLogin?: boolean;
 }
 
 export interface LoginCredentials {
@@ -59,16 +75,9 @@ export interface AuthContextType {
     isAuthenticated: boolean;
     isLoading: boolean;
     currentTenantId: string | null;
+    isFirstLogin: boolean;
     login: (credentials: LoginCredentials) => Promise<AuthResponse>;
     logout: () => void;
     selectTenant: (tenantId: string) => void;
-}
-
-export interface AdminUserData {
-    id: string;
-    email: string;
-    username: string;
-    password: string;
-    role: 'admin' | 'user' | 'common';
-    name?: string;
+    setupPassword: (password: string) => Promise<void>;
 }

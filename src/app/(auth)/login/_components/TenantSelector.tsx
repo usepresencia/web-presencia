@@ -7,21 +7,13 @@
 
 'use client';
 
-import type { Tenant } from '@/lib/auth/auth.types';
+import { getTenantId, getTenantLabel } from '@/lib/auth/auth.utils';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Building2, LogOut } from 'lucide-react';
 import React, { useState } from 'react';
 import { validateTenantSelector } from '../_schemas/tenantSelector';
-
-function getTenantId(t: Tenant): string {
-    return t.tenantId ?? t.id;
-}
-
-function getTenantLabel(t: Tenant): string {
-    return t.tenantName ?? t.name ?? t.tenantSlug ?? t.id;
-}
 
 export function TenantSelector() {
     const { session, selectTenant, logout } = useAuth();

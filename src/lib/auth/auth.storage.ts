@@ -23,6 +23,7 @@ export const authStorage = {
         if (typeof window === 'undefined') return;
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+            document.cookie = 'agendaflow_session=1; path=/; max-age=604800; SameSite=Lax';
         } catch {
             // Falha ao persistir sessão no storage
         }
@@ -32,6 +33,7 @@ export const authStorage = {
         if (typeof window === 'undefined') return;
         try {
             localStorage.removeItem(STORAGE_KEY);
+            document.cookie = 'agendaflow_session=; path=/; max-age=0';
         } catch {
             // Falha ao limpar storage
         }
