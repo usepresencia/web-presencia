@@ -1,5 +1,8 @@
 /**
- * Painel direito do login que alterna entre formulário e seletor de tenant.
+ * Painel direito do login que orquestra os passos de autenticação.
+ *
+ * Fluxo de ativação: /auth/claim?token → (ClaimHandler) → LoginForm → SetupPasswordForm → TenantSelector → /dashboard
+ * Fluxo de login normal: LoginForm → TenantSelector → /dashboard
  *
  * @module LoginRightPanel
  * @author agendaflow.com.br
@@ -11,18 +14,19 @@ import { useAuth } from '@/lib/providers/AuthProvider';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { LoginForm } from './LoginForm';
+import { SetupPasswordForm } from './SetupPasswordForm';
 import { TenantSelector } from './TenantSelector';
 
 export function LoginRightPanel() {
-    const { isAuthenticated, currentTenantId, isLoading } = useAuth();
+    const { isAuthenticated, currentTenantId, isLoading, isFirstLogin } = useAuth();
     const router = useRouter();
 
     useEffect(() => {
         if (isLoading) return;
-        if (isAuthenticated && currentTenantId) {
+        if (isAuthenticated && currentTenantId && !isFirstLogin) {
             router.replace('/dashboard');
         }
-    }, [isAuthenticated, currentTenantId, isLoading, router]);
+    }, [isAuthenticated, currentTenantId, isLoading, isFirstLogin, router]);
 
     if (isLoading) {
         return (
@@ -34,6 +38,10 @@ export function LoginRightPanel() {
 
     if (!isAuthenticated) {
         return <LoginForm />;
+    }
+
+    if (isFirstLogin) {
+        return <SetupPasswordForm />;
     }
 
     if (isAuthenticated && currentTenantId) {
