@@ -19,6 +19,7 @@ const clientSchema = z.object({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().optional(),
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: z.string().optional(),
     NEXT_PUBLIC_META_APP_ID: z.string().optional(),
+    NEXT_PUBLIC_META_CONFIG_ID: z.string().optional(),
 });
 
 const parsed = clientSchema.safeParse({
@@ -32,6 +33,7 @@ const parsed = clientSchema.safeParse({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET,
     NEXT_PUBLIC_META_APP_ID: process.env.NEXT_PUBLIC_META_APP_ID,
+    NEXT_PUBLIC_META_CONFIG_ID: process.env.NEXT_PUBLIC_META_CONFIG_ID,
 });
 
 if (!parsed.success) {
@@ -55,6 +57,11 @@ export function getApiBaseUrl(): string {
 /** App ID da Meta para WhatsApp Embedded Signup (pode ser META ou FACEBOOK). */
 export function getMetaAppId(): string {
     return env.NEXT_PUBLIC_META_APP_ID ?? '';
+}
+
+/** Config ID do Flow de Embedded Signup no painel da Meta. */
+export function getMetaConfigId(): string {
+    return env.NEXT_PUBLIC_META_CONFIG_ID ?? '';
 }
 
 /**

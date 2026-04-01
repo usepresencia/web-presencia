@@ -6,7 +6,7 @@
  */
 'use client';
 
-import { getMetaAppId } from '@/lib/env';
+import { getMetaAppId, getMetaConfigId } from '@/lib/env';
 import { normalizeErrorMessage } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
@@ -25,6 +25,7 @@ interface WhatsAppEmbeddedSignupStepProps {
 }
 
 const META_APP_ID = getMetaAppId();
+const META_CONFIG_ID = getMetaConfigId();
 
 export function WhatsAppEmbeddedSignupStep({
     connectionType,
@@ -32,9 +33,32 @@ export function WhatsAppEmbeddedSignupStep({
     onBack,
 }: WhatsAppEmbeddedSignupStepProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const sessionInfoRef = useRef<{ waba_id?: string; phone_number_id?: string }>({});
     const [sdkReady, setSdkReady] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const handleMessage = (event: MessageEvent) => {
+            if (
+                event.origin !== 'https://www.facebook.com' &&
+                event.origin !== 'https://web.facebook.com'
+            ) {
+                return;
+            }
+            try {
+                const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+                if (data?.type === 'WA_EMBEDDED_SIGNUP' && data?.event === 'FINISH') {
+                    const { waba_id, phone_number_id } = data.data || {};
+                    sessionInfoRef.current = { waba_id, phone_number_id };
+                }
+            } catch (err) {
+                // Ignore parse errors
+            }
+        };
+        window.addEventListener('message', handleMessage);
+        return () => window.removeEventListener('message', handleMessage);
+    }, []);
 
     useEffect(() => {
         if (!META_APP_ID || typeof window === 'undefined') {
@@ -45,20 +69,32 @@ export function WhatsAppEmbeddedSignupStep({
             setSdkReady(true);
             return;
         }
-        const script = document.createElement('script');
-        script.src = 'https://connect.facebook.net/pt_BR/sdk.js';
-        script.async = true;
-        script.defer = true;
+        const id = 'facebook-jssdk';
+
         (window as unknown as { fbAsyncInit?: () => void }).fbAsyncInit = function () {
             (window as unknown as { FB?: { init: (p: object) => void } }).FB?.init({
                 appId: META_APP_ID,
-                cookie: true,
+                autoLogAppEvents: true,
                 xfbml: true,
-                version: 'v21.0',
+                version: 'v25.0',
             });
             setSdkReady(true);
         };
-        document.body.appendChild(script);
+
+        (function (d, s) {
+            let js;
+            const fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s) as HTMLScriptElement;
+            js.id = id;
+            js.src = 'https://connect.facebook.net/pt_BR/sdk.js';
+            if (fjs && fjs.parentNode) {
+                fjs.parentNode.insertBefore(js, fjs);
+            } else {
+                d.body.appendChild(js);
+            }
+        })(document, 'script');
+
         return () => {
             delete (window as unknown as { fbAsyncInit?: () => void }).fbAsyncInit;
         };
@@ -87,8 +123,13 @@ export function WhatsAppEmbeddedSignupStep({
             window as unknown as {
                 FB?: {
                     login: (
-                        cb: (r: { authResponse?: unknown }) => void,
-                        opts: { config_id?: string },
+                        cb: (r: { authResponse?: { code?: string } }) => void,
+                        opts: {
+                            config_id?: string;
+                            response_type?: string;
+                            override_default_response_type?: boolean;
+                            extras?: object;
+                        },
                     ) => void;
                 };
             }
@@ -98,26 +139,49 @@ export function WhatsAppEmbeddedSignupStep({
             setLoading(false);
             return;
         }
+
+        if (!META_CONFIG_ID) {
+            setError(
+                'Configuração ausente: META_CONFIG_ID não definido nas variáveis de ambiente.',
+            );
+            setLoading(false);
+            return;
+        }
+
         FB.login(
             response => {
                 setLoading(false);
-                if (response.authResponse) {
-                    const auth = response.authResponse as {
-                        code?: string;
-                        waba_id?: string;
-                        phone_number_id?: string;
-                    };
-                    if (auth.code && auth.waba_id && auth.phone_number_id) {
+                if (response.authResponse?.code) {
+                    const code = response.authResponse.code;
+                    const { waba_id, phone_number_id } = sessionInfoRef.current;
+
+                    if (code && waba_id && phone_number_id) {
                         onSuccess({
-                            code: auth.code,
-                            waba_id: auth.waba_id,
-                            phone_number_id: auth.phone_number_id,
+                            code,
+                            waba_id,
+                            phone_number_id,
                             connection_type: connectionType,
                         }).catch(() => setError(WhatsAppMessages.saveConnectionError));
+                    } else {
+                        setError(
+                            'Dados de sessão incompletos (waba_id ou phone_number_id ausentes).',
+                        );
                     }
+                } else {
+                    // Usuário cancelou ou falhou
+                    setError('Autenticação não concluída ou cancelada pelo usuário.');
                 }
             },
-            { config_id: undefined },
+            {
+                config_id: META_CONFIG_ID,
+                response_type: 'code',
+                override_default_response_type: true,
+                extras: {
+                    version: 'v4',
+                    featureType: 'whatsapp_business_app_onboarding',
+                    features: [{ name: 'app_only_install' }],
+                },
+            },
         );
     }, [connectionType, onSuccess]);
 
