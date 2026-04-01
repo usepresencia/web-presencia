@@ -88,6 +88,7 @@ export const Assistant = {
 /** Login / autenticação. */
 export const Auth = {
     invalidCredentials: 'Credenciais inválidas. Tente novamente.',
+    notActivated: 'Sua conta ainda não foi ativada. Entre em contato com o suporte.',
 } as const;
 
 /** Agendamento. */
