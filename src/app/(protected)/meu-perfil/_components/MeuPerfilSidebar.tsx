@@ -10,18 +10,10 @@
 import { getOptimizedImageUrl } from '@/app/(protected)/servicos/_utils/cloudinary';
 import type { ProfessionalProfile } from '@/lib/api-client';
 import type { User } from '@/lib/auth/auth.types';
+import { getTenantRoleLabel } from '@/lib/auth/auth.utils';
+import { useAuth } from '@/lib/providers/AuthProvider';
 import Image from 'next/image';
 import { PerfilTabs } from './PerfilTabs';
-
-const ROLE_LABELS: Record<string, string> = {
-    admin: 'Administrador',
-    user: 'Recepção',
-};
-
-function getRoleLabel(role: string | undefined): string {
-    if (!role) return 'Recepção';
-    return ROLE_LABELS[role] ?? role;
-}
 
 interface MeuPerfilSidebarProps {
     user: User | null;
@@ -30,10 +22,11 @@ interface MeuPerfilSidebarProps {
 }
 
 export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilSidebarProps) {
+    const { session, currentTenantId } = useAuth();
     const displayName = user?.name ?? 'Usuário';
-    const roleLabel = getRoleLabel(user?.role);
+    const roleLabel = getTenantRoleLabel(session, currentTenantId);
 
-    const avatarUrl = profile?.photoUrl ?? user?.avatarUrl ?? user?.avatar;
+    const avatarUrl = profile?.photoUrl ?? user?.avatarUrl;
     const avatarSrc = avatarUrl ? getOptimizedImageUrl(avatarUrl, { width: 160 }) : '';
 
     const avatarNode = avatarSrc ? (
