@@ -7,7 +7,7 @@
  */
 'use client';
 
-import type { Tenant } from '@/lib/auth/auth.types';
+import { getTenantId, getTenantLabel, getTenantRoleLabel } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { cn } from '@/lib/ui/_utils/cn';
 import {
@@ -34,14 +34,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-
-function getTenantId(t: Tenant): string {
-    return t.tenantId ?? t.id;
-}
-
-function getTenantLabel(t: Tenant): string {
-    return t.tenantName ?? t.name ?? t.tenantSlug ?? t.id;
-}
 
 type MenuItemIcon = { icon: LucideIcon } | { iconSrc: string };
 
@@ -199,16 +191,6 @@ function SidebarTenant() {
     );
 }
 
-const ROLE_LABELS: Record<string, string> = {
-    admin: 'Administrador',
-    user: 'Recepção',
-};
-
-function getRoleLabel(role: string | undefined): string {
-    if (!role) return 'Recepção';
-    return ROLE_LABELS[role] ?? role;
-}
-
 function ProfileFooter({
     user,
     onLogout,
@@ -217,23 +199,23 @@ function ProfileFooter({
     onLogout: () => void;
 }) {
     const { open } = useSidebar();
-    const roleLabel = getRoleLabel(user?.role);
+    const { session, currentTenantId } = useAuth();
+    const roleLabel = getTenantRoleLabel(session, currentTenantId);
 
-    const avatar =
-        (user?.avatarUrl ?? user?.avatar) ? (
-            <Image
-                src={user!.avatarUrl ?? user!.avatar ?? ''}
-                alt={user?.name ?? 'Avatar'}
-                width={40}
-                height={40}
-                className="h-10 w-10 shrink-0 rounded-full object-cover"
-                unoptimized
-            />
-        ) : (
-            <div className="bg-primary-gradient text-primary-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold">
-                {user?.name?.charAt(0).toUpperCase() || 'U'}
-            </div>
-        );
+    const avatar = user?.avatarUrl ? (
+        <Image
+            src={user.avatarUrl}
+            alt={user?.name ?? 'Avatar'}
+            width={40}
+            height={40}
+            className="h-10 w-10 shrink-0 rounded-full object-cover"
+            unoptimized
+        />
+    ) : (
+        <div className="bg-primary-gradient text-primary-foreground flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold">
+            {user?.name?.charAt(0).toUpperCase() || 'U'}
+        </div>
+    );
 
     if (!open) {
         return (

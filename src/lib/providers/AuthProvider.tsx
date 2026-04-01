@@ -8,6 +8,7 @@
 'use client';
 
 import { apiClient, authApi } from '@/lib/api-client';
+import { mapApiSessionToSession } from '@/lib/auth/auth.mappers';
 import { authService } from '@/lib/auth/auth.service';
 import { authStorage } from '@/lib/auth/auth.storage';
 import type {
@@ -43,11 +44,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 if (!sessionData) {
                     try {
                         const token = await firebaseUser.getIdToken();
-                        sessionData = await authApi.postSession(token);
+                        const apiResponse = await authApi.postSession(token);
+                        const mapped = mapApiSessionToSession(apiResponse, token);
+                        if (!mapped) {
+                            // Conta não ativada — limpar estado
+                            setUser(null);
+                            setSession(null);
+                            setIsLoading(false);
+                            return;
+                        }
                         const stored = authStorage.getSession();
                         sessionData = {
-                            ...sessionData,
-                            currentTenantId: stored?.currentTenantId ?? sessionData.currentTenantId,
+                            ...mapped,
+                            currentTenantId: stored?.currentTenantId ?? mapped.currentTenantId,
                         };
                         authStorage.setSession(sessionData);
                     } catch {
@@ -102,6 +111,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         router.push('/login');
     };
 
+    const setupPassword = async (password: string): Promise<void> => {
+        const newSession = await authService.setupPassword(password);
+        setUser(newSession.user);
+        setSession(newSession);
+    };
+
     return (
         <AuthContext.Provider
             value={{
@@ -110,9 +125,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 isAuthenticated: !!user,
                 isLoading,
                 currentTenantId: session?.currentTenantId ?? null,
+                isFirstLogin: session?.isFirstLogin ?? false,
                 login,
                 logout,
                 selectTenant,
+                setupPassword,
             }}
         >
             {children}

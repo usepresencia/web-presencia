@@ -35,9 +35,10 @@ export function LoginForm() {
         const response = await login({ emailOrUsername, password });
         if (!response.success) {
             const message = response.error || AuthMessages.invalidCredentials;
+            const isNotActivated = message === AuthMessages.notActivated;
             setError(message);
             showToast({
-                title: 'Erro no login',
+                title: isNotActivated ? 'Conta não ativada' : 'Erro no login',
                 message,
                 variant: 'error',
             });
