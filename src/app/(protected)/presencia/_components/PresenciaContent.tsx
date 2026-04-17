@@ -52,8 +52,11 @@ interface PresenciaContentProps {
 export function PresenciaContent({ conversationId: conversationIdProp }: PresenciaContentProps) {
     const router = useRouter();
     const queryClient = useQueryClient();
-    usePresenciaWebSocket(true);
     const conversationId = conversationIdProp ?? null;
+    const { redirectTo, clearRedirect } = usePresenciaWebSocket({
+        enabled: true,
+        currentConversationId: conversationId,
+    });
     const [newConversationModalOpen, setNewConversationModalOpen] = useState(false);
     const [contactForAppointment, setContactForAppointment] =
         useState<ProfessionalContactDTO | null>(null);
@@ -70,7 +73,6 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
     const { data: contactsList = [] } = useQuery({
         queryKey: ['professional', 'contacts', 'for-presencia'],
         queryFn: () => professionalContactsApi.list({ limit: 200 }),
-        enabled: !!conversationId,
     });
 
     const resolvedContact = useMemo(() => {
@@ -95,6 +97,13 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
             queryClient.invalidateQueries({ queryKey: ['conversations'] });
         },
     });
+
+    useEffect(() => {
+        if (redirectTo) {
+            router.push(`/presencia/${redirectTo}`);
+            clearRedirect();
+        }
+    }, [redirectTo, clearRedirect, router]);
 
     useEffect(() => {
         if (!conversationId) return;
@@ -308,6 +317,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
                     selectedId={conversationId}
                     onSelect={handleSelectConversation}
                     onOpenNewConversation={() => setNewConversationModalOpen(true)}
+                    contacts={contactsList}
                 />
                 <div className="bg-background flex min-h-0 flex-1 flex-col">
                     {conversationId ? (

@@ -1,5 +1,6 @@
 /**
- * Conecta ao WebSocket Presencia e invalida mensagens/conversas ao receber new_message.
+ * Conecta ao WebSocket Presencia e invalida queries ao receber eventos.
+ * Eventos tratados: new_message, conversation_updated.
  *
  * @module usePresenciaWebSocket
  * @author agendaflow.com.br
@@ -11,18 +12,34 @@ import { getPresenciaWsUrl, parsePresenciaMessage } from '@/lib/api-client/ws-pr
 import { authService } from '@/lib/auth/auth.service';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+interface UsePresenciaWebSocketOptions {
+    enabled?: boolean;
+    currentConversationId?: string | null;
+}
 
 /**
- * Conecta ao WebSocket Presencia e invalida mensagens/conversas ao receber new_message.
- * Usar dentro da página Presencia (ou layout) para manter uma única conexão ativa.
+ * Conecta ao WebSocket Presencia e invalida queries ao receber eventos.
+ *
+ * `redirectTo` é preenchido quando o backend sinaliza que a conversa atualmente
+ * aberta foi substituída (ex.: identifier normalizado gerou um novo ID).
+ * O consumidor deve navegar para `redirectTo` e chamar `clearRedirect()`.
  */
-export function usePresenciaWebSocket(enabled: boolean = true) {
+export function usePresenciaWebSocket({
+    enabled = true,
+    currentConversationId = null,
+}: UsePresenciaWebSocketOptions = {}) {
     const queryClient = useQueryClient();
     const { session } = useAuth();
     const [connected, setConnected] = useState(false);
+    const [redirectTo, setRedirectTo] = useState<string | null>(null);
     const wsRef = useRef<WebSocket | null>(null);
     const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const currentConvRef = useRef(currentConversationId);
+    currentConvRef.current = currentConversationId;
+
+    const clearRedirect = useCallback(() => setRedirectTo(null), []);
 
     useEffect(() => {
         if (!enabled || !session?.currentTenantId) return;
@@ -45,10 +62,25 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
                 ws.onerror = () => {};
                 ws.onmessage = event => {
                     const payload = parsePresenciaMessage(event.data);
-                    if (payload?.event === 'new_message' && payload.data) {
+                    if (!payload) return;
+
+                    if (payload.event === 'new_message') {
                         const { conversationId } = payload.data;
                         queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
                         queryClient.invalidateQueries({ queryKey: ['conversations'] });
+                    }
+
+                    if (payload.event === 'conversation_updated') {
+                        const { conversationId } = payload.data;
+                        queryClient.invalidateQueries({ queryKey: ['conversations'] });
+                        queryClient.invalidateQueries({
+                            queryKey: ['conversation', conversationId],
+                        });
+
+                        const viewing = currentConvRef.current;
+                        if (viewing && viewing !== conversationId) {
+                            setRedirectTo(conversationId);
+                        }
                     }
                 };
             });
@@ -68,5 +100,5 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
         };
     }, [enabled, session?.currentTenantId, queryClient]);
 
-    return { connected };
+    return { connected, redirectTo, clearRedirect };
 }

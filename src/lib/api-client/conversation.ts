@@ -48,6 +48,17 @@ export interface ToggleAutoReplyResponse {
     autoReplyEnabled: boolean;
 }
 
+/** Body POST /conversation/start-sandbox/:tenantId */
+export interface StartSandboxConversationBody {
+    contact_id: string;
+    template_id: string;
+}
+
+/** Resposta POST /conversation/start-sandbox/:tenantId */
+export interface StartSandboxConversationResponse {
+    id: string;
+}
+
 /** @deprecated Use ConversationListItem / ConversationDetail */
 export type ConversationDTO = ConversationDetail & {
     clientId?: string;
@@ -92,5 +103,15 @@ export const conversationApi = {
         },
     ): Promise<SendMessageResponse> => {
         return apiClient.post<SendMessageResponse>(`/conversation/${id}/message`, body);
+    },
+
+    startSandboxConversation: async (
+        tenantId: string,
+        body: StartSandboxConversationBody,
+    ): Promise<StartSandboxConversationResponse> => {
+        return apiClient.post<StartSandboxConversationResponse>(
+            `/conversation/start-sandbox/${tenantId}`,
+            body,
+        );
     },
 };

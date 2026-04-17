@@ -10,6 +10,7 @@
 import type { ProfessionalContactDTO } from '@/lib/api-client';
 import type { ConversationDetail } from '@/lib/api-client/conversation';
 import { showToast } from '@/lib/errors/handler';
+import { normalizePhoneNumber } from '@/lib/phone/normalize';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -93,7 +94,7 @@ export function ChatWindow({
                       onClick: () =>
                           onLinkContact?.({
                               name: displayName,
-                              phoneE164: conversation.clientIdentifier,
+                              phoneE164: normalizePhoneNumber(conversation.clientIdentifier),
                           }),
                       Icon: <Link2 className="h-4 w-4" />,
                       disabled: false,
@@ -220,7 +221,8 @@ export function ChatWindow({
                 ) : (
                     <div className="flex flex-col gap-y-1">
                         {messages.map((msg, index) => {
-                            const isFromProfessional = msg.sender === 'professional';
+                            const isFromProfessional =
+                                msg.sender === 'professional' || msg.sender === 'presencia';
                             const prev = messages[index - 1];
                             const next = messages[index + 1];
                             const sameSenderAsPrev = prev?.sender === msg.sender;

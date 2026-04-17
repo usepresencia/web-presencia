@@ -1,5 +1,5 @@
 /**
- * WebSocket Presencia – tempo real (evento new_message).
+ * WebSocket Presencia – tempo real (new_message, conversation_updated, presencia_status).
  * URL: ws://{host}:{port}/ws/presencia?token=...&tenantId=...
  * Não usa prefixo /api/v1.
  *
@@ -20,6 +20,17 @@ export interface PresenciaNewMessageEvent {
     };
 }
 
+export interface PresenciaConversationUpdatedEvent {
+    event: 'conversation_updated';
+    data: {
+        conversationId: string;
+        clientIdentifier: string;
+        contactId: string | null;
+    };
+}
+
+export type PresenciaWsEvent = PresenciaNewMessageEvent | PresenciaConversationUpdatedEvent;
+
 function getPresenciaWsBaseUrl(): string {
     const apiUrl = getApiBaseUrl();
     try {
@@ -37,11 +48,14 @@ export function getPresenciaWsUrl(token: string, tenantId: string): string {
     return `${base}/ws/presencia?${params.toString()}`;
 }
 
-export function parsePresenciaMessage(data: string): PresenciaNewMessageEvent | null {
+export function parsePresenciaMessage(data: string): PresenciaWsEvent | null {
     try {
         const parsed = JSON.parse(data) as { event?: string; data?: unknown };
-        if (parsed.event === 'new_message' && parsed.data) {
-            return parsed as PresenciaNewMessageEvent;
+        if (
+            (parsed.event === 'new_message' || parsed.event === 'conversation_updated') &&
+            parsed.data
+        ) {
+            return parsed as PresenciaWsEvent;
         }
     } catch {}
     return null;
