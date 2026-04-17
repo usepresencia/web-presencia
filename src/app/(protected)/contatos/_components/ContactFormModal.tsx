@@ -12,6 +12,7 @@ import type {
     ProfessionalContactDTO,
     ProfessionalContactStage,
 } from '@/lib/api-client';
+import { normalizePhoneNumber } from '@/lib/phone/normalize';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { X } from 'lucide-react';
 import { STAGE_LABELS } from '../_utils/constants';
@@ -55,7 +56,7 @@ export function contactToFormData(c: ProfessionalContactDTO | null): ContactForm
     return {
         name: c.name ?? '',
         email: c.email ?? '',
-        phoneE164: c.phoneE164 ?? '',
+        phoneE164: normalizePhoneNumber(c.phoneE164),
         tagsStr: (c.tags ?? []).join(', '),
         stage: (c.stage as ProfessionalContactStage) ?? 'new',
         isBlocked: c.isBlocked ?? false,
@@ -67,7 +68,7 @@ export function formDataToCreateBody(data: ContactFormData): CreateContactDto {
     const body: CreateContactDto = {
         name: data.name.trim() || undefined,
         email: data.email.trim() || undefined,
-        phoneE164: data.phoneE164.trim() || undefined,
+        phoneE164: normalizePhoneNumber(data.phoneE164) || undefined,
         stage: data.stage,
     };
     if (tags.length > 0) body.tags = tags;

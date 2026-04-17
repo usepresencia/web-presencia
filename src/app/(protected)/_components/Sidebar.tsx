@@ -7,7 +7,12 @@
  */
 'use client';
 
-import { getTenantId, getTenantLabel, getTenantRoleLabel } from '@/lib/auth/auth.utils';
+import {
+    getTenantId,
+    getTenantLabel,
+    getTenantRoleLabel,
+    isInternalUser,
+} from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { cn } from '@/lib/ui/_utils/cn';
 import {
@@ -26,7 +31,9 @@ import {
     CalendarDays,
     ChevronDown,
     LayoutDashboard,
+    LifeBuoy,
     LogOut,
+    MessageSquareCode,
     Settings,
     Users,
 } from 'lucide-react';
@@ -37,33 +44,57 @@ import { useRef, useState } from 'react';
 
 type MenuItemIcon = { icon: LucideIcon } | { iconSrc: string };
 
-const menuItems: {
+type MenuSection = {
     section: string;
     items: ({ label: string; href: string } & MenuItemIcon)[];
-}[] = [
-    {
-        section: 'PRINCIPAL',
-        items: [
-            { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
-            { iconSrc: '/icon-logo-presencia-v1.0.png', label: 'Presencia', href: '/presencia' },
-            { icon: Users, label: 'Contatos', href: '/contatos' },
-            { icon: Calendar, label: 'Agenda', href: '/agenda' },
-        ],
-    },
-    {
-        section: 'CONFIGURAÇÃO',
-        items: [
-            { icon: Briefcase, label: 'Serviços', href: '/servicos' },
-            { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
-            {
-                iconSrc: '/icon-logo-presencia-v1.0.png',
-                label: 'Painel Presencia',
-                href: '/painel-presencia',
-            },
-            { icon: Settings, label: 'Configurações', href: '/configuracoes' },
-        ],
-    },
-];
+};
+
+function buildMenuSections(internal: boolean): MenuSection[] {
+    const sections: MenuSection[] = [
+        {
+            section: 'PRINCIPAL',
+            items: [
+                { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
+                {
+                    iconSrc: '/icon-logo-presencia-v1.0.png',
+                    label: 'Presencia',
+                    href: '/presencia',
+                },
+                { icon: Users, label: 'Contatos', href: '/contatos' },
+                { icon: Calendar, label: 'Agenda', href: '/agenda' },
+            ],
+        },
+        {
+            section: 'CONFIGURAÇÃO',
+            items: [
+                { icon: Briefcase, label: 'Serviços', href: '/servicos' },
+                { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
+                {
+                    iconSrc: '/icon-logo-presencia-v1.0.png',
+                    label: 'Painel Presencia',
+                    href: '/painel-presencia',
+                },
+                { icon: Settings, label: 'Configurações', href: '/configuracoes' },
+            ],
+        },
+    ];
+
+    if (internal) {
+        sections.push({
+            section: 'SUPORTE',
+            items: [
+                { icon: LifeBuoy, label: 'WhatsApp Sandbox', href: '/suporte/whatsapp' },
+                {
+                    icon: MessageSquareCode,
+                    label: 'Templates WhatsApp',
+                    href: '/suporte/whatsapp-templates',
+                },
+            ],
+        });
+    }
+
+    return sections;
+}
 
 interface SidebarProps {
     mobileOpen?: boolean;
@@ -257,6 +288,7 @@ function ProfileFooter({
 export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: SidebarProps) {
     const pathname = usePathname();
     const { user, logout } = useAuth();
+    const menuItems = buildMenuSections(isInternalUser(user));
 
     const handleSetOpen = (v: boolean | React.SetStateAction<boolean>) => {
         const next = typeof v === 'function' ? v(mobileOpen) : v;
