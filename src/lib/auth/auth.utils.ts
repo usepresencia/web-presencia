@@ -5,7 +5,7 @@
  * @author agendaflow.com.br
  */
 
-import type { Session, Tenant } from './auth.types';
+import type { Session, Tenant, User } from './auth.types';
 
 /** Mapeamento de MembershipRole para rótulo em português. */
 export const ROLE_LABELS: Record<string, string> = {
@@ -29,6 +29,16 @@ export function getTenantRoleLabel(
         t => t.tenantId === currentTenantId || t.id === currentTenantId,
     );
     return tenant ? (ROLE_LABELS[tenant.role] ?? tenant.role) : 'Recepção';
+}
+
+/**
+ * Verifica se o usuário é um funcionário interno da plataforma (isPlatformUser).
+ * Não confundir com isFounder, que é uma flag independente do tipo de acesso.
+ * @param user - Usuário da sessão.
+ * @returns true se o usuário tem acesso de staff interno.
+ */
+export function isInternalUser(user: User | null): boolean {
+    return user?.isPlatformUser === true;
 }
 
 /**

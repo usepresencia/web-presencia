@@ -7,6 +7,8 @@
 
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT';
 
+export type PlatformRole = 'SUPPORT' | 'INTERNAL_ADMIN';
+
 export type ApiSessionResponse =
     | { status: 'not_activated' }
     | {
@@ -17,6 +19,8 @@ export type ApiSessionResponse =
               name: string | null;
               avatarUrl: string | null;
               isFounder: boolean;
+              isPlatformUser: boolean;
+              platformRole: PlatformRole | null;
           };
           tenants: Array<{
               tenantId: string;
@@ -34,6 +38,9 @@ export interface User {
     email: string;
     name?: string;
     avatarUrl?: string;
+    isFounder?: boolean;
+    isPlatformUser?: boolean;
+    platformRole?: PlatformRole | null;
 }
 
 export interface Tenant {

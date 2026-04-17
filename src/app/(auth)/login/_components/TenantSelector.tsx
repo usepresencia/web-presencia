@@ -7,10 +7,12 @@
 
 'use client';
 
-import { getTenantId, getTenantLabel } from '@/lib/auth/auth.utils';
+import { getTenantId, getTenantLabel, isInternalUser } from '@/lib/auth/auth.utils';
+import { filterTenantsBySearchTerm } from '@/lib/auth/tenant-filter';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
+import { SearchTenantsInput } from '@/lib/ui/search-tenants-input';
 import { Building2, LogOut } from 'lucide-react';
 import React, { useState } from 'react';
 import { validateTenantSelector } from '../_schemas/tenantSelector';
@@ -18,10 +20,14 @@ import { validateTenantSelector } from '../_schemas/tenantSelector';
 export function TenantSelector() {
     const { session, selectTenant, logout } = useAuth();
     const tenants = session?.tenants ?? [];
+    const isPlatform = isInternalUser(session?.user ?? null);
+    const [searchTerm, setSearchTerm] = useState('');
     const [selectedId, setSelectedId] = useState<string>(
         tenants.length === 1 ? getTenantId(tenants[0]) : '',
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const visibleTenants = isPlatform ? filterTenantsBySearchTerm(tenants, searchTerm) : tenants;
 
     if (tenants.length === 0) {
         return (
@@ -77,10 +83,11 @@ export function TenantSelector() {
             </div>
 
             <form className="space-y-6" onSubmit={handleSubmit}>
+                {isPlatform && <SearchTenantsInput value={searchTerm} onChange={setSearchTerm} />}
                 <DropdownMenu
                     triggerSize="default"
                     triggerClassName="w-full min-w-[280px] rounded-xl border border-border/30 bg-transparent px-4 py-2.5 text-sm text-primary ring-0 hover:bg-primary/30 hover:text-primary"
-                    options={tenants.map(t => ({
+                    options={visibleTenants.map(t => ({
                         label: getTenantLabel(t),
                         Icon: <Building2 className="text-primary h-4 w-4" />,
                         onClick: () => setSelectedId(getTenantId(t)),

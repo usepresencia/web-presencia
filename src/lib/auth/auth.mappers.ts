@@ -37,6 +37,9 @@ export function mapApiSessionToSession(api: ApiSessionResponse, idToken: string)
             email: api.user.email ?? '',
             name: api.user.name ?? undefined,
             avatarUrl: api.user.avatarUrl ?? undefined,
+            isFounder: api.user.isFounder,
+            isPlatformUser: api.user.isPlatformUser,
+            platformRole: api.user.platformRole,
         },
         token: idToken,
         expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 dias
