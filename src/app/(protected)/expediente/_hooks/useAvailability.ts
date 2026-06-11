@@ -6,11 +6,9 @@
  */
 'use client';
 
-import {
-    professionalApi,
-    type AvailabilityItemDto,
-    type AvailabilityResponse,
-} from '@/lib/api-client';
+import { getAvailabilityAction, putAvailabilityAction } from '@/actions/availability';
+import { getProfileAction, patchProfileAction } from '@/actions/profile';
+import type { AvailabilityItemDto, AvailabilityResponse } from '@/api/availability';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
 import {
@@ -34,11 +32,11 @@ export function useAvailability() {
     const loadAvailability = useCallback(async () => {
         try {
             setLoading(true);
-            const data = await professionalApi.getMyAvailability();
+            const data = await getAvailabilityAction();
             setAvailability(data);
             setDayRows(buildDayRowsFromAvailability(data));
             try {
-                const profile = await professionalApi.getMyProfile();
+                const profile = await getProfileAction();
                 setAllowOverrun(profile.allowOverrun ?? false);
             } catch {
                 setAllowOverrun(false);
@@ -141,9 +139,9 @@ export function useAvailability() {
         }
         try {
             setSaving(true);
-            const updated = await professionalApi.putMyAvailability(items);
+            const updated = await putAvailabilityAction(items);
             try {
-                await professionalApi.patchMyProfile({ allowOverrun });
+                await patchProfileAction({ allowOverrun });
             } catch {
                 // Profile endpoint pode não existir (ex.: 404); expediente já foi salvo
             }
