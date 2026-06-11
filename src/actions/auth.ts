@@ -1,0 +1,126 @@
+// src/actions/auth.ts
+'use server';
+
+import {
+    firebaseSignIn,
+    firebaseSignInWithCustomToken,
+    firebaseUpdatePassword,
+    postAuthClaim,
+    postAuthSession,
+    postAuthSetupPassword,
+} from '@/api/auth';
+import type { AuthResponse, LoginCredentials, SessionInfo } from '@/lib/auth/auth.types';
+import {
+    COOKIE_REFRESH,
+    clearSessionCookies,
+    getSessionInfo,
+    mapApiResponseToSessionInfo,
+    requireSession,
+    setSessionCookies,
+    updateTenantCookie,
+} from '@/lib/auth/session';
+import { Auth as AuthMessages } from '@/lib/errors/messages';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+
+export async function loginAction(credentials: LoginCredentials): Promise<AuthResponse> {
+    try {
+        const { idToken, refreshToken } = await firebaseSignIn(
+            credentials.emailOrUsername,
+            credentials.password,
+        );
+
+        const apiResponse = await postAuthSession(idToken);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+
+        if (!sessionInfo) {
+            return { success: false, error: AuthMessages.notActivated };
+        }
+
+        await setSessionCookies({ idToken, refreshToken, sessionInfo });
+
+        return { success: true, sessionInfo };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (
+            msg.includes('EMAIL_NOT_FOUND') ||
+            msg.includes('INVALID_PASSWORD') ||
+            msg.includes('INVALID_LOGIN_CREDENTIALS') ||
+            msg.includes('INVALID_EMAIL')
+        ) {
+            return { success: false, error: AuthMessages.invalidCredentials };
+        }
+        return { success: false, error: AuthMessages.invalidCredentials };
+    }
+}
+
+export async function logoutAction(): Promise<void> {
+    await clearSessionCookies();
+    redirect('/login');
+}
+
+export async function selectTenantAction(tenantId: string): Promise<void> {
+    const info = await getSessionInfo();
+    if (!info) redirect('/login');
+
+    const isValid = info.tenants.some(t => t.tenantId === tenantId || t.id === tenantId);
+    if (!isValid) throw new Error('Tenant inválido');
+
+    await updateTenantCookie(tenantId);
+}
+
+export async function getSessionInfoAction(): Promise<SessionInfo | null> {
+    return getSessionInfo();
+}
+
+export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
+    const session = await requireSession();
+
+    await firebaseUpdatePassword(session.token, newPassword);
+
+    const apiResponse = await postAuthSetupPassword(session.token, newPassword);
+    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+    if (!sessionInfo) throw new Error('Sessão inválida após setup de senha.');
+
+    // Refresh the session cookies with updated isFirstLogin flag
+    const store = await cookies();
+    const refreshToken = store.get(COOKIE_REFRESH)?.value ?? '';
+    await setSessionCookies({ idToken: session.token, refreshToken, sessionInfo });
+
+    return sessionInfo;
+}
+
+export async function activateWithTokenAction(customToken: string): Promise<{
+    tenantParam: string | null;
+}> {
+    const apiResponse = await postAuthClaim(customToken);
+    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+
+    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+
+    const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
+    await setSessionCookies({ idToken, refreshToken, sessionInfo });
+
+    return { tenantParam: sessionInfo.currentTenantId ?? null };
+}
+
+export async function changePasswordAction(
+    currentPassword: string,
+    newPassword: string,
+): Promise<void> {
+    const session = await requireSession();
+    if (!session.user.email) throw new Error('NO_EMAIL_ON_ACCOUNT');
+
+    // Re-authenticate to verify current password, get fresh idToken
+    const { idToken, refreshToken } = await firebaseSignIn(session.user.email, currentPassword);
+    await firebaseUpdatePassword(idToken, newPassword);
+
+    // Write fresh token back to cookies so the old token is immediately replaced
+    const store = await cookies();
+    const currentRefreshToken = store.get(COOKIE_REFRESH)?.value ?? refreshToken;
+    await setSessionCookies({
+        idToken,
+        refreshToken: currentRefreshToken,
+        sessionInfo: session,
+    });
+}
