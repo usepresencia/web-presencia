@@ -6,8 +6,8 @@
  */
 'use client';
 
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
-import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
 import { History } from 'lucide-react';
 import { useRecentAppointments } from '../_hooks/useRecentAppointments';
 import { AppointmentStatusBadge } from './AppointmentStatusBadge';

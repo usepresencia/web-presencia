@@ -1,24 +1,14 @@
-/**
- * Hook que retorna estatísticas de agendamentos do profissional para o período do dashboard.
- *
- * @module useProfessionalAppointmentStats
- * @author agendaflow.com.br
- */
 'use client';
 
-import { professionalApi } from '@/lib/api-client';
+import { getAppointmentStatsAction } from '@/actions/appointments';
 import { useQuery } from '@tanstack/react-query';
 import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 
-/**
- * Retorna stats de agendamentos (pending, confirmed, finalized, cancelled, remainingHours)
- * para o período atual do dashboard (dateFrom/dateTo do DashboardPeriodContext).
- */
 export function useProfessionalAppointmentStats() {
     const { dateFrom, dateTo } = useDashboardPeriod();
 
     return useQuery({
         queryKey: ['professional', 'appointments', 'stats', dateFrom, dateTo],
-        queryFn: () => professionalApi.getMyAppointmentStats({ dateFrom, dateTo }),
+        queryFn: () => getAppointmentStatsAction({ dateFrom, dateTo }),
     });
 }
