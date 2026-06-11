@@ -7,7 +7,7 @@
 
 'use client';
 
-import type { ProfessionalServiceDTO } from '@/lib/api-client';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { Clock, Edit, Eye, Trash2 } from 'lucide-react';
 import { getOptimizedImageUrl } from '../_utils/cloudinary';
 

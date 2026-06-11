@@ -7,7 +7,7 @@
 
 'use client';
 
-import type { ProfessionalServiceDTO } from '@/lib/api-client';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { Briefcase } from 'lucide-react';
 import { ServiceCard } from './ServiceCard';
 

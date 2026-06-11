@@ -7,7 +7,8 @@
 
 'use client';
 
-import { professionalApi, type ProfessionalServiceDTO } from '@/lib/api-client';
+import { listServicesAction } from '@/actions/services';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { handleError } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -18,7 +19,7 @@ export function useServices(includeInactive: boolean) {
     const loadServices = useCallback(async () => {
         try {
             setLoading(true);
-            const data = await professionalApi.getMyServices(includeInactive);
+            const data = await listServicesAction(includeInactive);
             setServices(data);
         } catch (error) {
             handleError(error, { toast: true, message: 'Erro ao carregar serviços' });
