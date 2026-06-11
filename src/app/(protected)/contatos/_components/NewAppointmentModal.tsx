@@ -7,9 +7,15 @@
 
 'use client';
 
+import {
+    createAppointmentAction,
+    getSlotsAction,
+    listAppointmentsAction,
+} from '@/actions/appointments';
+import { listServicesAction } from '@/actions/services';
+import type { ProfessionalContactDTO } from '@/api/contacts';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { getDayRange } from '@/app/(protected)/agenda/_utils/agenda';
-import type { ProfessionalContactDTO, ProfessionalServiceDTO } from '@/lib/api-client';
-import { professionalApi } from '@/lib/api-client';
 import { validateNewAppointmentPayload } from '@/lib/config/schema/contact';
 import { dismissToasts, handleError, showLoadingToast, showToast } from '@/lib/errors/handler';
 import { Appointment as AppointmentMessages } from '@/lib/errors/messages';
@@ -61,7 +67,7 @@ export function NewAppointmentModal({
 
     const { data: services = [], isLoading: loadingServices } = useQuery({
         queryKey: ['professional', 'services', 'active'],
-        queryFn: () => professionalApi.getMyServices(false),
+        queryFn: () => listServicesAction(false),
         enabled: open,
     });
 
@@ -72,7 +78,7 @@ export function NewAppointmentModal({
         queryKey: ['professional', 'slots', dateFrom ?? '', selectedService?.id ?? ''],
         queryFn: () =>
             dateFrom
-                ? professionalApi.getMySlots(dateFrom, selectedService?.id)
+                ? getSlotsAction({ date: dateFrom, serviceId: selectedService?.id })
                 : Promise.resolve({ standardStarts: [], quickFitStarts: [] }),
         enabled: open && step >= 2 && !!dateFrom,
     });
@@ -80,9 +86,7 @@ export function NewAppointmentModal({
     const { data: appointmentsOfDay = [] } = useQuery({
         queryKey: ['professional', 'appointments', dateFrom, dateTo],
         queryFn: () =>
-            dateFrom && dateTo
-                ? professionalApi.getMyAppointments({ dateFrom, dateTo })
-                : Promise.resolve([]),
+            dateFrom && dateTo ? listAppointmentsAction({ dateFrom, dateTo }) : Promise.resolve([]),
         enabled: open && step >= 2 && !!dateFrom && !!dateTo,
     });
 
@@ -210,7 +214,7 @@ export function NewAppointmentModal({
                 message: 'Criando o agendamento.',
             });
             await Promise.all([
-                professionalApi.createAppointment({
+                createAppointmentAction({
                     contactId: contact.id,
                     serviceId: selectedService.id,
                     dateTime: selectedSlot.dateTime,
