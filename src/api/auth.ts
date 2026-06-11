@@ -1,0 +1,142 @@
+// src/api/auth.ts
+import type { ApiSessionResponse } from '@/lib/auth/auth.types';
+import { serverEnv } from '@/lib/config/env.server';
+
+const FIREBASE_IDENTITY_URL = 'https://identitytoolkit.googleapis.com/v1';
+const FIREBASE_TOKEN_URL = 'https://securetoken.googleapis.com/v1';
+
+export interface FirebaseSignInResult {
+    idToken: string;
+    refreshToken: string;
+    expiresIn: string;
+    localId: string;
+    email: string;
+}
+
+export interface FirebaseRefreshResult {
+    id_token: string;
+    refresh_token: string;
+    expires_in: string;
+}
+
+/** POST /accounts:signInWithPassword — Firebase email+password sign-in */
+export async function firebaseSignIn(
+    email: string,
+    password: string,
+): Promise<FirebaseSignInResult> {
+    const res = await fetch(
+        `${FIREBASE_IDENTITY_URL}/accounts:signInWithPassword?key=${serverEnv.FIREBASE_API_KEY}`,
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, returnSecureToken: true }),
+        },
+    );
+
+    if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+        throw new Error(err?.error?.message ?? 'SIGN_IN_FAILED');
+    }
+
+    return res.json() as Promise<FirebaseSignInResult>;
+}
+
+/** POST /token — Exchange refreshToken for a new idToken */
+export async function firebaseRefreshToken(refreshToken: string): Promise<FirebaseRefreshResult> {
+    const res = await fetch(`${FIREBASE_TOKEN_URL}/token?key=${serverEnv.FIREBASE_API_KEY}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`,
+    });
+
+    if (!res.ok) throw new Error('TOKEN_REFRESH_FAILED');
+    return res.json() as Promise<FirebaseRefreshResult>;
+}
+
+/** POST /accounts:signInWithCustomToken — used in claim/activation flow */
+export async function firebaseSignInWithCustomToken(
+    customToken: string,
+): Promise<FirebaseSignInResult> {
+    const res = await fetch(
+        `${FIREBASE_IDENTITY_URL}/accounts:signInWithCustomToken?key=${serverEnv.FIREBASE_API_KEY}`,
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: customToken, returnSecureToken: true }),
+        },
+    );
+
+    if (!res.ok) throw new Error('CUSTOM_TOKEN_SIGN_IN_FAILED');
+    return res.json() as Promise<FirebaseSignInResult>;
+}
+
+/** POST /accounts:update — Update Firebase password */
+export async function firebaseUpdatePassword(idToken: string, newPassword: string): Promise<void> {
+    const res = await fetch(
+        `${FIREBASE_IDENTITY_URL}/accounts:update?key=${serverEnv.FIREBASE_API_KEY}`,
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ idToken, password: newPassword, returnSecureToken: false }),
+        },
+    );
+
+    if (!res.ok) throw new Error('PASSWORD_UPDATE_FAILED');
+}
+
+/** POST /auth/session — Exchange Firebase idToken for backend session */
+export async function postAuthSession(idToken: string): Promise<ApiSessionResponse> {
+    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/session`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({}),
+    });
+
+    if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
+    }
+
+    return res.json() as Promise<ApiSessionResponse>;
+}
+
+/** POST /auth/claim — Activate account with custom token from billing */
+export async function postAuthClaim(customToken: string): Promise<ApiSessionResponse> {
+    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/claim`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: customToken }),
+    });
+
+    if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
+    }
+
+    return res.json() as Promise<ApiSessionResponse>;
+}
+
+/** POST /auth/setup-password — Set new password via backend (first login) */
+export async function postAuthSetupPassword(
+    idToken: string,
+    newPassword: string,
+): Promise<ApiSessionResponse> {
+    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/setup-password`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ password: newPassword }),
+    });
+
+    if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
+    }
+
+    return res.json() as Promise<ApiSessionResponse>;
+}
