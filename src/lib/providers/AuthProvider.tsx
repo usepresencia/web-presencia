@@ -1,131 +1,81 @@
-/**
- * Provedor de contexto de autenticação e sessão do usuário.
- *
- * @module AuthProvider
- * @author agendaflow.com.br
- */
-
+// src/lib/providers/AuthProvider.tsx
 'use client';
 
-import { apiClient, authApi } from '@/lib/api-client';
-import { mapApiSessionToSession } from '@/lib/auth/auth.mappers';
-import { authService } from '@/lib/auth/auth.service';
-import { authStorage } from '@/lib/auth/auth.storage';
-import type {
-    AuthContextType,
-    AuthResponse,
-    LoginCredentials,
-    Session,
-    User,
-} from '@/lib/auth/auth.types';
-import { getFirebaseAuth } from '@/lib/firebase/config';
-import { onAuthStateChanged } from 'firebase/auth';
+import {
+    getSessionInfoAction,
+    loginAction,
+    logoutAction,
+    selectTenantAction,
+    setupPasswordAction,
+} from '@/actions/auth';
+import type { AuthContextType, LoginCredentials, SessionInfo } from '@/lib/auth/auth.types';
 import { useRouter } from 'next/navigation';
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { type ReactNode, createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-    const [user, setUser] = useState<User | null>(null);
-    const [session, setSession] = useState<Session | null>(null);
+export function AuthProvider({ children }: { children: ReactNode }) {
+    const [sessionInfo, setSessionInfo] = useState<SessionInfo | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const router = useRouter();
 
     useEffect(() => {
-        apiClient.setAuthTokenGetter(authService.getAuthToken);
-        apiClient.setTenantIdGetter(() => authStorage.getSession()?.currentTenantId ?? null);
+        getSessionInfoAction()
+            .then(info => setSessionInfo(info))
+            .finally(() => setIsLoading(false));
     }, []);
 
-    useEffect(() => {
-        const auth = getFirebaseAuth();
-        const unsubscribe = onAuthStateChanged(auth, async firebaseUser => {
-            if (firebaseUser) {
-                let sessionData = authService.checkSession();
-                if (!sessionData) {
-                    try {
-                        const token = await firebaseUser.getIdToken();
-                        const apiResponse = await authApi.postSession(token);
-                        const mapped = mapApiSessionToSession(apiResponse, token);
-                        if (!mapped) {
-                            // Conta não ativada — limpar estado
-                            setUser(null);
-                            setSession(null);
-                            setIsLoading(false);
-                            return;
-                        }
-                        const stored = authStorage.getSession();
-                        sessionData = {
-                            ...mapped,
-                            currentTenantId: stored?.currentTenantId ?? mapped.currentTenantId,
-                        };
-                        authStorage.setSession(sessionData);
-                    } catch {
-                        setUser(null);
-                        setSession(null);
-                        setIsLoading(false);
-                        return;
-                    }
-                }
-                setUser(sessionData.user);
-                setSession(sessionData);
-            } else {
-                setUser(null);
-                setSession(null);
-            }
-            setIsLoading(false);
-        });
-        return () => unsubscribe();
-    }, []);
-
-    const login = async (credentials: LoginCredentials): Promise<AuthResponse> => {
+    const login = useCallback(async (credentials: LoginCredentials) => {
         setIsLoading(true);
         try {
-            const response = await authService.login(credentials);
-            if (response.success && response.session) {
-                setUser(response.session.user);
-                setSession(response.session);
-                // No redirect: show tenant selector on the same page (right panel)
+            const result = await loginAction(credentials);
+            if (result.success && result.sessionInfo) {
+                setSessionInfo(result.sessionInfo);
             }
-            return response;
+            return result;
         } finally {
             setIsLoading(false);
         }
-    };
+    }, []);
 
-    const selectTenant = (tenantId: string): void => {
-        if (!session?.tenants?.some(t => t.id === tenantId || t.tenantId === tenantId)) {
-            return;
-        }
-        const next: Session = { ...session, currentTenantId: tenantId };
-        setSession(next);
-        authStorage.setSession(next);
-        router.push('/dashboard');
-    };
-
-    const logout = async () => {
+    const logout = useCallback(async () => {
         setIsLoading(true);
-        await authService.logout();
-        setUser(null);
-        setSession(null);
-        setIsLoading(false);
-        router.push('/login');
-    };
+        try {
+            await logoutAction();
+        } finally {
+            setSessionInfo(null);
+            setIsLoading(false);
+        }
+    }, []);
 
-    const setupPassword = async (password: string): Promise<void> => {
-        const newSession = await authService.setupPassword(password);
-        setUser(newSession.user);
-        setSession(newSession);
-    };
+    const selectTenant = useCallback(
+        async (tenantId: string) => {
+            const prev = sessionInfo;
+            setSessionInfo(prev ? { ...prev, currentTenantId: tenantId } : null);
+            try {
+                await selectTenantAction(tenantId);
+                router.push('/dashboard');
+            } catch {
+                setSessionInfo(prev);
+            }
+        },
+        [router, sessionInfo],
+    );
+
+    const setupPassword = useCallback(async (password: string) => {
+        const updated = await setupPasswordAction(password);
+        setSessionInfo(updated);
+    }, []);
 
     return (
         <AuthContext.Provider
             value={{
-                user,
-                session,
-                isAuthenticated: !!user,
+                user: sessionInfo?.user ?? null,
+                sessionInfo,
+                isAuthenticated: !!sessionInfo?.user,
                 isLoading,
-                currentTenantId: session?.currentTenantId ?? null,
-                isFirstLogin: session?.isFirstLogin ?? false,
+                currentTenantId: sessionInfo?.currentTenantId ?? null,
+                isFirstLogin: sessionInfo?.isFirstLogin ?? false,
                 login,
                 logout,
                 selectTenant,
