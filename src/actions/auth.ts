@@ -13,6 +13,7 @@ import type { AuthResponse, LoginCredentials, SessionInfo } from '@/lib/auth/aut
 import {
     COOKIE_REFRESH,
     clearSessionCookies,
+    getSession,
     getSessionInfo,
     mapApiResponseToSessionInfo,
     requireSession,
@@ -123,4 +124,9 @@ export async function changePasswordAction(
         refreshToken: currentRefreshToken,
         sessionInfo: session,
     });
+}
+
+export async function getWsTokenAction(): Promise<string | null> {
+    const session = await getSession();
+    return session?.token ?? null;
 }
