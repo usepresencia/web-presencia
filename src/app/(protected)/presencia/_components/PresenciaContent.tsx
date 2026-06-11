@@ -16,13 +16,13 @@ import {
     type ContactFormMode,
 } from '@/app/(protected)/contatos/_components/ContactFormModal';
 import { NewAppointmentModal } from '@/app/(protected)/contatos/_components/NewAppointmentModal';
-import { validateContactForm } from '@/app/(protected)/contatos/_schemas/contactForm';
 import type { ProfessionalContactDTO, ProfessionalContactPatchBody } from '@/lib/api-client';
 import {
     createProfessionalContact,
     patchProfessionalContact,
     professionalContactsApi,
 } from '@/lib/api-client';
+import { validateContactForm } from '@/lib/config/schema/contact';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';

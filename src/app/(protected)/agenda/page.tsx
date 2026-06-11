@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { AgendaContent } from './_components/AgendaContent';
 
 export const metadata: Metadata = {
-    title: 'Agenda - AgendaFlow',
+    title: 'Agenda - Presencia',
     description: 'Agendamentos do dia',
 };
 

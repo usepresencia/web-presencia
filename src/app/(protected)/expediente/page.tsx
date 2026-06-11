@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { ExpedienteContent } from './_components/ExpedienteContent';
 
 export const metadata: Metadata = {
-    title: 'Expediente - AgendaFlow',
+    title: 'Expediente - Presencia',
     description: 'Configure os horários em que você atende',
 };
 

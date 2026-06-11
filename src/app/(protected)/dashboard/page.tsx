@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { DashboardContent } from './_components/DashboardContent';
 
 export const metadata: Metadata = {
-    title: 'Dashboard - AgendaFlow',
+    title: 'Dashboard - Presencia',
     description: 'Painel de controle do sistema',
 };
 

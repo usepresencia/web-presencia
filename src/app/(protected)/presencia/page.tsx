@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { PresenciaContent } from './_components/PresenciaContent';
 
 export const metadata: Metadata = {
-    title: 'Presencia - AgendaFlow',
+    title: 'Presencia - Presencia',
     description: 'Conversas e atendimento do assistente Presencia',
 };
 

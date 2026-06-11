@@ -17,8 +17,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-    title: 'AgendaFlow - Gestor Audiência',
-    description: 'Sistema de gestão de audiências',
+    title: 'Presencia',
+    description: 'Sistema de gestão de agendamentos',
 };
 
 export default function RootLayout({

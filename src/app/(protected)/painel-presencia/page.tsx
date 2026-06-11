@@ -8,7 +8,7 @@ import { Metadata } from 'next';
 import { PainelPresenciaContent } from './_components/PainelPresenciaContent';
 
 export const metadata: Metadata = {
-    title: 'Painel Presencia - AgendaFlow',
+    title: 'Painel Presencia - Presencia',
     description: 'Configure a personalidade do assistente Presencia',
 };
 
