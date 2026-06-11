@@ -30,8 +30,3 @@ export const clientEnv = parsed.data;
 export function getMetaAppId(): string {
     return clientEnv.NEXT_PUBLIC_META_APP_ID ?? '';
 }
-
-/** @deprecated Será removido na Fase 4 junto com src/lib/api-client/ */
-export function getApiBaseUrl(): string {
-    return '/api/v1';
-}
