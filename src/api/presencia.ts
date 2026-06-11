@@ -19,7 +19,7 @@ export interface PresenciaMetricsParams {
 }
 
 export async function getPresenciaMetrics(
-    params: PresenciaMetricsParams,
+    params: PresenciaMetricsParams = {},
     headers: Record<string, string>,
 ): Promise<PresenciaMetricsDTO> {
     const searchParams = new URLSearchParams();
