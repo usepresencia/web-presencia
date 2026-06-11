@@ -7,9 +7,13 @@ export interface AvailabilityItemDto {
 }
 
 export interface AvailabilityResponse {
+    id: string;
+    professionalProfileId: string;
     dayOfWeek: number;
     startTime: string;
     endTime: string;
+    createdAt: string;
+    updatedAt: string;
 }
 
 export async function getMyAvailability(
