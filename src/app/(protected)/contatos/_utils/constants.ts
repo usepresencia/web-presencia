@@ -4,7 +4,7 @@
  * @module constants
  * @author agendaflow.com.br
  */
-import type { ProfessionalContactStage } from '@/lib/api-client';
+import type { ProfessionalContactStage } from '@/api/contacts';
 
 export const STAGE_LABELS: Record<ProfessionalContactStage, string> = {
     new: 'Novo',

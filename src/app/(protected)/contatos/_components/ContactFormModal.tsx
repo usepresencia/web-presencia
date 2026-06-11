@@ -11,7 +11,7 @@ import type {
     CreateContactDto,
     ProfessionalContactDTO,
     ProfessionalContactStage,
-} from '@/lib/api-client';
+} from '@/api/contacts';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { X } from 'lucide-react';
 import { STAGE_LABELS } from '../_utils/constants';

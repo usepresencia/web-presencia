@@ -6,7 +6,7 @@
  * @author agendaflow.com.br
  */
 
-import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 
 export interface AvailableSlot {
     /** Horário no formato "HH:mm" */

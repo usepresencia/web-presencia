@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { ProfessionalContactDTO } from '@/lib/api-client';
+import type { ProfessionalContactDTO } from '@/api/contacts';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import {
     CalendarPlus,

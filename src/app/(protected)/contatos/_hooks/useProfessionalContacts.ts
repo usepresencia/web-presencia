@@ -7,14 +7,16 @@
 'use client';
 
 import {
-    createProfessionalContact,
-    deleteProfessionalContact,
-    getProfessionalContacts,
-    patchProfessionalContact,
-    type CreateContactDto,
-    type ProfessionalContactPatchBody,
-    type ProfessionalContactStage,
-} from '@/lib/api-client';
+    createContactAction,
+    deleteContactAction,
+    listContactsAction,
+    patchContactAction,
+} from '@/actions/contacts';
+import type {
+    CreateContactDto,
+    ProfessionalContactPatchBody,
+    ProfessionalContactStage,
+} from '@/api/contacts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export interface UseProfessionalContactsParams {
@@ -37,11 +39,11 @@ export function useProfessionalContacts(params: UseProfessionalContactsParams = 
             params.tag ?? '',
             params.cursor ?? '',
         ],
-        queryFn: () => getProfessionalContacts(params),
+        queryFn: () => listContactsAction(params),
     });
 
     const createContact = useMutation({
-        mutationFn: (body: CreateContactDto) => createProfessionalContact(body),
+        mutationFn: (body: CreateContactDto) => createContactAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'contacts'] });
         },
@@ -49,14 +51,14 @@ export function useProfessionalContacts(params: UseProfessionalContactsParams = 
 
     const patchContact = useMutation({
         mutationFn: ({ id, body }: { id: string; body: ProfessionalContactPatchBody }) =>
-            patchProfessionalContact(id, body),
+            patchContactAction(id, body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'contacts'] });
         },
     });
 
     const deleteContact = useMutation({
-        mutationFn: (id: string) => deleteProfessionalContact(id),
+        mutationFn: (id: string) => deleteContactAction(id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'contacts'] });
         },

@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { ProfessionalContactStage } from '@/lib/api-client';
+import type { ProfessionalContactStage } from '@/api/contacts';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Search } from 'lucide-react';
 import { STAGE_LABELS } from '../_utils/constants';

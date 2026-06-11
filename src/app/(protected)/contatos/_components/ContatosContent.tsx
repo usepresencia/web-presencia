@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { ProfessionalContactDTO, ProfessionalContactStage } from '@/lib/api-client';
+import type { ProfessionalContactDTO, ProfessionalContactStage } from '@/api/contacts';
 import { validateContactForm } from '@/lib/config/schema/contact';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
