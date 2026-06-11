@@ -8,6 +8,8 @@
  */
 'use client';
 
+import { patchProfileAction } from '@/actions/profile';
+import type { ProfessionalProfile } from '@/api/profile';
 import {
     deleteCloudinaryImage,
     getOptimizedImageUrl,
@@ -15,8 +17,6 @@ import {
     uploadImage,
     validateImageFile,
 } from '@/app/(protected)/servicos/_utils/cloudinary';
-import type { ProfessionalProfile } from '@/lib/api-client';
-import { professionalApi } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
@@ -42,7 +42,7 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
     const queryClient = useQueryClient();
 
     const patchMutation = useMutation({
-        mutationFn: (body: { photoUrl?: string | null }) => professionalApi.patchMyProfile(body),
+        mutationFn: (body: { photoUrl?: string | null }) => patchProfileAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me'] });
             showToast({ title: 'Foto atualizada.', message: '', variant: 'success' });

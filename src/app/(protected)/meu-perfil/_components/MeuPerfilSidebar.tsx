@@ -7,8 +7,8 @@
  */
 'use client';
 
+import type { ProfessionalProfile } from '@/api/profile';
 import { getOptimizedImageUrl } from '@/app/(protected)/servicos/_utils/cloudinary';
-import type { ProfessionalProfile } from '@/lib/api-client';
 import type { User } from '@/lib/auth/auth.types';
 import { getTenantRoleLabel } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';

@@ -8,10 +8,12 @@
 'use client';
 
 import {
-    professionalApi,
-    type CreateAddressBody,
-    type ProfessionalAddressDTO,
-} from '@/lib/api-client';
+    createAddressAction,
+    deleteAddressAction,
+    getAddressesAction,
+    patchAddressAction,
+} from '@/actions/profile';
+import type { CreateAddressBody, ProfessionalAddressDTO } from '@/api/profile';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -52,11 +54,11 @@ export function EnderecoForm() {
 
     const { data: addresses = [], isLoading } = useQuery({
         queryKey: ['professional', 'me', 'addresses'],
-        queryFn: () => professionalApi.getAddresses(),
+        queryFn: () => getAddressesAction(),
     });
 
     const createMutation = useMutation({
-        mutationFn: (body: CreateAddressBody) => professionalApi.createAddress(body),
+        mutationFn: (body: CreateAddressBody) => createAddressAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me', 'addresses'] });
             showToast({ title: 'Endereço criado.', message: '', variant: 'success' });
@@ -69,7 +71,7 @@ export function EnderecoForm() {
 
     const patchMutation = useMutation({
         mutationFn: ({ id, body }: { id: string; body: Partial<CreateAddressBody> }) =>
-            professionalApi.patchAddress(id, body),
+            patchAddressAction(id, body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me', 'addresses'] });
             showToast({ title: 'Endereço atualizado.', message: '', variant: 'success' });
@@ -81,7 +83,7 @@ export function EnderecoForm() {
     });
 
     const deleteMutation = useMutation({
-        mutationFn: (id: string) => professionalApi.deleteAddress(id),
+        mutationFn: (id: string) => deleteAddressAction(id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me', 'addresses'] });
             showToast({ title: 'Endereço excluído.', message: '', variant: 'success' });

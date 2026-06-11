@@ -6,7 +6,8 @@
  */
 'use client';
 
-import { professionalApi, type ProfessionalProfile } from '@/lib/api-client';
+import { getProfileAction, patchProfileAction } from '@/actions/profile';
+import type { ProfessionalProfile } from '@/api/profile';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/lib/ui/tabs';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -35,12 +36,12 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
 
     const { data: profile, isLoading } = useQuery({
         queryKey: ['professional', 'me'],
-        queryFn: () => professionalApi.getMyProfile(),
+        queryFn: () => getProfileAction(),
         retry: false,
     });
 
     const patchMutation = useMutation({
-        mutationFn: (body: Partial<ProfessionalProfile>) => professionalApi.patchMyProfile(body),
+        mutationFn: (body: Partial<ProfessionalProfile>) => patchProfileAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me'] });
             showToast({ title: 'Perfil atualizado.', message: '', variant: 'success' });

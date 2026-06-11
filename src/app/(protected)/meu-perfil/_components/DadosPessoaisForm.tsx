@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { ProfessionalProfile } from '@/lib/api-client';
+import type { ProfessionalProfile } from '@/api/profile';
 import type { User } from '@/lib/auth/auth.types';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
