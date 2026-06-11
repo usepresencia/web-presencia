@@ -6,6 +6,7 @@ const schema = z.object({
     NEXT_PUBLIC_META_APP_ID: z.string().optional(),
     NEXT_PUBLIC_ADMIN_PRESENCIA_URL: z.url().optional(),
     NEXT_PUBLIC_APP_VERSION: z.string().default('0.0.0'),
+    NEXT_PUBLIC_API_URL: z.string().optional(),
 });
 
 const parsed = schema.safeParse({
@@ -14,6 +15,7 @@ const parsed = schema.safeParse({
     NEXT_PUBLIC_META_APP_ID: process.env.NEXT_PUBLIC_META_APP_ID,
     NEXT_PUBLIC_ADMIN_PRESENCIA_URL: process.env.NEXT_PUBLIC_ADMIN_PRESENCIA_URL,
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
 });
 
 if (!parsed.success) {

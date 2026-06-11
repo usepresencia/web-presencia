@@ -8,6 +8,7 @@
 'use client';
 
 import { getTenantId, getTenantLabel, getTenantRoleLabel } from '@/lib/auth/auth.utils';
+import { clientEnv } from '@/lib/config/env.client';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { cn } from '@/lib/ui/_utils/cn';
 import {
@@ -312,7 +313,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                 <div className="border-border-light border-t pt-4">
                     <ProfileFooter user={user} onLogout={handleLogout} />
                     <p className="text-muted-foreground mt-2 text-center text-xs">
-                        v{process.env.NEXT_PUBLIC_APP_VERSION ?? '0.0.0'}
+                        v{clientEnv.NEXT_PUBLIC_APP_VERSION}
                     </p>
                 </div>
             </SidebarBody>

@@ -1,9 +1,10 @@
 // src/middleware.ts
+import { serverEnv } from '@/lib/config/env.server';
 import { type NextRequest, NextResponse } from 'next/server';
 
 const COOKIE_AUTH = 'presencia-auth';
 const COOKIE_REFRESH = 'presencia-refresh';
-const FIREBASE_TOKEN_URL = `https://securetoken.googleapis.com/v1/token?key=${process.env.FIREBASE_API_KEY}`;
+const FIREBASE_TOKEN_URL = `https://securetoken.googleapis.com/v1/token?key=${serverEnv.FIREBASE_API_KEY}`;
 const PROTECTED_PATHS = [
     '/dashboard',
     '/agenda',

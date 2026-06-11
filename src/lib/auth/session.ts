@@ -10,19 +10,6 @@ export const COOKIE_TENANT = 'presencia-tenant';
 const COOKIE_MAX_AGE = 7 * 24 * 60 * 60; // 7 days in seconds
 const isProduction = process.env.NODE_ENV === 'production';
 
-function decodeJwtPayload(token: string): Record<string, unknown> {
-    try {
-        const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-        const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
-        return JSON.parse(Buffer.from(padded, 'base64').toString('utf-8')) as Record<
-            string,
-            unknown
-        >;
-    } catch {
-        return {};
-    }
-}
-
 /** Build Session from httpOnly cookies. Returns null if not authenticated. */
 export async function getSession(): Promise<Session | null> {
     const store = await cookies();

@@ -6,9 +6,10 @@
  * @author agendaflow.com.br
  */
 
+import { clientEnv } from '@/lib/config/env.client';
 import { NextRequest, NextResponse } from 'next/server';
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333/api/v1';
+const BACKEND_URL = clientEnv.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333/api/v1';
 
 /** Headers que não devem ser repassados ao backend. */
 const SKIP_REQUEST_HEADERS = new Set(['host', 'connection', 'transfer-encoding', 'keep-alive']);

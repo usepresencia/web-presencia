@@ -14,11 +14,11 @@ import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Building2, LogOut } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
-import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 export function TenantSelector() {
     const { sessionInfo, selectTenant, logout } = useAuth();
-    const tenants = sessionInfo?.tenants ?? [];
+    const tenants = useMemo(() => sessionInfo?.tenants ?? [], [sessionInfo?.tenants]);
     const [selectedId, setSelectedId] = useState<string>(
         tenants.length === 1 ? getTenantId(tenants[0]) : '',
     );

@@ -87,7 +87,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
                 </div>
             </div>
 
-            <div className="border-border-light bg-muted hidden w-[26.25rem] shrink-0 flex-col border-r md:flex md:max-w-[26.25rem]">
+            <div className="border-border-light bg-muted hidden w-105 shrink-0 flex-col border-r md:flex md:max-w-105">
                 <div className="flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-6">
                     {cardBlock}
                 </div>
