@@ -133,8 +133,8 @@ export function PresenciaSidebar({
                                     className={`hover:bg-muted flex w-full flex-col rounded-xl p-4 text-left transition-colors ${
                                         isSelected
                                             ? hasAutoReply
-                                                ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-[12px]'
-                                                : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-[12px]'
+                                                ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-3'
+                                                : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-3'
                                             : ''
                                     } ${
                                         isSelected
@@ -159,7 +159,7 @@ export function PresenciaSidebar({
                                             )}
                                         </span>
                                     </div>
-                                    <div className="flex min-h-[20px] items-center justify-between gap-2">
+                                    <div className="flex min-h-5 items-center justify-between gap-2">
                                         <p className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
                                             {conversation.lastMessagePreview ?? '—'}
                                         </p>

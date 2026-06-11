@@ -82,7 +82,7 @@ export function MeuPerfilMetrics() {
                     <DropdownMenu
                         hideChevron
                         triggerSize="default"
-                        triggerClassName="w-[180px] border border-input bg-background"
+                        triggerClassName="w-45 border border-input bg-background"
                         options={PERIOD_OPTIONS.map(opt => ({
                             label: opt.label,
                             onClick: () => setPeriod(opt.value),
@@ -147,7 +147,7 @@ export function MeuPerfilMetrics() {
                 <DropdownMenu
                     hideChevron
                     triggerSize="default"
-                    triggerClassName="w-[180px] border border-input bg-background"
+                    triggerClassName="w-45 border border-input bg-background"
                     options={PERIOD_OPTIONS.map(opt => ({
                         label: opt.label,
                         onClick: () => setPeriod(opt.value),

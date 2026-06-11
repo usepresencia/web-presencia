@@ -164,7 +164,7 @@ function SidebarTenant() {
                                 aria-hidden
                                 onClick={() => setTenantDropdownOpen(false)}
                             />
-                            <div className="border-border-light bg-card absolute top-full left-0 z-20 mt-1 max-h-40 min-w-[140px] overflow-y-auto rounded-lg border py-1 shadow-lg">
+                            <div className="border-border-light bg-card absolute top-full left-0 z-20 mt-1 max-h-40 min-w-35 overflow-y-auto rounded-lg border py-1 shadow-lg">
                                 {otherTenants.map(t => (
                                     <button
                                         key={getTenantId(t)}

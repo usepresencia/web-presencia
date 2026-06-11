@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react';
 import { ChangePasswordFields } from './ChangePasswordFields';
 
 const textareaClass =
-    'mt-1 block w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-[120px] resize-y';
+    'mt-1 block w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent min-h-30 resize-y';
 
 interface BiografiaFormProps {
     profile: ProfessionalProfile;

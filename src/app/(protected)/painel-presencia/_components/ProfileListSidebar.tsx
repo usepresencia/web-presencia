@@ -61,7 +61,7 @@ export function ProfileListSidebar({
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                className={`flex max-w-50 min-w-40 flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${
                                     selectedProfileId === item.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted'

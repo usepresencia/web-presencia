@@ -128,7 +128,7 @@ export function WhatsAppEmbeddedSignupStep({
             <div
                 ref={containerRef}
                 id="whatsapp-embedded-signup-container"
-                className="border-border-light bg-muted/20 min-h-[280px] rounded-lg border p-6"
+                className="border-border-light bg-muted/20 min-h-70 rounded-lg border p-6"
             >
                 {loading && (
                     <div className="flex flex-col items-center justify-center gap-2 py-8">

@@ -95,7 +95,7 @@ export function TenantSelector() {
             <form className="space-y-6" onSubmit={handleSubmit}>
                 <DropdownMenu
                     triggerSize="default"
-                    triggerClassName="w-full min-w-[280px] rounded-xl border border-border/30 bg-transparent px-4 py-2.5 text-sm text-primary ring-0 hover:bg-primary/30 hover:text-primary"
+                    triggerClassName="w-full min-w-70 rounded-xl border border-border/30 bg-transparent px-4 py-2.5 text-sm text-primary ring-0 hover:bg-primary/30 hover:text-primary"
                     options={tenants.map(t => ({
                         label: getTenantLabel(t),
                         Icon: <Building2 className="text-primary h-4 w-4" />,

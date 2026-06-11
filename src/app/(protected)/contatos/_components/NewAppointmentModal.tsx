@@ -259,7 +259,7 @@ export function NewAppointmentModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="border-primary/15 bg-card w-full max-w-[26rem] rounded-xl border p-6 shadow-sm">
+            <div className="border-primary/15 bg-card w-full max-w-104 rounded-xl border p-6 shadow-sm">
                 <div className="mb-6 flex items-center justify-between">
                     <h2 className="text-foreground text-xl font-bold">
                         {step === 1 && 'Escolher serviço'}
@@ -375,7 +375,7 @@ export function NewAppointmentModal({
                         )}
                         {selectedDate && showCustomTime && (
                             <div className="mb-4 flex justify-center">
-                                <div className="grid w-full max-w-[17.5rem] grid-cols-2 gap-2">
+                                <div className="grid w-full max-w-70 grid-cols-2 gap-2">
                                     <div className="min-w-0">
                                         <label className="text-primary mb-1 block text-xs font-medium">
                                             Começo

@@ -92,7 +92,7 @@ export function AppointmentDetailModal({
 
     return (
         <div
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4"
+            className="fixed inset-0 z-110 flex items-center justify-center bg-black/50 p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="appointment-detail-title"
@@ -174,7 +174,7 @@ function AppointmentDetailCard({
 
     return (
         <>
-            <div className="border-primary/10 from-primary/5 relative border-b bg-gradient-to-b to-transparent pt-8 pb-4">
+            <div className="border-primary/10 from-primary/5 relative border-b bg-linear-to-b to-transparent pt-8 pb-4">
                 <div className="flex flex-col items-center px-4">
                     <div className="border-card bg-muted relative -mt-2 flex h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 shadow-md">
                         {avatarUrl ? (

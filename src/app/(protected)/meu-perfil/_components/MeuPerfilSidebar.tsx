@@ -61,7 +61,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
 
     const cardBlock = (
         <div className="border-primary/15 bg-card flex max-h-full w-full flex-col overflow-hidden rounded-xl border shadow-sm">
-            <div className="flex flex-shrink-0 flex-col items-center p-6">
+            <div className="flex shrink-0 flex-col items-center p-6">
                 {avatar}
                 <p className="text-foreground mt-3 text-center font-semibold">{displayName}</p>
                 <p className="text-muted-foreground mt-1 text-sm">{roleLabel}</p>
@@ -74,7 +74,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
 
     return (
         <>
-            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center gap-3 px-4 py-3">
                     {avatar}
                     <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
                 </div>
             </div>
 
-            <div className="border-border-light bg-muted hidden w-[420px] flex-shrink-0 flex-col border-r md:flex md:max-w-[420px]">
+            <div className="border-border-light bg-muted hidden w-[26.25rem] shrink-0 flex-col border-r md:flex md:max-w-[26.25rem]">
                 <div className="flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-6">
                     {cardBlock}
                 </div>

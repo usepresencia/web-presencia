@@ -60,7 +60,7 @@ export function DayRowCard({
                     >
                         <DropdownMenu
                             triggerSize="default"
-                            triggerClassName="min-w-[120px] rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-left text-sm text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                            triggerClassName="min-w-30 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-left text-sm text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
                             options={[
                                 {
                                     label: 'Aberto',

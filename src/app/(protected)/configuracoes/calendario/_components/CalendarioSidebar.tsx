@@ -25,7 +25,7 @@ export function CalendarioSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal */}
-            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <Calendar className="text-info h-5 w-5 shrink-0" />
@@ -47,7 +47,7 @@ export function CalendarioSidebar({
                                     key={item.id}
                                     type="button"
                                     onClick={() => onSelect(item.id)}
-                                    className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
+                                    className={`flex max-w-50 min-w-40 flex-shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
                                         selectedId === item.id
                                             ? 'border-accent bg-secondary'
                                             : 'border-border-light bg-muted'

@@ -66,7 +66,7 @@ export function ExpedienteContent() {
                                             Ativar encaixe estendido
                                         </span>
                                     </TooltipTrigger>
-                                    <TooltipContent side="bottom" className="max-w-[260px]">
+                                    <TooltipContent side="bottom" className="max-w-65">
                                         Permite agendar além do último horário do expediente.
                                     </TooltipContent>
                                 </Tooltip>
