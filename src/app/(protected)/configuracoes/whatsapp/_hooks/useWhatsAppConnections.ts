@@ -6,7 +6,13 @@
  */
 'use client';
 
-import { whatsappApi, type WhatsAppConnectionListItem } from '@/lib/api-client';
+import {
+    createWhatsAppConnectionAction,
+    deleteWhatsAppConnectionAction,
+    getWhatsAppConnectionsAction,
+    setDefaultWhatsAppConnectionAction,
+} from '@/actions/whatsapp';
+import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
@@ -27,7 +33,7 @@ export function useWhatsAppConnections() {
 
     const fetchConnections = useCallback(async () => {
         try {
-            const list = await whatsappApi.getConnections();
+            const list = await getWhatsAppConnectionsAction();
             setConnections(list);
             return list;
         } catch (err) {
@@ -41,7 +47,7 @@ export function useWhatsAppConnections() {
         setLoading(true);
         setLoadError(null);
         try {
-            const list = await whatsappApi.getConnections();
+            const list = await getWhatsAppConnectionsAction();
             setConnections(list);
             if (list.length > 0 && !selectedId) {
                 const defaultConn = list.find(c => c.isDefault) ?? list[0];
@@ -96,7 +102,7 @@ export function useWhatsAppConnections() {
     const handleSetDefault = useCallback(
         async (id: string) => {
             try {
-                await whatsappApi.setDefaultConnection(id);
+                await setDefaultWhatsAppConnectionAction(id);
                 showToast({
                     title: 'Sucesso',
                     message: 'Definido como padrão.',
@@ -113,7 +119,7 @@ export function useWhatsAppConnections() {
     const handleDelete = useCallback(
         async (id: string) => {
             try {
-                await whatsappApi.deleteConnection(id);
+                await deleteWhatsAppConnectionAction(id);
                 showToast({
                     title: 'Sucesso',
                     message: 'Conexão desconectada.',
@@ -139,7 +145,7 @@ export function useWhatsAppConnections() {
             connection_type?: 'coex' | 'embedded_signup';
         }) => {
             try {
-                await whatsappApi.createConnection(payload);
+                await createWhatsAppConnectionAction(payload);
                 showToast({
                     title: 'Sucesso',
                     message: WhatsAppMessages.connectSuccess,

@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { WhatsAppConnectionListItem } from '@/lib/api-client';
+import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { Star, Trash2 } from 'lucide-react';
 import { useState } from 'react';

@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { WhatsAppConnectionListItem } from '@/lib/api-client';
+import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { Button } from '@/lib/ui/button';
 import { Check, Smartphone } from 'lucide-react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';

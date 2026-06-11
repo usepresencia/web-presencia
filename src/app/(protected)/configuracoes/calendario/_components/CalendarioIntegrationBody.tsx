@@ -7,7 +7,7 @@
  */
 'use client';
 
-import { googleCalendarApi } from '@/lib/api-client';
+import { getCalendarAuthUrlAction } from '@/actions/google-calendar';
 import { handleError } from '@/lib/errors/handler';
 import { useState } from 'react';
 import { useCalendarioConnections } from '../_hooks/useCalendarioConnections';
@@ -21,7 +21,7 @@ export function CalendarioIntegrationBody() {
     const onAddConnection = async () => {
         setConnecting(true);
         try {
-            const authUrl = await googleCalendarApi.getAuthUrl();
+            const authUrl = await getCalendarAuthUrlAction();
             window.location.href = authUrl;
         } catch (err) {
             handleError(err, { toast: true, message: 'Não foi possível obter o link de conexão.' });
