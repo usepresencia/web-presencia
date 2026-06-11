@@ -7,7 +7,8 @@
  */
 'use client';
 
-import { professionalApi, type ProfessionalSignalType } from '@/lib/api-client';
+import { sendAppointmentSignalAction } from '@/actions/appointments';
+import type { ProfessionalSignalType } from '@/api/appointments';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
@@ -32,7 +33,7 @@ export function useReviewResponseModal({ appointmentId, onSuccess }: UseReviewRe
     const submitMutation = useMutation({
         mutationFn: async () => {
             const signals = getSignalsFromStepAnswers(answers);
-            await professionalApi.sendAppointmentSignal(appointmentId!, {
+            await sendAppointmentSignalAction(appointmentId!, {
                 signals: signals.length > 0 ? signals : undefined,
             });
         },

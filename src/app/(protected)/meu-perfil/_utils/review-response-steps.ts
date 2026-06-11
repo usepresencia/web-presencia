@@ -5,7 +5,7 @@
  * @module review-response-steps
  * @author agendaflow.com.br
  */
-import type { ProfessionalSignalType } from '@/lib/api-client';
+import type { ProfessionalSignalType } from '@/api/appointments';
 
 export interface ReviewStepOption {
     value: ProfessionalSignalType;

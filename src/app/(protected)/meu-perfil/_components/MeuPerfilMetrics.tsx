@@ -7,7 +7,7 @@
  */
 'use client';
 
-import { presenciaApi } from '@/lib/api-client';
+import { getPresenciaMetricsAction } from '@/actions/presencia';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
 import { endOfDay, endOfMonth, format, startOfDay, startOfMonth, subDays } from 'date-fns';
@@ -69,7 +69,7 @@ export function MeuPerfilMetrics() {
 
     const { data: metrics, isLoading } = useQuery({
         queryKey: ['presencia', 'metrics', dateFrom, dateTo],
-        queryFn: () => presenciaApi.getMetrics({ dateFrom, dateTo }),
+        queryFn: () => getPresenciaMetricsAction({ dateFrom, dateTo }),
     });
 
     const periodLabel = PERIOD_OPTIONS.find(o => o.value === period)?.label ?? 'Este mês';
