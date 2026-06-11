@@ -5,7 +5,7 @@
  * @author agendaflow.com.br
  */
 
-import type { Session, Tenant } from './auth.types';
+import type { SessionInfo, Tenant } from './auth.types';
 
 /** Mapeamento de MembershipRole para rótulo em português. */
 export const ROLE_LABELS: Record<string, string> = {
@@ -22,7 +22,7 @@ export const ROLE_LABELS: Record<string, string> = {
  * @returns Label do role em português, ou "Recepção" como fallback.
  */
 export function getTenantRoleLabel(
-    session: Session | null,
+    session: SessionInfo | null,
     currentTenantId: string | null,
 ): string {
     const tenant = session?.tenants?.find(
@@ -46,5 +46,5 @@ export function getTenantId(t: Tenant): string {
  * @returns Nome legível do tenant.
  */
 export function getTenantLabel(t: Tenant): string {
-    return t.tenantName ?? t.name ?? t.tenantSlug ?? t.id;
+    return t.tenantName ?? t.tenantSlug ?? t.id;
 }
