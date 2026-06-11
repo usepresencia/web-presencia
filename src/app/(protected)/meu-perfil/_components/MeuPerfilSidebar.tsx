@@ -22,9 +22,9 @@ interface MeuPerfilSidebarProps {
 }
 
 export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilSidebarProps) {
-    const { session, currentTenantId } = useAuth();
+    const { sessionInfo, currentTenantId } = useAuth();
     const displayName = user?.name ?? 'Usuário';
-    const roleLabel = getTenantRoleLabel(session, currentTenantId);
+    const roleLabel = getTenantRoleLabel(sessionInfo, currentTenantId);
 
     const avatarUrl = profile?.photoUrl ?? user?.avatarUrl;
     const avatarSrc = avatarUrl ? getOptimizedImageUrl(avatarUrl, { width: 160 }) : '';
