@@ -11,7 +11,7 @@
 'use client';
 
 import { useAuth } from '@/lib/providers/AuthProvider';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { LoginForm } from './LoginForm';
 import { SetupPasswordForm } from './SetupPasswordForm';
@@ -20,6 +20,8 @@ import { TenantSelector } from './TenantSelector';
 export function LoginRightPanel() {
     const { isAuthenticated, currentTenantId, isLoading, isFirstLogin } = useAuth();
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const needsPasswordSetup = searchParams.get('setup') === '1';
 
     useEffect(() => {
         if (isLoading) return;
@@ -40,7 +42,7 @@ export function LoginRightPanel() {
         return <LoginForm />;
     }
 
-    if (isFirstLogin) {
+    if (isFirstLogin && needsPasswordSetup) {
         return <SetupPasswordForm />;
     }
 

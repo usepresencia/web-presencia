@@ -8,20 +8,36 @@
 'use client';
 
 import { getTenantId, getTenantLabel } from '@/lib/auth/auth.utils';
+import { validateTenantSelector } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Building2, LogOut } from 'lucide-react';
-import React, { useState } from 'react';
-import { validateTenantSelector } from '../_schemas/tenantSelector';
+import { useSearchParams } from 'next/navigation';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 export function TenantSelector() {
-    const { session, selectTenant, logout } = useAuth();
-    const tenants = session?.tenants ?? [];
+    const { sessionInfo, selectTenant, logout } = useAuth();
+    const tenants = sessionInfo?.tenants ?? [];
     const [selectedId, setSelectedId] = useState<string>(
         tenants.length === 1 ? getTenantId(tenants[0]) : '',
     );
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const searchParams = useSearchParams();
+    const tenantParam = searchParams.get('tenant');
+    const autoSelectDone = useRef(false);
+
+    useEffect(() => {
+        if (!tenantParam || !tenants.length || autoSelectDone.current) return;
+        const match = tenants.find(t => getTenantId(t) === tenantParam);
+        if (match) {
+            autoSelectDone.current = true;
+            const id = getTenantId(match);
+            setSelectedId(id);
+            setIsSubmitting(true);
+            selectTenant(id);
+        }
+    }, [tenantParam, tenants, selectTenant]);
 
     if (tenants.length === 0) {
         return (
@@ -52,7 +68,7 @@ export function TenantSelector() {
     const selectedTenant = tenants.find(t => getTenantId(t) === selectedId);
     const selectedLabel = selectedTenant ? getTenantLabel(selectedTenant) : 'Selecione...';
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = (e: FormEvent) => {
         e.preventDefault();
         const validation = validateTenantSelector({ selectedId });
         if (!validation.success) {
@@ -96,7 +112,7 @@ export function TenantSelector() {
                     <button
                         type="submit"
                         disabled={isSubmitting || !selectedId}
-                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         Continuar
                     </button>

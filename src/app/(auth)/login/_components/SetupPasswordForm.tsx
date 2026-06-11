@@ -11,7 +11,7 @@ import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { Skeleton } from '@/lib/ui/Skeleton';
 import { Eye, EyeOff, Lock } from 'lucide-react';
-import { useState } from 'react';
+import { type FormEvent, useState } from 'react';
 
 export function SetupPasswordForm() {
     const { setupPassword, logout, isLoading } = useAuth();
@@ -21,7 +21,7 @@ export function SetupPasswordForm() {
     const [showConfirm, setShowConfirm] = useState(false);
     const [error, setError] = useState('');
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         setError('');
 
@@ -79,7 +79,7 @@ export function SetupPasswordForm() {
                                 required
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
-                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent/50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="mínimo 6 caracteres"
                             />
                             <button
@@ -118,7 +118,7 @@ export function SetupPasswordForm() {
                                 required
                                 value={confirmPassword}
                                 onChange={e => setConfirmPassword(e.target.value)}
-                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent/50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="repita a senha"
                             />
                             <button
@@ -150,7 +150,7 @@ export function SetupPasswordForm() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading ? (
                             <Skeleton className="h-5 w-20 rounded bg-white/30" />

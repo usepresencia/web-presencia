@@ -32,7 +32,7 @@ export function LoginCarousel({ messages }: LoginCarouselProps) {
 
     return (
         <div className="flex flex-col">
-            <div className="relative min-h-[12rem] w-full overflow-hidden md:min-h-72">
+            <div className="relative min-h-48 w-full overflow-hidden md:min-h-72">
                 {messages.map((message, index) => (
                     <div
                         key={`${index}-${message.title}`}
