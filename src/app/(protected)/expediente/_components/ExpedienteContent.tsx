@@ -77,7 +77,7 @@ export function ExpedienteContent() {
                                 aria-checked={allowOverrun}
                                 aria-label="Ativar encaixe estendido"
                                 onClick={() => setAllowOverrun(prev => !prev)}
-                                className={`focus:ring-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
+                                className={`focus:ring-primary relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
                             >
                                 <span
                                     className="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition"

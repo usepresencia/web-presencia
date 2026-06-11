@@ -40,7 +40,7 @@ export function WhatsAppConnectionsSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal com scroll */}
-            <div className="border-border-light flex flex-shrink-0 flex-col border-b bg-white md:hidden">
+            <div className="border-border-light flex shrink-0 flex-col border-b bg-white md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <WhatsAppIcon className="text-success h-5 w-5 shrink-0" />
@@ -61,7 +61,7 @@ export function WhatsAppConnectionsSidebar({
                         {connections.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex max-w-50 min-w-40 flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 transition-colors ${
                                     selectedId === item.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted'
@@ -119,7 +119,7 @@ export function WhatsAppConnectionsSidebar({
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
+            <div className="border-border-light bg-muted hidden w-80 shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
                         <WhatsAppIcon className="text-success h-5 w-5 shrink-0" />

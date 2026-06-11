@@ -77,7 +77,7 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
                 onValueChange={v => setActiveTab(v as TabId)}
                 className="flex min-h-0 w-full flex-1 flex-col"
             >
-                <div className="flex-shrink-0 px-4 pt-4 pb-0 sm:px-6">
+                <div className="shrink-0 px-4 pt-4 pb-0 sm:px-6">
                     <TabsList className="text-foreground h-auto min-w-0 flex-1 justify-start gap-1 rounded-none bg-transparent px-0 py-0">
                         {TABS.map(tab => (
                             <TabsTrigger key={tab.id} value={tab.id} className={triggerClassName}>
