@@ -44,6 +44,11 @@ export interface ToggleAutoReplyResponse {
     autoReplyEnabled: boolean;
 }
 
+export interface GetMessagesParams {
+    limit?: number;
+    before?: string;
+}
+
 export async function getConversations(
     headers: Record<string, string>,
 ): Promise<ConversationListItem[]> {
@@ -59,12 +64,12 @@ export async function getConversation(
 
 export async function getMessages(
     id: string,
-    params: { limit?: number; before?: string },
+    params: GetMessagesParams | undefined,
     headers: Record<string, string>,
 ): Promise<MessageDTO[]> {
     const searchParams = new URLSearchParams();
-    if (params.limit != null) searchParams.set('limit', String(params.limit));
-    if (params.before) searchParams.set('before', params.before);
+    if (params?.limit != null) searchParams.set('limit', String(params.limit));
+    if (params?.before) searchParams.set('before', params.before);
     const query = searchParams.toString();
     const path = query ? `/conversation/${id}/messages?${query}` : `/conversation/${id}/messages`;
     return apiGet<MessageDTO[]>(path, headers);
