@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { AssistantProfileDTO } from '@/lib/api-client';
+import type { AssistantProfileDTO } from '@/api/assistant';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';

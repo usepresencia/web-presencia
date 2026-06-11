@@ -6,7 +6,7 @@
  */
 'use client';
 
-import type { AssistantProfileListItem } from '@/lib/api-client';
+import type { AssistantProfileListItem } from '@/api/assistant';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { Star, Trash2 } from 'lucide-react';
 import Image from 'next/image';

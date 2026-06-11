@@ -4,7 +4,7 @@
  * @module constants
  * @author agendaflow.com.br
  */
-import type { AssistantProfileDTO } from '@/lib/api-client';
+import type { AssistantProfileDTO } from '@/api/assistant';
 
 const defaultLinguisticTraits: AssistantProfileDTO['linguisticTraits'] = {
     openings: [],
