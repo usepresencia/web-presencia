@@ -6,9 +6,9 @@
  */
 'use client';
 
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 import { formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { AppointmentStatusBadge } from '@/app/(protected)/dashboard/_components/AppointmentStatusBadge';
-import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
 import { Clock, Timer } from 'lucide-react';
 
 function getAppointmentDetails(apt: ProfessionalAppointmentDTO) {

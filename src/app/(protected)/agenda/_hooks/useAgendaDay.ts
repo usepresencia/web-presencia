@@ -6,7 +6,7 @@
  */
 'use client';
 
-import { professionalApi } from '@/lib/api-client';
+import { listAppointmentsAction } from '@/actions/appointments';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';
 import { getDayRange, getWeekDaysAround } from '../_utils/agenda';
@@ -27,14 +27,12 @@ export function useAgendaDay() {
 
     const { data: appointments = [], isLoading } = useQuery({
         queryKey: ['professional', 'appointments', 'agenda-day', dateFrom, dateTo, filter],
-        queryFn: async () => {
-            const params = {
+        queryFn: () =>
+            listAppointmentsAction({
                 dateFrom,
                 dateTo,
                 status: filter === 'all' ? undefined : filter,
-            };
-            return professionalApi.getMyAppointments(params);
-        },
+            }),
     });
 
     const weekDays = useMemo(() => getWeekDaysAround(selectedDate), [selectedDate]);

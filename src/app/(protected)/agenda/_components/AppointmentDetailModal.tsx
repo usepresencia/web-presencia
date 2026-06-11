@@ -6,10 +6,11 @@
  */
 'use client';
 
+import { cancelAppointmentAction, getAppointmentByIdAction } from '@/actions/appointments';
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
+import type { ProfessionalContactStage } from '@/api/contacts';
 import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { STAGE_LABELS } from '@/app/(protected)/contatos/_utils/constants';
-import type { ProfessionalContactStage } from '@/lib/api-client';
-import { professionalApi, type ProfessionalAppointmentDTO } from '@/lib/api-client';
 import { showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -63,12 +64,12 @@ export function AppointmentDetailModal({
         error,
     } = useQuery({
         queryKey: ['professional', 'appointments', appointmentId],
-        queryFn: () => professionalApi.getAppointmentById(appointmentId!),
+        queryFn: () => getAppointmentByIdAction(appointmentId!),
         enabled: open && !!appointmentId,
     });
 
     const cancelMutation = useMutation({
-        mutationFn: () => professionalApi.cancelAppointment(appointmentId!),
+        mutationFn: () => cancelAppointmentAction(appointmentId!),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'appointments'] });
             showToast({
