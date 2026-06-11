@@ -6,7 +6,7 @@
  */
 'use client';
 
-import { getMetaAppId } from '@/lib/env';
+import { getMetaAppId } from '@/lib/config/env.client';
 import { normalizeErrorMessage } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';

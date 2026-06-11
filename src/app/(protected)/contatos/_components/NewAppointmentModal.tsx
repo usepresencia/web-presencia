@@ -10,6 +10,7 @@
 import { getDayRange } from '@/app/(protected)/agenda/_utils/agenda';
 import type { ProfessionalContactDTO, ProfessionalServiceDTO } from '@/lib/api-client';
 import { professionalApi } from '@/lib/api-client';
+import { validateNewAppointmentPayload } from '@/lib/config/schema/contact';
 import { dismissToasts, handleError, showLoadingToast, showToast } from '@/lib/errors/handler';
 import { Appointment as AppointmentMessages } from '@/lib/errors/messages';
 import { useQuery } from '@tanstack/react-query';
@@ -18,7 +19,6 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { ptBR } from 'react-day-picker/locale';
-import { validateNewAppointmentPayload } from '../_schemas/newAppointment';
 import {
     getConflictingAppointment,
     timeToMinutes,

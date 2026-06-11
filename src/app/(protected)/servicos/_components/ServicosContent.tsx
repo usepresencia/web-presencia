@@ -8,13 +8,13 @@
 'use client';
 
 import { professionalApi, type ProfessionalServiceDTO } from '@/lib/api-client';
+import { validateServiceForm } from '@/lib/config/schema/service';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { CircleAlert, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useServices } from '../_hooks/useServices';
-import { validateServiceForm } from '../_schemas/serviceForm';
 import { deleteCloudinaryImage, uploadImage } from '../_utils/cloudinary';
 import { ServiceFormModal, type ServiceFormData } from './ServiceFormModal';
 import { ServicesGrid } from './ServicesGrid';

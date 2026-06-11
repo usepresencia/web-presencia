@@ -4,7 +4,7 @@
  * @module cloudinary-delete
  * @author agendaflow.com.br
  */
-import { getServerCloudinaryEnv } from '@/lib/env';
+import { getServerCloudinaryEnv } from '@/lib/config/env.server';
 import { NextResponse } from 'next/server';
 
 /**

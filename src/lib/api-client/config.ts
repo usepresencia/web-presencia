@@ -5,6 +5,6 @@
  * @author agendaflow.com.br
  */
 
-import { getApiBaseUrl } from '@/lib/env';
+import { getApiBaseUrl } from '@/lib/config/env.client';
 
 export const getBaseURL = getApiBaseUrl;
