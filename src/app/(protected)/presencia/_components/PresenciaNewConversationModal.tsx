@@ -7,8 +7,8 @@
 
 'use client';
 
-import type { ProfessionalContactDTO } from '@/lib/api-client';
-import { professionalContactsApi } from '@/lib/api-client';
+import { listContactsAction } from '@/actions/contacts';
+import type { ProfessionalContactDTO } from '@/api/contacts';
 import { useQuery } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import { useMemo } from 'react';
@@ -30,7 +30,7 @@ export function PresenciaNewConversationModal({
 }: PresenciaNewConversationModalProps) {
     const { data: contacts = [], isLoading } = useQuery({
         queryKey: ['professional', 'contacts', 'presencia-modal'],
-        queryFn: () => professionalContactsApi.list({ limit: 100 }),
+        queryFn: () => listContactsAction({ limit: 100 }),
         enabled: open,
     });
 

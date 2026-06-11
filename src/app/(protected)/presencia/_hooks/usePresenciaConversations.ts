@@ -7,13 +7,13 @@
 
 'use client';
 
-import { conversationApi } from '@/lib/api-client';
+import { getConversationsAction } from '@/actions/conversations';
 import { useQuery } from '@tanstack/react-query';
 
 export function usePresenciaConversations() {
     return useQuery({
         queryKey: ['conversations'],
-        queryFn: () => conversationApi.getConversations(),
+        queryFn: () => getConversationsAction(),
         refetchInterval: 5000,
     });
 }

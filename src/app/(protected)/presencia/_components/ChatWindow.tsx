@@ -7,8 +7,8 @@
 
 'use client';
 
-import type { ProfessionalContactDTO } from '@/lib/api-client';
-import type { ConversationDetail } from '@/lib/api-client/conversation';
+import type { ProfessionalContactDTO } from '@/api/contacts';
+import type { ConversationDetail } from '@/api/conversations';
 import { showToast } from '@/lib/errors/handler';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { format } from 'date-fns';
