@@ -5,17 +5,6 @@ import { type NextRequest, NextResponse } from 'next/server';
 const COOKIE_AUTH = 'presencia-auth';
 const COOKIE_REFRESH = 'presencia-refresh';
 const FIREBASE_TOKEN_URL = `https://securetoken.googleapis.com/v1/token?key=${serverEnv.FIREBASE_API_KEY}`;
-const PROTECTED_PATHS = [
-    '/dashboard',
-    '/agenda',
-    '/contatos',
-    '/servicos',
-    '/expediente',
-    '/presencia',
-    '/painel-presencia',
-    '/meu-perfil',
-    '/configuracoes',
-];
 
 function decodeJwtPayload(token: string): { exp?: number } {
     try {
@@ -57,7 +46,7 @@ const COOKIE_BASE = {
     maxAge: 7 * 24 * 60 * 60,
 };
 
-export async function middleware(req: NextRequest): Promise<NextResponse> {
+export async function proxy(req: NextRequest): Promise<NextResponse> {
     const authToken = req.cookies.get(COOKIE_AUTH)?.value;
     const refresh = req.cookies.get(COOKIE_REFRESH)?.value;
 
@@ -91,5 +80,15 @@ export async function middleware(req: NextRequest): Promise<NextResponse> {
 }
 
 export const config = {
-    matcher: PROTECTED_PATHS.map(p => `${p}/:path*`),
+    matcher: [
+        '/dashboard/:path*',
+        '/agenda/:path*',
+        '/contatos/:path*',
+        '/servicos/:path*',
+        '/expediente/:path*',
+        '/presencia/:path*',
+        '/painel-presencia/:path*',
+        '/meu-perfil/:path*',
+        '/configuracoes/:path*',
+    ],
 };
