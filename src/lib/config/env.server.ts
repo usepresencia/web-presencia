@@ -32,12 +32,3 @@ function parseServerEnv() {
 }
 
 export const serverEnv = parseServerEnv();
-
-/** @deprecated Use serverEnv.CLOUDINARY_* directly */
-export function getServerCloudinaryEnv() {
-    return {
-        apiKey: serverEnv.CLOUDINARY_API_KEY,
-        apiSecret: serverEnv.CLOUDINARY_API_SECRET,
-        cloudName: serverEnv.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
-    };
-}

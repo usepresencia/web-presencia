@@ -4,7 +4,8 @@
  * @module cloudinary-delete
  * @author presencia.com.br
  */
-import { getServerCloudinaryEnv } from '@/lib/config/env.server';
+import { getSession } from '@/lib/auth/session';
+import { serverEnv } from '@/lib/config/env.server';
 import { NextResponse } from 'next/server';
 
 /**
@@ -31,20 +32,14 @@ function getPublicIdFromUrl(url: string): string | null {
 }
 
 export async function POST(request: Request) {
-    let apiKey: string;
-    let apiSecret: string;
-    let cloudName: string;
-    try {
-        const serverEnv = getServerCloudinaryEnv();
-        apiKey = serverEnv.apiKey;
-        apiSecret = serverEnv.apiSecret;
-        cloudName = serverEnv.cloudName;
-    } catch {
-        return NextResponse.json(
-            { error: 'Cloudinary delete não configurado (API key/secret ou cloud name)' },
-            { status: 503 },
-        );
+    const session = await getSession();
+    if (!session) {
+        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
+
+    const apiKey = serverEnv.CLOUDINARY_API_KEY;
+    const apiSecret = serverEnv.CLOUDINARY_API_SECRET;
+    const cloudName = serverEnv.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
     let body: { url?: string };
     try {

@@ -7,5 +7,7 @@ export function buildHeaders(session: Session): Record<string, string> {
         Authorization: `Bearer ${session.token}`,
         'x-tenant-id': session.currentTenantId,
         'Content-Type': 'application/json',
+        // Prevents ngrok from intercepting server-side requests with its browser warning page.
+        'ngrok-skip-browser-warning': 'true',
     };
 }
