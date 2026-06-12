@@ -42,12 +42,12 @@ function getInitials(name: string | null): string {
 
 function getAvatarColor(name: string | null): string {
     const colors = [
-        'bg-purple-500',
-        'bg-blue-500',
-        'bg-green-500',
-        'bg-accent',
-        'bg-pink-500',
-        'bg-indigo-500',
+        'bg-avatar-1',
+        'bg-avatar-2',
+        'bg-avatar-3',
+        'bg-avatar-4',
+        'bg-avatar-5',
+        'bg-avatar-6',
     ];
     const index = (name ?? '?').charCodeAt(0) % colors.length;
     return colors[index];
@@ -104,7 +104,7 @@ export function ContactCard({
         'rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground';
 
     return (
-        <div className="relative rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div className="border-border bg-card relative rounded-xl border p-6 shadow-sm transition-shadow hover:shadow-md">
             <div className="absolute top-4 right-4 flex flex-wrap justify-end gap-2">
                 <div className="hidden flex-wrap gap-2 min-[1400px]:flex">
                     <button
@@ -161,7 +161,7 @@ export function ContactCard({
 
             <div className="mb-4 flex items-center gap-4">
                 <div
-                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${getAvatarColor(contact.name)} text-lg font-semibold text-white`}
+                    className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full ${getAvatarColor(contact.name)} text-primary-foreground text-lg font-semibold`}
                 >
                     {getInitials(contact.name)}
                 </div>
@@ -175,13 +175,13 @@ export function ContactCard({
 
             <div className="space-y-2">
                 {contact.email ? (
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <div className="text-muted-foreground flex items-center gap-2 text-sm">
                         <Mail className="text-muted-foreground h-4 w-4 shrink-0" />
                         <span className="truncate">{contact.email}</span>
                     </div>
                 ) : null}
                 {contact.phoneE164 ? (
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <div className="text-muted-foreground flex items-center gap-2 text-sm">
                         <Phone className="text-muted-foreground h-4 w-4 shrink-0" />
                         <span>{contact.phoneE164}</span>
                     </div>
