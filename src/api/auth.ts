@@ -86,7 +86,7 @@ export async function firebaseUpdatePassword(idToken: string, newPassword: strin
 
 /** POST /auth/session — Exchange Firebase idToken for backend session */
 export async function postAuthSession(idToken: string): Promise<ApiSessionResponse> {
-    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/session`, {
+    const res = await fetch(`${serverEnv.API_DOMAIN}/auth/session`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -105,7 +105,7 @@ export async function postAuthSession(idToken: string): Promise<ApiSessionRespon
 
 /** POST /auth/claim — Activate account with custom token from billing */
 export async function postAuthClaim(customToken: string): Promise<ApiSessionResponse> {
-    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/claim`, {
+    const res = await fetch(`${serverEnv.API_DOMAIN}/auth/claim`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: customToken }),
@@ -124,7 +124,7 @@ export async function postAuthSetupPassword(
     idToken: string,
     newPassword: string,
 ): Promise<ApiSessionResponse> {
-    const res = await fetch(`${serverEnv.API_BASE_URL}/auth/setup-password`, {
+    const res = await fetch(`${serverEnv.API_DOMAIN}/auth/setup-password`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

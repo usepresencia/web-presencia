@@ -13,7 +13,7 @@ export interface PresenciaNewMessageEvent {
 }
 
 function getPresenciaWsBaseUrl(): string {
-    const apiUrl = clientEnv.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333/api/v1';
+    const apiUrl = clientEnv.NEXT_PUBLIC_API_DOMAIN ?? 'http://localhost:3333/api/v1';
     try {
         const u = new URL(apiUrl);
         const protocol = u.protocol === 'https:' ? 'wss:' : 'ws:';

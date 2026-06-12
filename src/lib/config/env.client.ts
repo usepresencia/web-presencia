@@ -4,18 +4,18 @@ const schema = z.object({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().optional(),
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: z.string().optional(),
     NEXT_PUBLIC_META_APP_ID: z.string().optional(),
-    NEXT_PUBLIC_ADMIN_PRESENCIA_URL: z.url().optional(),
+    NEXT_PUBLIC_ADMIN_DOMAIN: z.url().optional(),
     NEXT_PUBLIC_APP_VERSION: z.string().default('0.0.0'),
-    NEXT_PUBLIC_API_URL: z.string().optional(),
+    NEXT_PUBLIC_API_DOMAIN: z.string().optional(),
 });
 
 const parsed = schema.safeParse({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET,
     NEXT_PUBLIC_META_APP_ID: process.env.NEXT_PUBLIC_META_APP_ID,
-    NEXT_PUBLIC_ADMIN_PRESENCIA_URL: process.env.NEXT_PUBLIC_ADMIN_PRESENCIA_URL,
+    NEXT_PUBLIC_ADMIN_DOMAIN: process.env.NEXT_PUBLIC_ADMIN_DOMAIN,
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION,
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+    NEXT_PUBLIC_API_DOMAIN: process.env.NEXT_PUBLIC_API_DOMAIN,
 });
 
 if (!parsed.success) {
