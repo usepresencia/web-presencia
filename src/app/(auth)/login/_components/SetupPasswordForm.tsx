@@ -153,7 +153,7 @@ export function SetupPasswordForm() {
                         className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading ? (
-                            <Skeleton className="h-5 w-20 rounded bg-white/30" />
+                            <Skeleton className="bg-primary-foreground/30 h-5 w-20 rounded" />
                         ) : (
                             'Confirmar senha'
                         )}

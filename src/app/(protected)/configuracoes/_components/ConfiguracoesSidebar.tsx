@@ -28,7 +28,7 @@ const SECTIONS: { id: ConfiguracoesSectionId; label: string; icon: React.ReactNo
     {
         id: 'notificacoes',
         label: 'Notificações',
-        icon: <Bell className="h-5 w-5 text-purple-600" />,
+        icon: <Bell className="text-info h-5 w-5" />,
     },
 ];
 
