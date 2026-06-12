@@ -34,7 +34,7 @@ export function ProfileListSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal com scroll */}
-            <div className="border-border-light flex shrink-0 flex-col border-b bg-white md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <Image

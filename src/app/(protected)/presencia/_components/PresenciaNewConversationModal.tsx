@@ -57,8 +57,8 @@ export function PresenciaNewConversationModal({
             aria-labelledby="modal-new-conversation-title"
         >
             <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden />
-            <div className="border-border-light relative flex max-h-[85vh] w-full max-w-md flex-col rounded-xl border bg-white shadow-xl">
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <div className="border-border-light bg-card relative flex max-h-[85vh] w-full max-w-md flex-col rounded-xl border shadow-xl">
+                <div className="border-border-light flex items-center justify-between border-b px-4 py-3">
                     <h2
                         id="modal-new-conversation-title"
                         className="text-foreground text-lg font-semibold"

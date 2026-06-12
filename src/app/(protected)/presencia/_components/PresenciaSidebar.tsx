@@ -66,7 +66,7 @@ export function PresenciaSidebar({
 
     if (error) {
         return (
-            <div className="border-border-light flex h-full w-80 flex-col items-center justify-center border-r bg-white p-4">
+            <div className="border-border-light bg-card flex h-full w-80 flex-col items-center justify-center border-r p-4">
                 <p className="text-destructive text-center text-sm">Erro ao carregar conversas.</p>
                 <p className="text-muted-foreground mt-2 text-center text-xs">
                     Verifique se o backend está rodando.
@@ -76,7 +76,7 @@ export function PresenciaSidebar({
     }
 
     return (
-        <div className="border-border-light flex h-full w-80 flex-col border-r bg-white">
+        <div className="border-border-light bg-card flex h-full w-80 flex-col border-r">
             <div className="border-border-light border-b p-4">
                 <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-foreground text-lg font-semibold">Conversas</h2>
