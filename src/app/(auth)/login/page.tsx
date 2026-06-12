@@ -14,7 +14,7 @@ import loginMessages from './_data/login-messages.json';
 const messages: LoginMessage[] = loginMessages as LoginMessage[];
 
 export const metadata: Metadata = {
-    title: 'Login - Presencia',
+    title: 'Bem-vindo | Presencia',
     description: 'Acesse sua conta Presencia',
 };
 
