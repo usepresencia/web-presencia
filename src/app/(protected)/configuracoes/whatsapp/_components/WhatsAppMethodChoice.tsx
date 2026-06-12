@@ -76,7 +76,7 @@ export function WhatsAppMethodChoice({
                     type="button"
                     disabled={!selectedMethod}
                     onClick={onNext}
-                    className="bg-primary-gradient text-white hover:opacity-90 disabled:opacity-50"
+                    className="bg-primary-gradient text-primary-foreground hover:opacity-90 disabled:opacity-50"
                 >
                     Continuar
                 </Button>

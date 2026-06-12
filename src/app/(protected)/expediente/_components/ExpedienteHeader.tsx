@@ -28,7 +28,7 @@ export function ExpedienteHeader({ onSave, saving, loading }: ExpedienteHeaderPr
                     type="button"
                     onClick={onSave}
                     disabled={loading || saving}
-                    className="bg-primary-gradient flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:opacity-90 disabled:opacity-50"
+                    className="bg-primary-gradient text-primary-foreground flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold whitespace-nowrap shadow-sm transition-colors hover:opacity-90 disabled:opacity-50"
                 >
                     {saving ? (
                         <Loader2 className="h-4 w-4 shrink-0 animate-spin" />

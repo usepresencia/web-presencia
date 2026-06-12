@@ -35,7 +35,7 @@ export function PresenciaEmptyState({ onOpenNewConversation }: PresenciaEmptySta
                 <button
                     type="button"
                     onClick={onOpenNewConversation}
-                    className="bg-primary-gradient inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:opacity-90"
+                    className="bg-primary-gradient text-primary-foreground inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium shadow-sm transition-colors hover:opacity-90"
                 >
                     <Plus className="h-4 w-4" />
                     Conversas

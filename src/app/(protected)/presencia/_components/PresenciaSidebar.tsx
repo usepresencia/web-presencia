@@ -83,7 +83,7 @@ export function PresenciaSidebar({
                     <button
                         type="button"
                         onClick={onOpenNewConversation}
-                        className="bg-primary-gradient rounded-full p-1.5 text-white transition-opacity hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-full p-1.5 transition-opacity hover:opacity-90"
                         aria-label="Nova conversa"
                     >
                         <Plus className="h-4 w-4" />

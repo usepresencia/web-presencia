@@ -51,7 +51,7 @@ export function WhatsAppConnectionsSidebar({
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="bg-primary-gradient shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Conectar número
                     </button>
@@ -128,7 +128,7 @@ export function WhatsAppConnectionsSidebar({
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="bg-primary-gradient mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Conectar número
                     </button>

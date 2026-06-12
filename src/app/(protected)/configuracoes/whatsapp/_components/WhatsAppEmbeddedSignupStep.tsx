@@ -152,7 +152,7 @@ export function WhatsAppEmbeddedSignupStep({
                         <Button
                             type="button"
                             onClick={handleLaunchSignup}
-                            className="bg-primary-gradient text-white hover:opacity-90"
+                            className="bg-primary-gradient text-primary-foreground hover:opacity-90"
                         >
                             Abrir fluxo da Meta
                         </Button>
