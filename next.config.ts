@@ -2,11 +2,36 @@ import type { NextConfig } from 'next';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const pkg = require('./package.json');
 
+const ContentSecurityPolicy = `
+  default-src 'self';
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://connect.facebook.net;
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' blob: data: https://res.cloudinary.com;
+  font-src 'self';
+  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://graph.facebook.com https://www.facebook.com;
+  frame-ancestors 'none';
+`
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
 const nextConfig: NextConfig = {
     output: 'standalone',
     reactCompiler: true,
     env: {
         NEXT_PUBLIC_APP_VERSION: pkg.version ?? '0.0.0',
+    },
+    async headers() {
+        return [
+            {
+                source: '/(.*)',
+                headers: [
+                    { key: 'Content-Security-Policy', value: ContentSecurityPolicy },
+                    { key: 'X-Frame-Options', value: 'DENY' },
+                    { key: 'X-Content-Type-Options', value: 'nosniff' },
+                    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+                ],
+            },
+        ];
     },
 };
 

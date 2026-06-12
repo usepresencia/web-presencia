@@ -2,7 +2,7 @@
  * Conteúdo principal da página de configurações: header, sidebar e painel de detalhe.
  *
  * @module ConfiguracoesContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -2,11 +2,11 @@
  * Painel de detalhe: estado vazio, wizard (escolha do método → integração → resultado) ou detalhe da conexão.
  *
  * @module WhatsAppDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import type { WhatsAppConnectionListItem } from '@/lib/api-client';
+import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { Button } from '@/lib/ui/button';
 import { Check, Smartphone } from 'lucide-react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
@@ -79,7 +79,7 @@ export function WhatsAppDetailPanel({
                     <Button
                         type="button"
                         onClick={onStartAdd}
-                        className="bg-primary-gradient rounded-lg px-6 py-2.5 text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-lg px-6 py-2.5 shadow-sm hover:opacity-90"
                     >
                         Conectar seu primeiro número WhatsApp
                     </Button>
@@ -168,7 +168,7 @@ export function WhatsAppDetailPanel({
                                 <Button
                                     type="button"
                                     onClick={() => onWizardStep('method')}
-                                    className="bg-primary-gradient text-white hover:opacity-90"
+                                    className="bg-primary-gradient text-primary-foreground hover:opacity-90"
                                 >
                                     Tentar novamente
                                 </Button>
@@ -177,7 +177,7 @@ export function WhatsAppDetailPanel({
                                 <Button
                                     type="button"
                                     onClick={onStartAdd}
-                                    className="bg-primary-gradient text-white hover:opacity-90"
+                                    className="bg-primary-gradient text-primary-foreground hover:opacity-90"
                                 >
                                     Adicionar outro número
                                 </Button>

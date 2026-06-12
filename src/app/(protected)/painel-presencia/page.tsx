@@ -2,13 +2,13 @@
  * Página do painel Presencia para configurar a personalidade do assistente.
  *
  * @module PainelPresenciaPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { PainelPresenciaContent } from './_components/PainelPresenciaContent';
 
 export const metadata: Metadata = {
-    title: 'Painel Presencia - AgendaFlow',
+    title: 'Painel Presencia - Presencia',
     description: 'Configure a personalidade do assistente Presencia',
 };
 

@@ -4,10 +4,12 @@
  * Confirmação antes de salvar; toasts de sucesso/erro.
  *
  * @module ProfilePhotoModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import { patchProfileAction } from '@/actions/profile';
+import type { ProfessionalProfile } from '@/api/profile';
 import {
     deleteCloudinaryImage,
     getOptimizedImageUrl,
@@ -15,8 +17,6 @@ import {
     uploadImage,
     validateImageFile,
 } from '@/app/(protected)/servicos/_utils/cloudinary';
-import type { ProfessionalProfile } from '@/lib/api-client';
-import { professionalApi } from '@/lib/api-client';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
@@ -42,7 +42,7 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
     const queryClient = useQueryClient();
 
     const patchMutation = useMutation({
-        mutationFn: (body: { photoUrl?: string | null }) => professionalApi.patchMyProfile(body),
+        mutationFn: (body: { photoUrl?: string | null }) => patchProfileAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me'] });
             showToast({ title: 'Foto atualizada.', message: '', variant: 'success' });
@@ -120,7 +120,7 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
     return (
         <>
             <div
-                className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+                className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="photo-modal-title"

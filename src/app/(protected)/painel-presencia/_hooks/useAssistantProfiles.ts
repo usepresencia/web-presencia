@@ -2,15 +2,20 @@
  * Hook que gerencia perfis do assistente: listagem, seleção, criação, edição e salvamento.
  *
  * @module useAssistantProfiles
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
 import {
-    assistantApi,
-    type AssistantProfileDTO,
-    type AssistantProfileListItem,
-} from '@/lib/api-client';
+    createProfileAction,
+    deleteProfileAction,
+    getAllProfilesAction,
+    getDefaultProfileAction,
+    getProfileAction,
+    setDefaultProfileAction,
+    updateProfileAction,
+} from '@/actions/assistant';
+import type { AssistantProfileDTO, AssistantProfileListItem } from '@/api/assistant';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Assistant as AssistantMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
@@ -30,7 +35,7 @@ export function useAssistantProfiles() {
 
     const fetchProfileList = useCallback(async () => {
         try {
-            const list = await assistantApi.getAllProfiles();
+            const list = await getAllProfilesAction();
             setProfileList(list);
             return list;
         } catch {
@@ -44,8 +49,8 @@ export function useAssistantProfiles() {
             setLoading(true);
             setLoadError(null);
             const [list, defaultData] = await Promise.all([
-                assistantApi.getAllProfiles(),
-                assistantApi.getDefaultProfile(),
+                getAllProfilesAction(),
+                getDefaultProfileAction(),
             ]);
             setProfileList(list);
             if (list.length === 0) {
@@ -83,9 +88,7 @@ export function useAssistantProfiles() {
             try {
                 setLoading(true);
                 const data =
-                    id === defaultId
-                        ? await assistantApi.getDefaultProfile()
-                        : await assistantApi.getProfile(id);
+                    id === defaultId ? await getDefaultProfileAction() : await getProfileAction(id);
                 setProfile(normalizeProfile(data));
                 setSelectedProfileId(id);
             } catch (error) {
@@ -124,11 +127,11 @@ export function useAssistantProfiles() {
     const handleSetDefault = useCallback(
         async (id: string) => {
             try {
-                await assistantApi.setDefaultProfile(id);
+                await setDefaultProfileAction(id);
                 const list = await fetchProfileList();
                 const defaultItem = list.find(item => item.isDefault);
                 if (defaultItem) {
-                    const data = await assistantApi.getDefaultProfile();
+                    const data = await getDefaultProfileAction();
                     setProfile(normalizeProfile(data));
                     setSelectedProfileId(defaultItem.id);
                 }
@@ -142,7 +145,7 @@ export function useAssistantProfiles() {
     const handleDeleteProfile = useCallback(
         async (id: string) => {
             try {
-                await assistantApi.deleteProfile(id);
+                await deleteProfileAction(id);
                 const list = await fetchProfileList();
                 if (list.length === 0) {
                     setProfile(null);
@@ -152,7 +155,7 @@ export function useAssistantProfiles() {
                 const defaultItem = list.find(p => p.isDefault);
                 const newDefaultId = defaultItem?.id ?? list[0]?.id ?? null;
                 if (selectedProfileId === id) {
-                    const data = newDefaultId ? await assistantApi.getProfile(newDefaultId) : null;
+                    const data = newDefaultId ? await getProfileAction(newDefaultId) : null;
                     setProfile(normalizeProfile(data));
                     setSelectedProfileId(newDefaultId);
                 }
@@ -179,7 +182,7 @@ export function useAssistantProfiles() {
             try {
                 setSaving(true);
                 const id = crypto.randomUUID();
-                await assistantApi.createProfile(id, profile);
+                await createProfileAction(id, profile);
                 showToast({
                     title: 'Sucesso',
                     message: AssistantMessages.createSuccess,
@@ -188,7 +191,7 @@ export function useAssistantProfiles() {
                 const list = await fetchProfileList();
                 const created = list.find(p => p.id === id) ?? list[list.length - 1];
                 if (created) {
-                    const data = await assistantApi.getProfile(created.id);
+                    const data = await getProfileAction(created.id);
                     setProfile(normalizeProfile(data));
                     setSelectedProfileId(created.id);
                 }
@@ -206,7 +209,7 @@ export function useAssistantProfiles() {
         if (selectedProfileId == null || selectedProfileId === defaultProfileId) return;
         try {
             setSaving(true);
-            await assistantApi.updateProfile(selectedProfileId, profile);
+            await updateProfileAction(selectedProfileId, profile);
             showToast({
                 title: 'Sucesso',
                 message: AssistantMessages.saveSuccess,

@@ -3,12 +3,12 @@
  * Clique na foto chama onOpenPhotoModal (modal de alterar foto é renderizado no Content).
  *
  * @module MeuPerfilSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import type { ProfessionalProfile } from '@/api/profile';
 import { getOptimizedImageUrl } from '@/app/(protected)/servicos/_utils/cloudinary';
-import type { ProfessionalProfile } from '@/lib/api-client';
 import type { User } from '@/lib/auth/auth.types';
 import { getTenantRoleLabel } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
@@ -22,9 +22,9 @@ interface MeuPerfilSidebarProps {
 }
 
 export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilSidebarProps) {
-    const { session, currentTenantId } = useAuth();
+    const { sessionInfo, currentTenantId } = useAuth();
     const displayName = user?.name ?? 'Usuário';
-    const roleLabel = getTenantRoleLabel(session, currentTenantId);
+    const roleLabel = getTenantRoleLabel(sessionInfo, currentTenantId);
 
     const avatarUrl = profile?.photoUrl ?? user?.avatarUrl;
     const avatarSrc = avatarUrl ? getOptimizedImageUrl(avatarUrl, { width: 160 }) : '';
@@ -61,7 +61,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
 
     const cardBlock = (
         <div className="border-primary/15 bg-card flex max-h-full w-full flex-col overflow-hidden rounded-xl border shadow-sm">
-            <div className="flex flex-shrink-0 flex-col items-center p-6">
+            <div className="flex shrink-0 flex-col items-center p-6">
                 {avatar}
                 <p className="text-foreground mt-3 text-center font-semibold">{displayName}</p>
                 <p className="text-muted-foreground mt-1 text-sm">{roleLabel}</p>
@@ -74,7 +74,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
 
     return (
         <>
-            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center gap-3 px-4 py-3">
                     {avatar}
                     <div className="min-w-0 flex-1">
@@ -87,7 +87,7 @@ export function MeuPerfilSidebar({ user, profile, onOpenPhotoModal }: MeuPerfilS
                 </div>
             </div>
 
-            <div className="border-border-light bg-muted hidden w-[420px] flex-shrink-0 flex-col border-r md:flex md:max-w-[420px]">
+            <div className="border-border-light bg-muted hidden w-105 shrink-0 flex-col border-r md:flex md:max-w-105">
                 <div className="flex min-h-0 flex-1 flex-col justify-center overflow-hidden p-6">
                     {cardBlock}
                 </div>

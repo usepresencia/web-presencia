@@ -1,0 +1,91 @@
+import { apiGet, apiPost } from './_client';
+
+export interface ConversationListItem {
+    id: string;
+    clientIdentifier: string;
+    autoReplyEnabled: boolean;
+    lastMessagePreview: string | null;
+    lastMessageAt?: string | null;
+    updatedAt: string;
+}
+
+export interface ConversationDetail {
+    id: string;
+    tenantId: string;
+    clientIdentifier: string;
+    autoReplyEnabled: boolean;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface MessageDTO {
+    id: string;
+    conversationId: string;
+    sender: 'client' | 'presencia' | 'professional';
+    channel: string;
+    contentText: string;
+    contentImageUrl?: string;
+    contentAudioUrl?: string;
+    createdAt: string;
+}
+
+export interface SendMessageBody {
+    contentText: string;
+    contentImageUrl?: string;
+    contentAudioUrl?: string;
+    fromProfessional?: boolean;
+}
+
+export interface SendMessageResponse {
+    contentText: string;
+}
+
+export interface ToggleAutoReplyResponse {
+    autoReplyEnabled: boolean;
+}
+
+export interface GetMessagesParams {
+    limit?: number;
+    before?: string;
+}
+
+export async function getConversations(
+    headers: Record<string, string>,
+): Promise<ConversationListItem[]> {
+    return apiGet<ConversationListItem[]>('/conversation', headers);
+}
+
+export async function getConversation(
+    id: string,
+    headers: Record<string, string>,
+): Promise<ConversationDetail> {
+    return apiGet<ConversationDetail>(`/conversation/${id}`, headers);
+}
+
+export async function getMessages(
+    id: string,
+    params: GetMessagesParams | undefined,
+    headers: Record<string, string>,
+): Promise<MessageDTO[]> {
+    const searchParams = new URLSearchParams();
+    if (params?.limit != null) searchParams.set('limit', String(params.limit));
+    if (params?.before) searchParams.set('before', params.before);
+    const query = searchParams.toString();
+    const path = query ? `/conversation/${id}/messages?${query}` : `/conversation/${id}/messages`;
+    return apiGet<MessageDTO[]>(path, headers);
+}
+
+export async function toggleAutoReply(
+    id: string,
+    headers: Record<string, string>,
+): Promise<ToggleAutoReplyResponse> {
+    return apiPost<ToggleAutoReplyResponse>(`/conversation/${id}/toggle-auto-reply`, {}, headers);
+}
+
+export async function sendMessage(
+    id: string,
+    body: SendMessageBody,
+    headers: Record<string, string>,
+): Promise<SendMessageResponse> {
+    return apiPost<SendMessageResponse>(`/conversation/${id}/message`, body, headers);
+}

@@ -4,13 +4,14 @@
  * Ações: dropdown (dots) com Detalhes do agendamento (mesmo endpoint da agenda) e Responder (modal de respostas/sinal).
  *
  * @module AvaliacoesPendentesTable
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import { getPendingClientReviewsAction } from '@/actions/appointments';
+import type { PendingClientReviewDTO } from '@/api/appointments';
 import { formatApiDateTimeLong } from '@/app/(protected)/_utils/format-api-date';
 import { AppointmentDetailModal } from '@/app/(protected)/agenda/_components/AppointmentDetailModal';
-import { professionalApi, type PendingClientReviewDTO } from '@/lib/api-client';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
 import { CalendarCheck, ClipboardList, MessageSquare, MoreHorizontal } from 'lucide-react';
@@ -23,7 +24,7 @@ export function AvaliacoesPendentesTable() {
 
     const { data: items = [], isLoading } = useQuery({
         queryKey: ['professional', 'pending-client-reviews'],
-        queryFn: () => professionalApi.getPendingClientReviews(),
+        queryFn: () => getPendingClientReviewsAction(),
     });
 
     return (
@@ -50,7 +51,7 @@ export function AvaliacoesPendentesTable() {
                     </div>
                 ) : (
                     <div className="w-full overflow-auto">
-                        <div className="min-w-[32rem] text-sm">
+                        <div className="min-w-lg text-sm">
                             <div
                                 className="border-primary/15 bg-muted/50 grid w-full border-b"
                                 style={{

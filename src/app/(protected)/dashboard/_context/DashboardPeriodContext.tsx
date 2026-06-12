@@ -2,7 +2,7 @@
  * Contexto que gerencia o período selecionado no dashboard (hoje, 7 dias, 15 dias, customizado).
  *
  * @module DashboardPeriodContext
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

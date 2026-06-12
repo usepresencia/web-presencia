@@ -3,10 +3,10 @@
  * A lista de slots exibida no modal vem da API GET /professional/me/slots.
  *
  * @module available-slots
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
-import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 
 export interface AvailableSlot {
     /** Horário no formato "HH:mm" */

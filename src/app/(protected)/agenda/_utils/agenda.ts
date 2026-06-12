@@ -3,7 +3,7 @@
  * dateFrom/dateTo em YYYY-MM-DD para GET /professional/me/appointments.
  *
  * @module agenda
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 const MONTH_NAMES = [

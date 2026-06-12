@@ -2,12 +2,12 @@
  * Card que lista os próximos atendimentos agendados do profissional.
  *
  * @module UpcomingAppointments
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 import { formatApiDateShort, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
-import type { ProfessionalAppointmentDTO } from '@/lib/api-client';
 import { CalendarClock } from 'lucide-react';
 import { useUpcomingAppointments } from '../_hooks/useUpcomingAppointments';
 import { AppointmentStatusBadge } from './AppointmentStatusBadge';

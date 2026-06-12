@@ -3,7 +3,7 @@
  * Para ser usado dentro do container direito de /configuracoes.
  *
  * @module WhatsAppIntegrationBody
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -47,7 +47,7 @@ export function WhatsAppIntegrationBody() {
                     <button
                         type="button"
                         onClick={() => loadInitial()}
-                        className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90"
                     >
                         Tentar novamente
                     </button>

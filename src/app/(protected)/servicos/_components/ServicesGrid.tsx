@@ -2,12 +2,12 @@
  * Grid de cards de serviços com filtro por busca e estado vazio.
  *
  * @module ServicesGrid
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import type { ProfessionalServiceDTO } from '@/lib/api-client';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { Briefcase } from 'lucide-react';
 import { ServiceCard } from './ServiceCard';
 

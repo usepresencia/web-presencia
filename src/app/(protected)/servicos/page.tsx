@@ -2,13 +2,13 @@
  * Página de gerenciamento de serviços e ofertas disponíveis.
  *
  * @module ServicosPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { ServicosContent } from './_components/ServicosContent';
 
 export const metadata: Metadata = {
-    title: 'Serviços - AgendaFlow',
+    title: 'Serviços - Presencia',
     description: 'Gerencie serviços e ofertas disponíveis',
 };
 

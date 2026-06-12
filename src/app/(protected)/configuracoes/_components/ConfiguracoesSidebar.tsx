@@ -2,7 +2,7 @@
  * Sidebar da página de configurações: lista de integrações (WhatsApp, Calendário, Notificações).
  *
  * @module ConfiguracoesSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
@@ -28,7 +28,7 @@ const SECTIONS: { id: ConfiguracoesSectionId; label: string; icon: React.ReactNo
     {
         id: 'notificacoes',
         label: 'Notificações',
-        icon: <Bell className="h-5 w-5 text-purple-600" />,
+        icon: <Bell className="text-info h-5 w-5" />,
     },
 ];
 
@@ -36,7 +36,7 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
     return (
         <>
             {/* Mobile: faixa horizontal */}
-            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="overflow-x-auto">
                     <div className="flex flex-nowrap gap-2 px-4 py-3">
                         {SECTIONS.map(section => (
@@ -44,7 +44,7 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
                                 key={section.id}
                                 type="button"
                                 onClick={() => onSelect(section.id)}
-                                className={`flex min-w-[120px] flex-shrink-0 items-center gap-2 rounded-lg border p-3 text-left transition-all duration-200 ${
+                                className={`flex min-w-30 shrink-0 items-center gap-2 rounded-lg border p-3 text-left transition-all duration-200 ${
                                     selectedId === section.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted hover:scale-[1.02]'
@@ -61,7 +61,7 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
+            <div className="border-border-light bg-muted hidden w-80 shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="space-y-2">
                         {SECTIONS.map(section => (

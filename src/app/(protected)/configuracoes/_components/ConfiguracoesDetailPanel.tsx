@@ -2,7 +2,7 @@
  * Painel de detalhe da configuração: conteúdo da seção selecionada (WhatsApp, Calendário ou Notificações).
  *
  * @module ConfiguracoesDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

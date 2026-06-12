@@ -4,7 +4,7 @@
  * NÃO devemos usar new Date() + conversão de timezone: lemos as partes direto da string.
  *
  * @module format-api-date
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 /**
@@ -62,11 +62,8 @@ export function formatApiDateTimeLong(isoString: string): string {
     return `${formatApiDateLong(isoString)} às ${formatApiTime(isoString)}`;
 }
 
-/**
- * Converte string de data/hora da API para Date (mantido para compatibilidade).
- * @deprecated Prefira formatApiTime / formatApiDateShort para evitar conversão de fuso.
- */
-export function parseApiDate(isoString: string): Date {
+/** Converte string ISO da API para Date respeitando o sufixo Z nominal. Uso interno. */
+function parseApiDate(isoString: string): Date {
     if (!isoString || typeof isoString !== 'string') {
         return new Date(isoString);
     }

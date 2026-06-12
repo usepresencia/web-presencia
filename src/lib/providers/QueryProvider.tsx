@@ -2,7 +2,7 @@
  * Provedor do React Query com configuração padrão para o app.
  *
  * @module QueryProvider
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

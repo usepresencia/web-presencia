@@ -2,7 +2,7 @@
  * Componentes de tabela (Table, TableHeader, TableBody, TableRow, TableCell, etc.).
  *
  * @module table
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import * as React from 'react';

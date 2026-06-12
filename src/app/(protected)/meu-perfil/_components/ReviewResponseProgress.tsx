@@ -2,7 +2,7 @@
  * Indicador de progresso do modal de resposta (passo atual de total).
  *
  * @module ReviewResponseProgress
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

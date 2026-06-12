@@ -1,9 +1,4 @@
-/**
- * Tipos e interfaces para autenticação (User, Tenant, Session, credenciais, contexto).
- *
- * @module auth.types
- * @author agendaflow.com.br
- */
+// src/lib/auth/auth.types.ts
 
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT';
 
@@ -37,10 +32,7 @@ export interface User {
 }
 
 export interface Tenant {
-    /** Stable id for x-tenant-id; API may return tenantId */
     id: string;
-    type?: 'Professional' | 'Client';
-    name?: string;
     tenantId: string;
     tenantName: string;
     tenantSlug?: string;
@@ -49,13 +41,17 @@ export interface Tenant {
     joinedAt?: string;
 }
 
-export interface Session {
+/** Client-facing session data — no token. */
+export interface SessionInfo {
     user: User;
+    tenants: Tenant[];
+    currentTenantId: string;
+    isFirstLogin: boolean;
+}
+
+/** Server-side session — includes token from httpOnly cookie. Never sent to client. */
+export interface Session extends SessionInfo {
     token: string;
-    expiresAt: number;
-    tenants?: Tenant[];
-    currentTenantId?: string;
-    isFirstLogin?: boolean;
 }
 
 export interface LoginCredentials {
@@ -65,19 +61,19 @@ export interface LoginCredentials {
 
 export interface AuthResponse {
     success: boolean;
-    session?: Session;
+    sessionInfo?: SessionInfo;
     error?: string;
 }
 
 export interface AuthContextType {
     user: User | null;
-    session: Session | null;
+    sessionInfo: SessionInfo | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     currentTenantId: string | null;
     isFirstLogin: boolean;
     login: (credentials: LoginCredentials) => Promise<AuthResponse>;
-    logout: () => void;
-    selectTenant: (tenantId: string) => void;
+    logout: () => Promise<void>;
+    selectTenant: (tenantId: string) => Promise<void>;
     setupPassword: (password: string) => Promise<void>;
 }

@@ -2,7 +2,7 @@
  * Página inicial que redireciona o usuário para a tela de login.
  *
  * @module Home
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { redirect } from 'next/navigation';
 

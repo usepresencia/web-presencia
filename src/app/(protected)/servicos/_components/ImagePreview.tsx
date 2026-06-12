@@ -2,7 +2,7 @@
  * Preview de imagem com botões de trocar e remover.
  *
  * @module ImagePreview
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Estado vazio do Presencia quando nenhuma conversa está selecionada.
  *
  * @module PresenciaEmptyState
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
@@ -29,13 +29,13 @@ export function PresenciaEmptyState({ onOpenNewConversation }: PresenciaEmptySta
                     />
                 </div>
                 <h3 className="text-foreground mb-2 text-lg font-semibold">Presencia</h3>
-                <p className="mb-8 max-w-xs text-sm leading-relaxed text-gray-500">
+                <p className="text-muted-foreground mb-8 max-w-xs text-sm leading-relaxed">
                     Selecione uma conversa na lista ou escolha um contato para abrir a conversa.
                 </p>
                 <button
                     type="button"
                     onClick={onOpenNewConversation}
-                    className="bg-primary-gradient inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:opacity-90"
+                    className="bg-primary-gradient text-primary-foreground inline-flex items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium shadow-sm transition-colors hover:opacity-90"
                 >
                     <Plus className="h-4 w-4" />
                     Conversas

@@ -2,11 +2,12 @@
  * Conteúdo principal da página de contatos com filtros, lista e ações.
  *
  * @module ContatosContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import type { ProfessionalContactDTO, ProfessionalContactStage } from '@/lib/api-client';
+import type { ProfessionalContactDTO, ProfessionalContactStage } from '@/api/contacts';
+import { validateContactForm } from '@/lib/config/schema/contact';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -14,7 +15,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Save, Trash2, User, XCircle } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useProfessionalContacts } from '../_hooks/useProfessionalContacts';
-import { validateContactForm } from '../_schemas/contactForm';
 import { ContactCard } from './ContactCard';
 import {
     ContactFormModal,

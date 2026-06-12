@@ -2,13 +2,13 @@
  * Página principal do Presencia com lista de conversas e chat.
  *
  * @module PresenciaPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { PresenciaContent } from './_components/PresenciaContent';
 
 export const metadata: Metadata = {
-    title: 'Presencia - AgendaFlow',
+    title: 'Presencia - Presencia',
     description: 'Conversas e atendimento do assistente Presencia',
 };
 

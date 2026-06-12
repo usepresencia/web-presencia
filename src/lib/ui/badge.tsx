@@ -2,7 +2,7 @@
  * Componente Badge com variantes para status e categorias.
  *
  * @module Badge
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

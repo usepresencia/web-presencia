@@ -3,11 +3,11 @@
  * Usa GET /presencia/metrics (noShowRate, avgTimeToBookMinutes, bookingCompletionRate, triggerConversionRate).
  *
  * @module MeuPerfilMetrics
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { presenciaApi } from '@/lib/api-client';
+import { getPresenciaMetricsAction } from '@/actions/presencia';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { useQuery } from '@tanstack/react-query';
 import { endOfDay, endOfMonth, format, startOfDay, startOfMonth, subDays } from 'date-fns';
@@ -69,7 +69,7 @@ export function MeuPerfilMetrics() {
 
     const { data: metrics, isLoading } = useQuery({
         queryKey: ['presencia', 'metrics', dateFrom, dateTo],
-        queryFn: () => presenciaApi.getMetrics({ dateFrom, dateTo }),
+        queryFn: () => getPresenciaMetricsAction({ dateFrom, dateTo }),
     });
 
     const periodLabel = PERIOD_OPTIONS.find(o => o.value === period)?.label ?? 'Este mês';
@@ -82,7 +82,7 @@ export function MeuPerfilMetrics() {
                     <DropdownMenu
                         hideChevron
                         triggerSize="default"
-                        triggerClassName="w-[180px] border border-input bg-background"
+                        triggerClassName="w-45 border border-input bg-background"
                         options={PERIOD_OPTIONS.map(opt => ({
                             label: opt.label,
                             onClick: () => setPeriod(opt.value),
@@ -147,7 +147,7 @@ export function MeuPerfilMetrics() {
                 <DropdownMenu
                     hideChevron
                     triggerSize="default"
-                    triggerClassName="w-[180px] border border-input bg-background"
+                    triggerClassName="w-45 border border-input bg-background"
                     options={PERIOD_OPTIONS.map(opt => ({
                         label: opt.label,
                         onClick: () => setPeriod(opt.value),

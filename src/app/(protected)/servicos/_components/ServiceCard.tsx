@@ -2,12 +2,12 @@
  * Card de exibição de um serviço profissional com ações de editar, ativar e excluir.
  *
  * @module ServiceCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import type { ProfessionalServiceDTO } from '@/lib/api-client';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { Clock, Edit, Eye, Trash2 } from 'lucide-react';
 import { getOptimizedImageUrl } from '../_utils/cloudinary';
 
@@ -38,7 +38,7 @@ export function ServiceCard({
                         alt={service.name}
                         className="h-full w-full object-cover transition-transform group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent" />
                 </div>
             )}
 

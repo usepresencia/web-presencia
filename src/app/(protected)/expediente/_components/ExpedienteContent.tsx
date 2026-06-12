@@ -2,7 +2,7 @@
  * Conteúdo principal da página de expediente com listagem e edição de horários por dia.
  *
  * @module ExpedienteContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -66,7 +66,7 @@ export function ExpedienteContent() {
                                             Ativar encaixe estendido
                                         </span>
                                     </TooltipTrigger>
-                                    <TooltipContent side="bottom" className="max-w-[260px]">
+                                    <TooltipContent side="bottom" className="max-w-65">
                                         Permite agendar além do último horário do expediente.
                                     </TooltipContent>
                                 </Tooltip>
@@ -77,10 +77,10 @@ export function ExpedienteContent() {
                                 aria-checked={allowOverrun}
                                 aria-label="Ativar encaixe estendido"
                                 onClick={() => setAllowOverrun(prev => !prev)}
-                                className={`focus:ring-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
+                                className={`focus:ring-primary relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${allowOverrun ? 'bg-primary' : 'bg-muted'}`}
                             >
                                 <span
-                                    className="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition"
+                                    className="bg-primary-foreground pointer-events-none inline-block h-5 w-5 rounded-full shadow ring-0 transition"
                                     style={{
                                         transform: allowOverrun
                                             ? 'translateX(1.25rem)'

@@ -2,7 +2,7 @@
  * Conteúdo principal da página de agenda, exibindo faixa de datas, filtros e lista de agendamentos do dia.
  *
  * @module AgendaContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

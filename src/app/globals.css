@@ -1,8 +1,6 @@
 /**
- * AgendaFlow – estilos globais (base, componentes, utilitários).
+ * Presencia – estilos globais (base, componentes, utilitários).
  * Tokens de design em theme.css.
- *
- * @author agendaflow.com.br
  */
 @import './theme.css';
 @import 'tailwindcss';
@@ -38,18 +36,28 @@ h6 {
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    background-image: linear-gradient(135deg, #232624 0%, #2e3c37 50%, #36403a 100%);
+    background-image: linear-gradient(
+        135deg,
+        hsl(20 91% 44%) 0%,
+        hsl(22 91% 51%) 50%,
+        hsl(24 85% 56%) 100%
+    );
 }
 
 .text-gradient-light {
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    background-image: linear-gradient(135deg, #f6f4ef 0%, #ffffff 100%);
+    background-image: linear-gradient(135deg, #f1f1f2 0%, #ffffff 100%);
 }
 
 .bg-primary-gradient {
-    background-image: linear-gradient(135deg, #232624 0%, #2e3c37 50%, #36403a 100%);
+    background-image: linear-gradient(
+        135deg,
+        hsl(20 91% 46%) 0%,
+        hsl(22 91% 51%) 50%,
+        hsl(22 91% 47%) 100%
+    );
 }
 
 /* ========== Sombras ========== */
@@ -77,21 +85,21 @@ h6 {
 /* ========== Padrões ========== */
 .bg-grid-pattern {
     background-image:
-        linear-gradient(rgba(46, 60, 55, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(46, 60, 55, 0.08) 1px, transparent 1px);
+        linear-gradient(hsl(228 30% 8% / 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(228 30% 8% / 0.08) 1px, transparent 1px);
     background-size: 60px 60px;
 }
 
 .bg-grid-pattern-light {
     background-image:
-        linear-gradient(rgba(46, 60, 55, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(46, 60, 55, 0.06) 1px, transparent 1px);
+        linear-gradient(hsl(228 30% 8% / 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(228 30% 8% / 0.06) 1px, transparent 1px);
     background-size: 60px 60px;
 }
 
 /* Dot pattern */
 .bg-dot-pattern {
-    background-image: radial-gradient(circle, rgba(46, 60, 55, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(circle, hsl(228 30% 8% / 0.12) 1px, transparent 1px);
     background-size: 24px 24px;
 }
 
@@ -123,9 +131,9 @@ h6 {
     padding: 1px;
     background: linear-gradient(
         135deg,
-        rgba(46, 60, 55, 0.3),
-        rgba(230, 124, 116, 0.2),
-        rgba(46, 60, 55, 0.2)
+        hsl(22 91% 51% / 0.35),
+        hsl(22 91% 51% / 0.15),
+        hsl(228 30% 8% / 0.2)
     );
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,

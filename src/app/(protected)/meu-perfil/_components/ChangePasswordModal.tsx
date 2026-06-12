@@ -2,15 +2,14 @@
  * Modal para alterar senha via Firebase Auth (reauth + updatePassword).
  *
  * @module ChangePasswordModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import { changePasswordAction } from '@/actions/auth';
 import { showToast } from '@/lib/errors/handler';
-import { getFirebaseAuth } from '@/lib/firebase/config';
 import { Button } from '@/lib/ui/button';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
-import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
 import { useState } from 'react';
 
 interface ChangePasswordModalProps {
@@ -23,11 +22,6 @@ export function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalP
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [loading, setLoading] = useState(false);
-
-    const getEmail = () => {
-        const auth = getFirebaseAuth();
-        return auth.currentUser?.email ?? '';
-    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -50,22 +44,7 @@ export function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalP
 
         setLoading(true);
         try {
-            const auth = getFirebaseAuth();
-            const firebaseUser = auth.currentUser;
-            const email = getEmail();
-            if (!firebaseUser || !email) {
-                showToast({
-                    title: 'Erro.',
-                    message: 'Sessão inválida. Faça login novamente.',
-                    variant: 'error',
-                });
-                return;
-            }
-
-            const credential = EmailAuthProvider.credential(email, currentPassword);
-            await reauthenticateWithCredential(firebaseUser, credential);
-            await updatePassword(firebaseUser, newPassword);
-
+            await changePasswordAction(currentPassword, newPassword);
             showToast({
                 title: 'Senha alterada.',
                 message: 'Sua senha foi atualizada com sucesso.',
@@ -77,7 +56,11 @@ export function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalP
             onOpenChange(false);
         } catch (err) {
             const message = err instanceof Error ? err.message : '';
-            if (message.includes('wrong-password') || message.includes('invalid-credential')) {
+            if (
+                message.includes('INVALID_PASSWORD') ||
+                message.includes('INVALID_LOGIN_CREDENTIALS') ||
+                message.includes('invalid-credential')
+            ) {
                 showToast({
                     title: 'Senha atual incorreta.',
                     message: 'Verifique a senha atual e tente novamente.',

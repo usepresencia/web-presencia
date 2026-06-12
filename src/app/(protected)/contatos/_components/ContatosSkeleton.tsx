@@ -2,7 +2,7 @@
  * Esqueleto de carregamento para a grade de cards de contatos.
  *
  * @module ContatosSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -10,7 +10,7 @@ export function ContatosSkeleton() {
     return (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3, 4, 5, 6].map(i => (
-                <div key={i} className="border-border-light rounded-xl border bg-white p-6">
+                <div key={i} className="border-border-light bg-card rounded-xl border p-6">
                     <div className="mb-4 flex items-center gap-4">
                         <div className="bg-muted h-16 w-16 animate-pulse rounded-full" />
                         <div className="flex-1 space-y-2">

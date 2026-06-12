@@ -2,18 +2,18 @@
  * Formulário de login com e-mail/senha e validação.
  *
  * @module LoginForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
+import { validateLoginForm } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { Auth as AuthMessages } from '@/lib/errors/messages';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { Skeleton } from '@/lib/ui/Skeleton';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
-import React, { useState } from 'react';
-import { validateLoginForm } from '../_schemas/loginForm';
+import { type FormEvent, useState } from 'react';
 
 export function LoginForm() {
     const { login, isLoading } = useAuth();
@@ -22,7 +22,7 @@ export function LoginForm() {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
 
-    const handleSubmit = async (e: React.FormEvent) => {
+    const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         setError('');
 
@@ -80,7 +80,7 @@ export function LoginForm() {
                                 required
                                 value={emailOrUsername}
                                 onChange={e => setEmailOrUsername(e.target.value)}
-                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent/50 block w-full rounded-md border-0 py-2.5 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="seu.email@exemplo.com"
                             />
                         </div>
@@ -95,12 +95,9 @@ export function LoginForm() {
                                 Senha
                             </label>
                             <div className="text-sm">
-                                <a
-                                    href="https://use.agendaflow.com.br/recover-password"
-                                    className="text-accent font-medium hover:opacity-80"
-                                >
+                                <span className="text-muted-foreground/50 cursor-not-allowed font-medium">
                                     Esqueceu a senha?
-                                </a>
+                                </span>
                             </div>
                         </div>
                         <div className="relative mt-1 rounded-md shadow-sm">
@@ -118,7 +115,7 @@ export function LoginForm() {
                                 required
                                 value={password}
                                 onChange={e => setPassword(e.target.value)}
-                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent focus:ring-opacity-50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
+                                className="text-foreground ring-input placeholder:text-muted-foreground focus:ring-accent/50 block w-full rounded-md border-0 py-2.5 pr-10 pl-10 ring-1 ring-inset focus:ring-2 focus:outline-none focus:ring-inset sm:text-sm sm:leading-6"
                                 placeholder="digite sua senha"
                             />
                             <button
@@ -150,24 +147,14 @@ export function LoginForm() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {isLoading ? (
-                            <Skeleton className="h-5 w-20 rounded bg-white/30" />
+                            <Skeleton className="bg-primary-foreground/30 h-5 w-20 rounded" />
                         ) : (
                             'Entrar'
                         )}
                     </button>
-                </div>
-
-                <div className="text-muted-foreground text-center text-sm">
-                    Não tem uma conta?{' '}
-                    <a
-                        href="https://use.agendaflow.com.br/checkout"
-                        className="text-accent font-semibold hover:opacity-80"
-                    >
-                        Cadastre-se!
-                    </a>
                 </div>
             </form>
         </div>

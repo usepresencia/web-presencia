@@ -3,11 +3,11 @@
  * Para ser usado dentro do container direito de /configuracoes.
  *
  * @module CalendarioIntegrationBody
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { googleCalendarApi } from '@/lib/api-client';
+import { getCalendarAuthUrlAction } from '@/actions/google-calendar';
 import { handleError } from '@/lib/errors/handler';
 import { useState } from 'react';
 import { useCalendarioConnections } from '../_hooks/useCalendarioConnections';
@@ -21,7 +21,7 @@ export function CalendarioIntegrationBody() {
     const onAddConnection = async () => {
         setConnecting(true);
         try {
-            const authUrl = await googleCalendarApi.getAuthUrl();
+            const authUrl = await getCalendarAuthUrlAction();
             window.location.href = authUrl;
         } catch (err) {
             handleError(err, { toast: true, message: 'Não foi possível obter o link de conexão.' });
@@ -47,7 +47,7 @@ export function CalendarioIntegrationBody() {
                     <button
                         type="button"
                         onClick={() => loadInitial()}
-                        className="bg-primary-gradient rounded-lg px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90"
                     >
                         Tentar novamente
                     </button>

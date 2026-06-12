@@ -2,11 +2,11 @@
  * Step de integração: container para o Embedded Signup da Meta (ou fallback para desenvolvimento).
  *
  * @module WhatsAppEmbeddedSignupStep
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { getMetaAppId } from '@/lib/env';
+import { getMetaAppId } from '@/lib/config/env.client';
 import { normalizeErrorMessage } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
@@ -128,7 +128,7 @@ export function WhatsAppEmbeddedSignupStep({
             <div
                 ref={containerRef}
                 id="whatsapp-embedded-signup-container"
-                className="border-border-light bg-muted/20 min-h-[280px] rounded-lg border p-6"
+                className="border-border-light bg-muted/20 min-h-70 rounded-lg border p-6"
             >
                 {loading && (
                     <div className="flex flex-col items-center justify-center gap-2 py-8">
@@ -152,7 +152,7 @@ export function WhatsAppEmbeddedSignupStep({
                         <Button
                             type="button"
                             onClick={handleLaunchSignup}
-                            className="bg-primary-gradient text-white hover:opacity-90"
+                            className="bg-primary-gradient text-primary-foreground hover:opacity-90"
                         >
                             Abrir fluxo da Meta
                         </Button>

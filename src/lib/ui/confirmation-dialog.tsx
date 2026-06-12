@@ -2,7 +2,7 @@
  * Diálogo de confirmação com título, descrição e botões Confirmar/Cancelar.
  *
  * @module confirmation-dialog
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

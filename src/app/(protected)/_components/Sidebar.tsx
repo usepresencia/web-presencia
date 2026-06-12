@@ -3,11 +3,12 @@
  * Usa primitivos de src/lib/ui/sidebar (colapsável no desktop, overlay no mobile).
  *
  * @module Sidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
 import { getTenantId, getTenantLabel, getTenantRoleLabel } from '@/lib/auth/auth.utils';
+import { clientEnv } from '@/lib/config/env.client';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { cn } from '@/lib/ui/_utils/cn';
 import {
@@ -77,8 +78,8 @@ function SidebarHeader() {
         <div className="border-border-light border-b pb-4">
             <div className={cn('flex items-center gap-3', !open && 'justify-center')}>
                 <Image
-                    src="/icon-logo-v1.0.png"
-                    alt="AgendaFlow"
+                    src="/icon-logo-presencia-v1.0.png"
+                    alt="Presencia"
                     width={40}
                     height={40}
                     quality={100}
@@ -94,14 +95,9 @@ function SidebarHeader() {
                         exit={{ opacity: 0 }}
                         className="flex min-w-0 flex-1 flex-col items-start gap-1"
                     >
-                        <Image
-                            src="/icon-write-v1.0.png"
-                            alt="AgendaFlow"
-                            width={120}
-                            height={120}
-                            quality={100}
-                            className="h-7 w-auto object-left"
-                        />
+                        <span className="text-sidebar-primary-foreground text-base font-bold tracking-tight">
+                            Presencia
+                        </span>
                         <SidebarTenant />
                     </motion.div>
                 )}
@@ -123,17 +119,17 @@ function SidebarSectionTitle({ title }: { title: string }) {
 
 function SidebarTenant() {
     const { open } = useSidebar();
-    const { session, selectTenant } = useAuth();
+    const { sessionInfo, selectTenant } = useAuth();
     const router = useRouter();
     const queryClient = useQueryClient();
     const [tenantDropdownOpen, setTenantDropdownOpen] = useState(false);
     const tenantDropdownRef = useRef<HTMLDivElement>(null);
 
-    const tenants = session?.tenants ?? [];
+    const tenants = sessionInfo?.tenants ?? [];
     const hasMultipleTenants = tenants.length > 1;
-    const currentTenant = tenants.find(t => getTenantId(t) === session?.currentTenantId);
+    const currentTenant = tenants.find(t => getTenantId(t) === sessionInfo?.currentTenantId);
     const tenantName = currentTenant ? getTenantLabel(currentTenant) : '';
-    const otherTenants = tenants.filter(t => getTenantId(t) !== session?.currentTenantId);
+    const otherTenants = tenants.filter(t => getTenantId(t) !== sessionInfo?.currentTenantId);
 
     const handleSelectTenant = (tenantId: string) => {
         selectTenant(tenantId);
@@ -169,7 +165,7 @@ function SidebarTenant() {
                                 aria-hidden
                                 onClick={() => setTenantDropdownOpen(false)}
                             />
-                            <div className="border-border-light bg-card absolute top-full left-0 z-20 mt-1 max-h-40 min-w-[140px] overflow-y-auto rounded-lg border py-1 shadow-lg">
+                            <div className="border-border-light bg-card absolute top-full left-0 z-20 mt-1 max-h-40 min-w-35 overflow-y-auto rounded-lg border py-1 shadow-lg">
                                 {otherTenants.map(t => (
                                     <button
                                         key={getTenantId(t)}
@@ -199,8 +195,8 @@ function ProfileFooter({
     onLogout: () => void;
 }) {
     const { open } = useSidebar();
-    const { session, currentTenantId } = useAuth();
-    const roleLabel = getTenantRoleLabel(session, currentTenantId);
+    const { sessionInfo, currentTenantId } = useAuth();
+    const roleLabel = getTenantRoleLabel(sessionInfo, currentTenantId);
 
     const avatar = user?.avatarUrl ? (
         <Image
@@ -317,7 +313,7 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                 <div className="border-border-light border-t pt-4">
                     <ProfileFooter user={user} onLogout={handleLogout} />
                     <p className="text-muted-foreground mt-2 text-center text-xs">
-                        v{process.env.NEXT_PUBLIC_APP_VERSION ?? '0.0.0'}
+                        v{clientEnv.NEXT_PUBLIC_APP_VERSION}
                     </p>
                 </div>
             </SidebarBody>

@@ -2,7 +2,7 @@
  * Área de arrastar-e-soltar para upload de imagens.
  *
  * @module ImageDropzone
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -43,7 +43,7 @@ export function ImageDropzone({
                 const file = e.dataTransfer.files?.[0];
                 if (file) onDrop(file);
             }}
-            className={`border-primary/15 bg-card/50 flex min-h-[120px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors ${
+            className={`border-primary/15 bg-card/50 flex min-h-30 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 transition-colors ${
                 disabled || uploading
                     ? 'cursor-not-allowed opacity-60'
                     : 'hover:border-accent/30 hover:bg-card'

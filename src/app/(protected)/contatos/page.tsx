@@ -2,13 +2,13 @@
  * Página principal de contatos para gerenciamento de relacionamentos com clientes.
  *
  * @module ContatosPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { ContatosContent } from './_components/ContatosContent';
 
 export const metadata: Metadata = {
-    title: 'Contatos - AgendaFlow',
+    title: 'Contatos - Presencia',
     description: 'Gerencie seus relacionamentos com clientes',
 };
 

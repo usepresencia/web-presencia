@@ -2,7 +2,7 @@
  * Esqueleto de carregamento para a lista de agendamentos da agenda.
  *
  * @module AgendaSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,11 +2,12 @@
  * Abas do perfil do profissional: Biografia e Endereço. Salvar chama PATCH /professional/me (sem senha).
  *
  * @module PerfilTabs
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { professionalApi, type ProfessionalProfile } from '@/lib/api-client';
+import { getProfileAction, patchProfileAction } from '@/actions/profile';
+import type { ProfessionalProfile } from '@/api/profile';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/lib/ui/tabs';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -35,12 +36,12 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
 
     const { data: profile, isLoading } = useQuery({
         queryKey: ['professional', 'me'],
-        queryFn: () => professionalApi.getMyProfile(),
+        queryFn: () => getProfileAction(),
         retry: false,
     });
 
     const patchMutation = useMutation({
-        mutationFn: (body: Partial<ProfessionalProfile>) => professionalApi.patchMyProfile(body),
+        mutationFn: (body: Partial<ProfessionalProfile>) => patchProfileAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'me'] });
             showToast({ title: 'Perfil atualizado.', message: '', variant: 'success' });
@@ -62,7 +63,7 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
 
     if (isLoading) {
         return (
-            <div className="flex min-h-[200px] items-center justify-center">
+            <div className="flex min-h-50 items-center justify-center">
                 <p className="text-muted-foreground">Carregando…</p>
             </div>
         );
@@ -77,7 +78,7 @@ export function PerfilTabs({ embedded }: PerfilTabsProps) {
                 onValueChange={v => setActiveTab(v as TabId)}
                 className="flex min-h-0 w-full flex-1 flex-col"
             >
-                <div className="flex-shrink-0 px-4 pt-4 pb-0 sm:px-6">
+                <div className="shrink-0 px-4 pt-4 pb-0 sm:px-6">
                     <TabsList className="text-foreground h-auto min-w-0 flex-1 justify-start gap-1 rounded-none bg-transparent px-0 py-0">
                         {TABS.map(tab => (
                             <TabsTrigger key={tab.id} value={tab.id} className={triggerClassName}>

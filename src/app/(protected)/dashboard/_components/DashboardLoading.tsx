@@ -2,7 +2,7 @@
  * Estado de carregamento do dashboard com placeholders em skeleton.
  *
  * @module DashboardLoading
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Skeleton } from '@/lib/ui/Skeleton';
 

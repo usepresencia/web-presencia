@@ -2,14 +2,15 @@
  * Modal de detalhes do agendamento: foto do contato, stage, data/hora, serviço/valor e botão Cancelar.
  *
  * @module AppointmentDetailModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
+import { cancelAppointmentAction, getAppointmentByIdAction } from '@/actions/appointments';
+import type { ProfessionalAppointmentDTO } from '@/api/appointments';
+import type { ProfessionalContactStage } from '@/api/contacts';
 import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { STAGE_LABELS } from '@/app/(protected)/contatos/_utils/constants';
-import type { ProfessionalContactStage } from '@/lib/api-client';
-import { professionalApi, type ProfessionalAppointmentDTO } from '@/lib/api-client';
 import { showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -63,12 +64,12 @@ export function AppointmentDetailModal({
         error,
     } = useQuery({
         queryKey: ['professional', 'appointments', appointmentId],
-        queryFn: () => professionalApi.getAppointmentById(appointmentId!),
+        queryFn: () => getAppointmentByIdAction(appointmentId!),
         enabled: open && !!appointmentId,
     });
 
     const cancelMutation = useMutation({
-        mutationFn: () => professionalApi.cancelAppointment(appointmentId!),
+        mutationFn: () => cancelAppointmentAction(appointmentId!),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'appointments'] });
             showToast({
@@ -91,7 +92,7 @@ export function AppointmentDetailModal({
 
     return (
         <div
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-black/50 p-4"
+            className="fixed inset-0 z-110 flex items-center justify-center bg-black/50 p-4"
             role="dialog"
             aria-modal="true"
             aria-labelledby="appointment-detail-title"
@@ -173,7 +174,7 @@ function AppointmentDetailCard({
 
     return (
         <>
-            <div className="border-primary/10 from-primary/5 relative border-b bg-gradient-to-b to-transparent pt-8 pb-4">
+            <div className="border-primary/10 from-primary/5 relative border-b bg-linear-to-b to-transparent pt-8 pb-4">
                 <div className="flex flex-col items-center px-4">
                     <div className="border-card bg-muted relative -mt-2 flex h-20 w-20 shrink-0 overflow-hidden rounded-full border-4 shadow-md">
                         {avatarUrl ? (

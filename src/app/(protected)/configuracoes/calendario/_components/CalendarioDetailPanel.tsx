@@ -2,7 +2,7 @@
  * Painel de detalhe: estado vazio (instruções + conectar) ou detalhe do calendário selecionado.
  *
  * @module CalendarioDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -42,7 +42,7 @@ export function CalendarioDetailPanel({
                         type="button"
                         onClick={onAddConnection}
                         disabled={isConnecting}
-                        className="bg-primary-gradient rounded-lg px-6 py-2.5 text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-lg px-6 py-2.5 shadow-sm hover:opacity-90"
                     >
                         {isConnecting ? 'Conectando…' : 'Conectar Google Calendar'}
                     </Button>

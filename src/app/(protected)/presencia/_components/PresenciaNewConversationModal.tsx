@@ -2,13 +2,13 @@
  * Modal para iniciar nova conversa selecionando um contato.
  *
  * @module PresenciaNewConversationModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import type { ProfessionalContactDTO } from '@/lib/api-client';
-import { professionalContactsApi } from '@/lib/api-client';
+import { listContactsAction } from '@/actions/contacts';
+import type { ProfessionalContactDTO } from '@/api/contacts';
 import { useQuery } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import { useMemo } from 'react';
@@ -30,7 +30,7 @@ export function PresenciaNewConversationModal({
 }: PresenciaNewConversationModalProps) {
     const { data: contacts = [], isLoading } = useQuery({
         queryKey: ['professional', 'contacts', 'presencia-modal'],
-        queryFn: () => professionalContactsApi.list({ limit: 100 }),
+        queryFn: () => listContactsAction({ limit: 100 }),
         enabled: open,
     });
 
@@ -57,8 +57,8 @@ export function PresenciaNewConversationModal({
             aria-labelledby="modal-new-conversation-title"
         >
             <div className="absolute inset-0 bg-black/50" onClick={onClose} aria-hidden />
-            <div className="border-border-light relative flex max-h-[85vh] w-full max-w-md flex-col rounded-xl border bg-white shadow-xl">
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <div className="border-border-light bg-card relative flex max-h-[85vh] w-full max-w-md flex-col rounded-xl border shadow-xl">
+                <div className="border-border-light flex items-center justify-between border-b px-4 py-3">
                     <h2
                         id="modal-new-conversation-title"
                         className="text-foreground text-lg font-semibold"
@@ -109,7 +109,7 @@ export function PresenciaNewConversationModal({
                                                 {displayName}
                                             </span>
                                             {!hasConversation && (
-                                                <span className="block truncate text-xs text-gray-400">
+                                                <span className="text-muted-foreground block truncate text-xs">
                                                     Sem conversa
                                                 </span>
                                             )}

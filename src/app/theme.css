@@ -1,92 +1,93 @@
 /**
- * Design tokens AgendaFlow – :root e @theme Tailwind v4.
- *
- * @author agendaflow.com.br
+ * Design tokens Presencia – :root e @theme Tailwind v4.
  */
 
 :root {
-    /* AppColors */
-    --background: #f6f4ef; /* beige */
-    --foreground: #2e3c37; /* primary / textPrimary */
+    /* Backgrounds */
+    --background: hsl(240 4% 95%);
+    --foreground: hsl(228 30% 8%);
 
-    /* Card colors */
-    --card: #ffffff; /* cardBackground */
-    --card-foreground: #2e3c37;
+    --card: #ffffff;
+    --card-foreground: hsl(228 30% 8%);
 
-    /* Popover colors */
     --popover: #ffffff;
-    --popover-foreground: #2e3c37;
+    --popover-foreground: hsl(228 30% 8%);
 
-    /* Primary */
-    --primary: #2e3c37;
-    --primary-foreground: #ffffff; /* textOnPrimary */
+    /* Primary — brand orange */
+    --primary: hsl(22 91% 51%);
+    --primary-foreground: #ffffff;
 
     /* Secondary */
-    --secondary: #f5e5e3; /* sponsorBackground - light coral */
-    --secondary-foreground: #2e3c37;
+    --secondary: hsl(240 14% 95%);
+    --secondary-foreground: hsl(228 30% 8%);
 
-    /* Muted colors */
-    --muted: #f6f4ef; /* badgeBackground */
-    --muted-foreground: #9e9e9e; /* iconPlaceholder */
+    /* Muted */
+    --muted: hsl(240 14% 95%);
+    --muted-foreground: hsl(222 12% 48%);
 
-    /* Accent */
-    --accent: #e67c74;
+    /* Accent — same orange */
+    --accent: hsl(22 91% 51%);
     --accent-foreground: #ffffff;
 
-    /* Destructive / Error */
-    --destructive: #e67c74;
-    --destructive-foreground: #ffffff;
+    /* Destructive */
+    --destructive: hsl(0 86% 60%);
+    --destructive-foreground: hsl(214 68% 98%);
 
-    /* Border and input */
-    --border: #2e3c37; /* borderPrimary*/
-    --input: rgba(46, 60, 55, 0.2);
-    --ring: #2e3c37;
+    /* Border / Input / Ring */
+    --border: hsl(216 33% 89%);
+    --input: hsl(216 33% 89%);
+    --ring: hsl(22 91% 51%);
 
-    /* Border radius */
+    /* Radius */
     --radius: 0.75rem;
 
-    /* Sidebar colors */
-    --sidebar-background: #2e3c37;
-    --sidebar-foreground: #ffffff;
-    --sidebar-primary: #3d7a5c;
+    /* Sidebar — dark navy */
+    --sidebar-background: hsl(228 30% 10%);
+    --sidebar-foreground: hsl(228 15% 70%);
+    --sidebar-primary: hsl(22 91% 51%);
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #36403a; /* gradientEnd */
+    --sidebar-accent: hsl(228 25% 15%);
     --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: rgba(46, 60, 55, 0.3);
-    --sidebar-ring: #3d7a5c;
+    --sidebar-border: hsl(228 25% 16%);
+    --sidebar-ring: hsl(22 91% 51%);
 
-    /* Tokens adicionais (AppColors) */
-    --badge-background: #f6f4ef;
-    --badge-text: #2e3c37;
-    --badge-border: rgba(46, 60, 55, 0.2);
-    --sponsor-background: #e8f0ed;
-    --rating-star: #ffb800;
-    --shadow-card-color: rgba(0, 0, 0, 0.1); /* shadowCard */
-
-    /* Status / semantic colors */
-    --success: #22c55e;
+    /* Semantic */
+    --success: hsl(142 72% 33%);
     --success-foreground: #ffffff;
-    --success-muted: #dcfce7;
-    --info: #3b82f6;
+    --success-muted: hsl(138 76% 93%);
+    --info: hsl(205 80% 56%);
     --info-foreground: #ffffff;
-    --info-muted: #dbeafe;
-    --warning: #f59e0b;
+    --info-muted: hsl(210 100% 94%);
+    --warning: hsl(38 92% 50%);
     --warning-foreground: #ffffff;
-    --warning-muted: #fef3c7;
+    --warning-muted: hsl(43 100% 94%);
 
-    /* Border light (bordas sutis para cards e divisores) */
-    --border-light: rgba(46, 60, 55, 0.1);
+    /* Brand tokens */
+    --brand-primary: hsl(22 91% 51%);
+    --brand-primary-light: hsl(24 100% 96%);
+    --brand-primary-dark: hsl(21 91% 40%);
+    --brand-success: hsl(142 72% 33%);
+    --brand-success-light: hsl(138 76% 93%);
 
-    /* Chat bubble (mensagem enviada pelo profissional) */
-    --chat-bubble-sent: #18181b;
-    --chat-bubble-sent-foreground: #9e9e9e;
+    /* Supplementary */
+    --border-light: hsl(216 33% 89% / 0.6);
+    --chat-bubble-sent: hsl(228 30% 8%);
+    --chat-bubble-sent-foreground: hsl(228 15% 55%);
 
-    /* Tech tokens */
-    --glow-accent: 0 0 40px rgba(61, 122, 92, 0.2);
-    --glow-accent-strong: 0 0 80px rgba(61, 122, 92, 0.3);
-    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 4px 16px rgba(0, 0, 0, 0.06);
-    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 8px 32px rgba(0, 0, 0, 0.08);
-    --shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.1);
+    /* Avatar palette */
+    --avatar-1: hsl(271 81% 56%);
+    --avatar-2: hsl(217 91% 60%);
+    --avatar-3: hsl(142 72% 33%);
+    --avatar-4: var(--accent);
+    --avatar-5: hsl(330 81% 60%);
+    --avatar-6: hsl(239 84% 67%);
+
+    /* Shadows / Glow */
+    --glow-accent: 0 0 40px hsl(22 91% 51% / 0.25);
+    --glow-accent-strong: 0 0 80px hsl(22 91% 51% / 0.35);
+    --shadow-card: 0 1px 3px hsl(228 30% 8% / 0.06), 0 4px 16px hsl(228 30% 8% / 0.03);
+    --shadow-card-hover: 0 4px 12px hsl(228 30% 8% / 0.08), 0 8px 32px hsl(228 30% 8% / 0.08);
+    --shadow-elevated: 0 4px 16px hsl(228 30% 8% / 0.08), 0 8px 32px hsl(228 30% 8% / 0.04);
 }
 
 @theme {
@@ -122,4 +123,10 @@
     --color-border-light: var(--border-light);
     --color-chat-bubble-sent: var(--chat-bubble-sent);
     --color-chat-bubble-sent-foreground: var(--chat-bubble-sent-foreground);
+    --color-avatar-1: var(--avatar-1);
+    --color-avatar-2: var(--avatar-2);
+    --color-avatar-3: var(--avatar-3);
+    --color-avatar-4: var(--avatar-4);
+    --color-avatar-5: var(--avatar-5);
+    --color-avatar-6: var(--avatar-6);
 }

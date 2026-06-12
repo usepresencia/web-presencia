@@ -2,12 +2,12 @@
  * Sidebar do Presencia com lista de conversas e busca.
  *
  * @module PresenciaSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import type { ConversationListItem } from '@/lib/api-client/conversation';
+import type { ConversationListItem } from '@/api/conversations';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { MessageSquare, Plus, Search } from 'lucide-react';
@@ -66,7 +66,7 @@ export function PresenciaSidebar({
 
     if (error) {
         return (
-            <div className="border-border-light flex h-full w-80 flex-col items-center justify-center border-r bg-white p-4">
+            <div className="border-border-light bg-card flex h-full w-80 flex-col items-center justify-center border-r p-4">
                 <p className="text-destructive text-center text-sm">Erro ao carregar conversas.</p>
                 <p className="text-muted-foreground mt-2 text-center text-xs">
                     Verifique se o backend está rodando.
@@ -76,14 +76,14 @@ export function PresenciaSidebar({
     }
 
     return (
-        <div className="border-border-light flex h-full w-80 flex-col border-r bg-white">
+        <div className="border-border-light bg-card flex h-full w-80 flex-col border-r">
             <div className="border-border-light border-b p-4">
                 <div className="mb-4 flex items-center justify-between">
                     <h2 className="text-foreground text-lg font-semibold">Conversas</h2>
                     <button
                         type="button"
                         onClick={onOpenNewConversation}
-                        className="bg-primary-gradient rounded-full p-1.5 text-white transition-opacity hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground rounded-full p-1.5 transition-opacity hover:opacity-90"
                         aria-label="Nova conversa"
                     >
                         <Plus className="h-4 w-4" />
@@ -133,8 +133,8 @@ export function PresenciaSidebar({
                                     className={`hover:bg-muted flex w-full flex-col rounded-xl p-4 text-left transition-colors ${
                                         isSelected
                                             ? hasAutoReply
-                                                ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-[12px]'
-                                                : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-[12px]'
+                                                ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-3'
+                                                : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-3'
                                             : ''
                                     } ${
                                         isSelected
@@ -159,7 +159,7 @@ export function PresenciaSidebar({
                                             )}
                                         </span>
                                     </div>
-                                    <div className="flex min-h-[20px] items-center justify-between gap-2">
+                                    <div className="flex min-h-5 items-center justify-between gap-2">
                                         <p className="text-muted-foreground min-w-0 flex-1 truncate text-sm">
                                             {conversation.lastMessagePreview ?? '—'}
                                         </p>

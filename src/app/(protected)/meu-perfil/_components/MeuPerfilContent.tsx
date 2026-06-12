@@ -2,11 +2,11 @@
  * Conteúdo principal da página Meu Perfil: header + sidebar + painel (abas + tabela).
  *
  * @module MeuPerfilContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { professionalApi } from '@/lib/api-client';
+import { getProfileAction } from '@/actions/profile';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -19,7 +19,7 @@ export function MeuPerfilContent() {
     const [photoModalOpen, setPhotoModalOpen] = useState(false);
     const { data: profile } = useQuery({
         queryKey: ['professional', 'me'],
-        queryFn: () => professionalApi.getMyProfile(),
+        queryFn: () => getProfileAction(),
         retry: false,
     });
 
@@ -41,7 +41,7 @@ export function MeuPerfilContent() {
             </div>
 
             <div className="relative z-0 flex min-h-0 flex-1 flex-col md:flex-row">
-                <div className="relative z-0 flex-shrink-0">
+                <div className="relative z-0 shrink-0">
                     <MeuPerfilSidebar
                         user={user}
                         profile={profile ?? null}

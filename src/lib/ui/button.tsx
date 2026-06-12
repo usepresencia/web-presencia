@@ -2,7 +2,7 @@
  * Botão com variantes (default, destructive, outline, ghost, link) e tamanhos.
  *
  * @module button
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

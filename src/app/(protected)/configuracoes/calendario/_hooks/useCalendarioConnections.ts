@@ -3,11 +3,12 @@
  * Usa GET /professional/me/google-calendar/connections.
  *
  * @module useCalendarioConnections
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import { googleCalendarApi } from '@/lib/api-client';
+import { getCalendarConnectionsAction } from '@/actions/google-calendar';
+import type { GoogleCalendarConnection } from '@/api/google-calendar';
 import { Calendar as CalendarMessages } from '@/lib/errors/messages';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,9 +24,7 @@ export interface CalendarConnectionListItem {
     createdAt?: string;
 }
 
-function mapConnectionToListItem(
-    connection: import('@/lib/api-client').GoogleCalendarConnection,
-): CalendarConnectionListItem {
+function mapConnectionToListItem(connection: GoogleCalendarConnection): CalendarConnectionListItem {
     const name =
         connection.calendarId === 'primary' ? 'Google Calendar (principal)' : connection.calendarId;
     return {
@@ -51,7 +50,7 @@ export function useCalendarioConnections() {
         refetch,
     } = useQuery({
         queryKey: ['professional', 'google-calendar', 'connections'],
-        queryFn: () => googleCalendarApi.getConnections(),
+        queryFn: () => getCalendarConnectionsAction(),
     });
 
     const connections = useMemo(() => {

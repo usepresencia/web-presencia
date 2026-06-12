@@ -2,7 +2,7 @@
  * Toggle de ativação/desativação para configurações de notificação.
  *
  * @module NotificationToggle
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -27,10 +27,10 @@ export function NotificationToggle({ enabled, onToggle }: NotificationToggleProp
                     e.stopPropagation();
                     onToggle();
                 }}
-                className={`focus:ring-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${enabled ? 'bg-primary' : 'bg-muted'}`}
+                className={`focus:ring-primary relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${enabled ? 'bg-primary' : 'bg-muted'}`}
             >
                 <span
-                    className="pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow ring-0 transition"
+                    className="bg-primary-foreground pointer-events-none inline-block h-5 w-5 rounded-full shadow ring-0 transition"
                     style={{
                         transform: enabled ? 'translateX(1.25rem)' : 'translateX(0.125rem)',
                     }}

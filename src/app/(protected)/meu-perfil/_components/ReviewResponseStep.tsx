@@ -2,11 +2,11 @@
  * Apresentação de um passo do modal: pergunta + opções clicáveis.
  *
  * @module ReviewResponseStep
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import type { ProfessionalSignalType } from '@/lib/api-client';
+import type { ProfessionalSignalType } from '@/api/appointments';
 import { cn } from '@/lib/ui/_utils/cn';
 
 export interface ReviewResponseStepOption {

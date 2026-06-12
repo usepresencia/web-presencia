@@ -2,7 +2,7 @@
  * Painel direito da página Meu Perfil: métricas Presencia no topo e tabela de avaliações pendentes abaixo.
  *
  * @module MeuPerfilDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

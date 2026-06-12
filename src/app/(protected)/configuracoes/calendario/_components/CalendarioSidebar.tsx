@@ -2,7 +2,7 @@
  * Sidebar com lista de calendários conectados e botão para conectar.
  *
  * @module CalendarioSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
@@ -25,7 +25,7 @@ export function CalendarioSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal */}
-            <div className="border-border-light bg-card flex flex-shrink-0 flex-col border-b md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <Calendar className="text-info h-5 w-5 shrink-0" />
@@ -34,7 +34,7 @@ export function CalendarioSidebar({
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="bg-primary-gradient shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Conectar calendário
                     </button>
@@ -47,7 +47,7 @@ export function CalendarioSidebar({
                                     key={item.id}
                                     type="button"
                                     onClick={() => onSelect(item.id)}
-                                    className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
+                                    className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
                                         selectedId === item.id
                                             ? 'border-accent bg-secondary'
                                             : 'border-border-light bg-muted'
@@ -67,7 +67,7 @@ export function CalendarioSidebar({
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
+            <div className="border-border-light bg-muted hidden w-80 shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
                         <Calendar className="text-info h-5 w-5 shrink-0" />
@@ -76,7 +76,7 @@ export function CalendarioSidebar({
                     <button
                         type="button"
                         onClick={onAddConnection}
-                        className="bg-primary-gradient mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Conectar Google Calendar
                     </button>

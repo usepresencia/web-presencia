@@ -2,11 +2,11 @@
  * Sidebar com lista de perfis do assistente e ações de seleção, padrão e exclusão.
  *
  * @module ProfileListSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import type { AssistantProfileListItem } from '@/lib/api-client';
+import type { AssistantProfileListItem } from '@/api/assistant';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { Star, Trash2 } from 'lucide-react';
 import Image from 'next/image';
@@ -34,7 +34,7 @@ export function ProfileListSidebar({
     return (
         <>
             {/* Mobile: faixa horizontal com scroll */}
-            <div className="border-border-light flex flex-shrink-0 flex-col border-b bg-white md:hidden">
+            <div className="border-border-light bg-card flex shrink-0 flex-col border-b md:hidden">
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <Image
@@ -51,7 +51,7 @@ export function ProfileListSidebar({
                     <button
                         type="button"
                         onClick={onCreateProfile}
-                        className="bg-primary-gradient shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground shrink-0 rounded-lg px-3 py-1.5 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Novo Perfil
                     </button>
@@ -61,7 +61,7 @@ export function ProfileListSidebar({
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex max-w-[200px] min-w-[160px] flex-shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 transition-colors ${
                                     selectedProfileId === item.id
                                         ? 'border-accent bg-secondary'
                                         : 'border-border-light bg-muted'
@@ -103,7 +103,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1 text-gray-500"
+                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1"
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />
@@ -116,7 +116,7 @@ export function ProfileListSidebar({
             </div>
 
             {/* Desktop: sidebar vertical */}
-            <div className="border-border-light bg-muted hidden w-80 flex-shrink-0 border-r md:block">
+            <div className="border-border-light bg-muted hidden w-80 shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
                         <Image
@@ -133,7 +133,7 @@ export function ProfileListSidebar({
                     <button
                         type="button"
                         onClick={onCreateProfile}
-                        className="bg-primary-gradient mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground mb-6 w-full rounded-lg px-4 py-2 text-sm font-medium shadow-sm hover:opacity-90"
                     >
                         + Novo Perfil
                     </button>
@@ -184,7 +184,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1.5 text-gray-500"
+                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1.5"
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-4 w-4" />

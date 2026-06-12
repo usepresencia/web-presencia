@@ -3,9 +3,9 @@
  * Usado por ImageUpload (serviços, futuramente foto do profissional).
  *
  * @module cloudinary
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
-import { env } from '@/lib/env';
+import { clientEnv as env } from '@/lib/config/env.client';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;

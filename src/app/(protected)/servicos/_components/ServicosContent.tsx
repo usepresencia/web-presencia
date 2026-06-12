@@ -2,19 +2,20 @@
  * Conteúdo principal da página de serviços com CRUD e filtros.
  *
  * @module ServicosContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import { professionalApi, type ProfessionalServiceDTO } from '@/lib/api-client';
+import { createServiceAction, deleteServiceAction, updateServiceAction } from '@/actions/services';
+import type { ProfessionalServiceDTO } from '@/api/services';
+import { validateServiceForm } from '@/lib/config/schema/service';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Services as ServicesMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { CircleAlert, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useServices } from '../_hooks/useServices';
-import { validateServiceForm } from '../_schemas/serviceForm';
 import { deleteCloudinaryImage, uploadImage } from '../_utils/cloudinary';
 import { ServiceFormModal, type ServiceFormData } from './ServiceFormModal';
 import { ServicesGrid } from './ServicesGrid';
@@ -126,12 +127,12 @@ export function ServicosContent() {
             };
 
             if (editingService) {
-                await professionalApi.updateService(editingService.id, {
+                await updateServiceAction(editingService.id, {
                     ...payload,
                     isActive: formData.isActive,
                 });
             } else {
-                await professionalApi.createService(payload);
+                await createServiceAction(payload);
             }
             await loadServices();
             handleCloseModal();
@@ -142,7 +143,7 @@ export function ServicosContent() {
 
     const handleToggleActive = async (service: ProfessionalServiceDTO) => {
         try {
-            await professionalApi.updateService(service.id, {
+            await updateServiceAction(service.id, {
                 isActive: !service.isActive,
             });
             await loadServices();
@@ -164,7 +165,7 @@ export function ServicosContent() {
         setConfirmDeleteId(null);
         const service = services.find(s => s.id === id);
         try {
-            await professionalApi.deleteService(id);
+            await deleteServiceAction(id);
             if (service?.imageUrl) {
                 await deleteCloudinaryImage(service.imageUrl);
             }
@@ -183,7 +184,7 @@ export function ServicosContent() {
         if (!id) return;
         setConfirmDeactivateId(null);
         try {
-            await professionalApi.updateService(id, { isActive: false });
+            await updateServiceAction(id, { isActive: false });
             await loadServices();
         } catch (e) {
             handleError(e, {

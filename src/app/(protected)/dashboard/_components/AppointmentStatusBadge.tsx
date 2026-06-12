@@ -2,7 +2,7 @@
  * Badge de status do agendamento (pendente, confirmado, finalizado, cancelado).
  *
  * @module AppointmentStatusBadge
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

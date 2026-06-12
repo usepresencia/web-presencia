@@ -2,7 +2,7 @@
  * Layout raiz da aplicação com provedores de autenticação e queries.
  *
  * @module RootLayout
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { AuthProvider } from '@/lib/providers/AuthProvider';
 import { QueryProvider } from '@/lib/providers/QueryProvider';
@@ -17,8 +17,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-    title: 'AgendaFlow - Gestor Audiência',
-    description: 'Sistema de gestão de audiências',
+    title: 'Presencia',
+    description: 'Sistema de gestão de agendamentos',
 };
 
 export default function RootLayout({

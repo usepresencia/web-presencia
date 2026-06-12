@@ -2,14 +2,14 @@
  * Skeleton de carregamento do Presencia para a sidebar.
  *
  * @module PresenciaSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
 export function PresenciaSkeleton() {
     return (
-        <div className="border-border-light flex h-full w-80 flex-col border-r bg-white">
+        <div className="border-border-light bg-card flex h-full w-80 flex-col border-r">
             <div className="border-border-light space-y-4 border-b p-4">
                 <div className="bg-muted h-6 w-32 animate-pulse rounded" />
                 <div className="bg-muted h-10 w-full animate-pulse rounded-lg" />

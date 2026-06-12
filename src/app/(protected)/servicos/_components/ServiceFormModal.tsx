@@ -2,12 +2,12 @@
  * Modal de formulário para criar ou editar serviço profissional.
  *
  * @module ServiceFormModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
-import type { ProfessionalServiceDTO } from '@/lib/api-client';
+import type { ProfessionalServiceDTO } from '@/api/services';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { X } from 'lucide-react';
 import { ImageUpload } from './ImageUpload';

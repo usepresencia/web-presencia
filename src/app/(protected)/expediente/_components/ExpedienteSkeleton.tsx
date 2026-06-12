@@ -2,7 +2,7 @@
  * Skeleton de carregamento para a listagem de expediente por dia.
  *
  * @module ExpedienteSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

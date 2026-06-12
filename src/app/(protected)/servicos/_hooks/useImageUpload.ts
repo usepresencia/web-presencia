@@ -2,7 +2,7 @@
  * Hook de lógica de upload de imagens com suporte a Cloudinary, validação e defer.
  *
  * @module useImageUpload
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

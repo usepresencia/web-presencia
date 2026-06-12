@@ -2,7 +2,7 @@
  * Página Meu Perfil do profissional.
  *
  * @module MeuPerfilPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Suspense } from 'react';
 import { MeuPerfilContent } from './_components/MeuPerfilContent';

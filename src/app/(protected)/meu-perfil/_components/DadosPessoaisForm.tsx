@@ -2,11 +2,11 @@
  * Formulário Dados Pessoais: nome, telefone, e-mail (readonly), link Alterar senha, Cancelar/Salvar com confirmação e toasts.
  *
  * @module DadosPessoaisForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 
-import type { ProfessionalProfile } from '@/lib/api-client';
+import type { ProfessionalProfile } from '@/api/profile';
 import type { User } from '@/lib/auth/auth.types';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';

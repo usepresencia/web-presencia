@@ -2,7 +2,7 @@
  * Faixa de navegação por dias da semana para seleção de data na agenda.
  *
  * @module AgendaDateStrip
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

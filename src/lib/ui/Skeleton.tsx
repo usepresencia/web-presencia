@@ -2,7 +2,7 @@
  * Componente de placeholder animado para estados de carregamento.
  *
  * @module Skeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { cn } from '@/lib/ui/_utils/cn';
 

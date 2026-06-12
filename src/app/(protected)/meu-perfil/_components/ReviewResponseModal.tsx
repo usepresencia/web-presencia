@@ -4,7 +4,7 @@
  * Chama POST /professional/me/appointments/:id/signal.
  *
  * @module ReviewResponseModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

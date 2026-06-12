@@ -2,11 +2,13 @@
  * Conteúdo principal do Presencia com sidebar, chat e modal de nova conversa.
  *
  * @module PresenciaContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
 
+import { createContactAction, listContactsAction, patchContactAction } from '@/actions/contacts';
+import type { ProfessionalContactDTO, ProfessionalContactPatchBody } from '@/api/contacts';
 import {
     ContactFormModal,
     contactToFormData,
@@ -16,13 +18,7 @@ import {
     type ContactFormMode,
 } from '@/app/(protected)/contatos/_components/ContactFormModal';
 import { NewAppointmentModal } from '@/app/(protected)/contatos/_components/NewAppointmentModal';
-import { validateContactForm } from '@/app/(protected)/contatos/_schemas/contactForm';
-import type { ProfessionalContactDTO, ProfessionalContactPatchBody } from '@/lib/api-client';
-import {
-    createProfessionalContact,
-    patchProfessionalContact,
-    professionalContactsApi,
-} from '@/lib/api-client';
+import { validateContactForm } from '@/lib/config/schema/contact';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Conflict as ConflictMessages, Contacts as ContactsMessages } from '@/lib/errors/messages';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
@@ -69,7 +65,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
 
     const { data: contactsList = [] } = useQuery({
         queryKey: ['professional', 'contacts', 'for-presencia'],
-        queryFn: () => professionalContactsApi.list({ limit: 200 }),
+        queryFn: () => listContactsAction({ limit: 200 }),
         enabled: !!conversationId,
     });
 
@@ -80,7 +76,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
 
     const patchContact = useMutation({
         mutationFn: ({ id, body }: { id: string; body: ProfessionalContactPatchBody }) =>
-            patchProfessionalContact(id, body),
+            patchContactAction(id, body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'contacts'] });
             queryClient.invalidateQueries({ queryKey: ['conversations'] });
@@ -88,8 +84,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
     });
 
     const createContact = useMutation({
-        mutationFn: (body: Parameters<typeof createProfessionalContact>[0]) =>
-            createProfessionalContact(body),
+        mutationFn: (body: Parameters<typeof createContactAction>[0]) => createContactAction(body),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'contacts'] });
             queryClient.invalidateQueries({ queryKey: ['conversations'] });

@@ -1,14 +1,7 @@
-/**
- * Processa o custom token enviado pelo módulo de billing via /auth/claim?token=...
- * Autentica no Firebase, cria a sessão e redireciona para o fluxo de setup de senha.
- *
- * @module ClaimHandler
- * @author agendaflow.com.br
- */
-
+// src/app/auth/claim/_components/ClaimHandler.tsx
 'use client';
 
-import { authService } from '@/lib/auth/auth.service';
+import { activateWithTokenAction } from '@/actions/auth';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -18,12 +11,6 @@ export function ClaimHandler() {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const existing = authService.checkSession();
-        if (existing) {
-            router.replace('/dashboard');
-            return;
-        }
-
         const token = searchParams.get('token');
 
         if (!token) {
@@ -31,12 +18,13 @@ export function ClaimHandler() {
             return;
         }
 
-        authService
-            .activateWithToken(token)
+        const tenant = searchParams.get('tenant');
+
+        activateWithTokenAction(token)
             .then(() => {
-                // Sessão criada com isFirstLogin: true.
-                // LoginRightPanel vai exibir SetupPasswordForm automaticamente.
-                router.replace('/login');
+                const params = new URLSearchParams({ setup: '1' });
+                if (tenant) params.set('tenant', tenant);
+                router.replace(`/login?${params.toString()}`);
             })
             .catch(() => {
                 setError('Link de ativação inválido ou expirado. Solicite um novo link.');
@@ -50,10 +38,7 @@ export function ClaimHandler() {
                     <div className="bg-secondary ring-destructive/30 rounded-xl p-6 ring-1">
                         <p className="text-destructive text-sm font-medium">{error}</p>
                     </div>
-                    <a
-                        href="https://use.agendaflow.com.br"
-                        className="text-accent text-sm hover:opacity-80"
-                    >
+                    <a href="/login" className="text-accent text-sm hover:opacity-80">
                         Voltar ao início
                     </a>
                 </div>

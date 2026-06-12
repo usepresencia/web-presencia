@@ -2,7 +2,7 @@
  * Classes Tailwind reutilizáveis para inputs e labels de formulário.
  *
  * @module form-styles
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 export const inputClass =

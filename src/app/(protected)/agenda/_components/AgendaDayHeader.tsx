@@ -2,7 +2,7 @@
  * Cabeçalho do dia selecionado na agenda com título, contagem e filtro por status.
  *
  * @module AgendaDayHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Modal de formulário para criar, editar ou reativar contato.
  *
  * @module ContactFormModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
@@ -11,7 +11,7 @@ import type {
     CreateContactDto,
     ProfessionalContactDTO,
     ProfessionalContactStage,
-} from '@/lib/api-client';
+} from '@/api/contacts';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { X } from 'lucide-react';
 import { STAGE_LABELS } from '../_utils/constants';
