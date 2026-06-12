@@ -74,6 +74,14 @@
     --chat-bubble-sent: hsl(228 30% 8%);
     --chat-bubble-sent-foreground: hsl(228 15% 55%);
 
+    /* Avatar palette */
+    --avatar-1: hsl(271 81% 56%);
+    --avatar-2: hsl(217 91% 60%);
+    --avatar-3: hsl(142 72% 33%);
+    --avatar-4: var(--accent);
+    --avatar-5: hsl(330 81% 60%);
+    --avatar-6: hsl(239 84% 67%);
+
     /* Shadows / Glow */
     --glow-accent: 0 0 40px hsl(22 91% 51% / 0.25);
     --glow-accent-strong: 0 0 80px hsl(22 91% 51% / 0.35);
@@ -115,4 +123,10 @@
     --color-border-light: var(--border-light);
     --color-chat-bubble-sent: var(--chat-bubble-sent);
     --color-chat-bubble-sent-foreground: var(--chat-bubble-sent-foreground);
+    --color-avatar-1: var(--avatar-1);
+    --color-avatar-2: var(--avatar-2);
+    --color-avatar-3: var(--avatar-3);
+    --color-avatar-4: var(--avatar-4);
+    --color-avatar-5: var(--avatar-5);
+    --color-avatar-6: var(--avatar-6);
 }
