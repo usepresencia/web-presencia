@@ -106,7 +106,7 @@ export function WhatsAppConnectionsSidebar({
                                             e.stopPropagation();
                                             setConnectionToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1 text-gray-500"
+                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1"
                                         title="Desconectar"
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />
@@ -183,7 +183,7 @@ export function WhatsAppConnectionsSidebar({
                                             e.stopPropagation();
                                             setConnectionToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive rounded p-1.5 text-gray-500"
+                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1.5"
                                         title="Desconectar"
                                     >
                                         <Trash2 className="h-4 w-4" />

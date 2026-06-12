@@ -109,7 +109,7 @@ export function PresenciaNewConversationModal({
                                                 {displayName}
                                             </span>
                                             {!hasConversation && (
-                                                <span className="block truncate text-xs text-gray-400">
+                                                <span className="text-muted-foreground block truncate text-xs">
                                                     Sem conversa
                                                 </span>
                                             )}

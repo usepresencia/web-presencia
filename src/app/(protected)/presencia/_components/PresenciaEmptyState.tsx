@@ -29,7 +29,7 @@ export function PresenciaEmptyState({ onOpenNewConversation }: PresenciaEmptySta
                     />
                 </div>
                 <h3 className="text-foreground mb-2 text-lg font-semibold">Presencia</h3>
-                <p className="mb-8 max-w-xs text-sm leading-relaxed text-gray-500">
+                <p className="text-muted-foreground mb-8 max-w-xs text-sm leading-relaxed">
                     Selecione uma conversa na lista ou escolha um contato para abrir a conversa.
                 </p>
                 <button
