@@ -51,7 +51,7 @@ export function AvaliacoesPendentesTable() {
                     </div>
                 ) : (
                     <div className="w-full overflow-auto">
-                        <div className="min-w-[32rem] text-sm">
+                        <div className="min-w-lg text-sm">
                             <div
                                 className="border-primary/15 bg-muted/50 grid w-full border-b"
                                 style={{

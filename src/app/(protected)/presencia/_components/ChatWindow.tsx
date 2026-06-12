@@ -172,9 +172,9 @@ export function ChatWindow({
 
     return (
         <div className="bg-background flex h-full flex-col">
-            <header className="border-border-light bg-card relative isolate z-10 flex flex-shrink-0 items-center justify-between border-b px-6 py-4">
+            <header className="border-border-light bg-card relative isolate z-10 flex shrink-0 items-center justify-between border-b px-6 py-4">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="bg-secondary text-accent flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-semibold">
+                    <div className="bg-secondary text-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold">
                         {displayName.substring(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -251,7 +251,7 @@ export function ChatWindow({
                                             }`}
                                         >
                                             {msg.contentText && (
-                                                <p className="break-words whitespace-pre-wrap">
+                                                <p className="wrap-break-words whitespace-pre-wrap">
                                                     {msg.contentText}
                                                 </p>
                                             )}
@@ -293,7 +293,7 @@ export function ChatWindow({
                 <div ref={messagesEndRef} className="h-4" />
             </div>
 
-            <div className="border-border-light bg-card flex-shrink-0 border-t p-4">
+            <div className="border-border-light bg-card shrink-0 border-t p-4">
                 <div className="mb-3 flex items-center gap-2">
                     <button
                         type="button"

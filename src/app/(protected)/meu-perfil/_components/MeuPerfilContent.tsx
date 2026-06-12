@@ -41,7 +41,7 @@ export function MeuPerfilContent() {
             </div>
 
             <div className="relative z-0 flex min-h-0 flex-1 flex-col md:flex-row">
-                <div className="relative z-0 flex-shrink-0">
+                <div className="relative z-0 shrink-0">
                     <MeuPerfilSidebar
                         user={user}
                         profile={profile ?? null}
