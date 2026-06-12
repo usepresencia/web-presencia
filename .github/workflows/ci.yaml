@@ -46,11 +46,11 @@ jobs:
               run: npm run build
               env:
                   SKIP_ENV_VALIDATION: 1
-                  NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+                  NEXT_PUBLIC_API_DOMAIN: ${{ secrets.NEXT_PUBLIC_API_DOMAIN }}
+                  NEXT_PUBLIC_ADMIN_DOMAIN: ${{ secrets.NEXT_PUBLIC_ADMIN_DOMAIN }}
                   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ${{ secrets.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}
                   NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: ${{ secrets.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET }}
                   NEXT_PUBLIC_META_APP_ID: ${{ secrets.NEXT_PUBLIC_META_APP_ID }}
-                  NEXT_PUBLIC_ADMIN_PRESENCIA_URL: ${{ secrets.NEXT_PUBLIC_ADMIN_PRESENCIA_URL }}
 
     release:
         runs-on: ubuntu-latest

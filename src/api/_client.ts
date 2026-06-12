@@ -29,7 +29,7 @@ function safeParseErrorMessage(text: string): string | null {
 }
 
 async function request<T>(path: string, options: RequestOptions): Promise<T> {
-    const url = `${serverEnv.API_BASE_URL}${path}`;
+    const url = `${serverEnv.API_DOMAIN}${path}`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15_000);
 

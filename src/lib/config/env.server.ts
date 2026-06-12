@@ -1,7 +1,7 @@
 import { z } from 'zod/v4';
 
 const schema = z.object({
-    API_BASE_URL: z.string().min(1, 'API_BASE_URL é obrigatório'),
+    API_DOMAIN: z.string().min(1, 'API_DOMAIN é obrigatório'),
     FIREBASE_API_KEY: z.string().min(1, 'FIREBASE_API_KEY é obrigatório'),
     FIREBASE_PROJECT_ID: z.string().min(1, 'FIREBASE_PROJECT_ID é obrigatório'),
     CLOUDINARY_API_KEY: z.string().min(1, 'CLOUDINARY_API_KEY é obrigatório no servidor'),
@@ -18,7 +18,7 @@ function parseServerEnv() {
     }
 
     const result = schema.safeParse({
-        API_BASE_URL: process.env.API_BASE_URL,
+        API_DOMAIN: process.env.API_DOMAIN,
         FIREBASE_API_KEY: process.env.FIREBASE_API_KEY,
         FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
         CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY,
