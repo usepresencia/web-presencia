@@ -2,7 +2,7 @@
  * Seletor de tenant/ambiente de trabalho após login.
  *
  * @module TenantSelector
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

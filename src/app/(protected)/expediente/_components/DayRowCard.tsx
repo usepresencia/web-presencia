@@ -2,7 +2,7 @@
  * Card expansível para configurar janelas de expediente de um dia da semana.
  *
  * @module DayRowCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

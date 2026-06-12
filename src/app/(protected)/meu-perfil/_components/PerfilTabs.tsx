@@ -2,7 +2,7 @@
  * Abas do perfil do profissional: Biografia e Endereço. Salvar chama PATCH /professional/me (sem senha).
  *
  * @module PerfilTabs
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

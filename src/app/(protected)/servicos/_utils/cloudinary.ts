@@ -3,7 +3,7 @@
  * Usado por ImageUpload (serviços, futuramente foto do profissional).
  *
  * @module cloudinary
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { clientEnv as env } from '@/lib/config/env.client';
 

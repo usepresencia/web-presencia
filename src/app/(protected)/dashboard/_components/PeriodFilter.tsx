@@ -2,7 +2,7 @@
  * Filtro de período do dashboard (hoje, 7 dias, 15 dias ou personalizado).
  *
  * @module PeriodFilter
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Conteúdo principal do painel Presencia com listagem de perfis e formulário de edição.
  *
  * @module PainelPresenciaContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

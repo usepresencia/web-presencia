@@ -3,7 +3,7 @@
  * Usado pelo layout protegido com tokens do design system.
  *
  * @module sidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Abas (Radix Tabs) com TabsList, TabsTrigger e TabsContent.
  *
  * @module tabs
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

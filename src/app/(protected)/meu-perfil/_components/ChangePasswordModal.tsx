@@ -2,7 +2,7 @@
  * Modal para alterar senha via Firebase Auth (reauth + updatePassword).
  *
  * @module ChangePasswordModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

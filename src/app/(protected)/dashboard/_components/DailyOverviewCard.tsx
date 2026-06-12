@@ -2,7 +2,7 @@
  * Card de visão geral do período com horas ocupadas/disponíveis e receita prevista.
  *
  * @module DailyOverviewCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

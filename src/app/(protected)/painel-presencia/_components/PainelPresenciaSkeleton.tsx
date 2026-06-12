@@ -2,7 +2,7 @@
  * Skeleton de carregamento para o painel Presencia.
  *
  * @module PainelPresenciaSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

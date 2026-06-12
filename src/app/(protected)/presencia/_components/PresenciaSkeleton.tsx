@@ -2,7 +2,7 @@
  * Skeleton de carregamento do Presencia para a sidebar.
  *
  * @module PresenciaSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

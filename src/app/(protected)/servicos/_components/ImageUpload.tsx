@@ -2,7 +2,7 @@
  * Componente de upload de imagens com suporte a Cloudinary, arrastar-e-soltar e colar URL.
  *
  * @module ImageUpload
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

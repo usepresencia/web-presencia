@@ -2,7 +2,7 @@
  * Cabeçalho do dashboard com saudação ao usuário e filtro de período.
  *
  * @module DashboardHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

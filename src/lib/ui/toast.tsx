@@ -2,7 +2,7 @@
  * Toaster de notificações.
  *
  * @module Toast
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

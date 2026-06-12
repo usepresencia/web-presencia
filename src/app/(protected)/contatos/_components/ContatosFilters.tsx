@@ -2,7 +2,7 @@
  * Filtros de busca, estágio e tag para a lista de contatos.
  *
  * @module ContatosFilters
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

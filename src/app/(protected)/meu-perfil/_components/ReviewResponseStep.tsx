@@ -2,7 +2,7 @@
  * Apresentação de um passo do modal: pergunta + opções clicáveis.
  *
  * @module ReviewResponseStep
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

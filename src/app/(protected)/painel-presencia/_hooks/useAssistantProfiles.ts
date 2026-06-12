@@ -2,7 +2,7 @@
  * Hook que gerencia perfis do assistente: listagem, seleção, criação, edição e salvamento.
  *
  * @module useAssistantProfiles
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

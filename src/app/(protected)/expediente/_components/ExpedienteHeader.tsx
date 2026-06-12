@@ -2,7 +2,7 @@
  * Cabeçalho da página de expediente com título e botão de salvar.
  *
  * @module ExpedienteHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

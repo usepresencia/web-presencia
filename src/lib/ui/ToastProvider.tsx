@@ -2,7 +2,7 @@
  * Provedor que monta o Toaster e registra a função show no registry.
  *
  * @module ToastProvider
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -2,7 +2,7 @@
  * Card de exibição de um agendamento com dados do cliente, serviço, horário e status.
  *
  * @module AppointmentCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

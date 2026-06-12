@@ -117,7 +117,7 @@ FIREBASE_PROJECT_ID=<same value as NEXT_PUBLIC_FIREBASE_PROJECT_ID>
 - [ ] **Step 3: Verify TypeScript compiles**
 
 ```bash
-cd /Users/cesarpisa/Projects/Presencia/web-agendaflow
+cd /Users/cesarpisa/Projects/Presencia/web-presencia
 npx tsc --noEmit 2>&1 | head -40
 ```
 
@@ -134,7 +134,7 @@ Expected: only errors related to files that still import the old `getServerCloud
 - [ ] **Step 1: Create directory and file**
 
 ```bash
-mkdir -p /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/api
+mkdir -p /Users/cesarpisa/Projects/Presencia/web-presencia/src/api
 ```
 
 ```ts
@@ -682,7 +682,7 @@ Expected: no errors in `src/lib/auth/session.ts`.
 - [ ] **Step 1: Create directory and file**
 
 ```bash
-mkdir -p /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/actions
+mkdir -p /Users/cesarpisa/Projects/Presencia/web-presencia/src/actions
 ```
 
 ```ts
@@ -1427,24 +1427,24 @@ npx tsc --noEmit 2>&1 | grep "next.config" | head -10
 - [ ] **Step 1: Delete files**
 
 ```bash
-rm -rf /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/firebase
-rm /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/auth/auth.service.ts
-rm /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/auth/auth.storage.ts
-rm /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/auth/auth.mappers.ts
-rm /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/dev/DevAccessModal.tsx
-rm /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/dev/dev-session.ts
+rm -rf /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/firebase
+rm /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/auth/auth.service.ts
+rm /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/auth/auth.storage.ts
+rm /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/auth/auth.mappers.ts
+rm /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/dev/DevAccessModal.tsx
+rm /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/dev/dev-session.ts
 ```
 
 - [ ] **Step 2: Check if lib/dev is now empty**
 
 ```bash
-ls /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/dev/
+ls /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/dev/
 ```
 
 If empty, remove the directory:
 
 ```bash
-rmdir /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/dev/
+rmdir /Users/cesarpisa/Projects/Presencia/web-presencia/src/lib/dev/
 ```
 
 ---
@@ -1454,7 +1454,7 @@ rmdir /Users/cesarpisa/Projects/Presencia/web-agendaflow/src/lib/dev/
 - [ ] **Step 1: TypeScript full check**
 
 ```bash
-cd /Users/cesarpisa/Projects/Presencia/web-agendaflow && npx tsc --noEmit 2>&1
+cd /Users/cesarpisa/Projects/Presencia/web-presencia && npx tsc --noEmit 2>&1
 ```
 
 Expected: zero errors. Fix any remaining import errors (typically files that still import from `@/lib/api-client` for auth, or reference the old `session` field from `AuthContextType`).

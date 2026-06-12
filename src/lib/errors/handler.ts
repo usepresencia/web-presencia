@@ -4,7 +4,7 @@
  * Nunca exibe mensagem crua ao usuário; usa mapeamento por status/código.
  *
  * @module handler
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import type { ToasterProps } from '@/lib/ui/toast';

@@ -2,7 +2,7 @@
  * Página principal da agenda com visualização dos agendamentos do dia.
  *
  * @module AgendaPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { AgendaContent } from './_components/AgendaContent';

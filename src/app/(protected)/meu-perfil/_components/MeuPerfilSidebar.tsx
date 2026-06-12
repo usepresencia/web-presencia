@@ -3,7 +3,7 @@
  * Clique na foto chama onOpenPhotoModal (modal de alterar foto é renderizado no Content).
  *
  * @module MeuPerfilSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

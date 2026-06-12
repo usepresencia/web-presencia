@@ -2,7 +2,7 @@
  * Conteúdo principal da página Meu Perfil: header + sidebar + painel (abas + tabela).
  *
  * @module MeuPerfilContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

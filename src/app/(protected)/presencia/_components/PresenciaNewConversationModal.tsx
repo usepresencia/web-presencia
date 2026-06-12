@@ -2,7 +2,7 @@
  * Modal para iniciar nova conversa selecionando um contato.
  *
  * @module PresenciaNewConversationModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -3,7 +3,7 @@
  * Usa GET /professional/me/google-calendar/connections.
  *
  * @module useCalendarioConnections
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

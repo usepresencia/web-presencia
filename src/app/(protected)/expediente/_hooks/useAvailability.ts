@@ -2,7 +2,7 @@
  * Hook que gerencia o carregamento, edição e salvamento do expediente do profissional.
  *
  * @module useAvailability
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

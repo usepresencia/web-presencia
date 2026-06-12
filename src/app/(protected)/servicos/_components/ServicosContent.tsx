@@ -2,7 +2,7 @@
  * Conteúdo principal da página de serviços com CRUD e filtros.
  *
  * @module ServicosContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

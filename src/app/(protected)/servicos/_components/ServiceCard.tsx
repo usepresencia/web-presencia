@@ -2,7 +2,7 @@
  * Card de exibição de um serviço profissional com ações de editar, ativar e excluir.
  *
  * @module ServiceCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

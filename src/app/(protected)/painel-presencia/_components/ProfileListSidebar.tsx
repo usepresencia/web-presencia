@@ -2,7 +2,7 @@
  * Sidebar com lista de perfis do assistente e ações de seleção, padrão e exclusão.
  *
  * @module ProfileListSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

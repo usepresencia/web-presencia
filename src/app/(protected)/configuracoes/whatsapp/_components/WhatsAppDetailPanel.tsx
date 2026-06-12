@@ -2,7 +2,7 @@
  * Painel de detalhe: estado vazio, wizard (escolha do método → integração → resultado) ou detalhe da conexão.
  *
  * @module WhatsAppDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

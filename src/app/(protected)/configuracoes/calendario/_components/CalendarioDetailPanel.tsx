@@ -2,7 +2,7 @@
  * Painel de detalhe: estado vazio (instruções + conectar) ou detalhe do calendário selecionado.
  *
  * @module CalendarioDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Sidebar da página de configurações: lista de integrações (WhatsApp, Calendário, Notificações).
  *
  * @module ConfiguracoesSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

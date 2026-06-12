@@ -2,7 +2,7 @@
  * Modal de formulário para criar, editar ou reativar contato.
  *
  * @module ContactFormModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

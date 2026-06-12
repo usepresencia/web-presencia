@@ -4,7 +4,7 @@
  * Confirmação antes de salvar; toasts de sucesso/erro.
  *
  * @module ProfilePhotoModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

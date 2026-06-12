@@ -2,7 +2,7 @@
  * Formulário de login com e-mail/senha e validação.
  *
  * @module LoginForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

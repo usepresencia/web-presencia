@@ -2,7 +2,7 @@
  * Hooks para mensagens e conversas do Presencia (envio, toggle auto-reply).
  *
  * @module useChat
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import {

@@ -2,7 +2,7 @@
  * Layout raiz da aplicação com provedores de autenticação e queries.
  *
  * @module RootLayout
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { AuthProvider } from '@/lib/providers/AuthProvider';
 import { QueryProvider } from '@/lib/providers/QueryProvider';

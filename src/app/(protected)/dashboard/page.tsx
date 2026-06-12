@@ -2,7 +2,7 @@
  * Página principal do dashboard com painel de controle do sistema.
  *
  * @module DashboardPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { DashboardContent } from './_components/DashboardContent';

@@ -2,7 +2,7 @@
  * Conteúdo principal do dashboard com resumo, cards de estatísticas e listas.
  *
  * @module DashboardContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

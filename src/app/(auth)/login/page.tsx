@@ -2,7 +2,7 @@
  * Página de login com carrossel de mensagens e formulário de acesso.
  *
  * @module LoginPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import Image from 'next/image';

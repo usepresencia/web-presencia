@@ -2,7 +2,7 @@
  * Janela de chat do Presencia com listagem de mensagens e envio.
  *
  * @module ChatWindow
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

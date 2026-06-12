@@ -2,7 +2,7 @@
  * Modal de formulário para criar ou editar serviço profissional.
  *
  * @module ServiceFormModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

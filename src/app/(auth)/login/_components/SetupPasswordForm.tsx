@@ -2,7 +2,7 @@
  * Formulário de configuração de senha para usuários no primeiro login.
  *
  * @module SetupPasswordForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -2,7 +2,7 @@
  * Abas do formulário de perfil do assistente (básico, linguística, intenções, princípios).
  *
  * @module ProfileFormTabs
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

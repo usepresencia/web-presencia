@@ -2,7 +2,7 @@
  * Card de exibição de um contato com dados, estágio e ações de editar/abrir Presencia.
  *
  * @module ContactCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

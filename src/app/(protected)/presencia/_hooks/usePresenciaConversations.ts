@@ -2,7 +2,7 @@
  * Hook para listar conversas do Presencia com refetch periódico.
  *
  * @module usePresenciaConversations
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

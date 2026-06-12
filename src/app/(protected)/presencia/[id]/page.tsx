@@ -2,7 +2,7 @@
  * Página de conversa individual do Presencia por ID.
  *
  * @module PresenciaConversationPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { PresenciaContent } from '../_components/PresenciaContent';
 

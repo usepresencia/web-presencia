@@ -2,7 +2,7 @@
  * Cabeçalho da página Painel Presencia (padrão das demais telas, sem botão).
  *
  * @module PainelPresenciaHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Hook para listar, selecionar, adicionar, desconectar e definir padrão de conexões WhatsApp.
  *
  * @module useWhatsAppConnections
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

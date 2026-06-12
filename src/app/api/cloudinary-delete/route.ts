@@ -2,7 +2,7 @@
  * Rota de API para exclusão de imagens no Cloudinary a partir da URL.
  *
  * @module cloudinary-delete
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { getServerCloudinaryEnv } from '@/lib/config/env.server';
 import { NextResponse } from 'next/server';

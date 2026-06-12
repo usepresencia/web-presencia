@@ -2,7 +2,7 @@
  * Escolha do método de conexão: CoEx ou número exclusivo (Embedded Signup).
  *
  * @module WhatsAppMethodChoice
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

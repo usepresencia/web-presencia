@@ -2,7 +2,7 @@
  * Área de arrastar-e-soltar para upload de imagens.
  *
  * @module ImageDropzone
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

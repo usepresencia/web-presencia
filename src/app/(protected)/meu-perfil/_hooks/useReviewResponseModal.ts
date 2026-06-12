@@ -3,7 +3,7 @@
  * Controla passo atual, respostas por passo e envio via POST .../signal.
  *
  * @module useReviewResponseModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Conteúdo principal da página de contatos com filtros, lista e ações.
  *
  * @module ContatosContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

@@ -2,7 +2,7 @@
  * Cabeçalho da página de contatos com título e botão de adicionar.
  *
  * @module ContatosHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

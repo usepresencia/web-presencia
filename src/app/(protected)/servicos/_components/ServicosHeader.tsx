@@ -2,7 +2,7 @@
  * Cabeçalho da página de serviços com título e botão de adicionar.
  *
  * @module ServicosHeader
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -2,7 +2,7 @@
  * Utilitários compartilhados para autenticação: labels de roles e resolução de tenant.
  *
  * @module auth.utils
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import type { SessionInfo, Tenant } from './auth.types';

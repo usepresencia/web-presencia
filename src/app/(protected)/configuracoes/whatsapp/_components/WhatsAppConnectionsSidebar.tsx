@@ -2,7 +2,7 @@
  * Sidebar com lista de conexões WhatsApp e ações (seleção, padrão, desconectar).
  *
  * @module WhatsAppConnectionsSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

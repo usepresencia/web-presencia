@@ -3,7 +3,7 @@
  * Exibido quando o usuário clica em "Alterar senha". Não envia nada à API de perfil.
  *
  * @module ChangePasswordFields
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

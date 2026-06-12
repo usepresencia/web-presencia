@@ -2,7 +2,7 @@
  * Modal para agendar novo atendimento: seleção de contato, serviço, data e horário.
  *
  * @module NewAppointmentModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

@@ -2,7 +2,7 @@
  * Sidebar do Presencia com lista de conversas e busca.
  *
  * @module PresenciaSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

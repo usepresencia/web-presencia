@@ -5,7 +5,7 @@
  * Fluxo de login normal: LoginForm → TenantSelector → /dashboard
  *
  * @module LoginRightPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

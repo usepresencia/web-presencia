@@ -2,7 +2,7 @@
  * Página de gerenciamento de serviços e ofertas disponíveis.
  *
  * @module ServicosPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { Metadata } from 'next';
 import { ServicosContent } from './_components/ServicosContent';

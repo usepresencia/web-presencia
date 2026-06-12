@@ -2,7 +2,7 @@
  * Constantes e labels dos estágios de contato do profissional.
  *
  * @module constants
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import type { ProfessionalContactStage } from '@/api/contacts';
 

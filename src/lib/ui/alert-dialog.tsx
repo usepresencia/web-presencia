@@ -2,7 +2,7 @@
  * Diálogo de alerta (Radix) para confirmações e avisos.
  *
  * @module alert-dialog
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

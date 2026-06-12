@@ -2,7 +2,7 @@
  * Filtros da página de serviços: busca por nome e status ativo/inativo.
  *
  * @module ServicosFilters
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

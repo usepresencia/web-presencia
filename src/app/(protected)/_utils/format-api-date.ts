@@ -4,7 +4,7 @@
  * NÃO devemos usar new Date() + conversão de timezone: lemos as partes direto da string.
  *
  * @module format-api-date
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 /**

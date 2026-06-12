@@ -2,7 +2,7 @@
  * Card que exibe a fila de recepção com atividades recentes de automação.
  *
  * @module ReceptionQueueCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

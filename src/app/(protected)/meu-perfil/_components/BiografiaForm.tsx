@@ -2,7 +2,7 @@
  * Formulário Biografia: bio, nome, telefone, e-mail (readonly), link Alterar senha (inline Firebase). PATCH /professional/me sem senha.
  *
  * @module BiografiaForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

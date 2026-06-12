@@ -2,7 +2,7 @@
  * Card de lista em formato timeline para o dashboard (próximos, recentes, recepção).
  *
  * @module DashboardTimelineCard
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

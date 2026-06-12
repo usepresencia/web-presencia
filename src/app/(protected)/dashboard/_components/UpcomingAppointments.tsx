@@ -2,7 +2,7 @@
  * Card que lista os próximos atendimentos agendados do profissional.
  *
  * @module UpcomingAppointments
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

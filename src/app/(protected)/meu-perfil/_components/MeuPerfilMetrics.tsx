@@ -3,7 +3,7 @@
  * Usa GET /presencia/metrics (noShowRate, avgTimeToBookMinutes, bookingCompletionRate, triggerConversionRate).
  *
  * @module MeuPerfilMetrics
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

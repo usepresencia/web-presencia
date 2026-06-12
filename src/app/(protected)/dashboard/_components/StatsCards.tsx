@@ -2,7 +2,7 @@
  * Cards de estatísticas de agendamentos (agendados, confirmados, finalizados, cancelados).
  *
  * @module StatsCards
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

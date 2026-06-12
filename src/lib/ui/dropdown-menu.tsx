@@ -2,7 +2,7 @@
  * Menu dropdown com opções e suporte a animação (Framer Motion).
  *
  * @module dropdown-menu
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

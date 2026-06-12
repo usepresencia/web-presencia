@@ -2,7 +2,7 @@
  * Esqueleto de carregamento para a grade de cards de contatos.
  *
  * @module ContatosSkeleton
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

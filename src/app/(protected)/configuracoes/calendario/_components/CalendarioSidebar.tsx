@@ -2,7 +2,7 @@
  * Sidebar com lista de calendários conectados e botão para conectar.
  *
  * @module CalendarioSidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

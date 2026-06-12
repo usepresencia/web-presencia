@@ -3,7 +3,7 @@
  * (cabeçalho + conteúdo), sem collapse e sem card englobando.
  *
  * @module NotificacoesDetailPanel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

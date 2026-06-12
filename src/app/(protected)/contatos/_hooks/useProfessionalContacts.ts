@@ -2,7 +2,7 @@
  * Hook para listar e atualizar contatos do profissional com filtros e paginação.
  *
  * @module useProfessionalContacts
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

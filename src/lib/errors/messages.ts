@@ -3,7 +3,7 @@
  * Use estas constantes em vez de strings soltas ou mensagens cruas da API.
  *
  * @module messages
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 /** Erro genérico quando não for possível mapear o erro. */

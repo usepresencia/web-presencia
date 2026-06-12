@@ -3,7 +3,7 @@
  * Usado por useReviewResponseModal e ReviewResponseModal.
  *
  * @module review-response-steps
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import type { ProfessionalSignalType } from '@/api/appointments';
 

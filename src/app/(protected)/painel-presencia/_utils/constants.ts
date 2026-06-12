@@ -2,7 +2,7 @@
  * Constantes e utilitários do painel Presencia (perfis, intenções, tons).
  *
  * @module constants
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import type { AssistantProfileDTO } from '@/api/assistant';
 

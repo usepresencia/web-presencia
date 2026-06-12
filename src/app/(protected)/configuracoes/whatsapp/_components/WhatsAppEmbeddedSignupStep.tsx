@@ -2,7 +2,7 @@
  * Step de integração: container para o Embedded Signup da Meta (ou fallback para desenvolvimento).
  *
  * @module WhatsAppEmbeddedSignupStep
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

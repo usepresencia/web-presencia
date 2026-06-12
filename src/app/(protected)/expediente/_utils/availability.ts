@@ -2,7 +2,7 @@
  * Utilitários para manipulação de janelas de expediente e disponibilidade por dia.
  *
  * @module availability
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import type { AvailabilityResponse } from '@/api/availability';
 

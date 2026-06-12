@@ -3,7 +3,7 @@
  * Usa primitivos de src/lib/ui/sidebar (colapsável no desktop, overlay no mobile).
  *
  * @module Sidebar
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

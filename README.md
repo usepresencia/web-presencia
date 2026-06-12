@@ -1,4 +1,4 @@
-# AgendaFlow – Gestor de Audiência
+# Presencia – Gestor de Audiência
 
 **Projeto interno.** Código e documentação são de uso restrito a colaboradores da empresa. Não divulgar fora do ambiente corporativo.
 
@@ -6,7 +6,7 @@
 
 ## Sobre o projeto
 
-O **AgendaFlow** é o frontend web do sistema de gestão de atendimento. Permite ao profissional gerenciar agenda, contatos, serviços, expediente, integrações (calendário, WhatsApp) e o painel de presença (atendimento em tempo real).
+O **Presencia** é o frontend web do sistema de gestão de atendimento. Permite ao profissional gerenciar agenda, contatos, serviços, expediente, integrações (calendário, WhatsApp) e o painel de presença (atendimento em tempo real).
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Firebase (auth), TanStack Query.
 - **Repositório:** monorepo com apenas o app web nesta raiz; a API é um projeto separado.
@@ -25,8 +25,8 @@ O **AgendaFlow** é o frontend web do sistema de gestão de atendimento. Permite
 ### 1. Clonar e instalar
 
 ```bash
-git clone <url-do-repositorio-interno> web-agendaflow
-cd web-agendaflow
+git clone <url-do-repositorio-interno> web-presencia
+cd web-presencia
 npm ci
 ```
 

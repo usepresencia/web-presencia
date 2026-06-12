@@ -3,7 +3,7 @@
  * GET /professional/me/addresses, POST/PATCH/DELETE /professional/me/addresses(/:id).
  *
  * @module EnderecoForm
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

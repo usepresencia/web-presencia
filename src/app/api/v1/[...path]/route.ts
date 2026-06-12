@@ -3,7 +3,7 @@
  * Resolve o bloqueio CORS quando origens externas (ex: billing) redirecionam para o app.
  *
  * @module api/v1/proxy
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import { clientEnv } from '@/lib/config/env.client';

@@ -2,7 +2,7 @@
  * Conteúdo principal do Presencia com sidebar, chat e modal de nova conversa.
  *
  * @module PresenciaContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

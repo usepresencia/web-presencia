@@ -3,7 +3,7 @@
  * Para ser usado dentro do container direito de /configuracoes.
  *
  * @module CalendarioIntegrationBody
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

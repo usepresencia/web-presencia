@@ -2,7 +2,7 @@
  * Hook para carregar e gerenciar serviços profissionais do tenant.
  *
  * @module useServices
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

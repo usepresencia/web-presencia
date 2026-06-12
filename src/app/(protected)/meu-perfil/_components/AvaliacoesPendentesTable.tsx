@@ -4,7 +4,7 @@
  * Ações: dropdown (dots) com Detalhes do agendamento (mesmo endpoint da agenda) e Responder (modal de respostas/sinal).
  *
  * @module AvaliacoesPendentesTable
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

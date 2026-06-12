@@ -2,7 +2,7 @@
  * Hook para gerenciar o estado da agenda do dia: data selecionada, filtros e lista de agendamentos.
  *
  * @module useAgendaDay
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

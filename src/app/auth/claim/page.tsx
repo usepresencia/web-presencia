@@ -5,7 +5,7 @@
  * O token é um Firebase Custom Token com claims do usuário ativado.
  *
  * @module ClaimPage
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import { Suspense } from 'react';

@@ -2,7 +2,7 @@
  * Lista de atendimentos recentes no formato timeline do dashboard.
  *
  * @module RecentAppointments
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

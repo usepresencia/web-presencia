@@ -2,7 +2,7 @@
  * Modal de detalhes do agendamento: foto do contato, stage, data/hora, serviço/valor e botão Cancelar.
  *
  * @module AppointmentDetailModal
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

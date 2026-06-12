@@ -2,7 +2,7 @@
  * Merge condicional de classes Tailwind CSS.
  *
  * @module cn
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';

@@ -2,7 +2,7 @@
  * Tooltip (Radix) com conteúdo, seta e portal.
  *
  * @module tooltip
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

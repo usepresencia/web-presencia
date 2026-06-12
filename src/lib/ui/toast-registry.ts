@@ -2,7 +2,7 @@
  * Registry para expor a função show do Toaster globalmente (handler, hooks, etc.).
  *
  * @module toast-registry
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 import type { ToasterRef } from './toast';

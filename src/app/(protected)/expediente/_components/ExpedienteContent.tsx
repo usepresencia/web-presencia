@@ -2,7 +2,7 @@
  * Conteúdo principal da página de expediente com listagem e edição de horários por dia.
  *
  * @module ExpedienteContent
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 'use client';
 

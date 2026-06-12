@@ -2,7 +2,7 @@
  * Estado vazio do Presencia quando nenhuma conversa está selecionada.
  *
  * @module PresenciaEmptyState
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';

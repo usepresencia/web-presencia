@@ -2,7 +2,7 @@
  * Carrossel de mensagens na tela de login com transição automática.
  *
  * @module LoginCarousel
- * @author agendaflow.com.br
+ * @author presencia.com.br
  */
 
 'use client';
