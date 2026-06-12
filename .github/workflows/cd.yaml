@@ -50,11 +50,12 @@ jobs:
                       NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=${{ secrets.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}
                       NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=${{ secrets.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET }}
                       NEXT_PUBLIC_META_APP_ID=${{ secrets.NEXT_PUBLIC_META_APP_ID }}
+                      NEXT_PUBLIC_ADMIN_PRESENCIA_URL=${{ secrets.NEXT_PUBLIC_ADMIN_PRESENCIA_URL }}
                   tags: |
-                      ghcr.io/${{ github.repository_owner }}/web-agendaflow:latest
-                      ghcr.io/${{ github.repository_owner }}/web-agendaflow:${{ github.event.workflow_run.head_sha }}
+                      ghcr.io/${{ github.repository }}:latest
+                      ghcr.io/${{ github.repository }}:${{ github.event.workflow_run.head_sha }}
 
-            - name: Deploy on OVHcloud
+            - name: Deploy on VPS
               uses: appleboy/ssh-action@v1.2.0
               with:
                   host: ${{ secrets.VPS_HOST }}
@@ -63,22 +64,18 @@ jobs:
                   script: |
                       set -e
 
-                      cd /srv/stack
+                      cd /srv/presencia/
 
                       NEW_TAG="${{ github.event.workflow_run.head_sha }}"
-                      SERVICE="web-agendaflow"
-                      ENV_FILE=".env"
+                      SERVICE="web-presencia"
+                      ENV_FILE=".env.web-presencia"
 
-                      echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-
-                      CURRENT_TAG=$(grep '^WEB_AGENDAFLOW_TAG=' "$ENV_FILE" | cut -d '=' -f2)
-
-                      echo "Tag atual: $CURRENT_TAG"
-                      echo "Nova tag: $NEW_TAG"
+                      echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
                       cp "$ENV_FILE" "${ENV_FILE}.bak"
+                      sed -i "s/^WEB_PRESENCIA_TAG=.*/WEB_PRESENCIA_TAG=$NEW_TAG/" "$ENV_FILE"
 
-                      sed -i "s/^WEB_AGENDAFLOW_TAG=.*/WEB_AGENDAFLOW_TAG=$NEW_TAG/" "$ENV_FILE"
+                      set -a; source "$ENV_FILE"; set +a
 
                       docker compose pull "$SERVICE"
                       docker compose up -d --force-recreate "$SERVICE"
@@ -86,12 +83,13 @@ jobs:
                       echo "Aguardando aplicação subir..."
                       sleep 15
 
-                      if curl -f https://app.agendaflow.com.br/api/health; then
+                      if curl -fk "https://${{ secrets.APP_DOMAIN }}/api/health"; then
                         echo "Deploy validado com sucesso."
                         rm -f "${ENV_FILE}.bak"
                       else
                         echo "Falha no healthcheck. Iniciando rollback..."
                         mv "${ENV_FILE}.bak" "$ENV_FILE"
+                        set -a; source "$ENV_FILE"; set +a
                         docker compose pull "$SERVICE"
                         docker compose up -d --force-recreate "$SERVICE"
                         exit 1

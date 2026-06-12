@@ -5,7 +5,10 @@ RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# Stage 2 – builder (NEXT_PUBLIC_* via build-arg para o next build)
+# Stage 2 – builder
+# NEXT_PUBLIC_* vars are baked into the client bundle at build time.
+# If any are added in the future, declare them as ARG here and pass via --build-arg in CI.
+# Server-only vars (API_BASE_URL, CLOUDINARY_*, FIREBASE_*) are injected at runtime — not needed here.
 FROM node:20-alpine AS builder
 WORKDIR /app
 RUN apk add --no-cache libc6-compat
@@ -21,6 +24,7 @@ ARG NEXT_PUBLIC_FIREBASE_APP_ID
 ARG NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
 ARG NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
 ARG NEXT_PUBLIC_META_APP_ID
+ARG NEXT_PUBLIC_ADMIN_PRESENCIA_URL
 
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_FIREBASE_API_KEY=$NEXT_PUBLIC_FIREBASE_API_KEY
@@ -32,10 +36,11 @@ ENV NEXT_PUBLIC_FIREBASE_APP_ID=$NEXT_PUBLIC_FIREBASE_APP_ID
 ENV NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=$NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
 ENV NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=$NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
 ENV NEXT_PUBLIC_META_APP_ID=$NEXT_PUBLIC_META_APP_ID
+ENV NEXT_PUBLIC_ADMIN_PRESENCIA_URL=$NEXT_PUBLIC_ADMIN_PRESENCIA_URL
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN SKIP_ENV_VALIDATION=1 npm run build
 
 # Stage 3 – runner
 FROM node:20-alpine AS runner
@@ -45,6 +50,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
+RUN apk add --no-cache curl
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 

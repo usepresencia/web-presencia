@@ -12,6 +12,11 @@ const schema = z.object({
 });
 
 function parseServerEnv() {
+    // Skips validation during `next build` in CI/Docker where runtime vars aren't available.
+    if (process.env.SKIP_ENV_VALIDATION) {
+        return {} as z.infer<typeof schema>;
+    }
+
     const result = schema.safeParse({
         API_BASE_URL: process.env.API_BASE_URL,
         FIREBASE_API_KEY: process.env.FIREBASE_API_KEY,
