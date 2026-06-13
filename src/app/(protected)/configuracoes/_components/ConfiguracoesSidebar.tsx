@@ -44,10 +44,10 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
                                 key={section.id}
                                 type="button"
                                 onClick={() => onSelect(section.id)}
-                                className={`flex min-w-30 shrink-0 items-center gap-2 rounded-lg border p-3 text-left transition-all duration-200 ${
+                                className={`flex min-w-30 shrink-0 items-center gap-2 rounded-lg border bg-white p-3 text-left transition-all duration-200 ${
                                     selectedId === section.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-muted hover:scale-[1.02]'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light hover:scale-[1.02]'
                                 }`}
                             >
                                 <span className="shrink-0">{section.icon}</span>
@@ -69,13 +69,15 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
                                 key={section.id}
                                 type="button"
                                 onClick={() => onSelect(section.id)}
-                                className={`flex w-full items-center gap-3 rounded-lg border p-4 text-left transition-all duration-200 ${
+                                className={`flex w-full items-center gap-3 rounded-lg border bg-white p-4 text-left transition-all duration-200 ${
                                     selectedId === section.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-card hover:scale-[1.02]'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light hover:scale-[1.02]'
                                 }`}
                             >
-                                <span className="bg-background/80 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+                                <span
+                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selectedId === section.id ? 'bg-accent/10' : 'bg-background/80'}`}
+                                >
                                     {section.icon}
                                 </span>
                                 <span className="text-foreground font-semibold">

@@ -38,7 +38,7 @@ export function ProfileListSidebar({
                 <div className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="flex items-center gap-2">
                         <Image
-                            src="/icon-logo-presencia-v1.0.png"
+                            src="/image/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
                             width={20}
                             height={20}
@@ -61,10 +61,10 @@ export function ProfileListSidebar({
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border bg-white p-3 transition-colors ${
                                     selectedProfileId === item.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-muted'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light'
                                 }`}
                             >
                                 <button
@@ -91,7 +91,7 @@ export function ProfileListSidebar({
                                                 e.stopPropagation();
                                                 onSetDefault(item.id);
                                             }}
-                                            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-1"
+                                            className={`text-muted-foreground hover:bg-background hover:text-foreground rounded p-1 ${selectedProfileId === item.id ? 'bg-card' : 'bg-muted'}`}
                                             title="Definir como padrão"
                                         >
                                             <Star className="h-3.5 w-3.5" />
@@ -103,7 +103,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1"
+                                        className={`text-muted-foreground hover:bg-destructive/10 hover:text-destructive rounded p-1 ${selectedProfileId === item.id ? 'bg-card' : 'bg-muted'}`}
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-3.5 w-3.5" />
@@ -120,7 +120,7 @@ export function ProfileListSidebar({
                 <div className="p-6">
                     <div className="mb-4 flex items-center gap-2">
                         <Image
-                            src="/icon-logo-presencia-v1.0.png"
+                            src="/image/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
                             width={20}
                             height={20}
@@ -142,10 +142,10 @@ export function ProfileListSidebar({
                         {profileList.map(item => (
                             <div
                                 key={item.id}
-                                className={`rounded-lg border p-4 transition-colors ${
+                                className={`rounded-lg border bg-white p-4 transition-colors ${
                                     selectedProfileId === item.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-muted hover:bg-muted'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light'
                                 }`}
                             >
                                 <button
@@ -172,7 +172,7 @@ export function ProfileListSidebar({
                                                 e.stopPropagation();
                                                 onSetDefault(item.id);
                                             }}
-                                            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded p-1.5"
+                                            className={`text-muted-foreground hover:bg-background hover:text-foreground rounded p-1.5 ${selectedProfileId === item.id ? 'bg-card' : 'bg-muted'}`}
                                             title="Definir como padrão"
                                         >
                                             <Star className="h-4 w-4" />
@@ -184,7 +184,7 @@ export function ProfileListSidebar({
                                             e.stopPropagation();
                                             setProfileToDelete(item);
                                         }}
-                                        className="hover:bg-destructive/10 hover:text-destructive text-muted-foreground rounded p-1.5"
+                                        className={`text-muted-foreground hover:bg-destructive/10 hover:text-destructive rounded p-1.5 ${selectedProfileId === item.id ? 'bg-card' : 'bg-muted'}`}
                                         title="Excluir"
                                     >
                                         <Trash2 className="h-4 w-4" />

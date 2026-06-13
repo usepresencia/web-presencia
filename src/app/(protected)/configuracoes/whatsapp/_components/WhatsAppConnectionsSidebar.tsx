@@ -61,10 +61,10 @@ export function WhatsAppConnectionsSidebar({
                         {connections.map(item => (
                             <div
                                 key={item.id}
-                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 transition-colors ${
+                                className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border bg-white p-3 transition-colors ${
                                     selectedId === item.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-muted'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light'
                                 }`}
                             >
                                 <button
@@ -137,10 +137,10 @@ export function WhatsAppConnectionsSidebar({
                         {connections.map(item => (
                             <div
                                 key={item.id}
-                                className={`rounded-lg border p-4 transition-colors ${
+                                className={`rounded-lg border bg-white p-4 transition-colors ${
                                     selectedId === item.id
-                                        ? 'border-accent bg-secondary'
-                                        : 'border-border-light bg-muted hover:bg-muted'
+                                        ? 'border-accent/50'
+                                        : 'border-border-light'
                                 }`}
                             >
                                 <button

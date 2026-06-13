@@ -24,11 +24,14 @@ export function NotificacoesDetailPanel() {
                 <p className="text-muted-foreground mt-1 text-sm">
                     Configure como você recebe lembretes e notificações
                 </p>
-                <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                <div
+                    className="from-primary/80 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
+                    aria-hidden
+                />
             </div>
             <div className="px-4 py-6 sm:px-8">
                 <div className="space-y-4">
-                    <div className="border-primary/10 bg-background/50 flex items-center justify-between rounded-lg border p-4">
+                    <div className="border-accent/10 bg-card flex items-center justify-between rounded-lg border p-4 shadow-sm">
                         <div className="flex items-start gap-4">
                             <div className="bg-info-muted flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                                 <Calendar className="text-info h-5 w-5" />
@@ -48,7 +51,7 @@ export function NotificacoesDetailPanel() {
                         />
                     </div>
 
-                    <div className="border-primary/10 bg-background/50 flex items-center justify-between rounded-lg border p-4">
+                    <div className="border-accent/10 bg-card flex items-center justify-between rounded-lg border p-4 shadow-sm">
                         <div className="flex items-start gap-4">
                             <div className="bg-success-muted flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                                 <Bell className="text-success h-5 w-5" />

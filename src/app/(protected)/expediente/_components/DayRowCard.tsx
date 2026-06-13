@@ -95,7 +95,7 @@ export function DayRowCard({
                         {windows.map((win, windowIndex) => (
                             <div
                                 key={windowIndex}
-                                className="border-primary/10 bg-background/50 flex flex-wrap items-end gap-2 rounded-lg border p-4"
+                                className="border-primary/10 bg-card flex flex-wrap items-end gap-2 rounded-lg border p-4 shadow-sm"
                             >
                                 <div className="grid w-full grid-cols-[auto_auto] gap-1 sm:w-auto">
                                     <div className="min-w-0">
