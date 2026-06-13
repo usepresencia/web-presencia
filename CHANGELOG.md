@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.5](https://github.com/useagendaflow/web-presencia/compare/v0.0.4...v0.0.5) (2026-06-13)
+
+### Bug Fixes
+
+- **auth:** envia X-Internal-Secret no POST /auth/claim da ativação ([d479289](https://github.com/useagendaflow/web-presencia/commit/d4792893d9e8f127c66bc9e696f4316e9cbd5cd7))
+
 ### 0.0.4 (2026-06-12)
 
 ### Features
