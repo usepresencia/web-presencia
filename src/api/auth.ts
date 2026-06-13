@@ -107,7 +107,10 @@ export async function postAuthSession(idToken: string): Promise<ApiSessionRespon
 export async function postAuthClaim(customToken: string): Promise<ApiSessionResponse> {
     const res = await fetch(`${serverEnv.API_DOMAIN}/auth/claim`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Internal-Secret': serverEnv.CLAIM_SESSION_SECRET,
+        },
         body: JSON.stringify({ token: customToken }),
     });
 
