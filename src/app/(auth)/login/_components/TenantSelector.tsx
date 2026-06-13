@@ -18,7 +18,10 @@ import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 export function TenantSelector() {
     const { sessionInfo, selectTenant, logout } = useAuth();
-    const tenants = useMemo(() => sessionInfo?.tenants ?? [], [sessionInfo?.tenants]);
+    const tenants = useMemo(
+        () => (sessionInfo?.tenants ?? []).filter(t => t.isActive),
+        [sessionInfo?.tenants],
+    );
     const [selectedId, setSelectedId] = useState<string>(
         tenants.length === 1 ? getTenantId(tenants[0]) : '',
     );

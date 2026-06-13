@@ -77,6 +77,8 @@ export async function getSessionInfoAction(): Promise<SessionInfo | null> {
 export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
     const session = await requireSession();
 
+    if (!session.isFirstLogin) throw new Error('Unauthorized');
+
     await firebaseUpdatePassword(session.token, newPassword);
 
     const apiResponse = await postAuthSetupPassword(session.token, newPassword);

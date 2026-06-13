@@ -12,6 +12,7 @@ export type ApiSessionResponse =
               name: string | null;
               avatarUrl: string | null;
               isFounder: boolean;
+              isPlatformUser?: boolean;
           };
           tenants: Array<{
               tenantId: string;
@@ -29,6 +30,7 @@ export interface User {
     email: string;
     name?: string;
     avatarUrl?: string;
+    isPlatformUser?: boolean;
 }
 
 export interface Tenant {

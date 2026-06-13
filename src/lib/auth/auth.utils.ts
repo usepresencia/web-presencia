@@ -48,3 +48,7 @@ export function getTenantId(t: Tenant): string {
 export function getTenantLabel(t: Tenant): string {
     return t.tenantName ?? t.tenantSlug ?? t.id;
 }
+
+export function isInternalUser(user: import('./auth.types').User | null): boolean {
+    return user?.isPlatformUser === true;
+}

@@ -27,8 +27,12 @@ export function LoginRightPanel() {
         if (isLoading) return;
         if (isAuthenticated && currentTenantId && !isFirstLogin) {
             router.replace('/dashboard');
+            return;
         }
-    }, [isAuthenticated, currentTenantId, isLoading, isFirstLogin, router]);
+        if (isAuthenticated && isFirstLogin && !needsPasswordSetup) {
+            router.replace('/login?setup=1');
+        }
+    }, [isAuthenticated, currentTenantId, isLoading, isFirstLogin, needsPasswordSetup, router]);
 
     if (isLoading) {
         return (
@@ -46,8 +50,15 @@ export function LoginRightPanel() {
         return <SetupPasswordForm />;
     }
 
-    if (isAuthenticated && currentTenantId) {
-        return null;
+    if (
+        (isAuthenticated && currentTenantId) ||
+        (isAuthenticated && isFirstLogin && !needsPasswordSetup)
+    ) {
+        return (
+            <div className="flex w-full max-w-md items-center justify-center py-12">
+                <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
+            </div>
+        );
     }
 
     return <TenantSelector />;
