@@ -3,14 +3,18 @@
 
 import { activateWithCodeAction } from '@/actions/auth';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function ClaimHandler() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
+    const hasRunRef = useRef(false);
 
     useEffect(() => {
+        if (hasRunRef.current) return;
+        hasRunRef.current = true;
+
         const code = searchParams.get('code');
 
         if (!code) {
