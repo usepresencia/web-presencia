@@ -2,13 +2,18 @@
 
 import {
     createWhatsAppConnection,
+    createWhatsAppTemplate,
     deleteWhatsAppConnection,
+    deleteWhatsAppTemplate,
     getWhatsAppConnections,
+    getWhatsAppTemplates,
     patchWhatsAppConnection,
     setDefaultWhatsAppConnection,
+    type CreateWhatsAppTemplateBody,
     type PatchWhatsAppConnectionBody,
     type PostWhatsAppConnectionBody,
     type WhatsAppConnectionListItem,
+    type WhatsAppTemplate,
 } from '@/api/whatsapp';
 import { requireSession } from '@/lib/auth/session';
 import { buildHeaders } from './_client';
@@ -41,4 +46,21 @@ export async function deleteWhatsAppConnectionAction(id: string): Promise<void> 
 export async function setDefaultWhatsAppConnectionAction(id: string): Promise<void> {
     const session = await requireSession();
     return setDefaultWhatsAppConnection(id, buildHeaders(session));
+}
+
+export async function getWhatsAppTemplatesAction(): Promise<WhatsAppTemplate[]> {
+    const session = await requireSession();
+    return getWhatsAppTemplates(buildHeaders(session));
+}
+
+export async function createWhatsAppTemplateAction(
+    body: CreateWhatsAppTemplateBody,
+): Promise<WhatsAppTemplate> {
+    const session = await requireSession();
+    return createWhatsAppTemplate(body, buildHeaders(session));
+}
+
+export async function deleteWhatsAppTemplateAction(id: string): Promise<void> {
+    const session = await requireSession();
+    return deleteWhatsAppTemplate(id, buildHeaders(session));
 }
