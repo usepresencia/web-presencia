@@ -1,7 +1,7 @@
 // src/app/auth/claim/_components/ClaimHandler.tsx
 'use client';
 
-import { activateWithTokenAction } from '@/actions/auth';
+import { activateWithCodeAction } from '@/actions/auth';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -11,16 +11,16 @@ export function ClaimHandler() {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        const token = searchParams.get('token');
+        const code = searchParams.get('code');
 
-        if (!token) {
-            setError('Token de ativação não encontrado. Verifique o link e tente novamente.');
+        if (!code) {
+            setError('Código de ativação não encontrado. Verifique o link e tente novamente.');
             return;
         }
 
         const tenant = searchParams.get('tenant');
 
-        activateWithTokenAction(token)
+        activateWithCodeAction(code)
             .then(() => {
                 const params = new URLSearchParams({ setup: '1' });
                 if (tenant) params.set('tenant', tenant);

@@ -101,7 +101,7 @@ export async function updateTenantCookie(tenantId: string): Promise<void> {
 
 /** Maps ApiSessionResponse to SessionInfo. Returns null if account not activated. */
 export function mapApiResponseToSessionInfo(
-    api: import('./auth.types').ApiSessionResponse,
+    api: import('./auth.types').ApiSessionResponse | import('./auth.types').ApiClaimRedeemResponse,
 ): SessionInfo | null {
     if ('status' in api) return null;
 

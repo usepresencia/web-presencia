@@ -6,6 +6,7 @@ import {
     firebaseSignInWithCustomToken,
     firebaseUpdatePassword,
     postAuthClaim,
+    postAuthClaimRedeem,
     postAuthSession,
     postAuthSetupPassword,
 } from '@/api/auth';
@@ -103,6 +104,22 @@ export async function activateWithTokenAction(customToken: string): Promise<{
 
     const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
     await setSessionCookies({ idToken, refreshToken, sessionInfo });
+
+    return { tenantParam: sessionInfo.currentTenantId ?? null };
+}
+
+export async function activateWithCodeAction(code: string): Promise<{
+    tenantParam: string | null;
+}> {
+    const apiResponse = await postAuthClaimRedeem(code);
+    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+
+    await setSessionCookies({
+        idToken: apiResponse.auth.idToken,
+        refreshToken: apiResponse.auth.refreshToken,
+        sessionInfo,
+    });
 
     return { tenantParam: sessionInfo.currentTenantId ?? null };
 }
