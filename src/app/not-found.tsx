@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@/lib/ui/button';
 import { useRouter } from 'next/navigation';
 
 export default function NotFound() {
@@ -26,12 +27,7 @@ export default function NotFound() {
                     <p className="text-muted-foreground mb-8 text-sm">
                         A página que você está procurando não existe ou foi movida.
                     </p>
-                    <button
-                        onClick={() => router.push('/login')}
-                        className="bg-primary-gradient text-primary-foreground inline-flex justify-center rounded-md px-6 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
-                    >
-                        Voltar ao início
-                    </button>
+                    <Button onClick={() => router.push('/dashboard')}>Voltar ao início</Button>
                 </div>
             </div>
         </section>
