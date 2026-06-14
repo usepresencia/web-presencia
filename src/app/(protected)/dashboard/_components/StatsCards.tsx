@@ -59,7 +59,7 @@ export function StatsCards() {
                         <div className="mt-2">
                             <AnimatePresence mode="popLayout">
                                 <motion.p
-                                    key={card.value}
+                                    key={`${card.label}-${card.value}`}
                                     initial={{ opacity: 0, y: -8 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: 8 }}

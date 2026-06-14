@@ -46,7 +46,11 @@ export async function GET(req: Request) {
                 clearInterval(statsTimer);
                 clearInterval(activityTimer);
                 clearInterval(heartbeatTimer);
-                controller.close();
+                try {
+                    controller.close();
+                } catch {
+                    // stream may already be in errored state
+                }
             });
         },
     });

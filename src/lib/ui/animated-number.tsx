@@ -1,7 +1,6 @@
-// src/lib/ui/animated-number.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface AnimatedNumberProps {
     value: number;
@@ -11,23 +10,27 @@ interface AnimatedNumberProps {
 
 export function AnimatedNumber({ value, options, locale = 'pt-BR' }: AnimatedNumberProps) {
     const [displayValue, setDisplayValue] = useState(value);
+    const displayRef = useRef(value);
 
     useEffect(() => {
-        if (displayValue === value) return;
+        const startValue = displayRef.current;
+        if (startValue === value) return;
 
-        let startTime: number;
+        let startTime: number | undefined;
         let frameId: number;
         const duration = 800;
-        const startValue = displayValue;
 
         const animate = (timestamp: number) => {
-            if (!startTime) startTime = timestamp;
+            if (startTime === undefined) startTime = timestamp;
             const progress = Math.min((timestamp - startTime) / duration, 1);
             const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-            setDisplayValue(startValue + (value - startValue) * ease);
+            const current = startValue + (value - startValue) * ease;
+            displayRef.current = current;
+            setDisplayValue(current);
             if (progress < 1) {
                 frameId = requestAnimationFrame(animate);
             } else {
+                displayRef.current = value;
                 setDisplayValue(value);
             }
         };
@@ -37,7 +40,6 @@ export function AnimatedNumber({ value, options, locale = 'pt-BR' }: AnimatedNum
         return () => {
             cancelAnimationFrame(frameId);
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [value]);
 
     return <>{displayValue.toLocaleString(locale, options)}</>;
