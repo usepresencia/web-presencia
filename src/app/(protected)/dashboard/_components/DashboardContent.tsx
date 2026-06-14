@@ -9,15 +9,11 @@ import { ReceptionQueueCard } from './ReceptionQueueCard';
 import { StatsCards } from './StatsCards';
 import { UpcomingAppointments } from './UpcomingAppointments';
 
-function DashboardStreamConnector() {
-    useDashboardStream();
-    return null;
-}
-
 export function DashboardContent() {
+    useDashboardStream();
+
     return (
         <DashboardPeriodProvider>
-            <DashboardStreamConnector />
             <div className="mx-auto max-w-7xl space-y-6 p-6">
                 <DashboardHeader />
                 <StatsCards />

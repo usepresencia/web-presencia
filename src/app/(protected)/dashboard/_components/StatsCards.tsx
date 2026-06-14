@@ -1,6 +1,5 @@
 'use client';
 
-import { AnimatedNumber } from '@/lib/ui/animated-number';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, CheckCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
@@ -66,10 +65,7 @@ export function StatsCards() {
                                     transition={{ duration: 0.3 }}
                                     className="text-foreground text-4xl font-bold"
                                 >
-                                    <AnimatedNumber
-                                        value={card.value}
-                                        options={{ maximumFractionDigits: 0 }}
-                                    />
+                                    {card.value}
                                 </motion.p>
                             </AnimatePresence>
                             <p className="text-muted-foreground mt-1 text-sm font-medium">
