@@ -1,5 +1,6 @@
-// src/app/api/dashboard-stream/route.ts
 import { getSession } from '@/lib/auth/session';
+
+export const runtime = 'nodejs';
 
 const STATS_INTERVAL_MS = 15_000;
 const ACTIVITY_INTERVAL_MS = 20_000;
@@ -15,7 +16,10 @@ export async function GET(req: Request) {
 
     const stream = new ReadableStream({
         start(controller) {
+            let isClosing = false;
+
             const send = (event: string, data: Record<string, unknown> = {}) => {
+                if (isClosing) return;
                 try {
                     controller.enqueue(
                         encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
@@ -38,6 +42,7 @@ export async function GET(req: Request) {
             );
 
             req.signal.addEventListener('abort', () => {
+                isClosing = true;
                 clearInterval(statsTimer);
                 clearInterval(activityTimer);
                 clearInterval(heartbeatTimer);
