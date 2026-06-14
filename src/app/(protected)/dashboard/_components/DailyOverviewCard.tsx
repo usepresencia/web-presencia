@@ -1,11 +1,6 @@
-/**
- * Card de visão geral do período com horas ocupadas/disponíveis e receita prevista.
- *
- * @module DailyOverviewCard
- * @author presencia.com.br
- */
 'use client';
 
+import { AnimatedNumber } from '@/lib/ui/animated-number';
 import { Banknote } from 'lucide-react';
 import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
@@ -14,7 +9,6 @@ function isSingleDay(dateFrom: string, dateTo: string): boolean {
     return dateFrom.slice(0, 10) === dateTo.slice(0, 10);
 }
 
-/** Formata horas decimais para exibição (ex.: 1.5 → "1h 30min") */
 function formatHours(hours: number): string {
     if (hours === 0) return '0 h';
     const h = Math.floor(hours);
@@ -29,11 +23,7 @@ export function DailyOverviewCard() {
 
     const singleDay = isSingleDay(dateFrom, dateTo);
     const remainingHours = stats?.remainingHours ?? 0;
-    const revenueCents = stats?.estimatedRevenueCents ?? 0;
-    const revenueFormatted = (revenueCents / 100).toLocaleString('pt-BR', {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0,
-    });
+    const revenueValue = (stats?.estimatedRevenueCents ?? 0) / 100;
 
     if (isLoading) {
         return (
@@ -57,7 +47,11 @@ export function DailyOverviewCard() {
             <div className="text-foreground flex items-center gap-2">
                 <Banknote className="text-muted-foreground h-5 w-5" />
                 <span className="text-sm font-medium">
-                    {singleDay ? 'Previsto hoje' : 'Previsto no período'}: R$ {revenueFormatted}
+                    {singleDay ? 'Previsto hoje' : 'Previsto no período'}: R${' '}
+                    <AnimatedNumber
+                        value={revenueValue}
+                        options={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
+                    />
                 </span>
             </div>
         </div>
