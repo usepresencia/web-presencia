@@ -1,11 +1,7 @@
-/**
- * Cards de estatísticas de agendamentos (agendados, confirmados, finalizados, cancelados).
- *
- * @module StatsCards
- * @author presencia.com.br
- */
 'use client';
 
+import { AnimatedNumber } from '@/lib/ui/animated-number';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, CheckCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
 import { DashboardLoading } from './DashboardLoading';
@@ -61,7 +57,21 @@ export function StatsCards() {
                             <Icon className={`h-6 w-6 ${card.iconColor}`} />
                         </div>
                         <div className="mt-2">
-                            <p className="text-foreground text-4xl font-bold">{card.value}</p>
+                            <AnimatePresence mode="popLayout">
+                                <motion.p
+                                    key={card.value}
+                                    initial={{ opacity: 0, y: -8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 8 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="text-foreground text-4xl font-bold"
+                                >
+                                    <AnimatedNumber
+                                        value={card.value}
+                                        options={{ maximumFractionDigits: 0 }}
+                                    />
+                                </motion.p>
+                            </AnimatePresence>
                             <p className="text-muted-foreground mt-1 text-sm font-medium">
                                 {card.label}
                             </p>
