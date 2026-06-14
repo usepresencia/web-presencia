@@ -7,6 +7,8 @@ export function useDashboardStream() {
     const queryClient = useQueryClient();
 
     useEffect(() => {
+        if (typeof EventSource === 'undefined') return;
+
         const source = new EventSource('/api/dashboard-stream');
 
         source.addEventListener('refresh:stats', () => {
