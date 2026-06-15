@@ -36,6 +36,7 @@ import {
     LogOut,
     MessageSquareCode,
     Settings,
+    UserCog,
     Users,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -45,7 +46,7 @@ import { useRef, useState } from 'react';
 
 type MenuItemIcon = { icon: LucideIcon } | { iconSrc: string; iconSrcActive?: string };
 
-type MenuItem = { label: string; href: string } & MenuItemIcon;
+type MenuItem = { label: string; href: string; external?: boolean } & MenuItemIcon;
 type MenuSection = { section: string; items: MenuItem[] };
 
 function buildMenuSections(internal: boolean): MenuSection[] {
@@ -89,6 +90,12 @@ function buildMenuSections(internal: boolean): MenuSection[] {
                     icon: MessageSquareCode,
                     label: 'Templates WhatsApp',
                     href: '/suporte/whatsapp-templates',
+                },
+                {
+                    icon: UserCog,
+                    label: 'Painel Administrador',
+                    href: '/api/admin-redirect',
+                    external: true,
                 },
             ],
         });
@@ -283,7 +290,7 @@ function ProfileFooter({
 
 export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: SidebarProps) {
     const pathname = usePathname();
-    const { user, logout } = useAuth();
+    const { user, sessionInfo, logout } = useAuth();
     const menuItems = buildMenuSections(isInternalUser(user));
 
     const handleSetOpen = (v: boolean | React.SetStateAction<boolean>) => {
@@ -337,6 +344,10 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                                                 link={buildLinkConfig(item, isActive)}
                                                 active={isActive}
                                                 onClick={() => onMobileClose?.()}
+                                                {...(item.external && {
+                                                    target: '_blank',
+                                                    rel: 'noopener noreferrer',
+                                                })}
                                             />
                                         );
                                     })}

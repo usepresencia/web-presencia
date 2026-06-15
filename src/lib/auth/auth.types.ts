@@ -1,6 +1,7 @@
 // src/lib/auth/auth.types.ts
 
-export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT';
+export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
+export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING';
 
 export interface ApiSessionSuccess {
     user: {
@@ -11,6 +12,7 @@ export interface ApiSessionSuccess {
         avatarUrl: string | null;
         isFounder: boolean;
         isPlatformUser?: boolean;
+        platformRole?: PlatformRole | null;
     };
     tenants: Array<{
         tenantId: string;
@@ -36,6 +38,7 @@ export interface User {
     name?: string;
     avatarUrl?: string;
     isPlatformUser?: boolean;
+    platformRole?: PlatformRole | null;
 }
 
 export interface Tenant {

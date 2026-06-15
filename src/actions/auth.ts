@@ -39,6 +39,10 @@ export async function loginAction(credentials: LoginCredentials): Promise<AuthRe
             return { success: false, error: AuthMessages.notActivated };
         }
 
+        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
+            return { success: false, error: AuthMessages.billingAccessDenied };
+        }
+
         await setSessionCookies({ idToken, refreshToken, sessionInfo });
 
         return { success: true, sessionInfo };
