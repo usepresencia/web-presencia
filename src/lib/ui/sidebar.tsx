@@ -123,7 +123,7 @@ export function DesktopSidebar({
             <motion.div
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
-                className={cn('relative hidden h-full flex-shrink-0 md:flex')}
+                className={cn('relative hidden h-full shrink-0 md:flex')}
                 animate={{ width: animate ? (hovered ? 300 : 72) : 300 }}
                 transition={{ duration: 0.3, ease: easeInOut }}
             >
@@ -188,7 +188,7 @@ export function MobileSidebar({ className, children, ...props }: React.Component
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="fixed inset-0 z-[99] bg-black/50 md:hidden"
+                            className="fixed inset-0 z-99 bg-black/50 md:hidden"
                             aria-hidden
                             onClick={() => setOpen(false)}
                         />
@@ -198,7 +198,7 @@ export function MobileSidebar({ className, children, ...props }: React.Component
                             exit={{ x: '-100%', opacity: 0 }}
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
                             className={cn(
-                                'bg-card fixed inset-0 z-[100] flex h-full w-full flex-col justify-between p-10 md:hidden',
+                                'bg-card fixed inset-0 z-100 flex h-full w-full flex-col justify-between p-10 md:hidden',
                                 className,
                             )}
                         >
@@ -262,7 +262,7 @@ export function SidebarLink({
                     display: animate ? (open ? 'inline-block' : 'none') : 'inline-block',
                     opacity: animate ? (open ? 1 : 0) : 1,
                 }}
-                className="!m-0 inline-block !p-0 text-sm whitespace-pre transition duration-150 group-hover/sidebar:translate-x-1"
+                className="m-0! inline-block p-0! text-sm whitespace-pre transition duration-150 group-hover/sidebar:translate-x-1"
             >
                 {link.label}
             </motion.span>

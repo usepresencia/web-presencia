@@ -12,6 +12,27 @@ const TEXTAREA =
     'w-full resize-none rounded-lg border border-primary/15 bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-60 disabled:cursor-not-allowed';
 const LABEL = 'mb-1.5 block text-sm font-medium text-foreground';
 
+function applyPhoneMask(digits: string): string {
+    const d = digits.replace(/\D/g, '').slice(0, 11);
+    if (d.length === 0) return '';
+    if (d.length <= 2) return `+55 (${d}`;
+    if (d.length <= 3) return `+55 (${d.slice(0, 2)}) ${d.slice(2)}`;
+    if (d.length <= 7) return `+55 (${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3)}`;
+    return `+55 (${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3, 7)}-${d.slice(7)}`;
+}
+
+function phoneToE164(masked: string): string {
+    const digits = masked.replace(/\D/g, '');
+    const local = digits.startsWith('55') ? digits.slice(2) : digits;
+    return local.length === 11 ? `+55${local}` : '';
+}
+
+function e164ToMasked(e164: string): string {
+    const digits = e164.replace(/\D/g, '');
+    const local = digits.startsWith('55') ? digits.slice(2) : digits;
+    return applyPhoneMask(local);
+}
+
 const triggerClassName =
     'relative rounded-none border-0 bg-transparent px-4 py-2 text-sm font-medium text-muted-foreground after:absolute after:inset-x-0 after:bottom-0 after:-mb-px after:h-0.5 after:bg-transparent hover:rounded-t-md hover:bg-primary/30 hover:text-foreground data-[state=active]:rounded-t-md data-[state=active]:border-t data-[state=active]:border-primary/30 data-[state=active]:bg-primary/30 data-[state=active]:font-semibold data-[state=active]:text-foreground data-[state=active]:shadow-none data-[state=active]:after:bg-primary';
 
@@ -53,7 +74,7 @@ function ThresholdSlider({
     description?: string;
 }) {
     return (
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 rounded-lg p-3">
             <div className="flex items-center justify-between">
                 <label className={LABEL + ' mb-0'}>{label}</label>
                 <span className="bg-accent/10 text-accent rounded px-2 py-0.5 text-sm font-semibold tabular-nums">
@@ -67,7 +88,8 @@ function ThresholdSlider({
                 max={10}
                 value={value}
                 onChange={e => onChange(Number(e.target.value))}
-                className="accent-accent w-full cursor-pointer"
+                style={{ '--pct': `${((value - 1) / 9) * 100}%` } as React.CSSProperties}
+                className="[&::-webkit-slider-thumb]:bg-accent [&::-moz-range-thumb]:bg-accent w-full cursor-pointer appearance-none [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-track]:h-1.5 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:[background:linear-gradient(to_right,var(--accent)_var(--pct),var(--border)_var(--pct))] [&::-webkit-slider-runnable-track]:h-1.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:[background:linear-gradient(to_right,var(--accent)_var(--pct),var(--border)_var(--pct))] [&::-webkit-slider-thumb]:-mt-[5px] [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full"
             />
             <div className="text-muted-foreground flex justify-between text-xs">
                 <span>1 (Permissivo)</span>
@@ -104,9 +126,6 @@ export function PoliticasPanel() {
     const [cancellationDeadline, setCancellationDeadline] = useState(24);
 
     // --- Conteúdo ---
-    const [canPricing, setCanPricing] = useState(false);
-    const [canPromo, setCanPromo] = useState(false);
-    const [canAvailability, setCanAvailability] = useState(true);
     const [forbiddenTopics, setForbiddenTopics] = useState<string[]>([]);
     const [newTopic, setNewTopic] = useState('');
 
@@ -135,19 +154,16 @@ export function PoliticasPanel() {
         }
         const ct = policies.content;
         if (ct) {
-            setCanPricing(ct.canTalkAboutPricing);
-            setCanPromo(ct.canTalkAboutPromo);
-            setCanAvailability(ct.canTalkAboutAvailability);
             setForbiddenTopics(ct.forbiddenTopics ?? []);
         }
         const esc = policies.escalation;
         if (esc) {
             setLegalThreat(esc.escalateOnLegalThreat);
-            setAbusiveThreshold(esc.abusiveLanguageThreshold);
-            setOffTopicThreshold(esc.offTopicThreshold);
-            setToolErrorThreshold(esc.toolErrorThreshold);
-            setFrustratedThreshold(esc.frustratedHighThreshold);
-            setDataNotFoundThreshold(esc.dataNotFoundThreshold);
+            setAbusiveThreshold(esc.abusiveLanguageThreshold ?? 3);
+            setOffTopicThreshold(esc.offTopicThreshold ?? 3);
+            setToolErrorThreshold(esc.toolErrorThreshold ?? 4);
+            setFrustratedThreshold(esc.frustratedHighThreshold ?? 2);
+            setDataNotFoundThreshold(esc.dataNotFoundThreshold ?? 2);
         }
         setAdminPhones(policies.escalationAdminPhones ?? []);
     }, [policies]);
@@ -197,7 +213,7 @@ export function PoliticasPanel() {
                             tab => (
                                 <TabsTrigger key={tab} value={tab} className={triggerClassName}>
                                     {tab === 'contexto'
-                                        ? 'Contexto'
+                                        ? 'Integração'
                                         : tab === 'operacional'
                                           ? 'Operacional'
                                           : tab === 'conteudo'
@@ -217,11 +233,11 @@ export function PoliticasPanel() {
                             <div className="space-y-6">
                                 <div>
                                     <h3 className="text-foreground mb-1 text-lg font-semibold">
-                                        Contexto do Negócio
+                                        Integração
                                     </h3>
                                     <p className="text-muted-foreground mb-4 text-sm">
-                                        Descreva o negócio para que o assistente entenda o contexto
-                                        em que opera. Máx. 2000 caracteres.
+                                        Apresente a empresa para sua nova assistente, quem é, sua
+                                        cultura e como atende os clientes.
                                     </p>
                                     <textarea
                                         className={TEXTAREA}
@@ -244,7 +260,7 @@ export function PoliticasPanel() {
                                     {saving === 'businessContext' && (
                                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                                     )}
-                                    Salvar contexto
+                                    Salvar integração
                                 </Button>
                             </div>
                         </TabsContent>
@@ -394,32 +410,6 @@ export function PoliticasPanel() {
                         <TabsContent value="conteudo" className="mt-0">
                             <div className="space-y-6">
                                 <div>
-                                    <h3 className="text-foreground mb-1 text-lg font-semibold">
-                                        Permissões de Conteúdo
-                                    </h3>
-                                    <p className="text-muted-foreground mb-4 text-sm">
-                                        Controle sobre quais assuntos o assistente pode abordar.
-                                    </p>
-                                    <div className="space-y-3">
-                                        <Toggle
-                                            value={canPricing}
-                                            onChange={setCanPricing}
-                                            label="Falar sobre preços"
-                                        />
-                                        <Toggle
-                                            value={canPromo}
-                                            onChange={setCanPromo}
-                                            label="Falar sobre promoções"
-                                        />
-                                        <Toggle
-                                            value={canAvailability}
-                                            onChange={setCanAvailability}
-                                            label="Falar sobre disponibilidade"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div>
                                     <label className={LABEL}>Tópicos proibidos</label>
                                     <p className="text-muted-foreground mb-2 text-xs">
                                         Máx. 30 tópicos, 120 caracteres cada.
@@ -427,7 +417,7 @@ export function PoliticasPanel() {
                                     <div className="mb-3 flex flex-wrap gap-2">
                                         {forbiddenTopics.map((t, i) => (
                                             <span
-                                                key={i}
+                                                key={t}
                                                 className="border-primary/15 bg-muted flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm"
                                             >
                                                 {t}
@@ -484,9 +474,6 @@ export function PoliticasPanel() {
                                 <Button
                                     onClick={() =>
                                         saveContent({
-                                            canTalkAboutPricing: canPricing,
-                                            canTalkAboutPromo: canPromo,
-                                            canTalkAboutAvailability: canAvailability,
                                             forbiddenTopics,
                                         })
                                     }
@@ -553,19 +540,17 @@ export function PoliticasPanel() {
                                 <div className="border-primary/15 border-t" />
 
                                 <div>
-                                    <label className={LABEL}>
-                                        Telefones dos responsáveis (E.164)
-                                    </label>
+                                    <label className={LABEL}>Telefones dos responsáveis</label>
                                     <p className="text-muted-foreground mb-2 text-xs">
-                                        Ex.: +5511987654321. Serão notificados via WhatsApp.
+                                        Serão notificados via WhatsApp ao escalar.
                                     </p>
                                     <div className="mb-3 flex flex-wrap gap-2">
                                         {adminPhones.map((p, i) => (
                                             <span
-                                                key={i}
+                                                key={p}
                                                 className="border-primary/15 bg-muted flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-sm"
                                             >
-                                                {p}
+                                                {e164ToMasked(p)}
                                                 <button
                                                     type="button"
                                                     onClick={() =>
@@ -582,28 +567,33 @@ export function PoliticasPanel() {
                                     <div className="flex gap-2">
                                         <input
                                             className={INPUT + ' flex-1'}
-                                            placeholder="+5511987654321"
+                                            placeholder="(45) 9 8765-4321"
                                             value={newPhone}
-                                            onChange={e => setNewPhone(e.target.value)}
+                                            onChange={e => {
+                                                const raw = e.target.value.replace(/\D/g, '');
+                                                const local = raw.startsWith('55')
+                                                    ? raw.slice(2)
+                                                    : raw;
+                                                setNewPhone(applyPhoneMask(local.slice(0, 11)));
+                                            }}
                                             onKeyDown={e => {
-                                                if (e.key === 'Enter' && newPhone.trim()) {
-                                                    setAdminPhones(prev => [
-                                                        ...prev,
-                                                        newPhone.trim(),
-                                                    ]);
-                                                    setNewPhone('');
+                                                if (e.key === 'Enter') {
+                                                    const e164 = phoneToE164(newPhone);
+                                                    if (e164) {
+                                                        setAdminPhones(prev => [...prev, e164]);
+                                                        setNewPhone('');
+                                                    }
                                                 }
                                             }}
                                         />
                                         <Button
                                             type="button"
                                             variant="outline"
+                                            disabled={!phoneToE164(newPhone)}
                                             onClick={() => {
-                                                if (newPhone.trim()) {
-                                                    setAdminPhones(prev => [
-                                                        ...prev,
-                                                        newPhone.trim(),
-                                                    ]);
+                                                const e164 = phoneToE164(newPhone);
+                                                if (e164) {
+                                                    setAdminPhones(prev => [...prev, e164]);
                                                     setNewPhone('');
                                                 }
                                             }}

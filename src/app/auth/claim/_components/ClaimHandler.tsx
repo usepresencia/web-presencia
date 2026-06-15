@@ -22,15 +22,15 @@ export function ClaimHandler() {
             return;
         }
 
-        const tenant = searchParams.get('tenant');
-
         activateWithCodeAction(code)
-            .then(() => {
+            .then(({ tenantParam }) => {
                 const params = new URLSearchParams({ setup: '1' });
+                const tenant = tenantParam ?? searchParams.get('tenant');
                 if (tenant) params.set('tenant', tenant);
                 router.replace(`/login?${params.toString()}`);
             })
             .catch(() => {
+                hasRunRef.current = false;
                 setError('Link de ativação inválido ou expirado. Solicite um novo link.');
             });
     }, [searchParams, router]);

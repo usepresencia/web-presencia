@@ -14,10 +14,20 @@ export async function GET(req: Request) {
 
     const encoder = new TextEncoder();
 
+    let isClosing = false;
+    let statsTimer: ReturnType<typeof setInterval>;
+    let activityTimer: ReturnType<typeof setInterval>;
+    let heartbeatTimer: ReturnType<typeof setInterval>;
+
+    const cleanup = () => {
+        isClosing = true;
+        clearInterval(statsTimer);
+        clearInterval(activityTimer);
+        clearInterval(heartbeatTimer);
+    };
+
     const stream = new ReadableStream({
         start(controller) {
-            let isClosing = false;
-
             const send = (event: string, data: Record<string, unknown> = {}) => {
                 if (isClosing) return;
                 try {
@@ -31,27 +41,24 @@ export async function GET(req: Request) {
 
             send('connected', { ts: Date.now() });
 
-            const statsTimer = setInterval(() => send('refresh:stats', {}), STATS_INTERVAL_MS);
-            const activityTimer = setInterval(
-                () => send('refresh:activity', {}),
-                ACTIVITY_INTERVAL_MS,
-            );
-            const heartbeatTimer = setInterval(
+            statsTimer = setInterval(() => send('refresh:stats', {}), STATS_INTERVAL_MS);
+            activityTimer = setInterval(() => send('refresh:activity', {}), ACTIVITY_INTERVAL_MS);
+            heartbeatTimer = setInterval(
                 () => send('heartbeat', { ts: Date.now() }),
                 HEARTBEAT_INTERVAL_MS,
             );
 
             req.signal.addEventListener('abort', () => {
-                isClosing = true;
-                clearInterval(statsTimer);
-                clearInterval(activityTimer);
-                clearInterval(heartbeatTimer);
+                cleanup();
                 try {
                     controller.close();
                 } catch {
                     // stream may already be in errored state
                 }
             });
+        },
+        cancel() {
+            cleanup();
         },
     });
 

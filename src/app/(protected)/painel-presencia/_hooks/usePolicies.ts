@@ -52,6 +52,7 @@ export function usePolicies() {
     }, [load]);
 
     const runSave = async (section: string, fn: () => Promise<unknown>) => {
+        if (saving) return;
         setSaving(section);
         try {
             await fn();
@@ -60,11 +61,11 @@ export function usePolicies() {
                 message: 'Política atualizada com sucesso.',
                 variant: 'success',
             });
+            setSaving(null);
             await load();
         } catch (err) {
-            handleError(err, { toast: true });
-        } finally {
             setSaving(null);
+            handleError(err, { toast: true });
         }
     };
 

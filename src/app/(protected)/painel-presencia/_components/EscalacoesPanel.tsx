@@ -3,7 +3,7 @@
 import type { EscalationReason, EscalationStatus } from '@/api/presencia-policies';
 import { Button } from '@/lib/ui/button';
 import { ChevronDown, ChevronUp, Loader2, LockKeyhole } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useEscalacoes } from '../_hooks/useEscalacoes';
 
 const REASON_LABELS: Record<EscalationReason, string> = {
@@ -52,6 +52,11 @@ export function EscalacoesPanel() {
     const [resolveNotes, setResolveNotes] = useState('');
     const [reactivate, setReactivate] = useState(false);
     const [statusFilter, setStatusFilter] = useState<EscalationStatus | ''>('');
+
+    useEffect(() => {
+        setResolveNotes('');
+        setReactivate(false);
+    }, [selectedId]);
     const [reasonFilter, setReasonFilter] = useState<EscalationReason | ''>('');
 
     const handleFilter = (status: EscalationStatus | '', reason: EscalationReason | '') => {

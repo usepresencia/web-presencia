@@ -53,11 +53,14 @@ export function useEscalacoes() {
         load({ page: 1, limit: 20 });
     }, [load]);
 
-    const applyFilter = (patch: Partial<ListEscalationsQueryDTO>) => {
-        const next = { ...filters, ...patch, page: 1 };
-        setFilters(next);
-        load(next);
-    };
+    const applyFilter = useCallback(
+        (patch: Partial<ListEscalationsQueryDTO>) => {
+            const next = { ...filters, ...patch, page: 1 };
+            setFilters(next);
+            load(next);
+        },
+        [filters, load],
+    );
 
     const selectEscalation = useCallback(async (id: string | null) => {
         setSelectedId(id);
@@ -74,20 +77,27 @@ export function useEscalacoes() {
         }
     }, []);
 
-    const resolve = async (id: string, body: ResolveEscalationDTO) => {
-        setResolving(true);
-        try {
-            await resolveEscalationAction(id, body);
-            showToast({ title: 'Resolvido', message: 'Escalação encerrada.', variant: 'success' });
-            setSelectedId(null);
-            setDetail(null);
-            await load(filters);
-        } catch (err) {
-            handleError(err, { toast: true });
-        } finally {
-            setResolving(false);
-        }
-    };
+    const resolve = useCallback(
+        async (id: string, body: ResolveEscalationDTO) => {
+            setResolving(true);
+            try {
+                await resolveEscalationAction(id, body);
+                showToast({
+                    title: 'Resolvido',
+                    message: 'Escalação encerrada.',
+                    variant: 'success',
+                });
+                setSelectedId(null);
+                setDetail(null);
+                await load(filters);
+            } catch (err) {
+                handleError(err, { toast: true });
+            } finally {
+                setResolving(false);
+            }
+        },
+        [filters, load],
+    );
 
     return {
         escalations,

@@ -15,9 +15,6 @@ export interface PresenciaPoliciesDTO {
         cancellationDeadlineHours: number;
     };
     content: {
-        canTalkAboutPricing: boolean;
-        canTalkAboutPromo: boolean;
-        canTalkAboutAvailability: boolean;
         forbiddenTopics: string[];
     };
     escalation: {
@@ -45,9 +42,6 @@ export interface UpdateCancellationPolicyDTO {
 }
 
 export interface UpdateContentPolicyDTO {
-    canTalkAboutPricing?: boolean;
-    canTalkAboutPromo?: boolean;
-    canTalkAboutAvailability?: boolean;
     forbiddenTopics?: string[];
 }
 
@@ -159,8 +153,8 @@ export const listEscalations = (query: ListEscalationsQueryDTO, h: Record<string
     if (query.dateFrom) p.set('dateFrom', query.dateFrom);
     if (query.dateTo) p.set('dateTo', query.dateTo);
     if (query.contactPhone) p.set('contactPhone', query.contactPhone);
-    if (query.page) p.set('page', String(query.page));
-    if (query.limit) p.set('limit', String(query.limit));
+    if (query.page !== undefined) p.set('page', String(query.page));
+    if (query.limit !== undefined) p.set('limit', String(query.limit));
     const qs = p.toString();
     return apiGet<EscalationListResponseDTO>(`${BASE}/escalations${qs ? `?${qs}` : ''}`, h);
 };
