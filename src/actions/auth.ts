@@ -2,6 +2,7 @@
 'use server';
 
 import {
+    firebaseSendPasswordReset,
     firebaseSignIn,
     firebaseSignInWithCustomToken,
     firebaseUpdatePassword,
@@ -147,6 +148,15 @@ export async function changePasswordAction(
         refreshToken: currentRefreshToken,
         sessionInfo: session,
     });
+}
+
+export async function sendPasswordResetAction(email: string): Promise<AuthResponse> {
+    try {
+        await firebaseSendPasswordReset(email);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.passwordResetFailed };
+    }
 }
 
 export async function getWsTokenAction(): Promise<string | null> {

@@ -90,6 +90,7 @@ export const Auth = {
     invalidCredentials: 'Credenciais inválidas. Tente novamente.',
     notActivated: 'Sua conta ainda não foi ativada. Entre em contato com o suporte.',
     billingAccessDenied: 'Conta financeira não tem acesso ao painel. Use o painel administrativo.',
+    passwordResetFailed: 'Não foi possível enviar o e-mail de redefinição. Tente novamente.',
 } as const;
 
 /** Agendamento. */
