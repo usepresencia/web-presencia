@@ -1,13 +1,12 @@
 import { getSession } from '@/lib/auth/session';
-import { NextResponse } from 'next/server';
+import { clientEnv } from '@/lib/config/env.client';
+import { type NextRequest, NextResponse } from 'next/server';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
     const session = await getSession();
 
     if (!session) {
-        return NextResponse.redirect(
-            new URL('/login', process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'),
-        );
+        return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
     }
 
     // Require an explicit INTERNAL_ADMIN or INTERNAL_SUPPORT platformRole.
@@ -18,8 +17,7 @@ export async function GET() {
         return new Response('Forbidden', { status: 403 });
     }
 
-    const adminDomain = process.env.NEXT_PUBLIC_ADMIN_DOMAIN ?? 'https://admin.presencia.com.br';
-    const callbackUrl = new URL('/api/auth/callback', adminDomain);
+    const callbackUrl = new URL('/api/auth/callback', clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN);
     callbackUrl.searchParams.set('token', session.token);
 
     return NextResponse.redirect(callbackUrl.toString(), { status: 302 });
