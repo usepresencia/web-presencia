@@ -2,10 +2,13 @@
 'use server';
 
 import {
+    firebaseApplyActionCode,
+    firebaseConfirmPasswordReset,
     firebaseSendPasswordReset,
     firebaseSignIn,
     firebaseSignInWithCustomToken,
     firebaseUpdatePassword,
+    firebaseVerifyPasswordResetCode,
     postAuthClaim,
     postAuthClaimRedeem,
     postAuthSession,
@@ -148,6 +151,38 @@ export async function changePasswordAction(
         refreshToken: currentRefreshToken,
         sessionInfo: session,
     });
+}
+
+export async function verifyPasswordResetCodeAction(
+    oobCode: string,
+): Promise<{ success: true; email: string } | { success: false; error: string }> {
+    try {
+        const email = await firebaseVerifyPasswordResetCode(oobCode);
+        return { success: true, email };
+    } catch {
+        return { success: false, error: AuthMessages.invalidActionCode };
+    }
+}
+
+export async function confirmPasswordResetAction(
+    oobCode: string,
+    newPassword: string,
+): Promise<AuthResponse> {
+    try {
+        await firebaseConfirmPasswordReset(oobCode, newPassword);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.passwordResetFailed };
+    }
+}
+
+export async function applyActionCodeAction(oobCode: string): Promise<AuthResponse> {
+    try {
+        await firebaseApplyActionCode(oobCode);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.invalidActionCode };
+    }
 }
 
 export async function sendPasswordResetAction(email: string): Promise<AuthResponse> {

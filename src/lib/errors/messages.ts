@@ -91,6 +91,10 @@ export const Auth = {
     notActivated: 'Sua conta ainda não foi ativada. Entre em contato com o suporte.',
     billingAccessDenied: 'Conta financeira não tem acesso ao painel. Use o painel administrativo.',
     passwordResetFailed: 'Não foi possível enviar o e-mail de redefinição. Tente novamente.',
+    invalidActionCode: 'Link inválido ou expirado. Solicite um novo.',
+    passwordResetSuccess: 'Senha redefinida com sucesso.',
+    emailVerifiedSuccess: 'E-mail verificado com sucesso.',
+    emailRecoveredSuccess: 'Endereço de e-mail restaurado com sucesso.',
 } as const;
 
 /** Agendamento. */
