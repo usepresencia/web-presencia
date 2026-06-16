@@ -119,17 +119,29 @@ export async function activateWithTokenAction(customToken: string): Promise<{
 export async function activateWithCodeAction(code: string): Promise<{
     tenantParam: string | null;
 }> {
-    const apiResponse = await postAuthClaimRedeem(code);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
-    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+    try {
+        const apiResponse = await postAuthClaimRedeem(code);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
 
-    await setSessionCookies({
-        idToken: apiResponse.auth.idToken,
-        refreshToken: apiResponse.auth.refreshToken,
-        sessionInfo,
-    });
+        if (!sessionInfo) throw new Error(AuthMessages.notActivated);
 
-    return { tenantParam: sessionInfo.currentTenantId ?? null };
+        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
+            throw new Error(AuthMessages.billingAccessDenied);
+        }
+
+        await setSessionCookies({
+            idToken: apiResponse.auth.idToken,
+            refreshToken: apiResponse.auth.refreshToken,
+            sessionInfo,
+        });
+
+        return { tenantParam: sessionInfo.currentTenantId ?? null };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === AuthMessages.billingAccessDenied) throw err;
+        if (msg === AuthMessages.notActivated) throw err;
+        throw new Error(AuthMessages.notActivated);
+    }
 }
 
 export async function changePasswordAction(
