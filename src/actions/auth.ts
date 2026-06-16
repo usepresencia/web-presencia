@@ -86,7 +86,7 @@ export async function getSessionInfoAction(): Promise<SessionInfo | null> {
 export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
     const session = await requireSession();
 
-    if (!session.isFirstLogin) throw new Error(ErrorMessages.forbidden);
+    if (!session.isFirstLogin) throw new Error(ErrorMessages.serverError);
 
     try {
         await firebaseUpdatePassword(session.token, newPassword);
@@ -102,7 +102,7 @@ export async function setupPasswordAction(newPassword: string): Promise<SessionI
         return sessionInfo;
     } catch (err) {
         const msg = err instanceof Error ? err.message : '';
-        if (msg === ErrorMessages.forbidden || msg === ErrorMessages.serverError) throw err;
+        if (msg === ErrorMessages.serverError) throw err;
         throw new Error(ErrorMessages.serverError);
     }
 }
