@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (!clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN) {
-        return new Response('NEXT_PUBLIC_ADMIN_DOMAIN não configurado', { status: 503 });
+        return new Response('Serviço temporariamente indisponível.', { status: 503 });
     }
 
     const callbackUrl = new URL('/api/auth/callback', clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN);
