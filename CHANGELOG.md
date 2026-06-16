@@ -2,6 +2,43 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.6](https://github.com/useagendaflow/web-presencia/compare/v0.0.5...v0.0.6) (2026-06-16)
+
+### Features
+
+- **api:** add SSE dashboard-stream endpoint for real-time refresh signals ([14fd379](https://github.com/useagendaflow/web-presencia/commit/14fd379bea2f6335ba6d2398a980347015dbfad8))
+- **auth:** ativação por code de uso único via /auth/claim/redeem ([1507d17](https://github.com/useagendaflow/web-presencia/commit/1507d17c2b2dea17f8f24620c71621a2d1a27733))
+- **auth:** rota /auth/action para handler de ações do Firebase ([2f7615d](https://github.com/useagendaflow/web-presencia/commit/2f7615d1e1781e2bdff1f25a38280528551ad128))
+- **auth:** suporte a PlatformRole e fluxo de login para usuários internos ([4262a0d](https://github.com/useagendaflow/web-presencia/commit/4262a0dcff160e1f28356d8f57c7e16e461d1b3d))
+- **dashboard:** add useDashboardStream hook for SSE-triggered query invalidation ([6375891](https://github.com/useagendaflow/web-presencia/commit/637589138f379f962908d58e732c72e78b5f5cad))
+- **dashboard:** animate estimated revenue in DailyOverviewCard with AnimatedNumber ([f0c5938](https://github.com/useagendaflow/web-presencia/commit/f0c5938b03ad935a402995f8b929a1ab10517265))
+- **dashboard:** animate KPI stat cards with AnimatedNumber and AnimatePresence ([5bebbff](https://github.com/useagendaflow/web-presencia/commit/5bebbffb41cf480677262124ef4da06904679d9d))
+- **dashboard:** animate reception feed with push-top layout animation ([47b98a5](https://github.com/useagendaflow/web-presencia/commit/47b98a502236dc3955e5fa75d275e6da348f80e8))
+- **dashboard:** wire SSE stream connector into DashboardContent ([309bbdc](https://github.com/useagendaflow/web-presencia/commit/309bbdc9921f07888a54599280cf3c0103d5045a))
+- **login:** habilita fluxo de redefinição de senha via Firebase ([72da4f0](https://github.com/useagendaflow/web-presencia/commit/72da4f0dc0a9b10cfafd2a550d2cbc4c3016102b))
+- **painel-presencia:** adiciona seções Políticas e Escalações ([194829b](https://github.com/useagendaflow/web-presencia/commit/194829b2ce9a4bc5f61b9536e5f86a92d35f8386))
+- **sidebar:** adiciona seção SUPORTE para usuários isPlatformUser ([16c12e6](https://github.com/useagendaflow/web-presencia/commit/16c12e67bce72f811b370babb4ee8b6ce846a9f4))
+- **ui:** add AnimatedNumber component with easeOutExpo interpolation ([d803c64](https://github.com/useagendaflow/web-presencia/commit/d803c64e08e6ff28cb247c0c288b79797f156aa8))
+- **whatsapp:** adiciona types e actions para templates e conexão direta ([c3663d8](https://github.com/useagendaflow/web-presencia/commit/c3663d8eb2d116204c6daf62e2daa32ba1234615))
+- **whatsapp:** painel de templates de mensagem em configurações ([5989ddf](https://github.com/useagendaflow/web-presencia/commit/5989ddff777f7e1aa680a2a4863e486c3d11c711))
+
+### Bug Fixes
+
+- **api:** add isClosing guard and explicit nodejs runtime to SSE route ([bb4496b](https://github.com/useagendaflow/web-presencia/commit/bb4496b69af90a52b9d8deeb2f20a5dba37b8c70))
+- **auth:** corrige fluxo do tenant selector e seleção automática ([c3ead7d](https://github.com/useagendaflow/web-presencia/commit/c3ead7d320163a047013e5965f25c667846b3ab9))
+- **auth:** evita resgate duplo do claim code em re-render do ClaimHandler ([83b98f3](https://github.com/useagendaflow/web-presencia/commit/83b98f3de42b56cddca0a41f464e8b19bbf86474))
+- **config:** corrige acesso a env vars fora do lib/config em admin-redirect ([4e7d0af](https://github.com/useagendaflow/web-presencia/commit/4e7d0afcddf135cdf100756ccf190d516e7404d4))
+- **config:** respeita SKIP_ENV_VALIDATION em env.client para não quebrar build CI ([d2a3937](https://github.com/useagendaflow/web-presencia/commit/d2a393736082b526c946de6503e5caa746c15628))
+- **dashboard:** correct stale closure in AnimatedNumber, key collisions, and SSE error handling ([dab8039](https://github.com/useagendaflow/web-presencia/commit/dab8039d82ce6fd6332023e9973f97f5fb20a681))
+- **dashboard:** guard EventSource availability in useDashboardStream ([19bbde1](https://github.com/useagendaflow/web-presencia/commit/19bbde193752e0a642caba243b270ff4ea0b9a3a))
+- **dashboard:** remove double-animation in StatsCards and simplify DashboardContent ([ec4510c](https://github.com/useagendaflow/web-presencia/commit/ec4510c9b2daf91ed10503aaba1049781b179cab))
+- **login:** substitui Skeleton por spinner no botão de configurar senha ([fb75f85](https://github.com/useagendaflow/web-presencia/commit/fb75f8531065442a70952e9173798a21d4337b59))
+- **painel-presencia:** corrige bugs de código detectados em revisão ([b98b76e](https://github.com/useagendaflow/web-presencia/commit/b98b76e0a84253ea3d7df95651b16f6069b7a7e2))
+- **painel-presencia:** remove título redundante do ProfileListSidebar ([c7bf607](https://github.com/useagendaflow/web-presencia/commit/c7bf6078b6772c1bcd56d3932346cfb873c30343))
+- **ui:** alinha página 404 com padrão do design system ([aea9140](https://github.com/useagendaflow/web-presencia/commit/aea9140b0df054b9b7f84d9b048eec251b243cd2))
+- **ui:** cancel animation frame on cleanup to prevent stale updates ([db41aec](https://github.com/useagendaflow/web-presencia/commit/db41aecc0e8b30a2925abdb136345ab680f722ee))
+- **ui:** padroniza estilos de cards e sidebars com o design system ([438c0ff](https://github.com/useagendaflow/web-presencia/commit/438c0ff73bcb9e8906a656ccf664aeb3218382ce))
+
 ### [0.0.5](https://github.com/useagendaflow/web-presencia/compare/v0.0.4...v0.0.5) (2026-06-13)
 
 ### Bug Fixes
