@@ -4,13 +4,23 @@ const pkg = require('./package.json');
 
 const adminDomain = process.env.NEXT_PUBLIC_ADMIN_DOMAIN ?? '';
 
+// Derive WebSocket origin from NEXT_PUBLIC_API_DOMAIN (http→ws, https→wss)
+const apiDomain = process.env.NEXT_PUBLIC_API_DOMAIN ?? '';
+let wsOrigin = '';
+try {
+    const u = new URL(apiDomain);
+    wsOrigin = `${u.protocol === 'https:' ? 'wss:' : 'ws:'}//${u.host}`;
+} catch {
+    // env var not set or invalid — omit from CSP
+}
+
 const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' https://connect.facebook.net;
   style-src 'self' 'unsafe-inline';
   img-src 'self' blob: data: https://res.cloudinary.com;
   font-src 'self';
-  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://graph.facebook.com https://www.facebook.com ${adminDomain};
+  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://graph.facebook.com https://www.facebook.com ${adminDomain} ${wsOrigin};
   frame-ancestors 'none';
 `
     .replace(/\s{2,}/g, ' ')
