@@ -4,7 +4,7 @@ const schema = z.object({
     NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().optional(),
     NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET: z.string().optional(),
     NEXT_PUBLIC_META_APP_ID: z.string().optional(),
-    NEXT_PUBLIC_ADMIN_DOMAIN: z.url('NEXT_PUBLIC_ADMIN_DOMAIN deve ser uma URL válida'),
+    NEXT_PUBLIC_ADMIN_DOMAIN: z.url('NEXT_PUBLIC_ADMIN_DOMAIN deve ser uma URL válida').optional(),
     NEXT_PUBLIC_APP_VERSION: z.string().default('0.0.0'),
     NEXT_PUBLIC_API_DOMAIN: z.string().optional(),
 });
