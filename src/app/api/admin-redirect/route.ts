@@ -17,6 +17,10 @@ export async function GET(request: NextRequest) {
         return new Response('Forbidden', { status: 403 });
     }
 
+    if (!clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN) {
+        return new Response('NEXT_PUBLIC_ADMIN_DOMAIN não configurado', { status: 503 });
+    }
+
     const callbackUrl = new URL('/api/auth/callback', clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN);
     callbackUrl.searchParams.set('token', session.token);
 
