@@ -35,7 +35,7 @@ export async function GET(req: Request) {
                         encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
                     );
                 } catch {
-                    // controller fechado — ignora
+                    cleanup();
                 }
             };
 

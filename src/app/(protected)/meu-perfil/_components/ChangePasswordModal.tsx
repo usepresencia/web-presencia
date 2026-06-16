@@ -8,6 +8,7 @@
 
 import { changePasswordAction } from '@/actions/auth';
 import { showToast } from '@/lib/errors/handler';
+import { Auth } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
 import { inputClass, labelClass } from '@/lib/ui/form-styles';
 import { useState } from 'react';
@@ -56,11 +57,7 @@ export function ChangePasswordModal({ open, onOpenChange }: ChangePasswordModalP
             onOpenChange(false);
         } catch (err) {
             const message = err instanceof Error ? err.message : '';
-            if (
-                message.includes('INVALID_PASSWORD') ||
-                message.includes('INVALID_LOGIN_CREDENTIALS') ||
-                message.includes('invalid-credential')
-            ) {
+            if (message === Auth.invalidCredentials) {
                 showToast({
                     title: 'Senha atual incorreta.',
                     message: 'Verifique a senha atual e tente novamente.',

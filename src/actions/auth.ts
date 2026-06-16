@@ -25,7 +25,7 @@ import {
     setSessionCookies,
     updateTenantCookie,
 } from '@/lib/auth/session';
-import { Auth as AuthMessages } from '@/lib/errors/messages';
+import { Auth as AuthMessages, Errors as ErrorMessages } from '@/lib/errors/messages';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -86,50 +86,73 @@ export async function getSessionInfoAction(): Promise<SessionInfo | null> {
 export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
     const session = await requireSession();
 
-    if (!session.isFirstLogin) throw new Error('Unauthorized');
+    if (!session.isFirstLogin) throw new Error(ErrorMessages.serverError);
 
-    await firebaseUpdatePassword(session.token, newPassword);
+    try {
+        await firebaseUpdatePassword(session.token, newPassword);
 
-    const apiResponse = await postAuthSetupPassword(session.token, newPassword);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
-    if (!sessionInfo) throw new Error('Sessão inválida após setup de senha.');
+        const apiResponse = await postAuthSetupPassword(session.token, newPassword);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+        if (!sessionInfo) throw new Error(ErrorMessages.serverError);
 
-    // Refresh the session cookies with updated isFirstLogin flag
-    const store = await cookies();
-    const refreshToken = store.get(COOKIE_REFRESH)?.value ?? '';
-    await setSessionCookies({ idToken: session.token, refreshToken, sessionInfo });
+        const store = await cookies();
+        const refreshToken = store.get(COOKIE_REFRESH)?.value ?? '';
+        await setSessionCookies({ idToken: session.token, refreshToken, sessionInfo });
 
-    return sessionInfo;
+        return sessionInfo;
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === ErrorMessages.serverError) throw err;
+        throw new Error(ErrorMessages.serverError);
+    }
 }
 
 export async function activateWithTokenAction(customToken: string): Promise<{
     tenantParam: string | null;
 }> {
-    const apiResponse = await postAuthClaim(customToken);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+    try {
+        const apiResponse = await postAuthClaim(customToken);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
 
-    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+        if (!sessionInfo) throw new Error(AuthMessages.notActivated);
 
-    const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
-    await setSessionCookies({ idToken, refreshToken, sessionInfo });
+        const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
+        await setSessionCookies({ idToken, refreshToken, sessionInfo });
 
-    return { tenantParam: sessionInfo.currentTenantId ?? null };
+        return { tenantParam: sessionInfo.currentTenantId ?? null };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === AuthMessages.notActivated) throw err;
+        throw new Error(AuthMessages.notActivated);
+    }
 }
 
 export async function activateWithCodeAction(code: string): Promise<{
     tenantParam: string | null;
 }> {
-    const apiResponse = await postAuthClaimRedeem(code);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
-    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+    try {
+        const apiResponse = await postAuthClaimRedeem(code);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
 
-    await setSessionCookies({
-        idToken: apiResponse.auth.idToken,
-        refreshToken: apiResponse.auth.refreshToken,
-        sessionInfo,
-    });
+        if (!sessionInfo) throw new Error(AuthMessages.notActivated);
 
-    return { tenantParam: sessionInfo.currentTenantId ?? null };
+        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
+            throw new Error(AuthMessages.billingAccessDenied);
+        }
+
+        await setSessionCookies({
+            idToken: apiResponse.auth.idToken,
+            refreshToken: apiResponse.auth.refreshToken,
+            sessionInfo,
+        });
+
+        return { tenantParam: sessionInfo.currentTenantId ?? null };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === AuthMessages.billingAccessDenied) throw err;
+        if (msg === AuthMessages.notActivated) throw err;
+        throw new Error(AuthMessages.notActivated);
+    }
 }
 
 export async function changePasswordAction(
@@ -137,20 +160,30 @@ export async function changePasswordAction(
     newPassword: string,
 ): Promise<void> {
     const session = await requireSession();
-    if (!session.user.email) throw new Error('NO_EMAIL_ON_ACCOUNT');
+    if (!session.user.email) throw new Error(ErrorMessages.serverError);
 
-    // Re-authenticate to verify current password, get fresh idToken
-    const { idToken, refreshToken } = await firebaseSignIn(session.user.email, currentPassword);
-    await firebaseUpdatePassword(idToken, newPassword);
+    try {
+        const { idToken, refreshToken } = await firebaseSignIn(session.user.email, currentPassword);
+        await firebaseUpdatePassword(idToken, newPassword);
 
-    // Write fresh token back to cookies so the old token is immediately replaced
-    const store = await cookies();
-    const currentRefreshToken = store.get(COOKIE_REFRESH)?.value ?? refreshToken;
-    await setSessionCookies({
-        idToken,
-        refreshToken: currentRefreshToken,
-        sessionInfo: session,
-    });
+        const store = await cookies();
+        const currentRefreshToken = store.get(COOKIE_REFRESH)?.value ?? refreshToken;
+        await setSessionCookies({
+            idToken,
+            refreshToken: currentRefreshToken,
+            sessionInfo: session,
+        });
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (
+            msg.includes('INVALID_PASSWORD') ||
+            msg.includes('INVALID_LOGIN_CREDENTIALS') ||
+            msg.includes('invalid-credential')
+        ) {
+            throw new Error(AuthMessages.invalidCredentials);
+        }
+        throw new Error(ErrorMessages.serverError);
+    }
 }
 
 export async function verifyPasswordResetCodeAction(

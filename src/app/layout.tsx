@@ -16,9 +16,35 @@ const outfit = Outfit({
     subsets: ['latin'],
 });
 
+const appUrl = 'https://web.presencia.com.br';
+const ogImage = '/og/og-presencia.png';
+
 export const metadata: Metadata = {
+    metadataBase: new URL(appUrl),
     title: 'Presencia',
     description: 'Sistema de gestão de agendamentos',
+    openGraph: {
+        title: 'Presencia',
+        description: 'Sistema de gestão de agendamentos',
+        siteName: 'Presencia',
+        locale: 'pt_BR',
+        type: 'website',
+        url: appUrl,
+        images: [
+            {
+                url: ogImage,
+                width: 1200,
+                height: 630,
+                alt: 'Presencia',
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Presencia',
+        description: 'Sistema de gestão de agendamentos',
+        images: [ogImage],
+    },
 };
 
 export default function RootLayout({
