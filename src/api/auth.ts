@@ -5,6 +5,30 @@ import { serverEnv } from '@/lib/config/env.server';
 const FIREBASE_IDENTITY_URL = 'https://identitytoolkit.googleapis.com/v1';
 const FIREBASE_TOKEN_URL = 'https://securetoken.googleapis.com/v1';
 
+interface FirebaseErrorEnvelope {
+    error?: { message?: string };
+}
+
+async function firebaseIdentityPost<T = void>(
+    endpoint: string,
+    body: Record<string, unknown>,
+): Promise<T> {
+    const res = await fetch(
+        `${FIREBASE_IDENTITY_URL}/${endpoint}?key=${serverEnv.FIREBASE_API_KEY}`,
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+        },
+    );
+    if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as FirebaseErrorEnvelope;
+        throw new Error(err?.error?.message ?? `FIREBASE_${endpoint.toUpperCase()}_FAILED`);
+    }
+    if (res.status === 204) return undefined as T;
+    return res.json() as Promise<T>;
+}
+
 export interface FirebaseSignInResult {
     idToken: string;
     refreshToken: string;
@@ -142,19 +166,9 @@ export async function postAuthClaimRedeem(code: string): Promise<ApiClaimRedeemR
 
 /** POST /accounts:resetPassword (no newPassword) — Validates oobCode and returns the account email */
 export async function firebaseVerifyPasswordResetCode(oobCode: string): Promise<string> {
-    const res = await fetch(
-        `${FIREBASE_IDENTITY_URL}/accounts:resetPassword?key=${serverEnv.FIREBASE_API_KEY}`,
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ oobCode }),
-        },
-    );
-    if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
-        throw new Error(err?.error?.message ?? 'INVALID_OOB_CODE');
-    }
-    const data = (await res.json()) as { email: string };
+    const data = await firebaseIdentityPost<{ email: string }>('accounts:resetPassword', {
+        oobCode,
+    });
     return data.email;
 }
 
@@ -163,50 +177,20 @@ export async function firebaseConfirmPasswordReset(
     oobCode: string,
     newPassword: string,
 ): Promise<void> {
-    const res = await fetch(
-        `${FIREBASE_IDENTITY_URL}/accounts:resetPassword?key=${serverEnv.FIREBASE_API_KEY}`,
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ oobCode, newPassword }),
-        },
-    );
-    if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
-        throw new Error(err?.error?.message ?? 'PASSWORD_RESET_FAILED');
-    }
+    await firebaseIdentityPost('accounts:resetPassword', { oobCode, newPassword });
 }
 
 /** POST /accounts:update with oobCode — Applies email verification or email recovery */
 export async function firebaseApplyActionCode(oobCode: string): Promise<void> {
-    const res = await fetch(
-        `${FIREBASE_IDENTITY_URL}/accounts:update?key=${serverEnv.FIREBASE_API_KEY}`,
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ oobCode }),
-        },
-    );
-    if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
-        throw new Error(err?.error?.message ?? 'APPLY_ACTION_FAILED');
-    }
+    await firebaseIdentityPost('accounts:update', { oobCode });
 }
 
 /** POST /accounts:sendOobCode — Firebase native password reset email */
 export async function firebaseSendPasswordReset(email: string): Promise<void> {
-    const res = await fetch(
-        `${FIREBASE_IDENTITY_URL}/accounts:sendOobCode?key=${serverEnv.FIREBASE_API_KEY}`,
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ requestType: 'PASSWORD_RESET', email }),
-        },
-    );
-    if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
-        throw new Error(err?.error?.message ?? 'PASSWORD_RESET_FAILED');
-    }
+    await firebaseIdentityPost('accounts:sendOobCode', {
+        requestType: 'PASSWORD_RESET',
+        email,
+    });
 }
 
 /** POST /auth/setup-password — Set new password via backend (first login) */
