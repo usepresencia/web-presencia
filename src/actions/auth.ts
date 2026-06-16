@@ -160,20 +160,30 @@ export async function changePasswordAction(
     newPassword: string,
 ): Promise<void> {
     const session = await requireSession();
-    if (!session.user.email) throw new Error('NO_EMAIL_ON_ACCOUNT');
+    if (!session.user.email) throw new Error(ErrorMessages.serverError);
 
-    // Re-authenticate to verify current password, get fresh idToken
-    const { idToken, refreshToken } = await firebaseSignIn(session.user.email, currentPassword);
-    await firebaseUpdatePassword(idToken, newPassword);
+    try {
+        const { idToken, refreshToken } = await firebaseSignIn(session.user.email, currentPassword);
+        await firebaseUpdatePassword(idToken, newPassword);
 
-    // Write fresh token back to cookies so the old token is immediately replaced
-    const store = await cookies();
-    const currentRefreshToken = store.get(COOKIE_REFRESH)?.value ?? refreshToken;
-    await setSessionCookies({
-        idToken,
-        refreshToken: currentRefreshToken,
-        sessionInfo: session,
-    });
+        const store = await cookies();
+        const currentRefreshToken = store.get(COOKIE_REFRESH)?.value ?? refreshToken;
+        await setSessionCookies({
+            idToken,
+            refreshToken: currentRefreshToken,
+            sessionInfo: session,
+        });
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (
+            msg.includes('INVALID_PASSWORD') ||
+            msg.includes('INVALID_LOGIN_CREDENTIALS') ||
+            msg.includes('invalid-credential')
+        ) {
+            throw new Error(AuthMessages.invalidCredentials);
+        }
+        throw new Error(ErrorMessages.serverError);
+    }
 }
 
 export async function verifyPasswordResetCodeAction(
