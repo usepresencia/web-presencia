@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.9](https://github.com/useagendaflow/web-presencia/compare/v0.0.8...v0.0.9) (2026-06-16)
+
+### Bug Fixes
+
+- **admin-redirect:** remover nome de variável de ambiente do body 503 ([906ba24](https://github.com/useagendaflow/web-presencia/commit/906ba24d396b2c3060f4ceae5ceb34186ae12b85))
+- **auth:** guard INTERNAL_BILLING e try/catch em activateWithCodeAction ([640fc29](https://github.com/useagendaflow/web-presencia/commit/640fc2910654f53175ace126250fa28049a24c11))
+- **auth:** remover dead code e corrigir semantica em setupPasswordAction ([14e87c6](https://github.com/useagendaflow/web-presencia/commit/14e87c6fb9c40156640194ff9fdadd3773bc3ed3))
+- **auth:** sanitizar changePasswordAction e mapear erro nos callers ([70a361d](https://github.com/useagendaflow/web-presencia/commit/70a361dc5ac46b0ac1cfd7c88e19a0b4fa2bea93))
+- **auth:** sanitizar setupPasswordAction e activateWithTokenAction ([78fa1c2](https://github.com/useagendaflow/web-presencia/commit/78fa1c21e7c8eb7358b9279b44dcd49b32a423f3))
+- **claim:** impedir re-execução do código de uso único após erro ([8a8e5b4](https://github.com/useagendaflow/web-presencia/commit/8a8e5b45d32b36d323ba78692b72ff00646024fe))
+- **policies:** sanitizar server actions com helper runPoliciesAction ([a591532](https://github.com/useagendaflow/web-presencia/commit/a59153224d152d22a0d6a0f1813c3cff509f56f3))
+- **seo:** adiciona metadataBase e openGraph para og-image funcionar ([086adc3](https://github.com/useagendaflow/web-presencia/commit/086adc3c508bb75cce722896819229f3383003e2))
+- **sidebar:** usa <a> nativo para links externos para evitar RSC prefetch com CORS ([68b9294](https://github.com/useagendaflow/web-presencia/commit/68b929414a4311d748efe49efdcf7f07215254aa))
+- **stream:** chamar cleanup() quando controller.enqueue() lança ([a5e2fb5](https://github.com/useagendaflow/web-presencia/commit/a5e2fb56e45fd0baa94c33d1ec6be32b303d1866))
+
 ### [0.0.8](https://github.com/useagendaflow/web-presencia/compare/v0.0.7...v0.0.8) (2026-06-16)
 
 ### Bug Fixes
