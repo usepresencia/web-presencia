@@ -1,6 +1,6 @@
 import { apiDelete, apiGet, apiPatch, apiPost } from './_client';
 
-export type WhatsAppConnectionType = 'coex' | 'embedded_signup';
+export type WhatsAppConnectionType = 'coex' | 'embedded_signup' | 'platform_exclusive';
 
 export type WhatsAppConnectionStatus =
     | 'pending_verification'
@@ -71,4 +71,40 @@ export async function setDefaultWhatsAppConnection(
     headers: Record<string, string>,
 ): Promise<void> {
     return apiPatch<void>(`/whatsapp/connections/${id}`, { isDefault: true }, headers);
+}
+
+export interface WhatsAppTemplate {
+    id: string;
+    name: string;
+    language: string;
+    category: string;
+    bodyText?: string | null;
+}
+
+export interface CreateWhatsAppTemplateBody {
+    name: string;
+    language: string;
+    category: 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
+    bodyText?: string;
+    waba_id: string;
+}
+
+export async function getWhatsAppTemplates(
+    headers: Record<string, string>,
+): Promise<WhatsAppTemplate[]> {
+    return apiGet<WhatsAppTemplate[]>('/whatsapp/templates', headers);
+}
+
+export async function createWhatsAppTemplate(
+    body: CreateWhatsAppTemplateBody,
+    headers: Record<string, string>,
+): Promise<WhatsAppTemplate> {
+    return apiPost<WhatsAppTemplate>('/whatsapp/templates', body, headers);
+}
+
+export async function deleteWhatsAppTemplate(
+    id: string,
+    headers: Record<string, string>,
+): Promise<void> {
+    return apiDelete(`/whatsapp/templates/${id}`, headers);
 }

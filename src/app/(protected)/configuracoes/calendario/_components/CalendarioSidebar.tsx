@@ -47,10 +47,10 @@ export function CalendarioSidebar({
                                     key={item.id}
                                     type="button"
                                     onClick={() => onSelect(item.id)}
-                                    className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border p-3 text-left transition-colors ${
+                                    className={`flex max-w-50 min-w-40 shrink-0 flex-col rounded-lg border bg-white p-3 text-left transition-colors ${
                                         selectedId === item.id
-                                            ? 'border-accent bg-secondary'
-                                            : 'border-border-light bg-muted'
+                                            ? 'border-accent/50'
+                                            : 'border-border-light'
                                     }`}
                                 >
                                     <span className="text-foreground truncate text-sm font-semibold">
@@ -88,10 +88,10 @@ export function CalendarioSidebar({
                                     key={item.id}
                                     type="button"
                                     onClick={() => onSelect(item.id)}
-                                    className={`w-full rounded-lg border p-4 text-left transition-colors ${
+                                    className={`w-full rounded-lg border bg-white p-4 text-left transition-colors ${
                                         selectedId === item.id
-                                            ? 'border-accent bg-secondary'
-                                            : 'border-border-light bg-muted hover:bg-muted'
+                                            ? 'border-accent/50'
+                                            : 'border-border-light'
                                     }`}
                                 >
                                     <div className="mb-1 flex items-center gap-2">

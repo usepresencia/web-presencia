@@ -26,7 +26,7 @@ export default function LoginPage() {
                 <div className="mx-auto w-full max-w-md">
                     <div className="mb-12 flex items-center gap-3">
                         <Image
-                            src="/icon-logo-presencia-v1.0.png"
+                            src="/image/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
                             width={40}
                             height={40}
@@ -51,7 +51,7 @@ export default function LoginPage() {
                 <div className="w-full max-w-md">
                     <div className="mb-8 flex items-center justify-center gap-3 md:hidden">
                         <Image
-                            src="/icon-logo-presencia-v1.0.png"
+                            src="/image/icon-logo-presencia-v1.0.png"
                             alt="Presencia"
                             width={36}
                             height={36}

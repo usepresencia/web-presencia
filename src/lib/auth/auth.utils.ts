@@ -5,7 +5,7 @@
  * @author presencia.com.br
  */
 
-import type { SessionInfo, Tenant } from './auth.types';
+import type { PlatformRole, SessionInfo, Tenant, User } from './auth.types';
 
 /** Mapeamento de MembershipRole para rótulo em português. */
 export const ROLE_LABELS: Record<string, string> = {
@@ -13,6 +13,7 @@ export const ROLE_LABELS: Record<string, string> = {
     RECEPTION: 'Recepção',
     PROFESSIONAL: 'Profissional',
     CLIENT: 'Cliente',
+    SUPPORT: 'Suporte',
 };
 
 /**
@@ -47,4 +48,31 @@ export function getTenantId(t: Tenant): string {
  */
 export function getTenantLabel(t: Tenant): string {
     return t.tenantName ?? t.tenantSlug ?? t.id;
+}
+
+export function getPlatformRole(user: User | null): PlatformRole | null {
+    return user?.platformRole ?? null;
+}
+
+export function isInternalAdmin(user: User | null): boolean {
+    return user?.platformRole === 'INTERNAL_ADMIN';
+}
+
+export function isInternalSupport(user: User | null): boolean {
+    return user?.platformRole === 'INTERNAL_SUPPORT';
+}
+
+export function isInternalBilling(user: User | null): boolean {
+    return user?.platformRole === 'INTERNAL_BILLING';
+}
+
+export function isInternalUser(user: User | null): boolean {
+    const role = user?.platformRole;
+    // platformRole is the authoritative source — set by the API for all platform users.
+    // INTERNAL_BILLING is excluded: blocked at login, and not an operator of the app.
+    if (role) return role === 'INTERNAL_ADMIN' || role === 'INTERNAL_SUPPORT';
+    // Fallback for stale session cookies predating platformRole mapping.
+    // BILLING users can't reach this point (blocked at login); worst case is a stale
+    // BILLING cookie, which resolves on next login.
+    return user?.isPlatformUser === true;
 }

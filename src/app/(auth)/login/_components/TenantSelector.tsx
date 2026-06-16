@@ -7,18 +7,23 @@
 
 'use client';
 
-import { getTenantId, getTenantLabel } from '@/lib/auth/auth.utils';
+import { getTenantId, getTenantLabel, isInternalUser } from '@/lib/auth/auth.utils';
 import { validateTenantSelector } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import { Building2, LogOut } from 'lucide-react';
+import { Building2, LogOut, UserCog } from 'lucide-react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 export function TenantSelector() {
-    const { sessionInfo, selectTenant, logout } = useAuth();
-    const tenants = useMemo(() => sessionInfo?.tenants ?? [], [sessionInfo?.tenants]);
+    const { sessionInfo, selectTenant, logout, user } = useAuth();
+    const isInternal = isInternalUser(user);
+    const tenants = useMemo(
+        () => (sessionInfo?.tenants ?? []).filter(t => t.isActive),
+        [sessionInfo?.tenants],
+    );
     const [selectedId, setSelectedId] = useState<string>(
         tenants.length === 1 ? getTenantId(tenants[0]) : '',
     );
@@ -40,6 +45,38 @@ export function TenantSelector() {
     }, [tenantParam, tenants, selectTenant]);
 
     if (tenants.length === 0) {
+        if (isInternal) {
+            return (
+                <div className="w-full max-w-md space-y-8">
+                    <div className="text-center md:text-left">
+                        <h2 className="text-foreground mt-6 text-3xl font-bold tracking-tight">
+                            Painel Presencia
+                        </h2>
+                        <p className="text-muted-foreground mt-2 text-sm">
+                            Acesse o painel administrativo da plataforma.
+                        </p>
+                    </div>
+                    <div className="mt-8 space-y-3">
+                        <Link
+                            href="/api/admin-redirect"
+                            className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                            <UserCog className="h-5 w-5" aria-hidden="true" />
+                            Acessar Painel Administrador
+                        </Link>
+                        <button
+                            type="button"
+                            onClick={() => logout()}
+                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                        >
+                            <LogOut className="h-5 w-5" aria-hidden="true" />
+                            Sair
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
         return (
             <div className="w-full max-w-md space-y-8">
                 <div className="text-center md:text-left">
@@ -108,7 +145,7 @@ export function TenantSelector() {
                     </span>
                 </DropdownMenu>
 
-                <div>
+                <div className="space-y-3">
                     <button
                         type="submit"
                         disabled={isSubmitting || !selectedId}
@@ -116,6 +153,16 @@ export function TenantSelector() {
                     >
                         Continuar
                     </button>
+
+                    {isInternal && (
+                        <Link
+                            href="/api/admin-redirect"
+                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                        >
+                            <UserCog className="h-4 w-4" aria-hidden="true" />
+                            Painel Administrador
+                        </Link>
+                    )}
                 </div>
             </form>
         </div>

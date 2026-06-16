@@ -1,32 +1,36 @@
 // src/app/auth/claim/_components/ClaimHandler.tsx
 'use client';
 
-import { activateWithTokenAction } from '@/actions/auth';
+import { activateWithCodeAction } from '@/actions/auth';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function ClaimHandler() {
     const searchParams = useSearchParams();
     const router = useRouter();
     const [error, setError] = useState<string | null>(null);
+    const hasRunRef = useRef(false);
 
     useEffect(() => {
-        const token = searchParams.get('token');
+        if (hasRunRef.current) return;
+        hasRunRef.current = true;
 
-        if (!token) {
-            setError('Token de ativação não encontrado. Verifique o link e tente novamente.');
+        const code = searchParams.get('code');
+
+        if (!code) {
+            setError('Código de ativação não encontrado. Verifique o link e tente novamente.');
             return;
         }
 
-        const tenant = searchParams.get('tenant');
-
-        activateWithTokenAction(token)
-            .then(() => {
+        activateWithCodeAction(code)
+            .then(({ tenantParam }) => {
                 const params = new URLSearchParams({ setup: '1' });
+                const tenant = tenantParam ?? searchParams.get('tenant');
                 if (tenant) params.set('tenant', tenant);
                 router.replace(`/login?${params.toString()}`);
             })
             .catch(() => {
+                hasRunRef.current = false;
                 setError('Link de ativação inválido ou expirado. Solicite um novo link.');
             });
     }, [searchParams, router]);

@@ -9,8 +9,7 @@
 
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
-import { Skeleton } from '@/lib/ui/Skeleton';
-import { Eye, EyeOff, Lock } from 'lucide-react';
+import { Eye, EyeOff, Loader2, Lock } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
 export function SetupPasswordForm() {
@@ -150,13 +149,10 @@ export function SetupPasswordForm() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                        {isLoading ? (
-                            <Skeleton className="bg-primary-foreground/30 h-5 w-20 rounded" />
-                        ) : (
-                            'Confirmar senha'
-                        )}
+                        {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
+                        Confirmar senha
                     </button>
                 </div>
             </form>

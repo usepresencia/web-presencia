@@ -2,10 +2,15 @@
 'use server';
 
 import {
+    firebaseApplyActionCode,
+    firebaseConfirmPasswordReset,
+    firebaseSendPasswordReset,
     firebaseSignIn,
     firebaseSignInWithCustomToken,
     firebaseUpdatePassword,
+    firebaseVerifyPasswordResetCode,
     postAuthClaim,
+    postAuthClaimRedeem,
     postAuthSession,
     postAuthSetupPassword,
 } from '@/api/auth';
@@ -36,6 +41,10 @@ export async function loginAction(credentials: LoginCredentials): Promise<AuthRe
 
         if (!sessionInfo) {
             return { success: false, error: AuthMessages.notActivated };
+        }
+
+        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
+            return { success: false, error: AuthMessages.billingAccessDenied };
         }
 
         await setSessionCookies({ idToken, refreshToken, sessionInfo });
@@ -77,6 +86,8 @@ export async function getSessionInfoAction(): Promise<SessionInfo | null> {
 export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
     const session = await requireSession();
 
+    if (!session.isFirstLogin) throw new Error('Unauthorized');
+
     await firebaseUpdatePassword(session.token, newPassword);
 
     const apiResponse = await postAuthSetupPassword(session.token, newPassword);
@@ -105,6 +116,22 @@ export async function activateWithTokenAction(customToken: string): Promise<{
     return { tenantParam: sessionInfo.currentTenantId ?? null };
 }
 
+export async function activateWithCodeAction(code: string): Promise<{
+    tenantParam: string | null;
+}> {
+    const apiResponse = await postAuthClaimRedeem(code);
+    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+
+    await setSessionCookies({
+        idToken: apiResponse.auth.idToken,
+        refreshToken: apiResponse.auth.refreshToken,
+        sessionInfo,
+    });
+
+    return { tenantParam: sessionInfo.currentTenantId ?? null };
+}
+
 export async function changePasswordAction(
     currentPassword: string,
     newPassword: string,
@@ -124,6 +151,47 @@ export async function changePasswordAction(
         refreshToken: currentRefreshToken,
         sessionInfo: session,
     });
+}
+
+export async function verifyPasswordResetCodeAction(
+    oobCode: string,
+): Promise<{ success: true; email: string } | { success: false; error: string }> {
+    try {
+        const email = await firebaseVerifyPasswordResetCode(oobCode);
+        return { success: true, email };
+    } catch {
+        return { success: false, error: AuthMessages.invalidActionCode };
+    }
+}
+
+export async function confirmPasswordResetAction(
+    oobCode: string,
+    newPassword: string,
+): Promise<AuthResponse> {
+    try {
+        await firebaseConfirmPasswordReset(oobCode, newPassword);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.passwordResetFailed };
+    }
+}
+
+export async function applyActionCodeAction(oobCode: string): Promise<AuthResponse> {
+    try {
+        await firebaseApplyActionCode(oobCode);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.invalidActionCode };
+    }
+}
+
+export async function sendPasswordResetAction(email: string): Promise<AuthResponse> {
+    try {
+        await firebaseSendPasswordReset(email);
+        return { success: true };
+    } catch {
+        return { success: false, error: AuthMessages.passwordResetFailed };
+    }
 }
 
 export async function getWsTokenAction(): Promise<string | null> {

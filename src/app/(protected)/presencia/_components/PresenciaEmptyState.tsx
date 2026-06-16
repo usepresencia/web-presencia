@@ -21,11 +21,11 @@ export function PresenciaEmptyState({ onOpenNewConversation }: PresenciaEmptySta
             <div className="flex max-w-md flex-col items-center p-8 text-center">
                 <div className="bg-primary-gradient mb-6 rounded-2xl p-6">
                     <Image
-                        src="/icon-logo-presencia-v1.0.png"
+                        src="/image/icon-logo-presencia-white-v1.0.png"
                         alt="Presencia"
-                        width={40}
-                        height={40}
-                        className="h-10 w-10 object-contain"
+                        width={64}
+                        height={64}
+                        className="h-16 w-16 object-contain"
                     />
                 </div>
                 <h3 className="text-foreground mb-2 text-lg font-semibold">Presencia</h3>

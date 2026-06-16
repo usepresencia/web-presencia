@@ -7,7 +7,12 @@
  */
 'use client';
 
-import { getTenantId, getTenantLabel, getTenantRoleLabel } from '@/lib/auth/auth.utils';
+import {
+    getTenantId,
+    getTenantLabel,
+    getTenantRoleLabel,
+    isInternalUser,
+} from '@/lib/auth/auth.utils';
 import { clientEnv } from '@/lib/config/env.client';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { cn } from '@/lib/ui/_utils/cn';
@@ -27,8 +32,11 @@ import {
     CalendarDays,
     ChevronDown,
     LayoutDashboard,
+    LifeBuoy,
     LogOut,
+    MessageSquareCode,
     Settings,
+    UserCog,
     Users,
 } from 'lucide-react';
 import Image from 'next/image';
@@ -36,35 +44,65 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
-type MenuItemIcon = { icon: LucideIcon } | { iconSrc: string };
+type MenuItemIcon = { icon: LucideIcon } | { iconSrc: string; iconSrcActive?: string };
 
-const menuItems: {
-    section: string;
-    items: ({ label: string; href: string } & MenuItemIcon)[];
-}[] = [
-    {
-        section: 'PRINCIPAL',
-        items: [
-            { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
-            { iconSrc: '/icon-logo-presencia-v1.0.png', label: 'Presencia', href: '/presencia' },
-            { icon: Users, label: 'Contatos', href: '/contatos' },
-            { icon: Calendar, label: 'Agenda', href: '/agenda' },
-        ],
-    },
-    {
-        section: 'CONFIGURAÇÃO',
-        items: [
-            { icon: Briefcase, label: 'Serviços', href: '/servicos' },
-            { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
-            {
-                iconSrc: '/icon-logo-presencia-v1.0.png',
-                label: 'Painel Presencia',
-                href: '/painel-presencia',
-            },
-            { icon: Settings, label: 'Configurações', href: '/configuracoes' },
-        ],
-    },
-];
+type MenuItem = { label: string; href: string; external?: boolean } & MenuItemIcon;
+type MenuSection = { section: string; items: MenuItem[] };
+
+function buildMenuSections(internal: boolean): MenuSection[] {
+    const sections: MenuSection[] = [
+        {
+            section: 'PRINCIPAL',
+            items: [
+                { icon: LayoutDashboard, label: 'Minha agenda', href: '/dashboard' },
+                {
+                    iconSrc: '/image/icon-logo-presencia-v1.0.png',
+                    iconSrcActive: '/image/icon-logo-presencia-white-v1.0.png',
+                    label: 'Presencia',
+                    href: '/presencia',
+                },
+                { icon: Users, label: 'Contatos', href: '/contatos' },
+                { icon: Calendar, label: 'Agenda', href: '/agenda' },
+            ],
+        },
+        {
+            section: 'CONFIGURAÇÃO',
+            items: [
+                { icon: Briefcase, label: 'Serviços', href: '/servicos' },
+                { icon: CalendarDays, label: 'Expediente', href: '/expediente' },
+                {
+                    iconSrc: '/image/icon-logo-presencia-v1.0.png',
+                    iconSrcActive: '/image/icon-logo-presencia-white-v1.0.png',
+                    label: 'Painel Presencia',
+                    href: '/painel-presencia',
+                },
+                { icon: Settings, label: 'Configurações', href: '/configuracoes' },
+            ],
+        },
+    ];
+
+    if (internal) {
+        sections.push({
+            section: 'SUPORTE',
+            items: [
+                { icon: LifeBuoy, label: 'WhatsApp Sandbox', href: '/suporte/whatsapp' },
+                {
+                    icon: MessageSquareCode,
+                    label: 'Templates WhatsApp',
+                    href: '/suporte/whatsapp-templates',
+                },
+                {
+                    icon: UserCog,
+                    label: 'Painel Administrador',
+                    href: '/api/admin-redirect',
+                    external: true,
+                },
+            ],
+        });
+    }
+
+    return sections;
+}
 
 interface SidebarProps {
     mobileOpen?: boolean;
@@ -78,7 +116,7 @@ function SidebarHeader() {
         <div className="border-border-light border-b pb-4">
             <div className={cn('flex items-center gap-3', !open && 'justify-center')}>
                 <Image
-                    src="/icon-logo-presencia-v1.0.png"
+                    src="/image/icon-logo-presencia-v1.0.png"
                     alt="Presencia"
                     width={40}
                     height={40}
@@ -252,7 +290,8 @@ function ProfileFooter({
 
 export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: SidebarProps) {
     const pathname = usePathname();
-    const { user, logout } = useAuth();
+    const { user, sessionInfo, logout } = useAuth();
+    const menuItems = buildMenuSections(isInternalUser(user));
 
     const handleSetOpen = (v: boolean | React.SetStateAction<boolean>) => {
         const next = typeof v === 'function' ? v(mobileOpen) : v;
@@ -264,13 +303,16 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
         await logout();
     };
 
-    const buildLinkConfig = (item: (typeof menuItems)[0]['items'][0]): SidebarLinkConfig => ({
+    const buildLinkConfig = (
+        item: (typeof menuItems)[0]['items'][0],
+        isActive: boolean,
+    ): SidebarLinkConfig => ({
         label: item.label,
         href: item.href,
         icon:
             'iconSrc' in item ? (
                 <Image
-                    src={item.iconSrc}
+                    src={isActive && item.iconSrcActive ? item.iconSrcActive : item.iconSrc}
                     alt=""
                     width={20}
                     height={20}
@@ -299,9 +341,13 @@ export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: Si
                                         return (
                                             <SidebarLink
                                                 key={item.href}
-                                                link={buildLinkConfig(item)}
+                                                link={buildLinkConfig(item, isActive)}
                                                 active={isActive}
                                                 onClick={() => onMobileClose?.()}
+                                                {...(item.external && {
+                                                    target: '_blank',
+                                                    rel: 'noopener noreferrer',
+                                                })}
                                             />
                                         );
                                     })}

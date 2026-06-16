@@ -1,34 +1,44 @@
 // src/lib/auth/auth.types.ts
 
-export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT';
+export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
+export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING';
 
-export type ApiSessionResponse =
-    | { status: 'not_activated' }
-    | {
-          user: {
-              id: string;
-              firebaseUid: string;
-              email: string | null;
-              name: string | null;
-              avatarUrl: string | null;
-              isFounder: boolean;
-          };
-          tenants: Array<{
-              tenantId: string;
-              tenantName: string;
-              tenantSlug: string | null;
-              role: MembershipRole;
-              isActive: boolean;
-              joinedAt: string | null;
-          }>;
-          isFirstLogin: boolean;
-      };
+export interface ApiSessionSuccess {
+    user: {
+        id: string;
+        firebaseUid: string;
+        email: string | null;
+        name: string | null;
+        avatarUrl: string | null;
+        isFounder: boolean;
+        isPlatformUser?: boolean;
+        platformRole?: PlatformRole | null;
+    };
+    tenants: Array<{
+        tenantId: string;
+        tenantName: string;
+        tenantSlug: string | null;
+        role: MembershipRole;
+        isActive: boolean;
+        joinedAt: string | null;
+    }>;
+    isFirstLogin: boolean;
+}
+
+export type ApiSessionResponse = { status: 'not_activated' } | ApiSessionSuccess;
+
+/** POST /auth/claim/redeem — session bootstrap plus the exchanged Firebase tokens. */
+export type ApiClaimRedeemResponse = ApiSessionSuccess & {
+    auth: { idToken: string; refreshToken: string };
+};
 
 export interface User {
     id: string;
     email: string;
     name?: string;
     avatarUrl?: string;
+    isPlatformUser?: boolean;
+    platformRole?: PlatformRole | null;
 }
 
 export interface Tenant {

@@ -71,7 +71,11 @@ export async function setSessionCookies(opts: SetSessionOptions): Promise<void> 
     store.set(COOKIE_AUTH, opts.idToken, base);
     store.set(COOKIE_REFRESH, opts.refreshToken, base);
     store.set(COOKIE_SESSION, JSON.stringify(opts.sessionInfo), base);
-    store.set(COOKIE_TENANT, opts.sessionInfo.currentTenantId, base);
+    if (opts.sessionInfo.currentTenantId) {
+        store.set(COOKIE_TENANT, opts.sessionInfo.currentTenantId, base);
+    } else {
+        store.delete(COOKIE_TENANT);
+    }
 }
 
 /** Clears all auth cookies on logout. */
@@ -97,7 +101,7 @@ export async function updateTenantCookie(tenantId: string): Promise<void> {
 
 /** Maps ApiSessionResponse to SessionInfo. Returns null if account not activated. */
 export function mapApiResponseToSessionInfo(
-    api: import('./auth.types').ApiSessionResponse,
+    api: import('./auth.types').ApiSessionResponse | import('./auth.types').ApiClaimRedeemResponse,
 ): SessionInfo | null {
     if ('status' in api) return null;
 
@@ -116,12 +120,16 @@ export function mapApiResponseToSessionInfo(
         email: api.user.email ?? '',
         name: api.user.name ?? undefined,
         avatarUrl: api.user.avatarUrl ?? undefined,
+        isPlatformUser: api.user.isPlatformUser ?? false,
+        platformRole: api.user.platformRole ?? null,
     };
+
+    const activeTenants = tenants.filter(t => t.isActive);
 
     return {
         user,
         tenants,
-        currentTenantId: tenants[0]?.tenantId ?? '',
+        currentTenantId: activeTenants.length === 1 ? (activeTenants[0]?.tenantId ?? '') : '',
         isFirstLogin: api.isFirstLogin,
     };
 }

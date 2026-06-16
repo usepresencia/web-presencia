@@ -9,6 +9,7 @@
 
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
+import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
 export function WhatsAppIntegrationBody() {
     const {
@@ -57,7 +58,7 @@ export function WhatsAppIntegrationBody() {
     }
 
     return (
-        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
+        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
             <WhatsAppDetailPanel
                 connections={connections}
                 isAddMode={isAddMode}
@@ -72,6 +73,12 @@ export function WhatsAppIntegrationBody() {
                 selectedMethod={selectedMethod}
                 onSelectMethod={setSelectedMethod}
             />
+            {connections.length > 0 && !isAddMode && (
+                <>
+                    <div className="border-primary/10 mx-4 border-t sm:mx-6" />
+                    <WhatsAppTemplatesPanel />
+                </>
+            )}
         </div>
     );
 }

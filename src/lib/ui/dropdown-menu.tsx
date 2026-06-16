@@ -81,7 +81,7 @@ export function DropdownMenu({
                     exit={{ y: -4, scale: 0.98, opacity: 0 }}
                     transition={{ duration: 0.15, ease: 'easeOut' }}
                     className={cn(
-                        'border-primary/15 fixed z-[100] w-full max-w-[12rem] min-w-[12rem] rounded-xl border',
+                        'border-primary/15 fixed z-100 w-full max-w-48 min-w-48 rounded-xl border',
                         'bg-card text-primary p-1 shadow-md',
                     )}
                     style={{

@@ -1,12 +1,7 @@
-/**
- * Conteúdo principal do dashboard com resumo, cards de estatísticas e listas.
- *
- * @module DashboardContent
- * @author presencia.com.br
- */
 'use client';
 
 import { DashboardPeriodProvider } from '../_context/DashboardPeriodContext';
+import { useDashboardStream } from '../_hooks/useDashboardStream';
 import { DailyOverviewCard } from './DailyOverviewCard';
 import { DashboardHeader } from './DashboardHeader';
 import { RecentAppointments } from './RecentAppointments';
@@ -15,6 +10,8 @@ import { StatsCards } from './StatsCards';
 import { UpcomingAppointments } from './UpcomingAppointments';
 
 export function DashboardContent() {
+    useDashboardStream();
+
     return (
         <DashboardPeriodProvider>
             <div className="mx-auto max-w-7xl space-y-6 p-6">
