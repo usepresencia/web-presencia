@@ -30,7 +30,6 @@ export function ClaimHandler() {
                 router.replace(`/login?${params.toString()}`);
             })
             .catch(() => {
-                hasRunRef.current = false;
                 setError('Link de ativação inválido ou expirado. Solicite um novo link.');
             });
     }, [searchParams, router]);
