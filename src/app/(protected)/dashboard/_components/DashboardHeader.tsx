@@ -24,7 +24,7 @@ export function DashboardHeader() {
     return (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h1 className="text-foreground text-2xl font-bold">
+                <h1 className="text-foreground text-2xl font-bold" suppressHydrationWarning>
                     {greeting}, {userName}
                 </h1>
                 <p className="text-muted-foreground text-sm">Este é o resumo da sua agenda</p>
