@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.8](https://github.com/useagendaflow/web-presencia/compare/v0.0.7...v0.0.8) (2026-06-16)
+
+### Bug Fixes
+
+- **csp:** adiciona NEXT_PUBLIC_ADMIN_DOMAIN ao connect-src ([562ebc5](https://github.com/useagendaflow/web-presencia/commit/562ebc56279f52023dc19e55f4775bffc421a345))
+
 ### [0.0.7](https://github.com/useagendaflow/web-presencia/compare/v0.0.6...v0.0.7) (2026-06-16)
 
 ### Bug Fixes
