@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.7](https://github.com/useagendaflow/web-presencia/compare/v0.0.6...v0.0.7) (2026-06-16)
+
+### Bug Fixes
+
+- **config:** NEXT_PUBLIC_ADMIN_DOMAIN opcional no schema e validada no ponto de uso ([600b9e3](https://github.com/useagendaflow/web-presencia/commit/600b9e3dc685cb82b626e3df69a8bc6d8b9f8661))
+
 ### [0.0.6](https://github.com/useagendaflow/web-presencia/compare/v0.0.5...v0.0.6) (2026-06-16)
 
 ### Features
