@@ -89,3 +89,14 @@ export async function sendMessage(
 ): Promise<SendMessageResponse> {
     return apiPost<SendMessageResponse>(`/conversation/${id}/message`, body, headers);
 }
+
+export async function startConversationByContact(
+    contactId: string,
+    headers: Record<string, string>,
+): Promise<{ conversationId: string }> {
+    return apiPost<{ conversationId: string }>(
+        `/conversation/by-contact/${contactId}`,
+        {},
+        headers,
+    );
+}
