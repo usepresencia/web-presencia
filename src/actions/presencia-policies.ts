@@ -22,64 +22,67 @@ import {
     type UpdatePolicyResponseDTO,
 } from '@/api/presencia-policies';
 import { requireSession } from '@/lib/auth/session';
+import { Errors as ErrorMessages } from '@/lib/errors/messages';
 import { buildHeaders } from './_client';
 
-export async function getPoliciesAction(): Promise<PresenciaPoliciesDTO> {
+async function runPoliciesAction<T>(
+    fn: (headers: Record<string, string>) => Promise<T>,
+): Promise<T> {
     const session = await requireSession();
-    return getPolicies(buildHeaders(session));
+    try {
+        return await fn(buildHeaders(session));
+    } catch {
+        throw new Error(ErrorMessages.serverError);
+    }
+}
+
+export async function getPoliciesAction(): Promise<PresenciaPoliciesDTO> {
+    return runPoliciesAction(headers => getPolicies(headers));
 }
 
 export async function updateBusinessContextAction(
     context: string,
 ): Promise<UpdatePolicyResponseDTO> {
-    const session = await requireSession();
-    return updateBusinessContext(context, buildHeaders(session));
+    return runPoliciesAction(headers => updateBusinessContext(context, headers));
 }
 
 export async function updateBookingPolicyAction(
     body: UpdateBookingPolicyDTO,
 ): Promise<UpdatePolicyResponseDTO> {
-    const session = await requireSession();
-    return updateBookingPolicy(body, buildHeaders(session));
+    return runPoliciesAction(headers => updateBookingPolicy(body, headers));
 }
 
 export async function updateCancellationPolicyAction(
     body: UpdateCancellationPolicyDTO,
 ): Promise<UpdatePolicyResponseDTO> {
-    const session = await requireSession();
-    return updateCancellationPolicy(body, buildHeaders(session));
+    return runPoliciesAction(headers => updateCancellationPolicy(body, headers));
 }
 
 export async function updateEscalationPolicyAction(
     body: UpdateEscalationPolicyDTO,
 ): Promise<UpdatePolicyResponseDTO> {
-    const session = await requireSession();
-    return updateEscalationPolicy(body, buildHeaders(session));
+    return runPoliciesAction(headers => updateEscalationPolicy(body, headers));
 }
 
 export async function updateContentPolicyAction(
     body: UpdateContentPolicyDTO,
 ): Promise<UpdatePolicyResponseDTO> {
-    const session = await requireSession();
-    return updateContentPolicy(body, buildHeaders(session));
+    return runPoliciesAction(headers => updateContentPolicy(body, headers));
 }
 
 export async function listEscalationsAction(
     query: ListEscalationsQueryDTO = {},
 ): Promise<EscalationListResponseDTO> {
-    const session = await requireSession();
-    return listEscalations(query, buildHeaders(session));
+    return runPoliciesAction(headers => listEscalations(query, headers));
 }
 
 export async function getEscalationAction(id: string): Promise<EscalationDetailDTO> {
-    const session = await requireSession();
-    return getEscalation(id, buildHeaders(session));
+    return runPoliciesAction(headers => getEscalation(id, headers));
 }
 
 export async function resolveEscalationAction(
     id: string,
     body: ResolveEscalationDTO,
 ): Promise<EscalationDetailDTO> {
-    const session = await requireSession();
-    return resolveEscalation(id, body, buildHeaders(session));
+    return runPoliciesAction(headers => resolveEscalation(id, body, headers));
 }
