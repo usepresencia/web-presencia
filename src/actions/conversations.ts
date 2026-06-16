@@ -5,6 +5,7 @@ import {
     getConversations,
     getMessages,
     sendMessage,
+    startConversationByContact,
     toggleAutoReply,
     type ConversationDetail,
     type ConversationListItem,
@@ -46,4 +47,11 @@ export async function sendMessageAction(
 ): Promise<SendMessageResponse> {
     const session = await requireSession();
     return sendMessage(id, body, buildHeaders(session));
+}
+
+export async function startConversationByContactAction(
+    contactId: string,
+): Promise<{ conversationId: string }> {
+    const session = await requireSession();
+    return startConversationByContact(contactId, buildHeaders(session));
 }

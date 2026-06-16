@@ -8,10 +8,12 @@
 'use client';
 
 import { listContactsAction } from '@/actions/contacts';
+import { startConversationByContactAction } from '@/actions/conversations';
 import type { ProfessionalContactDTO } from '@/api/contacts';
+import { handleError } from '@/lib/errors/handler';
 import { useQuery } from '@tanstack/react-query';
-import { X } from 'lucide-react';
-import { useMemo } from 'react';
+import { Loader2, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 function getDisplayName(c: ProfessionalContactDTO): string {
     return c.name || c.phoneE164 || c.email || 'Sem nome';
@@ -28,6 +30,8 @@ export function PresenciaNewConversationModal({
     onClose,
     onSelectConversation,
 }: PresenciaNewConversationModalProps) {
+    const [loadingContactId, setLoadingContactId] = useState<string | null>(null);
+
     const { data: contacts = [], isLoading } = useQuery({
         queryKey: ['professional', 'contacts', 'presencia-modal'],
         queryFn: () => listContactsAction({ limit: 100 }),
@@ -40,10 +44,24 @@ export function PresenciaNewConversationModal({
         );
     }, [contacts]);
 
-    const handleSelectContact = (conversationId: string | null) => {
-        if (conversationId) {
+    const handleSelectContact = async (contact: ProfessionalContactDTO) => {
+        if (loadingContactId) return;
+
+        if (contact.conversationId) {
+            onSelectConversation(contact.conversationId);
+            onClose();
+            return;
+        }
+
+        setLoadingContactId(contact.id);
+        try {
+            const { conversationId } = await startConversationByContactAction(contact.id);
             onSelectConversation(conversationId);
             onClose();
+        } catch (err) {
+            handleError(err, { toast: true });
+        } finally {
+            setLoadingContactId(null);
         }
     };
 
@@ -86,31 +104,27 @@ export function PresenciaNewConversationModal({
                     ) : (
                         <ul className="divide-y divide-gray-100">
                             {sortedContacts.map(contact => {
-                                const hasConversation = !!contact.conversationId;
+                                const isCreating = loadingContactId === contact.id;
                                 const displayName = getDisplayName(contact);
                                 return (
                                     <li key={contact.id}>
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                handleSelectContact(contact.conversationId)
-                                            }
-                                            disabled={!hasConversation}
-                                            className={`w-full rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
-                                                hasConversation
-                                                    ? 'text-foreground hover:bg-muted'
-                                                    : 'text-muted-foreground cursor-not-allowed'
-                                            }`}
-                                            title={
-                                                hasConversation ? undefined : 'Sem conversa ainda'
-                                            }
+                                            onClick={() => handleSelectContact(contact)}
+                                            disabled={!!loadingContactId}
+                                            className="text-foreground hover:bg-muted w-full rounded-lg px-3 py-2.5 text-left text-sm transition-colors disabled:opacity-60"
                                         >
-                                            <span className="block truncate font-medium">
-                                                {displayName}
-                                            </span>
-                                            {!hasConversation && (
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="block truncate font-medium">
+                                                    {displayName}
+                                                </span>
+                                                {isCreating && (
+                                                    <Loader2 className="text-muted-foreground h-4 w-4 shrink-0 animate-spin" />
+                                                )}
+                                            </div>
+                                            {contact.phoneE164 && (
                                                 <span className="text-muted-foreground block truncate text-xs">
-                                                    Sem conversa
+                                                    {contact.phoneE164}
                                                 </span>
                                             )}
                                         </button>
