@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.10](https://github.com/useagendaflow/web-presencia/compare/v0.0.9...v0.0.10) (2026-06-16)
+
+### Bug Fixes
+
+- **admin-redirect:** refreshar idToken antes de redirecionar ao painel admin ([320cfc8](https://github.com/useagendaflow/web-presencia/commit/320cfc8c2cb8ce51b404c8f302237e6db217327a))
+- **csp:** adiciona WebSocket origin ao connect-src derivado de NEXT_PUBLIC_API_DOMAIN ([3c68751](https://github.com/useagendaflow/web-presencia/commit/3c687514a673b13e6a51c79bb825162b54f8eb26))
+- **dashboard:** suppress hydration mismatch on greeting (server UTC vs client BRT) ([cce87c1](https://github.com/useagendaflow/web-presencia/commit/cce87c126732b490249d8744eaafb397e6fceb48))
+
 ### [0.0.9](https://github.com/useagendaflow/web-presencia/compare/v0.0.8...v0.0.9) (2026-06-16)
 
 ### Bug Fixes
