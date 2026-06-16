@@ -2,13 +2,15 @@ import type { NextConfig } from 'next';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const pkg = require('./package.json');
 
+const adminDomain = process.env.NEXT_PUBLIC_ADMIN_DOMAIN ?? '';
+
 const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-eval' 'unsafe-inline' https://connect.facebook.net;
   style-src 'self' 'unsafe-inline';
   img-src 'self' blob: data: https://res.cloudinary.com;
   font-src 'self';
-  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://graph.facebook.com https://www.facebook.com;
+  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://api.cloudinary.com https://graph.facebook.com https://www.facebook.com ${adminDomain};
   frame-ancestors 'none';
 `
     .replace(/\s{2,}/g, ' ')
