@@ -244,18 +244,15 @@ export function SidebarLink({
     active?: boolean;
 } & Omit<LinkProps, 'href'>) {
     const { open, animate } = useSidebar();
-    return (
-        <Link
-            href={link.href}
-            className={cn(
-                'group/sidebar flex items-center justify-start gap-2 rounded-lg px-2 py-2',
-                active &&
-                    'bg-primary-gradient text-primary-foreground [&_svg]:text-primary-foreground rounded-lg',
-                !active && 'text-foreground hover:bg-muted',
-                className,
-            )}
-            {...props}
-        >
+    const linkClassName = cn(
+        'group/sidebar flex items-center justify-start gap-2 rounded-lg px-2 py-2',
+        active &&
+            'bg-primary-gradient text-primary-foreground [&_svg]:text-primary-foreground rounded-lg',
+        !active && 'text-foreground hover:bg-muted',
+        className,
+    );
+    const content = (
+        <>
             {link.icon}
             <motion.span
                 animate={{
@@ -266,6 +263,24 @@ export function SidebarLink({
             >
                 {link.label}
             </motion.span>
+        </>
+    );
+    // Use native <a> for external links (_blank) so Next.js doesn't RSC-prefetch
+    // routes that redirect cross-origin (would fail CORS).
+    if ((props as { target?: string }).target === '_blank') {
+        return (
+            <a
+                href={link.href}
+                className={linkClassName}
+                {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
+            >
+                {content}
+            </a>
+        );
+    }
+    return (
+        <Link href={link.href} className={linkClassName} {...props}>
+            {content}
         </Link>
     );
 }
