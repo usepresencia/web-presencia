@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.11](https://github.com/useagendaflow/web-presencia/compare/v0.0.10...v0.0.11) (2026-06-16)
+
+### Bug Fixes
+
+- **presencia:** desbloqueia criação de nova conversa no modal ([3898bc6](https://github.com/useagendaflow/web-presencia/commit/3898bc60b9920fd1ff4e49e84790bb2c295f48e2))
+
 ### [0.0.10](https://github.com/useagendaflow/web-presencia/compare/v0.0.9...v0.0.10) (2026-06-16)
 
 ### Bug Fixes
