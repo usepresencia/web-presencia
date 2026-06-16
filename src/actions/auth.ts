@@ -25,7 +25,7 @@ import {
     setSessionCookies,
     updateTenantCookie,
 } from '@/lib/auth/session';
-import { Auth as AuthMessages } from '@/lib/errors/messages';
+import { Auth as AuthMessages, Errors as ErrorMessages } from '@/lib/errors/messages';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
@@ -86,34 +86,45 @@ export async function getSessionInfoAction(): Promise<SessionInfo | null> {
 export async function setupPasswordAction(newPassword: string): Promise<SessionInfo> {
     const session = await requireSession();
 
-    if (!session.isFirstLogin) throw new Error('Unauthorized');
+    if (!session.isFirstLogin) throw new Error(ErrorMessages.forbidden);
 
-    await firebaseUpdatePassword(session.token, newPassword);
+    try {
+        await firebaseUpdatePassword(session.token, newPassword);
 
-    const apiResponse = await postAuthSetupPassword(session.token, newPassword);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
-    if (!sessionInfo) throw new Error('Sessão inválida após setup de senha.');
+        const apiResponse = await postAuthSetupPassword(session.token, newPassword);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+        if (!sessionInfo) throw new Error(ErrorMessages.serverError);
 
-    // Refresh the session cookies with updated isFirstLogin flag
-    const store = await cookies();
-    const refreshToken = store.get(COOKIE_REFRESH)?.value ?? '';
-    await setSessionCookies({ idToken: session.token, refreshToken, sessionInfo });
+        const store = await cookies();
+        const refreshToken = store.get(COOKIE_REFRESH)?.value ?? '';
+        await setSessionCookies({ idToken: session.token, refreshToken, sessionInfo });
 
-    return sessionInfo;
+        return sessionInfo;
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === ErrorMessages.forbidden || msg === ErrorMessages.serverError) throw err;
+        throw new Error(ErrorMessages.serverError);
+    }
 }
 
 export async function activateWithTokenAction(customToken: string): Promise<{
     tenantParam: string | null;
 }> {
-    const apiResponse = await postAuthClaim(customToken);
-    const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
+    try {
+        const apiResponse = await postAuthClaim(customToken);
+        const sessionInfo = mapApiResponseToSessionInfo(apiResponse);
 
-    if (!sessionInfo) throw new Error(AuthMessages.notActivated);
+        if (!sessionInfo) throw new Error(AuthMessages.notActivated);
 
-    const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
-    await setSessionCookies({ idToken, refreshToken, sessionInfo });
+        const { idToken, refreshToken } = await firebaseSignInWithCustomToken(customToken);
+        await setSessionCookies({ idToken, refreshToken, sessionInfo });
 
-    return { tenantParam: sessionInfo.currentTenantId ?? null };
+        return { tenantParam: sessionInfo.currentTenantId ?? null };
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : '';
+        if (msg === AuthMessages.notActivated) throw err;
+        throw new Error(AuthMessages.notActivated);
+    }
 }
 
 export async function activateWithCodeAction(code: string): Promise<{
