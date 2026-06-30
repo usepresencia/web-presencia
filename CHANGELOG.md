@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.13](https://github.com/useagendaflow/web-presencia/compare/v0.0.12...v0.0.13) (2026-06-30)
+
+### Bug Fixes
+
+- buscar project ID explicitamente no project-automation ([2bdb9f9](https://github.com/useagendaflow/web-presencia/commit/2bdb9f9c258e7d0ee9aa8f3bf155d868ec861437))
+
 ### [0.0.12](https://github.com/useagendaflow/web-presencia/compare/v0.0.11...v0.0.12) (2026-06-30)
 
 ### Bug Fixes
