@@ -13,6 +13,20 @@ jobs:
     track:
         runs-on: ubuntu-latest
         steps:
+            - name: Get project ID
+              id: project
+              env:
+                  GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+              run: |
+                  PROJECT_ID=$(gh api graphql -f query='
+                    query($org: String!, $number: Int!) {
+                      organization(login: $org) {
+                        projectV2(number: $number) { id }
+                      }
+                    }' -f org=useagendaflow -F number=4 \
+                    --jq '.data.organization.projectV2.id')
+                  echo "id=$PROJECT_ID" >> "$GITHUB_OUTPUT"
+
             - name: Add item to project
               id: add
               uses: actions/add-to-project@v1.0.2
@@ -21,10 +35,11 @@ jobs:
                   github-token: ${{ secrets.PROJECT_TOKEN }}
 
             - name: Set card status
+              if: ${{ steps.project.outputs.id != '' && steps.add.outputs.itemId != '' }}
               env:
                   GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
                   ITEM_ID: ${{ steps.add.outputs.itemId }}
-                  PROJECT_ID: ${{ steps.add.outputs.projectId }}
+                  PROJECT_ID: ${{ steps.project.outputs.id }}
               run: |
                   if [[ "${{ github.event_name }}" == "pull_request" ]]; then
                     if [[ "${{ github.event.action }}" == "closed" && "${{ github.event.pull_request.merged }}" == "true" ]]; then
