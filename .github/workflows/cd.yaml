@@ -45,6 +45,7 @@ jobs:
                       NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=${{ secrets.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}
                       NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=${{ secrets.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET }}
                       NEXT_PUBLIC_META_APP_ID=${{ secrets.NEXT_PUBLIC_META_APP_ID }}
+                      NEXT_PUBLIC_META_CONFIG_ID=${{ secrets.NEXT_PUBLIC_META_CONFIG_ID }}
                   tags: |
                       ghcr.io/${{ github.repository }}:latest
                       ghcr.io/${{ github.repository }}:${{ github.event.workflow_run.head_sha }}
