@@ -18,12 +18,10 @@ jobs:
               env:
                   GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
               run: |
-                  PROJECT_ID=$(gh api graphql -f query='
-                    query($org: String!, $number: Int!) {
-                      organization(login: $org) {
-                        projectV2(number: $number) { id }
-                      }
-                    }' -f org=useagendaflow -F number=4 \
+                  PROJECT_ID=$(gh api graphql \
+                    --field query='query($org:String!,$n:Int!){organization(login:$org){projectV2(number:$n){id}}}' \
+                    --field org=useagendaflow \
+                    --field n=4 \
                     --jq '.data.organization.projectV2.id')
                   echo "id=$PROJECT_ID" >> "$GITHUB_OUTPUT"
 
@@ -53,30 +51,14 @@ jobs:
                     OPTION_ID="460f0919"
                   fi
 
-                  STATUS_FIELD_ID=$(gh api graphql -f query='
-                    query($id: ID!) {
-                      node(id: $id) {
-                        ... on ProjectV2 {
-                          fields(first: 20) {
-                            nodes {
-                              ... on ProjectV2SingleSelectField { id name }
-                            }
-                          }
-                        }
-                      }
-                    }' -f id="$PROJECT_ID" \
-                    --jq '.data.node.fields.nodes[] | select(.name == "Status") | .id')
+                  STATUS_FIELD_ID=$(gh api graphql \
+                    --field query='query($id:ID!){node(id:$id){...on ProjectV2{fields(first:20){nodes{...on ProjectV2SingleSelectField{id name}}}}}}' \
+                    --field id="$PROJECT_ID" \
+                    --jq '.data.node.fields.nodes[]|select(.name=="Status")|.id')
 
-                  gh api graphql -f mutation='
-                    mutation($projectId: ID!, $itemId: ID!, $fieldId: ID!, $optionId: String!) {
-                      updateProjectV2ItemFieldValue(input: {
-                        projectId: $projectId
-                        itemId: $itemId
-                        fieldId: $fieldId
-                        value: { singleSelectOptionId: $optionId }
-                      }) { projectV2Item { id } }
-                    }' \
-                    -f projectId="$PROJECT_ID" \
-                    -f itemId="$ITEM_ID" \
-                    -f fieldId="$STATUS_FIELD_ID" \
-                    -f optionId="$OPTION_ID"
+                  gh api graphql \
+                    --field query='mutation($p:ID!,$i:ID!,$f:ID!,$o:String!){updateProjectV2ItemFieldValue(input:{projectId:$p,itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){projectV2Item{id}}}' \
+                    --field p="$PROJECT_ID" \
+                    --field i="$ITEM_ID" \
+                    --field f="$STATUS_FIELD_ID" \
+                    --field o="$OPTION_ID"
