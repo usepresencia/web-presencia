@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.15](https://github.com/useagendaflow/web-presencia/compare/v0.0.14...v0.0.15) (2026-06-30)
+
+### Bug Fixes
+
+- substituir queries GraphQL multilinha por linha única no project-automation ([bc0859d](https://github.com/useagendaflow/web-presencia/commit/bc0859df69553c752426d006e434be1fd36f8943))
+
 ### [0.0.14](https://github.com/useagendaflow/web-presencia/compare/v0.0.13...v0.0.14) (2026-06-30)
 
 ### Bug Fixes
