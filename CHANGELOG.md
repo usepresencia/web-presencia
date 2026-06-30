@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.14](https://github.com/useagendaflow/web-presencia/compare/v0.0.13...v0.0.14) (2026-06-30)
+
+### Bug Fixes
+
+- bake NEXT_PUBLIC_META_CONFIG_ID into Docker build ([8e76acd](https://github.com/useagendaflow/web-presencia/commit/8e76acda18ec1985891442d21b4069bee1705360))
+
 ### [0.0.13](https://github.com/useagendaflow/web-presencia/compare/v0.0.12...v0.0.13) (2026-06-30)
 
 ### Bug Fixes
