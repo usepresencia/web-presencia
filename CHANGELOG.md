@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.12](https://github.com/useagendaflow/web-presencia/compare/v0.0.11...v0.0.12) (2026-06-30)
+
+### Bug Fixes
+
+- atualiza folders Cloudinary de agendaflow/ para presencia/ (rebranding) ([7034b67](https://github.com/useagendaflow/web-presencia/commit/7034b676e86176dbceba5247ec8ea7927973e496))
+- corrige fluxo Embedded Signup do WhatsApp (Meta SDK) ([1a33fc6](https://github.com/useagendaflow/web-presencia/commit/1a33fc640ebb59d75ff4561dd15892a25e2bd1ba)), closes [#9](https://github.com/useagendaflow/web-presencia/issues/9)
+
 ### [0.0.11](https://github.com/useagendaflow/web-presencia/compare/v0.0.10...v0.0.11) (2026-06-16)
 
 ### Bug Fixes
