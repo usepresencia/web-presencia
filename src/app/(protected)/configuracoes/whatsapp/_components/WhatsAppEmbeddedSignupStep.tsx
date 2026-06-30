@@ -6,7 +6,7 @@
  */
 'use client';
 
-import { getMetaAppId } from '@/lib/config/env.client';
+import { getMetaAppId, getMetaConfigId } from '@/lib/config/env.client';
 import { normalizeErrorMessage } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { Button } from '@/lib/ui/button';
@@ -25,6 +25,9 @@ interface WhatsAppEmbeddedSignupStepProps {
 }
 
 const META_APP_ID = getMetaAppId();
+const META_CONFIG_ID = getMetaConfigId();
+
+const FB_SDK_VERSION = 'v25.0';
 
 export function WhatsAppEmbeddedSignupStep({
     connectionType,
@@ -54,7 +57,7 @@ export function WhatsAppEmbeddedSignupStep({
                 appId: META_APP_ID,
                 cookie: true,
                 xfbml: true,
-                version: 'v21.0',
+                version: FB_SDK_VERSION,
             });
             setSdkReady(true);
         };
@@ -83,45 +86,87 @@ export function WhatsAppEmbeddedSignupStep({
     const handleLaunchSignup = useCallback(() => {
         setLoading(true);
         setError(null);
+
         const FB = (
             window as unknown as {
                 FB?: {
                     login: (
-                        cb: (r: { authResponse?: unknown }) => void,
-                        opts: { config_id?: string },
+                        cb: (r: { authResponse?: { code?: string } }) => void,
+                        opts: object,
                     ) => void;
                 };
             }
         ).FB;
+
         if (!FB) {
             setError(WhatsAppMessages.sdkNotLoaded);
             setLoading(false);
             return;
         }
-        FB.login(
-            response => {
-                setLoading(false);
-                if (response.authResponse) {
-                    const auth = response.authResponse as {
-                        code?: string;
-                        waba_id?: string;
-                        phone_number_id?: string;
-                    };
-                    if (auth.code && auth.waba_id && auth.phone_number_id) {
-                        onSuccess({
-                            code: auth.code,
-                            waba_id: auth.waba_id,
-                            phone_number_id: auth.phone_number_id,
-                            connection_type: connectionType,
-                        }).catch(() => setError(WhatsAppMessages.saveConnectionError));
+
+        // waba_id e phone_number_id chegam via evento de mensagem (não pelo authResponse)
+        let sessionWabaId: string | null = null;
+        let sessionPhoneNumberId: string | null = null;
+
+        const sessionInfoListener = (event: MessageEvent) => {
+            if (
+                event.origin !== 'https://www.facebook.com' &&
+                event.origin !== 'https://web.facebook.com'
+            ) {
+                return;
+            }
+            try {
+                const data = JSON.parse(event.data as string) as {
+                    type?: string;
+                    event?: string;
+                    data?: { waba_id?: string; phone_number_id?: string };
+                };
+                if (data.type === 'WA_EMBEDDED_SIGNUP') {
+                    if (data.event === 'FINISH' || data.event === 'FINISH_ONLY_WABA') {
+                        sessionWabaId = data.data?.waba_id ?? null;
+                        sessionPhoneNumberId = data.data?.phone_number_id ?? null;
                     }
                 }
+            } catch {
+                // mensagem não-JSON do SDK, ignorar
+            }
+        };
+
+        window.addEventListener('message', sessionInfoListener);
+
+        FB.login(
+            response => {
+                window.removeEventListener('message', sessionInfoListener);
+                setLoading(false);
+
+                const code = response.authResponse?.code;
+                if (!code) return;
+
+                if (!sessionWabaId || !sessionPhoneNumberId) {
+                    setError(WhatsAppMessages.saveConnectionError);
+                    return;
+                }
+
+                onSuccess({
+                    code,
+                    waba_id: sessionWabaId,
+                    phone_number_id: sessionPhoneNumberId,
+                    connection_type: connectionType,
+                }).catch(() => setError(WhatsAppMessages.saveConnectionError));
             },
-            { config_id: undefined },
+            {
+                config_id: META_CONFIG_ID,
+                response_type: 'code',
+                override_default_response_type: true,
+                extras: {
+                    sessionInfoVersion: '3',
+                },
+            },
         );
     }, [connectionType, onSuccess]);
 
     const hasAppId = !!META_APP_ID && META_APP_ID !== 'your_app_id_here';
+    const hasConfigId = !!META_CONFIG_ID;
 
     return (
         <div className="space-y-6">
@@ -143,7 +188,7 @@ export function WhatsAppEmbeddedSignupStep({
                         <p className="text-destructive text-sm">{error}</p>
                     </div>
                 )}
-                {!loading && !error && hasAppId && sdkReady && (
+                {!loading && !error && hasAppId && hasConfigId && sdkReady && (
                     <div className="flex flex-col items-center gap-4">
                         <p className="text-muted-foreground text-sm">
                             Clique para abrir o fluxo de conexão da Meta (login e seleção do
@@ -158,12 +203,14 @@ export function WhatsAppEmbeddedSignupStep({
                         </Button>
                     </div>
                 )}
-                {!loading && !error && (!hasAppId || !sdkReady) && (
+                {!loading && !error && (!hasAppId || !hasConfigId || !sdkReady) && (
                     <div className="space-y-4">
                         <p className="text-muted-foreground text-sm">
-                            {!hasAppId ? WhatsAppMessages.sdkNotLoaded : 'Carregando SDK da Meta…'}
+                            {!hasAppId || !hasConfigId
+                                ? WhatsAppMessages.sdkNotLoaded
+                                : 'Carregando SDK da Meta…'}
                         </p>
-                        {!hasAppId && (
+                        {(!hasAppId || !hasConfigId) && (
                             <Button type="button" variant="outline" onClick={handleSimulateSuccess}>
                                 Simular conexão (dev)
                             </Button>
