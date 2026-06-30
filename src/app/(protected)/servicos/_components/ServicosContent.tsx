@@ -107,7 +107,7 @@ export function ServicosContent() {
 
             if (formData.pendingImageFile) {
                 const url = await uploadImage(formData.pendingImageFile, {
-                    folder: 'agendaflow/services',
+                    folder: 'presencia/services',
                 });
                 imageUrl = url;
                 if (editingService?.imageUrl) {

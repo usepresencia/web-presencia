@@ -83,7 +83,7 @@ export function ProfilePhotoModal({ open, onClose, profile }: ProfilePhotoModalP
                     // segue com o replace
                 }
             }
-            const url = await uploadImage(file, { folder: 'agendaflow/profile' });
+            const url = await uploadImage(file, { folder: 'presencia/profile' });
             setPhotoUrlLocal(url);
         } catch {
             setUploadError(ServicesMessages.uploadError);

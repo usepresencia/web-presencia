@@ -126,7 +126,7 @@ export function ServiceFormModal({
                             label="Imagem do serviço"
                             value={formData.imageUrl}
                             onChange={url => onFormDataChange({ imageUrl: url })}
-                            folder="agendaflow/services"
+                            folder="presencia/services"
                             showUrlFallback={false}
                             onBeforeRemove={onDeleteImage}
                             deferUpload
