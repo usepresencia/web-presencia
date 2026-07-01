@@ -51,6 +51,9 @@ export function useAssistantProfiles(mode: AssistantProfileMode = 'external') {
     const loadInitial = useCallback(async () => {
         try {
             setLoading(true);
+            setProfile(null);
+            setProfileList([]);
+            setSelectedProfileId(null);
             setLoadError(null);
             const [list, defaultData] = await Promise.all([
                 getAllProfilesAction(mode),
@@ -188,7 +191,7 @@ export function useAssistantProfiles(mode: AssistantProfileMode = 'external') {
             try {
                 setSaving(true);
                 const id = crypto.randomUUID();
-                await createProfileAction(id, profile);
+                await createProfileAction(id, { ...profile, mode });
                 showToast({
                     title: 'Sucesso',
                     message: AssistantMessages.createSuccess,
@@ -227,7 +230,14 @@ export function useAssistantProfiles(mode: AssistantProfileMode = 'external') {
         } finally {
             setSaving(false);
         }
-    }, [profile, selectedProfileId, defaultProfileId, isCreatingNewProfile, fetchProfileList]);
+    }, [
+        profile,
+        selectedProfileId,
+        defaultProfileId,
+        isCreatingNewProfile,
+        fetchProfileList,
+        mode,
+    ]);
 
     const updateField = useCallback(
         <K extends keyof AssistantProfileDTO>(field: K, value: AssistantProfileDTO[K]) => {

@@ -3,7 +3,7 @@
 import { ChatWindow } from '../../presencia/_components/ChatWindow';
 import { useInternalConversation } from '../_hooks/useInternalConversation';
 
-export function MinhaSicretariaContent() {
+export function MinhaSecretariaContent() {
     const { data, isLoading, error } = useInternalConversation();
 
     if (isLoading) {
