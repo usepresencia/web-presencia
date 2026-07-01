@@ -3,6 +3,7 @@ import { apiGet, apiPost } from './_client';
 export interface ConversationListItem {
     id: string;
     clientIdentifier: string;
+    displayName?: string;
     autoReplyEnabled: boolean;
     lastMessagePreview: string | null;
     lastMessageAt?: string | null;
