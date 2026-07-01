@@ -30,6 +30,7 @@ export function MinhaSecretariaContent() {
                 conversationId={data.conversationId}
                 secretaryName={data.profileName}
                 hideAutoReplyToggle
+                hideActions
             />
         </div>
     );

@@ -38,6 +38,8 @@ interface ChatWindowProps {
     secretaryName?: string;
     /** Quando true, oculta o toggle de resposta automática (modo Minha Secretária). */
     hideAutoReplyToggle?: boolean;
+    /** Quando true, oculta o menu de ações do header (modo Minha Secretária). */
+    hideActions?: boolean;
     onNewAppointment?: () => void;
     onEditContact?: () => void;
     onInactivateContact?: () => void;
@@ -51,6 +53,7 @@ export function ChatWindow({
     resolvedContact = null,
     secretaryName,
     hideAutoReplyToggle = false,
+    hideActions = false,
     onNewAppointment,
     onEditContact,
     onInactivateContact,
@@ -206,17 +209,19 @@ export function ChatWindow({
                         </div>
                     </div>
                 </div>
-                <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
-                    <DropdownMenu
-                        triggerSize="icon"
-                        hideChevron
-                        triggerClassName="p-2 text-foreground hover:bg-primary hover:text-primary-foreground rounded-full transition-colors"
-                        disabledOptionCursor="default"
-                        options={dropdownOptions}
-                    >
-                        <MoreVertical className="h-5 w-5" />
-                    </DropdownMenu>
-                </div>
+                {!hideActions && (
+                    <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
+                        <DropdownMenu
+                            triggerSize="icon"
+                            hideChevron
+                            triggerClassName="p-2 text-foreground hover:bg-primary hover:text-primary-foreground rounded-full transition-colors"
+                            disabledOptionCursor="default"
+                            options={dropdownOptions}
+                        >
+                            <MoreVertical className="h-5 w-5" />
+                        </DropdownMenu>
+                    </div>
+                )}
             </header>
 
             <div className="bg-muted/30 scrollbar-none flex-1 overflow-y-auto p-6">
