@@ -3,6 +3,7 @@
 import {
     getConversation,
     getConversations,
+    getInternalConversation,
     getMessages,
     sendMessage,
     startConversationByContact,
@@ -54,4 +55,9 @@ export async function startConversationByContactAction(
 ): Promise<{ conversationId: string }> {
     const session = await requireSession();
     return startConversationByContact(contactId, buildHeaders(session));
+}
+
+export async function getInternalConversationAction(): Promise<{ conversationId: string }> {
+    const session = await requireSession();
+    return getInternalConversation(buildHeaders(session));
 }

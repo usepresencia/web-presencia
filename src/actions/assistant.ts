@@ -11,25 +11,31 @@ import {
     updateProfile,
     type AssistantProfileDTO,
     type AssistantProfileListItem,
+    type AssistantProfileMode,
 } from '@/api/assistant';
 import { requireSession } from '@/lib/auth/session';
 import { buildHeaders } from './_client';
 
-export async function getDefaultProfileAction(): Promise<AssistantProfileDTO> {
+export async function getDefaultProfileAction(
+    mode: AssistantProfileMode = 'external',
+): Promise<AssistantProfileDTO> {
     const session = await requireSession();
-    return getDefaultProfile(buildHeaders(session));
+    return getDefaultProfile(buildHeaders(session), mode);
 }
 
 export async function updateDefaultProfileAction(
     profile: Partial<AssistantProfileDTO>,
+    mode: AssistantProfileMode = 'external',
 ): Promise<AssistantProfileDTO> {
     const session = await requireSession();
-    return updateDefaultProfile(profile, buildHeaders(session));
+    return updateDefaultProfile(profile, buildHeaders(session), mode);
 }
 
-export async function getAllProfilesAction(): Promise<AssistantProfileListItem[]> {
+export async function getAllProfilesAction(
+    mode?: AssistantProfileMode,
+): Promise<AssistantProfileListItem[]> {
     const session = await requireSession();
-    return getAllProfiles(buildHeaders(session));
+    return getAllProfiles(buildHeaders(session), mode);
 }
 
 export async function getProfileAction(id: string): Promise<AssistantProfileDTO> {

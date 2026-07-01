@@ -100,3 +100,9 @@ export async function startConversationByContact(
         headers,
     );
 }
+
+export async function getInternalConversation(
+    headers: Record<string, string>,
+): Promise<{ conversationId: string }> {
+    return apiGet<{ conversationId: string }>('/conversation/internal', headers);
+}

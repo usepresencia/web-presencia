@@ -1,5 +1,7 @@
 import { apiDelete, apiGet, apiPost, apiPut } from './_client';
 
+export type AssistantProfileMode = 'external' | 'internal';
+
 export interface AssistantProfileDTO {
     name: string;
     isActive?: boolean;
@@ -17,6 +19,7 @@ export interface AssistantProfileDTO {
     avoid: string[];
     principles: string[];
     personaBackground: string;
+    mode?: AssistantProfileMode;
 }
 
 export interface AssistantProfileListItem {
@@ -27,21 +30,25 @@ export interface AssistantProfileListItem {
 
 export async function getDefaultProfile(
     headers: Record<string, string>,
+    mode: AssistantProfileMode = 'external',
 ): Promise<AssistantProfileDTO> {
-    return apiGet<AssistantProfileDTO>('/assistant/profile/default', headers);
+    return apiGet<AssistantProfileDTO>(`/assistant/profile/default?mode=${mode}`, headers);
 }
 
 export async function updateDefaultProfile(
     profile: Partial<AssistantProfileDTO>,
     headers: Record<string, string>,
+    mode: AssistantProfileMode = 'external',
 ): Promise<AssistantProfileDTO> {
-    return apiPut<AssistantProfileDTO>('/assistant/profile/default', profile, headers);
+    return apiPut<AssistantProfileDTO>(`/assistant/profile/default?mode=${mode}`, profile, headers);
 }
 
 export async function getAllProfiles(
     headers: Record<string, string>,
+    mode?: AssistantProfileMode,
 ): Promise<AssistantProfileListItem[]> {
-    return apiGet<AssistantProfileListItem[]>('/assistant/profiles', headers);
+    const path = mode ? `/assistant/profiles?mode=${mode}` : '/assistant/profiles';
+    return apiGet<AssistantProfileListItem[]>(path, headers);
 }
 
 export async function getProfile(
