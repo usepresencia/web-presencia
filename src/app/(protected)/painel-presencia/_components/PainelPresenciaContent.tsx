@@ -174,7 +174,7 @@ export function PainelPresenciaContent() {
             {/* ── POLÍTICAS ── */}
             {section === 'politicas' && (
                 <div className="flex min-h-0 flex-1 flex-col">
-                    <PoliticasPanel />
+                    <PoliticasPanel mode={profileMode} />
                 </div>
             )}
 
