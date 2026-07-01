@@ -12,6 +12,7 @@ import { handleError } from '@/lib/errors/handler';
 import { useState } from 'react';
 import { useCalendarioConnections } from '../_hooks/useCalendarioConnections';
 import { CalendarioDetailPanel } from './CalendarioDetailPanel';
+import { EmailIntegrationSection } from './EmailIntegrationSection';
 
 export function CalendarioIntegrationBody() {
     const { connections, selectedConnection, loading, loadError, loadInitial } =
@@ -57,13 +58,16 @@ export function CalendarioIntegrationBody() {
     }
 
     return (
-        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-hidden border border-l-0 shadow-sm">
+        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
             <CalendarioDetailPanel
                 connections={connections}
                 selectedConnection={selectedConnection}
                 onAddConnection={onAddConnection}
                 isConnecting={connecting}
             />
+            <div className="px-6 pb-6">
+                <EmailIntegrationSection />
+            </div>
         </div>
     );
 }
