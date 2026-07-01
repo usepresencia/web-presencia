@@ -57,7 +57,10 @@ export async function startConversationByContactAction(
     return startConversationByContact(contactId, buildHeaders(session));
 }
 
-export async function getInternalConversationAction(): Promise<{ conversationId: string }> {
+export async function getInternalConversationAction(): Promise<{
+    conversationId: string;
+    profileName: string;
+}> {
     const session = await requireSession();
     return getInternalConversation(buildHeaders(session));
 }

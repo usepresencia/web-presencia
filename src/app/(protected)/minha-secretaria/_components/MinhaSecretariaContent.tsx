@@ -26,9 +26,11 @@ export function MinhaSecretariaContent() {
 
     return (
         <div className="flex h-full flex-col">
-            {/* ChatWindow without resolvedContact or contact management callbacks
-                = no contact sidebar rendered */}
-            <ChatWindow conversationId={data.conversationId} />
+            <ChatWindow
+                conversationId={data.conversationId}
+                secretaryName={data.profileName}
+                hideAutoReplyToggle
+            />
         </div>
     );
 }
