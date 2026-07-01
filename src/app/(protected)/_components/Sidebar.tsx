@@ -27,6 +27,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import {
+    BotMessageSquare,
     Briefcase,
     Calendar,
     CalendarDays,
@@ -60,6 +61,11 @@ function buildMenuSections(internal: boolean): MenuSection[] {
                     iconSrcActive: '/image/icon-logo-presencia-white-v1.0.png',
                     label: 'Presencia',
                     href: '/presencia',
+                },
+                {
+                    icon: BotMessageSquare,
+                    label: 'Minha Secretária',
+                    href: '/minha-secretaria',
                 },
                 { icon: Users, label: 'Contatos', href: '/contatos' },
                 { icon: Calendar, label: 'Agenda', href: '/agenda' },
