@@ -5,6 +5,6 @@ export const metadata: Metadata = {
     title: 'Minha Secretária',
 };
 
-export default function MinhaSicretariaPage() {
+export default function MinhaSecretariaPage() {
     return <MinhaSecretariaContent />;
 }
