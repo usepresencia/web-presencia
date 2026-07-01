@@ -15,7 +15,11 @@ import {
     setDefaultProfileAction,
     updateProfileAction,
 } from '@/actions/assistant';
-import type { AssistantProfileDTO, AssistantProfileListItem } from '@/api/assistant';
+import type {
+    AssistantProfileDTO,
+    AssistantProfileListItem,
+    AssistantProfileMode,
+} from '@/api/assistant';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Assistant as AssistantMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
@@ -23,7 +27,7 @@ import { defaultProfilePayload, normalizeProfile } from '../_utils/constants';
 
 export type TabId = 'basic' | 'linguistic' | 'intentions' | 'principles';
 
-export function useAssistantProfiles() {
+export function useAssistantProfiles(mode: AssistantProfileMode = 'external') {
     const [profileList, setProfileList] = useState<AssistantProfileListItem[]>([]);
     const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
     const [profile, setProfile] = useState<AssistantProfileDTO | null>(null);
@@ -35,22 +39,22 @@ export function useAssistantProfiles() {
 
     const fetchProfileList = useCallback(async () => {
         try {
-            const list = await getAllProfilesAction();
+            const list = await getAllProfilesAction(mode);
             setProfileList(list);
             return list;
         } catch {
             handleError(new Error(AssistantMessages.loadError), { toast: true });
             return [];
         }
-    }, []);
+    }, [mode]);
 
     const loadInitial = useCallback(async () => {
         try {
             setLoading(true);
             setLoadError(null);
             const [list, defaultData] = await Promise.all([
-                getAllProfilesAction(),
-                getDefaultProfileAction(),
+                getAllProfilesAction(mode),
+                getDefaultProfileAction(mode),
             ]);
             setProfileList(list);
             if (list.length === 0) {
@@ -74,7 +78,7 @@ export function useAssistantProfiles() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [mode]);
 
     useEffect(() => {
         loadInitial();
@@ -88,7 +92,9 @@ export function useAssistantProfiles() {
             try {
                 setLoading(true);
                 const data =
-                    id === defaultId ? await getDefaultProfileAction() : await getProfileAction(id);
+                    id === defaultId
+                        ? await getDefaultProfileAction(mode)
+                        : await getProfileAction(id);
                 setProfile(normalizeProfile(data));
                 setSelectedProfileId(id);
             } catch (error) {
@@ -98,7 +104,7 @@ export function useAssistantProfiles() {
                 setLoading(false);
             }
         },
-        [profileList, selectedProfileId, isCreatingNewProfile],
+        [profileList, selectedProfileId, isCreatingNewProfile, mode],
     );
 
     const startCreateMode = useCallback(() => {
@@ -131,7 +137,7 @@ export function useAssistantProfiles() {
                 const list = await fetchProfileList();
                 const defaultItem = list.find(item => item.isDefault);
                 if (defaultItem) {
-                    const data = await getDefaultProfileAction();
+                    const data = await getDefaultProfileAction(mode);
                     setProfile(normalizeProfile(data));
                     setSelectedProfileId(defaultItem.id);
                 }
@@ -139,7 +145,7 @@ export function useAssistantProfiles() {
                 handleError(error, { toast: true, message: AssistantMessages.setDefaultError });
             }
         },
-        [fetchProfileList],
+        [fetchProfileList, mode],
     );
 
     const handleDeleteProfile = useCallback(

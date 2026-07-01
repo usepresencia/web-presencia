@@ -4,7 +4,12 @@
  * @module constants
  * @author presencia.com.br
  */
-import type { AssistantProfileDTO } from '@/api/assistant';
+import type { AssistantProfileDTO, AssistantProfileMode } from '@/api/assistant';
+
+export const PROFILE_MODES: { value: AssistantProfileMode; label: string }[] = [
+    { value: 'external', label: 'Presencia' },
+    { value: 'internal', label: 'Minha Secretária' },
+];
 
 const defaultLinguisticTraits: AssistantProfileDTO['linguisticTraits'] = {
     openings: [],
