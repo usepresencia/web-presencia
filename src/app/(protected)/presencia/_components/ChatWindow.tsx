@@ -190,7 +190,12 @@ export function ChatWindow({
                     <div className="min-w-0 flex-1">
                         <h3 className="text-foreground truncate font-semibold">{displayName}</h3>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            {headerTags.length > 0 ? (
+                            {hideAutoReplyToggle ? (
+                                <span className="flex items-center gap-1 text-xs font-medium text-emerald-500">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                    Online
+                                </span>
+                            ) : headerTags.length > 0 ? (
                                 headerTags.map(tag => (
                                     <span
                                         key={tag}
