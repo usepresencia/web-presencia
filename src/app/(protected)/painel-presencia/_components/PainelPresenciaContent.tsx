@@ -30,6 +30,13 @@ export function PainelPresenciaContent() {
     const [section, setSection] = useState<MainSection>('perfis');
     const [profileMode, setProfileMode] = useState<AssistantProfileMode>('external');
 
+    function handleSetProfileMode(mode: AssistantProfileMode) {
+        setProfileMode(mode);
+        if (mode === 'internal' && section === 'escalacoes') {
+            setSection('perfis');
+        }
+    }
+
     const {
         profileList,
         selectedProfileId,
@@ -71,7 +78,7 @@ export function PainelPresenciaContent() {
                     <button
                         key={m.value}
                         type="button"
-                        onClick={() => setProfileMode(m.value)}
+                        onClick={() => handleSetProfileMode(m.value)}
                         className={cn(
                             '-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors',
                             profileMode === m.value
@@ -86,20 +93,22 @@ export function PainelPresenciaContent() {
 
             {/* Seletor de seção */}
             <div className="border-border-light bg-card relative z-10 flex shrink-0 gap-1 border-b px-4 sm:px-6">
-                {SECTIONS.map(s => (
-                    <button
-                        key={s.id}
-                        type="button"
-                        onClick={() => setSection(s.id)}
-                        className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
-                            section === s.id
-                                ? 'border-accent text-accent'
-                                : 'text-muted-foreground hover:text-foreground border-transparent'
-                        }`}
-                    >
-                        {s.label}
-                    </button>
-                ))}
+                {SECTIONS.filter(s => !(profileMode === 'internal' && s.id === 'escalacoes')).map(
+                    s => (
+                        <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setSection(s.id)}
+                            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+                                section === s.id
+                                    ? 'border-accent text-accent'
+                                    : 'text-muted-foreground hover:text-foreground border-transparent'
+                            }`}
+                        >
+                            {s.label}
+                        </button>
+                    ),
+                )}
             </div>
 
             {/* ── PERFIS ── */}
