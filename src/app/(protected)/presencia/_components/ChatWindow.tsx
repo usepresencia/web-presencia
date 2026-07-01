@@ -84,6 +84,7 @@ export function ChatWindow({
         secretaryName ||
         resolvedContact?.name?.trim() ||
         (conversation as ConversationDetail & { contactName?: string }).contactName ||
+        conversation.displayName ||
         conversation.clientIdentifier;
     const tags = resolvedContact?.tags ?? [];
     const hasContact = !!resolvedContact;
