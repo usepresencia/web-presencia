@@ -35,15 +35,12 @@ function filterAndSortConversations(
     if (!q) return list;
     const normalizedQuery = normalizeForSearch(q);
     const filtered = list.filter(c => {
-        const name =
-            c.displayName ?? (c as { contactName?: string }).contactName ?? c.clientIdentifier;
+        const name = (c as { contactName?: string }).contactName ?? c.clientIdentifier;
         return normalizeForSearch(name).includes(normalizedQuery);
     });
     filtered.sort((a, b) => {
-        const nameA =
-            a.displayName ?? (a as { contactName?: string }).contactName ?? a.clientIdentifier;
-        const nameB =
-            b.displayName ?? (b as { contactName?: string }).contactName ?? b.clientIdentifier;
+        const nameA = (a as { contactName?: string }).contactName ?? a.clientIdentifier;
+        const nameB = (b as { contactName?: string }).contactName ?? b.clientIdentifier;
         const normA = normalizeForSearch(nameA);
         const normB = normalizeForSearch(nameB);
         const exactA = normA === normalizedQuery ? 0 : normA.startsWith(normalizedQuery) ? 1 : 2;
@@ -127,7 +124,6 @@ export function PresenciaSidebar({
                             const isSelected = selectedId === conversation.id;
                             const hasAutoReply = conversation.autoReplyEnabled !== false;
                             const displayName =
-                                conversation.displayName ??
                                 (conversation as { contactName?: string }).contactName ??
                                 conversation.clientIdentifier;
                             return (
