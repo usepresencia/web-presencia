@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.16](https://github.com/useagendaflow/web-presencia/compare/v0.0.15...v0.0.16) (2026-07-02)
+
+### Bug Fixes
+
+- **whatsapp:** render WhatsAppConnectionsSidebar with connection actions ([4d4cc9f](https://github.com/useagendaflow/web-presencia/commit/4d4cc9fd002e70182e77d156f2004df8b0596a64))
+
 ### [0.0.15](https://github.com/useagendaflow/web-presencia/compare/v0.0.14...v0.0.15) (2026-06-30)
 
 ### Bug Fixes
