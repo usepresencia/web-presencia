@@ -13,7 +13,7 @@ import type { CalendarConnectionListItem } from '../_hooks/useCalendarioConnecti
 interface CalendarioDetailPanelProps {
     connections: CalendarConnectionListItem[];
     selectedConnection: CalendarConnectionListItem | null;
-    onAddConnection: () => void | Promise<void>;
+    onAddConnection: (provider: 'google' | 'outlook') => void | Promise<void>;
     isConnecting?: boolean;
 }
 
@@ -31,21 +31,28 @@ export function CalendarioDetailPanel({
                         <Calendar className="text-info h-8 w-8" />
                     </div>
                     <p className="text-muted-foreground text-center">
-                        Conecte seu primeiro calendário Google para sincronizar sua agenda e os
+                        Conecte seu calendário Google ou Outlook para sincronizar sua agenda com os
                         agendamentos do Presencia.
                     </p>
-                    <p className="text-muted-foreground text-center text-sm">
-                        Compartilhe seu calendário com o e-mail da Service Account para permitir
-                        leitura e criação de eventos.
-                    </p>
-                    <Button
-                        type="button"
-                        onClick={onAddConnection}
-                        disabled={isConnecting}
-                        className="bg-primary-gradient text-primary-foreground rounded-lg px-6 py-2.5 shadow-sm hover:opacity-90"
-                    >
-                        {isConnecting ? 'Conectando…' : 'Conectar Google Calendar'}
-                    </Button>
+                    <div className="flex gap-3">
+                        <Button
+                            type="button"
+                            onClick={() => onAddConnection('google')}
+                            disabled={isConnecting}
+                            className="bg-primary-gradient text-primary-foreground rounded-lg px-6 py-2.5 shadow-sm hover:opacity-90"
+                        >
+                            {isConnecting ? 'Conectando…' : 'Google Calendar'}
+                        </Button>
+                        <Button
+                            type="button"
+                            onClick={() => onAddConnection('outlook')}
+                            disabled={isConnecting}
+                            variant="outline"
+                            className="rounded-lg px-6 py-2.5"
+                        >
+                            {isConnecting ? 'Conectando…' : 'Outlook Calendar'}
+                        </Button>
+                    </div>
                 </div>
             </div>
         );
@@ -59,7 +66,7 @@ export function CalendarioDetailPanel({
                         Detalhes do calendário
                     </h3>
                     <p className="text-muted-foreground mt-1 text-sm">
-                        Informações desta conexão com o Google Calendar.
+                        Informações desta conexão de calendário.
                     </p>
                     <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
                 </div>
@@ -71,7 +78,11 @@ export function CalendarioDetailPanel({
                         </div>
                         <div>
                             <p className="text-muted-foreground text-sm font-medium">Provedor</p>
-                            <p className="text-foreground">Google Calendar</p>
+                            <p className="text-foreground">
+                                {selectedConnection.provider === 'google'
+                                    ? 'Google Calendar'
+                                    : 'Outlook Calendar'}
+                            </p>
                         </div>
                         {selectedConnection.calendarId && (
                             <div>

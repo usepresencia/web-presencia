@@ -1,41 +1,43 @@
 /**
- * Hook para listar e gerenciar conexões de calendário (Google Calendar).
- * Usa GET /professional/me/google-calendar/connections.
+ * Hook para listar e gerenciar conexões de calendário (Google e Outlook).
+ * Usa GET /professional/me/calendar/connections.
  *
  * @module useCalendarioConnections
  * @author presencia.com.br
  */
 'use client';
 
-import { getCalendarConnectionsAction } from '@/actions/google-calendar';
-import type { GoogleCalendarConnection } from '@/api/google-calendar';
+import {
+    deleteCalendarConnectionAction,
+    getCalendarConnectionsAction,
+} from '@/actions/calendar-integration';
+import type { CalendarConnectionItem } from '@/api/calendar-integration';
 import { Calendar as CalendarMessages } from '@/lib/errors/messages';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 export interface CalendarConnectionListItem {
     id: string;
     name: string;
-    provider: 'google';
-    calendarId?: string;
+    provider: 'google' | 'outlook';
+    calendarId?: string | null;
     isDefault: boolean;
     watchActive?: boolean;
-    watchExpiration?: string;
-    createdAt?: string;
+    watchExpiration?: string | null;
 }
 
-function mapConnectionToListItem(connection: GoogleCalendarConnection): CalendarConnectionListItem {
-    const name =
-        connection.calendarId === 'primary' ? 'Google Calendar (principal)' : connection.calendarId;
+function mapToListItem(conn: CalendarConnectionItem): CalendarConnectionListItem {
+    const providerLabel = conn.provider === 'google' ? 'Google Calendar' : 'Outlook Calendar';
+    const calLabel =
+        conn.calendarId && conn.calendarId !== 'primary' ? conn.calendarId : 'principal';
     return {
-        id: connection.id,
-        name,
-        provider: 'google',
-        calendarId: connection.calendarId,
+        id: conn.id,
+        name: `${providerLabel} (${calLabel})`,
+        provider: conn.provider,
+        calendarId: conn.calendarId,
         isDefault: true,
-        watchActive: connection.watchActive,
-        watchExpiration: connection.watchExpiration,
-        createdAt: connection.createdAt,
+        watchActive: conn.watchActive,
+        watchExpiration: conn.watchExpiration,
     };
 }
 
@@ -44,26 +46,31 @@ export function useCalendarioConnections() {
     const [selectedId, setSelectedId] = useState<string | null>(null);
 
     const {
-        data: connectionsResponse,
+        data,
         isLoading: loading,
         error,
         refetch,
     } = useQuery({
-        queryKey: ['professional', 'google-calendar', 'connections'],
+        queryKey: ['professional', 'calendar', 'connections'],
         queryFn: () => getCalendarConnectionsAction(),
     });
 
-    const connections = useMemo(() => {
-        const conn = connectionsResponse?.connection;
-        if (!conn) return [];
-        return [mapConnectionToListItem(conn)];
-    }, [connectionsResponse]);
+    const connections = useMemo(() => (data?.connections ?? []).map(mapToListItem), [data]);
+
+    const { mutateAsync: removeConnection } = useMutation({
+        mutationFn: (id: string) => deleteCalendarConnectionAction(id),
+        onSuccess: () => {
+            void queryClient.invalidateQueries({
+                queryKey: ['professional', 'calendar', 'connections'],
+            });
+        },
+    });
 
     const loadError = error ? CalendarMessages.loadError : null;
 
     const loadInitial = useCallback(() => {
-        queryClient.invalidateQueries({
-            queryKey: ['professional', 'google-calendar', 'connections'],
+        void queryClient.invalidateQueries({
+            queryKey: ['professional', 'calendar', 'connections'],
         });
     }, [queryClient]);
 
@@ -73,9 +80,7 @@ export function useCalendarioConnections() {
         }
     }, [connections, selectedId]);
 
-    const handleSelect = useCallback((id: string) => {
-        setSelectedId(id);
-    }, []);
+    const handleSelect = useCallback((id: string) => setSelectedId(id), []);
 
     const selectedConnection = selectedId
         ? (connections.find(c => c.id === selectedId) ?? null)
@@ -89,6 +94,7 @@ export function useCalendarioConnections() {
         loadError,
         loadInitial,
         handleSelect,
+        removeConnection,
         refetch,
     };
 }
