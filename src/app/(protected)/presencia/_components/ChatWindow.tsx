@@ -34,6 +34,12 @@ interface ChatWindowProps {
     conversationId: string;
     /** Contato resolvido para exibir tags no header e habilitar ações do dropdown. */
     resolvedContact?: ProfessionalContactDTO | null;
+    /** Substitui o nome derivado do contato/identifier pelo nome da secretária interna. */
+    secretaryName?: string;
+    /** Quando true, oculta o toggle de resposta automática (modo Minha Secretária). */
+    hideAutoReplyToggle?: boolean;
+    /** Quando true, oculta o menu de ações do header (modo Minha Secretária). */
+    hideActions?: boolean;
     onNewAppointment?: () => void;
     onEditContact?: () => void;
     onInactivateContact?: () => void;
@@ -45,6 +51,9 @@ interface ChatWindowProps {
 export function ChatWindow({
     conversationId,
     resolvedContact = null,
+    secretaryName,
+    hideAutoReplyToggle = false,
+    hideActions = false,
     onNewAppointment,
     onEditContact,
     onInactivateContact,
@@ -72,8 +81,10 @@ export function ChatWindow({
     if (!conversation) return null;
 
     const displayName =
+        secretaryName ||
         resolvedContact?.name?.trim() ||
         (conversation as ConversationDetail & { contactName?: string }).contactName ||
+        conversation.displayName ||
         conversation.clientIdentifier;
     const tags = resolvedContact?.tags ?? [];
     const hasContact = !!resolvedContact;
@@ -180,7 +191,12 @@ export function ChatWindow({
                     <div className="min-w-0 flex-1">
                         <h3 className="text-foreground truncate font-semibold">{displayName}</h3>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            {headerTags.length > 0 ? (
+                            {hideAutoReplyToggle ? (
+                                <span className="flex items-center gap-1 text-xs font-medium text-emerald-500">
+                                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                    Online
+                                </span>
+                            ) : headerTags.length > 0 ? (
                                 headerTags.map(tag => (
                                     <span
                                         key={tag}
@@ -199,17 +215,19 @@ export function ChatWindow({
                         </div>
                     </div>
                 </div>
-                <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
-                    <DropdownMenu
-                        triggerSize="icon"
-                        hideChevron
-                        triggerClassName="p-2 text-foreground hover:bg-primary hover:text-primary-foreground rounded-full transition-colors"
-                        disabledOptionCursor="default"
-                        options={dropdownOptions}
-                    >
-                        <MoreVertical className="h-5 w-5" />
-                    </DropdownMenu>
-                </div>
+                {!hideActions && (
+                    <div className="text-muted-foreground relative z-20 flex shrink-0 items-center gap-2">
+                        <DropdownMenu
+                            triggerSize="icon"
+                            hideChevron
+                            triggerClassName="p-2 text-foreground hover:bg-primary hover:text-primary-foreground rounded-full transition-colors"
+                            disabledOptionCursor="default"
+                            options={dropdownOptions}
+                        >
+                            <MoreVertical className="h-5 w-5" />
+                        </DropdownMenu>
+                    </div>
+                )}
             </header>
 
             <div className="bg-muted/30 scrollbar-none flex-1 overflow-y-auto p-6">
@@ -294,31 +312,37 @@ export function ChatWindow({
             </div>
 
             <div className="border-border-light bg-card shrink-0 border-t p-4">
-                <div className="mb-3 flex items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => toggleAutoReply.mutate()}
-                        className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
-                            conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
-                        }`}
-                    >
-                        <span
-                            className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
-                                conversation.autoReplyEnabled ? 'translate-x-5' : 'translate-x-1'
+                {!hideAutoReplyToggle && (
+                    <div className="mb-3 flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => toggleAutoReply.mutate()}
+                            className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+                                conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
                             }`}
-                        />
-                    </button>
-                    <span
-                        className={`flex items-center gap-1.5 text-xs font-medium ${
-                            conversation.autoReplyEnabled
-                                ? 'text-foreground'
-                                : 'text-muted-foreground'
-                        }`}
-                    >
-                        {conversation.autoReplyEnabled && <span className="text-accent">⚡</span>}
-                        Resposta automática
-                    </span>
-                </div>
+                        >
+                            <span
+                                className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
+                                    conversation.autoReplyEnabled
+                                        ? 'translate-x-5'
+                                        : 'translate-x-1'
+                                }`}
+                            />
+                        </button>
+                        <span
+                            className={`flex items-center gap-1.5 text-xs font-medium ${
+                                conversation.autoReplyEnabled
+                                    ? 'text-foreground'
+                                    : 'text-muted-foreground'
+                            }`}
+                        >
+                            {conversation.autoReplyEnabled && (
+                                <span className="text-accent">⚡</span>
+                            )}
+                            Resposta automática
+                        </span>
+                    </div>
+                )}
 
                 <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">
                     <button
@@ -333,9 +357,9 @@ export function ChatWindow({
                         value={inputValue}
                         onChange={e => setInputValue(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleSend()}
-                        disabled={conversation.autoReplyEnabled}
+                        disabled={!hideAutoReplyToggle && conversation.autoReplyEnabled}
                         placeholder={
-                            conversation.autoReplyEnabled
+                            !hideAutoReplyToggle && conversation.autoReplyEnabled
                                 ? 'Desative a resposta automática para digitar...'
                                 : 'Digite uma mensagem...'
                         }

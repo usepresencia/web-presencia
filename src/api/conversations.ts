@@ -13,6 +13,7 @@ export interface ConversationDetail {
     id: string;
     tenantId: string;
     clientIdentifier: string;
+    displayName?: string;
     autoReplyEnabled: boolean;
     createdAt: string;
     updatedAt: string;
@@ -97,6 +98,15 @@ export async function startConversationByContact(
     return apiPost<{ conversationId: string }>(
         `/conversation/by-contact/${contactId}`,
         {},
+        headers,
+    );
+}
+
+export async function getInternalConversation(
+    headers: Record<string, string>,
+): Promise<{ conversationId: string; profileName: string }> {
+    return apiGet<{ conversationId: string; profileName: string }>(
+        '/conversation/internal',
         headers,
     );
 }

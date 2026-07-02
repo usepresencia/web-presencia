@@ -6,8 +6,11 @@
  */
 'use client';
 
+import type { AssistantProfileMode } from '@/api/assistant';
+import { cn } from '@/lib/ui/_utils/cn';
 import { useState } from 'react';
 import { useAssistantProfiles } from '../_hooks/useAssistantProfiles';
+import { PROFILE_MODES } from '../_utils/constants';
 import { EscalacoesPanel } from './EscalacoesPanel';
 import { PainelPresenciaHeader } from './PainelPresenciaHeader';
 import { PainelPresenciaSkeleton } from './PainelPresenciaSkeleton';
@@ -25,6 +28,14 @@ const SECTIONS: { id: MainSection; label: string }[] = [
 
 export function PainelPresenciaContent() {
     const [section, setSection] = useState<MainSection>('perfis');
+    const [profileMode, setProfileMode] = useState<AssistantProfileMode>('external');
+
+    function handleSetProfileMode(mode: AssistantProfileMode) {
+        setProfileMode(mode);
+        if (mode === 'internal' && section === 'escalacoes') {
+            setSection('perfis');
+        }
+    }
 
     const {
         profileList,
@@ -46,7 +57,7 @@ export function PainelPresenciaContent() {
         startCreateMode,
         cancelCreateMode,
         defaultProfileId,
-    } = useAssistantProfiles();
+    } = useAssistantProfiles(profileMode);
 
     const isDefaultProfile =
         !isCreatingNewProfile &&
@@ -61,22 +72,43 @@ export function PainelPresenciaContent() {
         <div className="bg-muted flex h-full min-h-0 flex-col">
             <PainelPresenciaHeader />
 
-            {/* Seletor de seção */}
-            <div className="border-border-light bg-card relative z-10 flex shrink-0 gap-1 border-b px-4 sm:px-6">
-                {SECTIONS.map(s => (
+            {/* Seletor de modo */}
+            <div className="border-border-light bg-card flex shrink-0 gap-1 border-b px-4 sm:px-6">
+                {PROFILE_MODES.map(m => (
                     <button
-                        key={s.id}
+                        key={m.value}
                         type="button"
-                        onClick={() => setSection(s.id)}
-                        className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
-                            section === s.id
+                        onClick={() => handleSetProfileMode(m.value)}
+                        className={cn(
+                            '-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors',
+                            profileMode === m.value
                                 ? 'border-accent text-accent'
-                                : 'text-muted-foreground hover:text-foreground border-transparent'
-                        }`}
+                                : 'text-muted-foreground hover:text-foreground border-transparent',
+                        )}
                     >
-                        {s.label}
+                        {m.label}
                     </button>
                 ))}
+            </div>
+
+            {/* Seletor de seção */}
+            <div className="border-border-light bg-card relative z-10 flex shrink-0 gap-1 border-b px-4 sm:px-6">
+                {SECTIONS.filter(s => !(profileMode === 'internal' && s.id === 'escalacoes')).map(
+                    s => (
+                        <button
+                            key={s.id}
+                            type="button"
+                            onClick={() => setSection(s.id)}
+                            className={`-mb-px border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+                                section === s.id
+                                    ? 'border-accent text-accent'
+                                    : 'text-muted-foreground hover:text-foreground border-transparent'
+                            }`}
+                        >
+                            {s.label}
+                        </button>
+                    ),
+                )}
             </div>
 
             {/* ── PERFIS ── */}
@@ -142,7 +174,7 @@ export function PainelPresenciaContent() {
             {/* ── POLÍTICAS ── */}
             {section === 'politicas' && (
                 <div className="flex min-h-0 flex-1 flex-col">
-                    <PoliticasPanel />
+                    <PoliticasPanel mode={profileMode} />
                 </div>
             )}
 

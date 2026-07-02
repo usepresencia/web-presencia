@@ -1,10 +1,12 @@
 'use client';
 
+import type { AssistantProfileMode } from '@/api/assistant';
 import { Button } from '@/lib/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/lib/ui/tabs';
 import { Loader2, LockKeyhole, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { usePolicies } from '../_hooks/usePolicies';
+import { NumerosAutorizadosPanel } from './NumerosAutorizadosPanel';
 
 const INPUT =
     'w-full rounded-lg border border-primary/15 bg-card px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-60 disabled:cursor-not-allowed';
@@ -99,7 +101,7 @@ function ThresholdSlider({
     );
 }
 
-export function PoliticasPanel() {
+export function PoliticasPanel({ mode = 'external' }: { mode?: AssistantProfileMode }) {
     const {
         policies,
         loading,
@@ -218,7 +220,9 @@ export function PoliticasPanel() {
                                           ? 'Operacional'
                                           : tab === 'conteudo'
                                             ? 'Conteúdo'
-                                            : 'Escalação'}
+                                            : mode === 'internal'
+                                              ? 'Números Autorizados'
+                                              : 'Escalação'}
                                 </TabsTrigger>
                             ),
                         )}
@@ -487,142 +491,146 @@ export function PoliticasPanel() {
                             </div>
                         </TabsContent>
 
-                        {/* ── ESCALAÇÃO ── */}
+                        {/* ── ESCALAÇÃO / NÚMEROS AUTORIZADOS ── */}
                         <TabsContent value="escalacao" className="mt-0">
-                            <div className="space-y-6">
-                                <div>
-                                    <h3 className="text-foreground mb-1 text-lg font-semibold">
-                                        Configurações de Escalação
-                                    </h3>
-                                    <p className="text-muted-foreground mb-4 text-sm">
-                                        Defina os limites que acionam a escalação para um
-                                        responsável humano.
-                                    </p>
-                                    <div className="space-y-6">
-                                        <Toggle
-                                            value={legalThreat}
-                                            onChange={setLegalThreat}
-                                            label="Escalar imediatamente em ameaças legais"
-                                        />
-                                        <ThresholdSlider
-                                            label="Linguagem abusiva"
-                                            value={abusiveThreshold}
-                                            onChange={setAbusiveThreshold}
-                                            description="Número de ocorrências antes de escalar."
-                                        />
-                                        <ThresholdSlider
-                                            label="Fora do assunto (repetido)"
-                                            value={offTopicThreshold}
-                                            onChange={setOffTopicThreshold}
-                                            description="Tentativas fora do escopo antes de escalar."
-                                        />
-                                        <ThresholdSlider
-                                            label="Erros de ferramenta"
-                                            value={toolErrorThreshold}
-                                            onChange={setToolErrorThreshold}
-                                            description="Falhas consecutivas de ferramenta antes de escalar."
-                                        />
-                                        <ThresholdSlider
-                                            label="Frustração alta"
-                                            value={frustratedThreshold}
-                                            onChange={setFrustratedThreshold}
-                                            description="Detecta sinais de alta frustração do cliente."
-                                        />
-                                        <ThresholdSlider
-                                            label="Dados não encontrados"
-                                            value={dataNotFoundThreshold}
-                                            onChange={setDataNotFoundThreshold}
-                                            description="Tentativas sem resultado antes de escalar."
-                                        />
+                            {mode === 'internal' ? (
+                                <NumerosAutorizadosPanel />
+                            ) : (
+                                <div className="space-y-6">
+                                    <div>
+                                        <h3 className="text-foreground mb-1 text-lg font-semibold">
+                                            Configurações de Escalação
+                                        </h3>
+                                        <p className="text-muted-foreground mb-4 text-sm">
+                                            Defina os limites que acionam a escalação para um
+                                            responsável humano.
+                                        </p>
+                                        <div className="space-y-6">
+                                            <Toggle
+                                                value={legalThreat}
+                                                onChange={setLegalThreat}
+                                                label="Escalar imediatamente em ameaças legais"
+                                            />
+                                            <ThresholdSlider
+                                                label="Linguagem abusiva"
+                                                value={abusiveThreshold}
+                                                onChange={setAbusiveThreshold}
+                                                description="Número de ocorrências antes de escalar."
+                                            />
+                                            <ThresholdSlider
+                                                label="Fora do assunto (repetido)"
+                                                value={offTopicThreshold}
+                                                onChange={setOffTopicThreshold}
+                                                description="Tentativas fora do escopo antes de escalar."
+                                            />
+                                            <ThresholdSlider
+                                                label="Erros de ferramenta"
+                                                value={toolErrorThreshold}
+                                                onChange={setToolErrorThreshold}
+                                                description="Falhas consecutivas de ferramenta antes de escalar."
+                                            />
+                                            <ThresholdSlider
+                                                label="Frustração alta"
+                                                value={frustratedThreshold}
+                                                onChange={setFrustratedThreshold}
+                                                description="Detecta sinais de alta frustração do cliente."
+                                            />
+                                            <ThresholdSlider
+                                                label="Dados não encontrados"
+                                                value={dataNotFoundThreshold}
+                                                onChange={setDataNotFoundThreshold}
+                                                description="Tentativas sem resultado antes de escalar."
+                                            />
+                                        </div>
                                     </div>
-                                </div>
 
-                                <div className="border-primary/15 border-t" />
+                                    <div className="border-primary/15 border-t" />
 
-                                <div>
-                                    <label className={LABEL}>Telefones dos responsáveis</label>
-                                    <p className="text-muted-foreground mb-2 text-xs">
-                                        Serão notificados via WhatsApp ao escalar.
-                                    </p>
-                                    <div className="mb-3 flex flex-wrap gap-2">
-                                        {adminPhones.map((p, i) => (
-                                            <span
-                                                key={p}
-                                                className="border-primary/15 bg-muted flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-sm"
-                                            >
-                                                {e164ToMasked(p)}
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setAdminPhones(prev =>
-                                                            prev.filter((_, j) => j !== i),
-                                                        )
-                                                    }
+                                    <div>
+                                        <label className={LABEL}>Telefones dos responsáveis</label>
+                                        <p className="text-muted-foreground mb-2 text-xs">
+                                            Serão notificados via WhatsApp ao escalar.
+                                        </p>
+                                        <div className="mb-3 flex flex-wrap gap-2">
+                                            {adminPhones.map((p, i) => (
+                                                <span
+                                                    key={p}
+                                                    className="border-primary/15 bg-muted flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-sm"
                                                 >
-                                                    <X className="text-muted-foreground hover:text-foreground h-3.5 w-3.5" />
-                                                </button>
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <div className="flex gap-2">
-                                        <input
-                                            className={INPUT + ' flex-1'}
-                                            placeholder="(45) 9 8765-4321"
-                                            value={newPhone}
-                                            onChange={e => {
-                                                const raw = e.target.value.replace(/\D/g, '');
-                                                const local = raw.startsWith('55')
-                                                    ? raw.slice(2)
-                                                    : raw;
-                                                setNewPhone(applyPhoneMask(local.slice(0, 11)));
-                                            }}
-                                            onKeyDown={e => {
-                                                if (e.key === 'Enter') {
+                                                    {e164ToMasked(p)}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            setAdminPhones(prev =>
+                                                                prev.filter((_, j) => j !== i),
+                                                            )
+                                                        }
+                                                    >
+                                                        <X className="text-muted-foreground hover:text-foreground h-3.5 w-3.5" />
+                                                    </button>
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <input
+                                                className={INPUT + ' flex-1'}
+                                                placeholder="(45) 9 8765-4321"
+                                                value={newPhone}
+                                                onChange={e => {
+                                                    const raw = e.target.value.replace(/\D/g, '');
+                                                    const local = raw.startsWith('55')
+                                                        ? raw.slice(2)
+                                                        : raw;
+                                                    setNewPhone(applyPhoneMask(local.slice(0, 11)));
+                                                }}
+                                                onKeyDown={e => {
+                                                    if (e.key === 'Enter') {
+                                                        const e164 = phoneToE164(newPhone);
+                                                        if (e164) {
+                                                            setAdminPhones(prev => [...prev, e164]);
+                                                            setNewPhone('');
+                                                        }
+                                                    }
+                                                }}
+                                            />
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                disabled={!phoneToE164(newPhone)}
+                                                onClick={() => {
                                                     const e164 = phoneToE164(newPhone);
                                                     if (e164) {
                                                         setAdminPhones(prev => [...prev, e164]);
                                                         setNewPhone('');
                                                     }
-                                                }
-                                            }}
-                                        />
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            disabled={!phoneToE164(newPhone)}
-                                            onClick={() => {
-                                                const e164 = phoneToE164(newPhone);
-                                                if (e164) {
-                                                    setAdminPhones(prev => [...prev, e164]);
-                                                    setNewPhone('');
-                                                }
-                                            }}
-                                        >
-                                            <Plus className="h-4 w-4" />
-                                        </Button>
+                                                }}
+                                            >
+                                                <Plus className="h-4 w-4" />
+                                            </Button>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <Button
-                                    onClick={() =>
-                                        saveEscalation({
-                                            escalateOnLegalThreat: legalThreat,
-                                            abusiveLanguageThreshold: abusiveThreshold,
-                                            offTopicThreshold,
-                                            toolErrorThreshold,
-                                            frustratedHighThreshold: frustratedThreshold,
-                                            dataNotFoundThreshold,
-                                            escalationAdminPhones: adminPhones,
-                                        })
-                                    }
-                                    disabled={saving === 'escalation'}
-                                >
-                                    {saving === 'escalation' && (
-                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    )}
-                                    Salvar escalação
-                                </Button>
-                            </div>
+                                    <Button
+                                        onClick={() =>
+                                            saveEscalation({
+                                                escalateOnLegalThreat: legalThreat,
+                                                abusiveLanguageThreshold: abusiveThreshold,
+                                                offTopicThreshold,
+                                                toolErrorThreshold,
+                                                frustratedHighThreshold: frustratedThreshold,
+                                                dataNotFoundThreshold,
+                                                escalationAdminPhones: adminPhones,
+                                            })
+                                        }
+                                        disabled={saving === 'escalation'}
+                                    >
+                                        {saving === 'escalation' && (
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        )}
+                                        Salvar escalação
+                                    </Button>
+                                </div>
+                            )}
                         </TabsContent>
                     </div>
                 </div>
