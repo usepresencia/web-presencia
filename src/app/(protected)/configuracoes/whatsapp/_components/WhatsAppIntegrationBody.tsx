@@ -8,12 +8,14 @@
 'use client';
 
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
+import { WhatsAppConnectionsSidebar } from './WhatsAppConnectionsSidebar';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
 export function WhatsAppIntegrationBody() {
     const {
         connections,
+        selectedId,
         selectedConnection,
         loading,
         loadError,
@@ -25,6 +27,9 @@ export function WhatsAppIntegrationBody() {
         setWizardStep,
         startAddMode,
         exitAddMode,
+        handleSelect,
+        handleSetDefault,
+        handleDelete,
         handleEmbeddedSignupSuccess,
         selectedMethod,
         setSelectedMethod,
@@ -58,27 +63,39 @@ export function WhatsAppIntegrationBody() {
     }
 
     return (
-        <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
-            <WhatsAppDetailPanel
-                connections={connections}
-                isAddMode={isAddMode}
-                wizardStep={wizardStep}
-                resultStatus={resultStatus}
-                resultMessage={resultMessage}
-                selectedConnection={selectedConnection}
-                onStartAdd={startAddMode}
-                onWizardStep={setWizardStep}
-                onExitAddMode={exitAddMode}
-                onEmbeddedSignupSuccess={handleEmbeddedSignupSuccess}
-                selectedMethod={selectedMethod}
-                onSelectMethod={setSelectedMethod}
-            />
-            {connections.length > 0 && !isAddMode && (
-                <>
-                    <div className="border-primary/10 mx-4 border-t sm:mx-6" />
-                    <WhatsAppTemplatesPanel />
-                </>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">
+            {connections.length > 0 && (
+                <WhatsAppConnectionsSidebar
+                    connections={connections}
+                    selectedId={selectedId}
+                    onSelect={handleSelect}
+                    onSetDefault={handleSetDefault}
+                    onDelete={handleDelete}
+                    onAddConnection={startAddMode}
+                />
             )}
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
+                <WhatsAppDetailPanel
+                    connections={connections}
+                    isAddMode={isAddMode}
+                    wizardStep={wizardStep}
+                    resultStatus={resultStatus}
+                    resultMessage={resultMessage}
+                    selectedConnection={selectedConnection}
+                    onStartAdd={startAddMode}
+                    onWizardStep={setWizardStep}
+                    onExitAddMode={exitAddMode}
+                    onEmbeddedSignupSuccess={handleEmbeddedSignupSuccess}
+                    selectedMethod={selectedMethod}
+                    onSelectMethod={setSelectedMethod}
+                />
+                {connections.length > 0 && !isAddMode && (
+                    <>
+                        <div className="border-primary/10 mx-4 border-t sm:mx-6" />
+                        <WhatsAppTemplatesPanel />
+                    </>
+                )}
+            </div>
         </div>
     );
 }
