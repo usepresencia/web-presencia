@@ -48,6 +48,15 @@ function statusLabel(status: string): string {
     return map[status] ?? status;
 }
 
+function detectedModeLabel(mode: string): string {
+    const map: Record<string, string> = {
+        coexistence: 'Coexistência (mesmo número do app WhatsApp Business)',
+        cloud_api: 'Exclusivo Cloud API',
+        unknown: 'Ainda não identificado',
+    };
+    return map[mode] ?? mode;
+}
+
 export function WhatsAppDetailPanel({
     connections,
     isAddMode,
@@ -212,6 +221,27 @@ export function WhatsAppDetailPanel({
                             </p>
                         </div>
                         <div>
+                            <p className="text-muted-foreground text-sm font-medium">
+                                Modo detectado
+                            </p>
+                            <p className="text-foreground">
+                                {detectedModeLabel(selectedConnection.detectedMode)}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-sm font-medium">Capacidades</p>
+                            <p className="text-foreground">
+                                {selectedConnection.canReceive
+                                    ? 'Recebe mensagens e responde na janela de 24h.'
+                                    : 'Ainda não recebe mensagens.'}
+                            </p>
+                            <p className="text-foreground">
+                                {selectedConnection.canSendBusinessInitiated
+                                    ? 'Envio de templates liberado.'
+                                    : 'Envio de templates bloqueado até resolver as pendências na Meta.'}
+                            </p>
+                        </div>
+                        <div>
                             <p className="text-muted-foreground text-sm font-medium">Status</p>
                             <p className="text-foreground">
                                 {statusLabel(selectedConnection.status)}
@@ -221,6 +251,40 @@ export function WhatsAppDetailPanel({
                             <div>
                                 <p className="text-muted-foreground text-sm font-medium">Nome</p>
                                 <p className="text-foreground">{selectedConnection.displayName}</p>
+                            </div>
+                        )}
+                        {(selectedConnection.blockers ?? []).length > 0 && (
+                            <div>
+                                <p className="text-muted-foreground text-sm font-medium">
+                                    Pendências na Meta
+                                </p>
+                                <ul className="mt-2 space-y-3">
+                                    {(selectedConnection.blockers ?? []).map((blocker, index) => (
+                                        <li
+                                            key={`${blocker.code}-${index}`}
+                                            className="border-primary/15 rounded-lg border p-3"
+                                        >
+                                            <p className="text-foreground text-sm">
+                                                {blocker.message}
+                                            </p>
+                                            {blocker.solution && (
+                                                <p className="text-muted-foreground mt-1 text-sm">
+                                                    {blocker.solution}
+                                                </p>
+                                            )}
+                                            {blocker.actionUrl && (
+                                                <a
+                                                    href={blocker.actionUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="text-primary mt-1 inline-block text-sm underline"
+                                                >
+                                                    Resolver na Meta
+                                                </a>
+                                            )}
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                     </div>

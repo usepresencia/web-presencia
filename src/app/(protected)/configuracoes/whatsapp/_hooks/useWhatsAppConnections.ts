@@ -10,6 +10,7 @@ import {
     createWhatsAppConnectionAction,
     deleteWhatsAppConnectionAction,
     getWhatsAppConnectionsAction,
+    refreshWhatsAppConnectionAction,
     setDefaultWhatsAppConnectionAction,
 } from '@/actions/whatsapp';
 import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
@@ -67,6 +68,23 @@ export function useWhatsAppConnections() {
     useEffect(() => {
         loadInitial();
     }, [loadInitial]);
+
+    // Ao abrir o detalhe de uma conexão, re-consulta o status fresco na Meta.
+    useEffect(() => {
+        if (!selectedId) return;
+        let cancelled = false;
+        refreshWhatsAppConnectionAction(selectedId)
+            .then(updated => {
+                if (cancelled) return;
+                setConnections(prev => prev.map(c => (c.id === updated.id ? updated : c)));
+            })
+            .catch(() => {
+                // Falha de refresh não degrada a tela: mantém o cache da listagem.
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [selectedId]);
 
     const handleSelect = useCallback((id: string) => {
         setIsAddMode(false);

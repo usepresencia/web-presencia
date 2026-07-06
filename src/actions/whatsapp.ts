@@ -8,6 +8,7 @@ import {
     getWhatsAppConnections,
     getWhatsAppTemplates,
     patchWhatsAppConnection,
+    refreshWhatsAppConnection,
     setDefaultWhatsAppConnection,
     type CreateWhatsAppTemplateBody,
     type PatchWhatsAppConnectionBody,
@@ -46,6 +47,13 @@ export async function deleteWhatsAppConnectionAction(id: string): Promise<void> 
 export async function setDefaultWhatsAppConnectionAction(id: string): Promise<void> {
     const session = await requireSession();
     return setDefaultWhatsAppConnection(id, buildHeaders(session));
+}
+
+export async function refreshWhatsAppConnectionAction(
+    id: string,
+): Promise<WhatsAppConnectionListItem> {
+    const session = await requireSession();
+    return refreshWhatsAppConnection(id, buildHeaders(session));
 }
 
 export async function getWhatsAppTemplatesAction(): Promise<WhatsAppTemplate[]> {
