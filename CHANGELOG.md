@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.17](https://github.com/useagendaflow/web-presencia/compare/v0.0.16...v0.0.17) (2026-07-06)
+
+### Features
+
+- show detected mode, capabilities and Meta blockers in WhatsApp panel ([a8a6167](https://github.com/useagendaflow/web-presencia/commit/a8a616716fb545438b598495d2fcfb393d4afd5f))
+
 ### [0.0.16](https://github.com/useagendaflow/web-presencia/compare/v0.0.15...v0.0.16) (2026-07-02)
 
 ### Bug Fixes
