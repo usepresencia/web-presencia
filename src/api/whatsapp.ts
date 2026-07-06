@@ -8,13 +8,28 @@ export type WhatsAppConnectionStatus =
     | 'disconnected'
     | 'error';
 
+export type WhatsAppDetectedMode = 'coexistence' | 'cloud_api' | 'unknown';
+
+export interface WhatsAppBlocker {
+    code: number;
+    entity: 'PHONE_NUMBER' | 'WABA' | 'BUSINESS' | 'APP';
+    message: string;
+    solution: string;
+    actionUrl?: string;
+}
+
 export interface WhatsAppConnectionListItem {
     id: string;
     connectionType: WhatsAppConnectionType;
+    detectedMode: WhatsAppDetectedMode;
     phoneNumberMasked: string;
     displayName?: string | null;
     isDefault: boolean;
     status: WhatsAppConnectionStatus;
+    canReceive: boolean;
+    canSendBusinessInitiated: boolean;
+    blockers: WhatsAppBlocker[];
+    lastHealthCheckAt?: string | null;
 }
 
 export interface WhatsAppConnectionsResponse {
@@ -71,6 +86,13 @@ export async function setDefaultWhatsAppConnection(
     headers: Record<string, string>,
 ): Promise<void> {
     return apiPatch<void>(`/whatsapp/connections/${id}`, { isDefault: true }, headers);
+}
+
+export async function refreshWhatsAppConnection(
+    id: string,
+    headers: Record<string, string>,
+): Promise<WhatsAppConnectionListItem> {
+    return apiPost<WhatsAppConnectionListItem>(`/whatsapp/connections/${id}/refresh`, {}, headers);
 }
 
 export interface WhatsAppTemplate {
