@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.18](https://github.com/useagendaflow/web-presencia/compare/v0.0.17...v0.0.18) (2026-07-07)
+
+### Features
+
+- show detected mode, capabilities and Meta blockers in WhatsApp panel ([#40](https://github.com/useagendaflow/web-presencia/issues/40)) ([4bf60e3](https://github.com/useagendaflow/web-presencia/commit/4bf60e31b586873bd50e5fd01aba66614c4d10ac))
+
+### Bug Fixes
+
+- adiciona feedback visual em falha de envio de mensagem e template ([#43](https://github.com/useagendaflow/web-presencia/issues/43)) ([b6d4d95](https://github.com/useagendaflow/web-presencia/commit/b6d4d95bc4e334cbf13d385107f7b3abbae01010))
+- **chat:** bloqueia texto livre fora da janela de 24h e envia template no chat ([#42](https://github.com/useagendaflow/web-presencia/issues/42)) ([686e698](https://github.com/useagendaflow/web-presencia/commit/686e698d18b8ed50d39c723f0b55c4095e62daed))
+
 ### [0.0.17](https://github.com/useagendaflow/web-presencia/compare/v0.0.16...v0.0.17) (2026-07-06)
 
 ### Features
