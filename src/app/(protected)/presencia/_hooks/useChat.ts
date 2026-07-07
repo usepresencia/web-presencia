@@ -52,11 +52,17 @@ export function useChat(conversationId: string | null) {
     });
 
     const sendMessage = useMutation({
-        mutationFn: (content: string) => {
+        mutationFn: (payload: {
+            content: string;
+            templateName?: string;
+            templateLanguage?: string;
+        }) => {
             if (!conversationId) throw new Error('No conversation selected');
             return sendMessageAction(conversationId, {
-                contentText: content,
+                contentText: payload.content,
                 fromProfessional: true,
+                templateName: payload.templateName,
+                templateLanguage: payload.templateLanguage,
             });
         },
         onSuccess: () => {

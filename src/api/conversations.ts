@@ -16,6 +16,8 @@ export interface ConversationDetail {
     autoReplyEnabled: boolean;
     createdAt: string;
     updatedAt: string;
+    /** Fim da janela de 24h do WhatsApp. `null` = sem restrição (canal ou conexão não sujeitos à janela). */
+    windowExpiresAt?: string | null;
 }
 
 export interface MessageDTO {
@@ -34,6 +36,10 @@ export interface SendMessageBody {
     contentImageUrl?: string;
     contentAudioUrl?: string;
     fromProfessional?: boolean;
+    /** Nome do template aprovado, exigido quando a janela de 24h está fechada. */
+    templateName?: string;
+    /** Idioma do template (ex.: `pt_BR`), enviado junto de `templateName`. */
+    templateLanguage?: string;
 }
 
 export interface SendMessageResponse {
