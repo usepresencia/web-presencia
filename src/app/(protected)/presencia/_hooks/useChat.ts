@@ -12,6 +12,8 @@ import {
     sendMessageAction,
     toggleAutoReplyAction,
 } from '@/actions/conversations';
+import { handleError } from '@/lib/errors/handler';
+import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useConversations() {
@@ -68,6 +70,14 @@ export function useChat(conversationId: string | null) {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
             queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        },
+        onError: (err, variables) => {
+            handleError(err, {
+                toast: true,
+                message: variables.templateName
+                    ? WhatsAppMessages.sendTemplateError
+                    : WhatsAppMessages.sendMessageError,
+            });
         },
     });
 
