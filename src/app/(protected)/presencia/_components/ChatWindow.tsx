@@ -29,6 +29,7 @@ import {
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useChat } from '../_hooks/useChat';
+import { ChatTemplateSelector } from './ChatTemplateSelector';
 
 interface ChatWindowProps {
     conversationId: string;
@@ -65,11 +66,22 @@ export function ChatWindow({
 
     const handleSend = () => {
         if (!inputValue.trim()) return;
-        sendMessage.mutate(inputValue);
+        sendMessage.mutate({ content: inputValue });
         setInputValue('');
     };
 
+    const handleSendTemplate = (payload: {
+        templateName: string;
+        templateLanguage: string;
+        content: string;
+    }) => {
+        sendMessage.mutate(payload);
+    };
+
     if (!conversation) return null;
+
+    const isWindowExpired =
+        !!conversation.windowExpiresAt && new Date(conversation.windowExpiresAt) < new Date();
 
     const displayName =
         resolvedContact?.name?.trim() ||
@@ -333,22 +345,31 @@ export function ChatWindow({
                         value={inputValue}
                         onChange={e => setInputValue(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleSend()}
-                        disabled={conversation.autoReplyEnabled}
+                        disabled={conversation.autoReplyEnabled || isWindowExpired}
                         placeholder={
-                            conversation.autoReplyEnabled
-                                ? 'Desative a resposta automática para digitar...'
-                                : 'Digite uma mensagem...'
+                            isWindowExpired
+                                ? 'Janela de 24h expirada. Envie um template para reabrir a conversa.'
+                                : conversation.autoReplyEnabled
+                                  ? 'Desative a resposta automática para digitar...'
+                                  : 'Digite uma mensagem...'
                         }
                         className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
                     />
-                    <button
-                        type="button"
-                        className="text-muted-foreground hover:text-foreground p-2 transition-colors"
-                        aria-label="Emoji"
-                    >
-                        <Smile className="h-5 w-5" />
-                    </button>
-                    {inputValue ? (
+                    {!isWindowExpired && (
+                        <button
+                            type="button"
+                            className="text-muted-foreground hover:text-foreground p-2 transition-colors"
+                            aria-label="Emoji"
+                        >
+                            <Smile className="h-5 w-5" />
+                        </button>
+                    )}
+                    {isWindowExpired ? (
+                        <ChatTemplateSelector
+                            onSend={handleSendTemplate}
+                            disabled={sendMessage.isPending}
+                        />
+                    ) : inputValue ? (
                         <button
                             type="button"
                             onClick={handleSend}

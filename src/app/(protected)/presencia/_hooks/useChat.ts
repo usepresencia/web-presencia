@@ -12,6 +12,8 @@ import {
     sendMessageAction,
     toggleAutoReplyAction,
 } from '@/actions/conversations';
+import { handleError } from '@/lib/errors/handler';
+import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function useConversations() {
@@ -52,16 +54,30 @@ export function useChat(conversationId: string | null) {
     });
 
     const sendMessage = useMutation({
-        mutationFn: (content: string) => {
+        mutationFn: (payload: {
+            content: string;
+            templateName?: string;
+            templateLanguage?: string;
+        }) => {
             if (!conversationId) throw new Error('No conversation selected');
             return sendMessageAction(conversationId, {
-                contentText: content,
+                contentText: payload.content,
                 fromProfessional: true,
+                templateName: payload.templateName,
+                templateLanguage: payload.templateLanguage,
             });
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
             queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        },
+        onError: (err, variables) => {
+            handleError(err, {
+                toast: true,
+                message: variables.templateName
+                    ? WhatsAppMessages.sendTemplateError
+                    : WhatsAppMessages.sendMessageError,
+            });
         },
     });
 
