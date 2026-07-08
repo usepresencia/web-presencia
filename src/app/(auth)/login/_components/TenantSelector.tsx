@@ -59,6 +59,8 @@ export function TenantSelector() {
                     <div className="mt-8 space-y-3">
                         <Link
                             href="/api/admin-redirect"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
                         >
                             <UserCog className="h-5 w-5" aria-hidden="true" />
@@ -157,6 +159,8 @@ export function TenantSelector() {
                     {isInternal && (
                         <Link
                             href="/api/admin-redirect"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
                         >
                             <UserCog className="h-4 w-4" aria-hidden="true" />
