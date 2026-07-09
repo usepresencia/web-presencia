@@ -92,7 +92,7 @@ export function ProfileFormTabs({
                                 </TabsTrigger>
                             ))}
                         </TabsList>
-                        {isCreatingNewProfile && (
+                        {!readOnly && (
                             <div className="flex shrink-0 items-center gap-2">
                                 <Button
                                     type="button"
@@ -493,7 +493,11 @@ export function ProfileFormTabs({
                 open={confirmSaveOpen}
                 onOpenChange={setConfirmSaveOpen}
                 title="Salvar perfil?"
-                description="Deseja salvar as alterações e criar este perfil?"
+                description={
+                    isCreatingNewProfile
+                        ? 'Deseja salvar as alterações e criar este perfil?'
+                        : 'Deseja salvar as alterações neste perfil?'
+                }
                 confirmLabel="Salvar"
                 cancelLabel="Cancelar"
                 onConfirm={() => onSave?.()}
@@ -502,7 +506,11 @@ export function ProfileFormTabs({
                 open={confirmCancelOpen}
                 onOpenChange={setConfirmCancelOpen}
                 title="Descartar alterações?"
-                description="As alterações do novo perfil serão descartadas. Deseja continuar?"
+                description={
+                    isCreatingNewProfile
+                        ? 'As alterações do novo perfil serão descartadas. Deseja continuar?'
+                        : 'As alterações não salvas neste perfil serão descartadas. Deseja continuar?'
+                }
                 confirmLabel="Descartar"
                 cancelLabel="Voltar"
                 onConfirm={() => onCancel?.()}

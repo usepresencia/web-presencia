@@ -18,6 +18,8 @@ interface PresenciaSidebarProps {
     selectedId: string | null;
     onSelect: (id: string) => void;
     onOpenNewConversation: () => void;
+    /** Nome do contato vinculado, indexado por conversationId (quando dispon\u00edvel). */
+    contactNames?: Map<string, string>;
 }
 
 function normalizeForSearch(s: string): string {
@@ -30,17 +32,16 @@ function normalizeForSearch(s: string): string {
 function filterAndSortConversations(
     list: ConversationListItem[],
     query: string,
+    contactNames: Map<string, string>,
 ): ConversationListItem[] {
+    const nameFor = (c: ConversationListItem) => contactNames.get(c.id) ?? c.clientIdentifier;
     const q = query.trim();
     if (!q) return list;
     const normalizedQuery = normalizeForSearch(q);
-    const filtered = list.filter(c => {
-        const name = (c as { contactName?: string }).contactName ?? c.clientIdentifier;
-        return normalizeForSearch(name).includes(normalizedQuery);
-    });
+    const filtered = list.filter(c => normalizeForSearch(nameFor(c)).includes(normalizedQuery));
     filtered.sort((a, b) => {
-        const nameA = (a as { contactName?: string }).contactName ?? a.clientIdentifier;
-        const nameB = (b as { contactName?: string }).contactName ?? b.clientIdentifier;
+        const nameA = nameFor(a);
+        const nameB = nameFor(b);
         const normA = normalizeForSearch(nameA);
         const normB = normalizeForSearch(nameB);
         const exactA = normA === normalizedQuery ? 0 : normA.startsWith(normalizedQuery) ? 1 : 2;
@@ -51,17 +52,20 @@ function filterAndSortConversations(
     return filtered;
 }
 
+const EMPTY_CONTACT_NAMES = new Map<string, string>();
+
 export function PresenciaSidebar({
     selectedId,
     onSelect,
     onOpenNewConversation,
+    contactNames = EMPTY_CONTACT_NAMES,
 }: PresenciaSidebarProps) {
     const { data: conversations = [], isLoading, error } = usePresenciaConversations();
     const [searchQuery, setSearchQuery] = useState('');
 
     const filteredConversations = useMemo(
-        () => filterAndSortConversations(conversations, searchQuery),
-        [conversations, searchQuery],
+        () => filterAndSortConversations(conversations, searchQuery, contactNames),
+        [conversations, searchQuery, contactNames],
     );
 
     if (error) {
@@ -124,8 +128,7 @@ export function PresenciaSidebar({
                             const isSelected = selectedId === conversation.id;
                             const hasAutoReply = conversation.autoReplyEnabled !== false;
                             const displayName =
-                                (conversation as { contactName?: string }).contactName ??
-                                conversation.clientIdentifier;
+                                contactNames.get(conversation.id) ?? conversation.clientIdentifier;
                             return (
                                 <button
                                     key={conversation.id}

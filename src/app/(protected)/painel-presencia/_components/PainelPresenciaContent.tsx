@@ -45,6 +45,7 @@ export function PainelPresenciaContent() {
         isCreatingNewProfile,
         startCreateMode,
         cancelCreateMode,
+        discardEditChanges,
         defaultProfileId,
     } = useAssistantProfiles();
 
@@ -126,7 +127,9 @@ export function PainelPresenciaContent() {
                                     readOnly={isDefaultProfile}
                                     isCreatingNewProfile={isCreatingNewProfile}
                                     onSave={handleSave}
-                                    onCancel={cancelCreateMode}
+                                    onCancel={
+                                        isCreatingNewProfile ? cancelCreateMode : discardEditChanges
+                                    }
                                     saving={saving}
                                 />
                             </div>

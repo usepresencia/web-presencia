@@ -66,13 +66,23 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
     const { data: contactsList = [] } = useQuery({
         queryKey: ['professional', 'contacts', 'for-presencia'],
         queryFn: () => listContactsAction({ limit: 200 }),
-        enabled: !!conversationId,
     });
 
     const resolvedContact = useMemo(() => {
         if (!conversationId) return null;
         return contactsList.find(c => c.conversationId === conversationId) ?? null;
     }, [contactsList, conversationId]);
+
+    /** Nome do contato vinculado, indexado por conversationId — usado pela sidebar. */
+    const contactNamesByConversationId = useMemo(() => {
+        const map = new Map<string, string>();
+        for (const contact of contactsList) {
+            if (contact.conversationId && contact.name) {
+                map.set(contact.conversationId, contact.name);
+            }
+        }
+        return map;
+    }, [contactsList]);
 
     const patchContact = useMutation({
         mutationFn: ({ id, body }: { id: string; body: ProfessionalContactPatchBody }) =>
@@ -303,6 +313,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
                     selectedId={conversationId}
                     onSelect={handleSelectConversation}
                     onOpenNewConversation={() => setNewConversationModalOpen(true)}
+                    contactNames={contactNamesByConversationId}
                 />
                 <div className="bg-background flex min-h-0 flex-1 flex-col">
                     {conversationId ? (

@@ -86,6 +86,7 @@ export const Assistant = {
     createSuccess: 'Perfil criado com sucesso!',
     saveSuccess: 'Perfil salvo com sucesso!',
     discardNew: 'O novo perfil não foi criado.',
+    discardEdit: 'As alterações não foram salvas.',
 } as const;
 
 /** Login / autenticação. */
