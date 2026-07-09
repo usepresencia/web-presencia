@@ -124,6 +124,28 @@ export function useAssistantProfiles() {
         }
     }, [profileList, handleSelectProfile]);
 
+    const discardEditChanges = useCallback(async () => {
+        if (selectedProfileId == null) return;
+        const defaultId = profileList.find(p => p.isDefault)?.id;
+        try {
+            setLoading(true);
+            const data =
+                selectedProfileId === defaultId
+                    ? await getDefaultProfileAction()
+                    : await getProfileAction(selectedProfileId);
+            setProfile(normalizeProfile(data));
+            showToast({
+                title: 'Alterações descartadas',
+                message: AssistantMessages.discardEdit,
+                variant: 'default',
+            });
+        } catch (error) {
+            handleError(error, { toast: true, message: AssistantMessages.loadProfileError });
+        } finally {
+            setLoading(false);
+        }
+    }, [selectedProfileId, profileList]);
+
     const handleSetDefault = useCallback(
         async (id: string) => {
             try {
@@ -266,6 +288,7 @@ export function useAssistantProfiles() {
         isCreatingNewProfile,
         startCreateMode,
         cancelCreateMode,
+        discardEditChanges,
         defaultProfileId,
     };
 }

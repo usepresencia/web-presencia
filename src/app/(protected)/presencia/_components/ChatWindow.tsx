@@ -232,7 +232,14 @@ export function ChatWindow({
                 ) : (
                     <div className="flex flex-col gap-y-1">
                         {messages.map((msg, index) => {
-                            const isFromProfessional = msg.sender === 'professional';
+                            const isOutgoing =
+                                msg.sender === 'professional' || msg.sender === 'presencia';
+                            const senderLabel =
+                                msg.sender === 'professional'
+                                    ? 'Você'
+                                    : msg.sender === 'presencia'
+                                      ? 'Presencia'
+                                      : displayName;
                             const prev = messages[index - 1];
                             const next = messages[index + 1];
                             const sameSenderAsPrev = prev?.sender === msg.sender;
@@ -245,19 +252,19 @@ export function ChatWindow({
                             return (
                                 <div
                                     key={msg.id}
-                                    className={`flex w-full ${isFromProfessional ? 'justify-end' : 'justify-start'} ${spacingClass}`}
+                                    className={`flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
                                 >
                                     <div
-                                        className={`flex max-w-[70%] flex-col ${isFromProfessional ? 'items-end' : 'items-start'}`}
+                                        className={`flex max-w-[70%] flex-col ${isOutgoing ? 'items-end' : 'items-start'}`}
                                     >
                                         {isFirstInGroup && (
                                             <span className="text-muted-foreground mb-1 px-1 text-xs font-medium">
-                                                {isFromProfessional ? 'Você' : displayName}
+                                                {senderLabel}
                                             </span>
                                         )}
                                         <div
                                             className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
-                                                isFromProfessional
+                                                isOutgoing
                                                     ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
                                                     : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                             }`}
@@ -282,14 +289,14 @@ export function ChatWindow({
                                         </div>
                                         {isLastInMinute && (
                                             <div
-                                                className={`mt-1 flex items-center gap-1 px-1 ${!isFromProfessional ? 'flex-row-reverse' : ''}`}
+                                                className={`mt-1 flex items-center gap-1 px-1 ${!isOutgoing ? 'flex-row-reverse' : ''}`}
                                             >
                                                 <span className="text-muted-foreground text-[10px]">
                                                     {format(new Date(msg.createdAt), 'HH:mm', {
                                                         locale: ptBR,
                                                     })}
                                                 </span>
-                                                {isFromProfessional && (
+                                                {isOutgoing && (
                                                     <span title="Lida">
                                                         <CheckCheck className="text-info h-3 w-3" />
                                                     </span>
