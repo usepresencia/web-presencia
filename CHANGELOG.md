@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.20](https://github.com/useagendaflow/web-presencia/compare/v0.0.19...v0.0.20) (2026-07-09)
+
+### Bug Fixes
+
+- **painel-presencia:** botão Salvar não aparecia ao editar perfil existente ([b318c7f](https://github.com/useagendaflow/web-presencia/commit/b318c7f04c85ff83145eeb2918f7f282b9425c01))
+- **presencia:** mensagens da Presencia e nome do contato na sidebar ([5548a40](https://github.com/useagendaflow/web-presencia/commit/5548a40ea1b1aff478b148a76c13b7d6e17b2f3b))
+
 ### [0.0.19](https://github.com/useagendaflow/web-presencia/compare/v0.0.18...v0.0.19) (2026-07-08)
 
 ### Bug Fixes
