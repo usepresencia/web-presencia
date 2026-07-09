@@ -13,7 +13,6 @@ import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Building2, LogOut, UserCog } from 'lucide-react';
-import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -57,7 +56,9 @@ export function TenantSelector() {
                         </p>
                     </div>
                     <div className="mt-8 space-y-3">
-                        <Link
+                        {/* <a> nativa: next/link faz RSC-prefetch ao montar, independente de
+                        target, e essa rota sempre redireciona cross-origin (CORS). */}
+                        <a
                             href="/api/admin-redirect"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -65,7 +66,7 @@ export function TenantSelector() {
                         >
                             <UserCog className="h-5 w-5" aria-hidden="true" />
                             Acessar Painel Administrador
-                        </Link>
+                        </a>
                         <button
                             type="button"
                             onClick={() => logout()}
@@ -157,7 +158,7 @@ export function TenantSelector() {
                     </button>
 
                     {isInternal && (
-                        <Link
+                        <a
                             href="/api/admin-redirect"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -165,7 +166,7 @@ export function TenantSelector() {
                         >
                             <UserCog className="h-4 w-4" aria-hidden="true" />
                             Painel Administrador
-                        </Link>
+                        </a>
                     )}
                 </div>
             </form>

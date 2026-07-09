@@ -60,9 +60,12 @@ export function ChatWindow({
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     };
 
+    // `conversation` também é dependência: enquanto ele carrega, o componente
+    // retorna null (abaixo) e messagesEndRef não existe — se `messages` chegasse
+    // primeiro, este efeito rodava com a ref desmontada e nunca mais disparava.
     useEffect(() => {
         scrollToBottom();
-    }, [messages]);
+    }, [messages, conversation]);
 
     const handleSend = () => {
         if (!inputValue.trim()) return;
