@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.21](https://github.com/useagendaflow/web-presencia/compare/v0.0.20...v0.0.21) (2026-07-09)
+
+### Bug Fixes
+
+- **auth:** corrige recorrência do erro de CORS no Painel Administrador ([729668a](https://github.com/useagendaflow/web-presencia/commit/729668af66c2f961ad084b673146aaf321f1238a))
+- **presencia:** ChatWindow sempre abria no topo em vez da última mensagem ([057e382](https://github.com/useagendaflow/web-presencia/commit/057e382842353625e71527128355f55c744a1b3f))
+
 ### [0.0.20](https://github.com/useagendaflow/web-presencia/compare/v0.0.19...v0.0.20) (2026-07-09)
 
 ### Bug Fixes
