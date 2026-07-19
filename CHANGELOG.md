@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.22](https://github.com/useagendaflow/web-presencia/compare/v0.0.21...v0.0.22) (2026-07-19)
+
+### Bug Fixes
+
+- **dashboard:** adiciona limite de tempo de vida na conexao SSE do dashboard ([c481cd2](https://github.com/useagendaflow/web-presencia/commit/c481cd24776f29f1e56327e73b256879b839b321))
+
 ### [0.0.21](https://github.com/useagendaflow/web-presencia/compare/v0.0.20...v0.0.21) (2026-07-09)
 
 ### Bug Fixes
