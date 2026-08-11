@@ -317,29 +317,53 @@ export function ChatWindow({
 
             <div className="border-border-light bg-card shrink-0 border-t p-4">
                 <div className="mb-3 flex items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => toggleAutoReply.mutate()}
-                        className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
-                            conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
-                        }`}
-                    >
-                        <span
-                            className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
-                                conversation.autoReplyEnabled ? 'translate-x-5' : 'translate-x-1'
-                            }`}
-                        />
-                    </button>
-                    <span
-                        className={`flex items-center gap-1.5 text-xs font-medium ${
-                            conversation.autoReplyEnabled
-                                ? 'text-foreground'
-                                : 'text-muted-foreground'
-                        }`}
-                    >
-                        {conversation.autoReplyEnabled && <span className="text-accent">⚡</span>}
-                        Resposta automática
-                    </span>
+                    {(() => {
+                        const isEscalated =
+                            conversation.autoReplyEnabled &&
+                            conversation.presenciaEnabled === false;
+                        const toggleColorClass = isEscalated
+                            ? 'bg-warning'
+                            : conversation.autoReplyEnabled
+                              ? 'bg-accent'
+                              : 'bg-muted';
+                        const labelColorClass = isEscalated
+                            ? 'text-warning'
+                            : conversation.autoReplyEnabled
+                              ? 'text-foreground'
+                              : 'text-muted-foreground';
+                        return (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => toggleAutoReply.mutate()}
+                                    disabled={isEscalated}
+                                    className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 ${toggleColorClass}`}
+                                >
+                                    <span
+                                        className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
+                                            conversation.autoReplyEnabled
+                                                ? 'translate-x-5'
+                                                : 'translate-x-1'
+                                        }`}
+                                    />
+                                </button>
+                                <span
+                                    className={`flex items-center gap-1.5 text-xs font-medium ${labelColorClass}`}
+                                >
+                                    {isEscalated ? (
+                                        '⚠️ Aguardando supervisor'
+                                    ) : (
+                                        <>
+                                            {conversation.autoReplyEnabled && (
+                                                <span className="text-accent">⚡</span>
+                                            )}
+                                            Resposta automática
+                                        </>
+                                    )}
+                                </span>
+                            </>
+                        );
+                    })()}
                 </div>
 
                 <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">

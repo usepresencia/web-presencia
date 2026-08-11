@@ -4,6 +4,7 @@ export interface ConversationListItem {
     id: string;
     clientIdentifier: string;
     autoReplyEnabled: boolean;
+    presenciaEnabled: boolean;
     lastMessagePreview: string | null;
     lastMessageAt?: string | null;
     updatedAt: string;
@@ -14,6 +15,7 @@ export interface ConversationDetail {
     tenantId: string;
     clientIdentifier: string;
     autoReplyEnabled: boolean;
+    presenciaEnabled: boolean;
     createdAt: string;
     updatedAt: string;
     /** Fim da janela de 24h do WhatsApp. `null` = sem restrição (canal ou conexão não sujeitos à janela). */
