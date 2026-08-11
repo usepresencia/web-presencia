@@ -48,6 +48,8 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
                     queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
                     queryClient.invalidateQueries({ queryKey: ['conversations'] });
                 } else if (payload.event === 'presencia_status') {
+                    const { conversationId } = payload.data;
+                    queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
                     queryClient.invalidateQueries({ queryKey: ['conversations'] });
                 }
             };

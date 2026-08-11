@@ -94,9 +94,11 @@ export function ChatWindow({
     const hasContact = !!resolvedContact;
     const isInactive = resolvedContact?.stage === 'inactive';
 
+    const isEscalated = conversation.autoReplyEnabled && conversation.presenciaEnabled === false;
+
     const headerTags = (() => {
         const list = [...tags];
-        if (conversation.autoReplyEnabled) list.push('Presencia ativo');
+        if (conversation.autoReplyEnabled && !isEscalated) list.push('Presencia ativo');
         return list;
     })();
 
@@ -318,9 +320,6 @@ export function ChatWindow({
             <div className="border-border-light bg-card shrink-0 border-t p-4">
                 <div className="mb-3 flex items-center gap-2">
                     {(() => {
-                        const isEscalated =
-                            conversation.autoReplyEnabled &&
-                            conversation.presenciaEnabled === false;
                         const toggleColorClass = isEscalated
                             ? 'bg-warning'
                             : conversation.autoReplyEnabled
@@ -379,13 +378,17 @@ export function ChatWindow({
                         value={inputValue}
                         onChange={e => setInputValue(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleSend()}
-                        disabled={conversation.autoReplyEnabled || isWindowExpired}
+                        disabled={
+                            (conversation.autoReplyEnabled && !isEscalated) || isWindowExpired
+                        }
                         placeholder={
                             isWindowExpired
                                 ? 'Janela de 24h expirada. Envie um template para reabrir a conversa.'
-                                : conversation.autoReplyEnabled
-                                  ? 'Desative a resposta automática para digitar...'
-                                  : 'Digite uma mensagem...'
+                                : isEscalated
+                                  ? 'Aguardando supervisor. Digite para assumir a conversa manualmente...'
+                                  : conversation.autoReplyEnabled
+                                    ? 'Desative a resposta automática para digitar...'
+                                    : 'Digite uma mensagem...'
                         }
                         className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
                     />
