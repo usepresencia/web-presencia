@@ -28,15 +28,20 @@ export function ResetPasswordAction({ oobCode }: Props) {
         if (hasVerified.current) return;
         hasVerified.current = true;
 
-        verifyPasswordResetCodeAction(oobCode).then(result => {
-            if (result.success) {
-                setAccountEmail(result.email);
-                setState('form');
-            } else {
-                setErrorMessage(result.error);
+        verifyPasswordResetCodeAction(oobCode)
+            .then(result => {
+                if (result.success) {
+                    setAccountEmail(result.email);
+                    setState('form');
+                } else {
+                    setErrorMessage(result.error);
+                    setState('error');
+                }
+            })
+            .catch(() => {
+                setErrorMessage('Não foi possível verificar o link. Tente novamente.');
                 setState('error');
-            }
-        });
+            });
     }, [oobCode]);
 
     const handleSubmit = async (e: FormEvent) => {
