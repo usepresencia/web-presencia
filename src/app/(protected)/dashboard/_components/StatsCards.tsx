@@ -3,13 +3,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, CheckCircle, CheckCircle2, XCircle } from 'lucide-react';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
+import { DashboardError } from './DashboardError';
 import { DashboardLoading } from './DashboardLoading';
 
 export function StatsCards() {
-    const { data: stats, isLoading } = useProfessionalAppointmentStats();
+    const { data: stats, isLoading, isError, refetch } = useProfessionalAppointmentStats();
 
     if (isLoading) {
         return <DashboardLoading />;
+    }
+    if (isError) {
+        return <DashboardError onRetry={() => refetch()} />;
     }
 
     const cards = [

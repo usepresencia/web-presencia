@@ -11,17 +11,21 @@ import { formatApiDateShort, formatApiTime } from '@/app/(protected)/_utils/form
 import { CalendarClock } from 'lucide-react';
 import { useUpcomingAppointments } from '../_hooks/useUpcomingAppointments';
 import { AppointmentStatusBadge } from './AppointmentStatusBadge';
+import { DashboardError } from './DashboardError';
 import { DashboardLoading } from './DashboardLoading';
 import { DashboardTimelineCard, TimelineItem } from './DashboardTimelineCard';
 
 const LIMIT = 5;
 
 export function UpcomingAppointments() {
-    const { data, isLoading } = useUpcomingAppointments(LIMIT);
+    const { data, isLoading, isError, refetch } = useUpcomingAppointments(LIMIT);
     const appointments = (data ?? []).slice(0, LIMIT);
 
     if (isLoading) {
         return <DashboardLoading />;
+    }
+    if (isError) {
+        return <DashboardError onRetry={() => refetch()} />;
     }
 
     return (
