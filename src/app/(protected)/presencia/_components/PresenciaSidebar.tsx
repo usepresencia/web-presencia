@@ -126,6 +126,9 @@ export function PresenciaSidebar({
                     <div className="divide-border-light divide-y px-3 py-2">
                         {filteredConversations.map(conversation => {
                             const isSelected = selectedId === conversation.id;
+                            const isEscalated =
+                                conversation.autoReplyEnabled !== false &&
+                                conversation.presenciaEnabled === false;
                             const hasAutoReply = conversation.autoReplyEnabled !== false;
                             const displayName =
                                 contactNames.get(conversation.id) ?? conversation.clientIdentifier;
@@ -135,9 +138,11 @@ export function PresenciaSidebar({
                                     onClick={() => onSelect(conversation.id)}
                                     className={`hover:bg-muted flex w-full flex-col rounded-xl p-4 text-left transition-colors ${
                                         isSelected
-                                            ? hasAutoReply
-                                                ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-3'
-                                                : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-3'
+                                            ? isEscalated
+                                                ? 'border-b-warning border-l-warning border-b-2 border-l-4 pl-3'
+                                                : hasAutoReply
+                                                  ? 'border-b-accent border-l-accent border-b-2 border-l-4 pl-3'
+                                                  : 'border-b-primary border-l-primary border-b-2 border-l-4 pl-3'
                                             : ''
                                     } ${
                                         isSelected

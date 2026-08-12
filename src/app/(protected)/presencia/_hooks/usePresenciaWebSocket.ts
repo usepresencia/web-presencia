@@ -42,9 +42,14 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
             ws.onerror = () => {};
             ws.onmessage = event => {
                 const payload = parsePresenciaMessage(event.data as string);
-                if (payload?.event === 'new_message' && payload.data) {
+                if (!payload?.data) return;
+                if (payload.event === 'new_message') {
                     const { conversationId } = payload.data;
                     queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
+                    queryClient.invalidateQueries({ queryKey: ['conversations'] });
+                } else if (payload.event === 'presencia_status') {
+                    const { conversationId } = payload.data;
+                    queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
                     queryClient.invalidateQueries({ queryKey: ['conversations'] });
                 }
             };

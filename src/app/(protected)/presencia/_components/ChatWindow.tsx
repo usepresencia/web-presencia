@@ -25,6 +25,7 @@ import {
     Smile,
     UserMinus,
     UserPlus,
+    X,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
@@ -54,6 +55,11 @@ export function ChatWindow({
 }: ChatWindowProps) {
     const { messages, conversation, toggleAutoReply, sendMessage } = useChat(conversationId);
     const [inputValue, setInputValue] = useState('');
+    const [quotedMessage, setQuotedMessage] = useState<{
+        id: string;
+        senderLabel: string;
+        preview: string;
+    } | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
     const scrollToBottom = () => {
@@ -67,10 +73,18 @@ export function ChatWindow({
         scrollToBottom();
     }, [messages, conversation]);
 
+    // O ChatWindow não é remontado ao trocar de conversa (mesmo padrão de
+    // `inputValue`) — sem isto, uma citação aberta na conversa anterior
+    // vazaria pra próxima e enviaria um replyToMessageId de outro chat.
+    useEffect(() => {
+        setQuotedMessage(null);
+    }, [conversationId]);
+
     const handleSend = () => {
         if (!inputValue.trim()) return;
-        sendMessage.mutate({ content: inputValue });
+        sendMessage.mutate({ content: inputValue, replyToMessageId: quotedMessage?.id });
         setInputValue('');
+        setQuotedMessage(null);
     };
 
     const handleSendTemplate = (payload: {
@@ -79,6 +93,7 @@ export function ChatWindow({
         content: string;
     }) => {
         sendMessage.mutate(payload);
+        setQuotedMessage(null);
     };
 
     if (!conversation) return null;
@@ -94,9 +109,11 @@ export function ChatWindow({
     const hasContact = !!resolvedContact;
     const isInactive = resolvedContact?.stage === 'inactive';
 
+    const isEscalated = conversation.autoReplyEnabled && conversation.presenciaEnabled === false;
+
     const headerTags = (() => {
         const list = [...tags];
-        if (conversation.autoReplyEnabled) list.push('Presencia ativo');
+        if (conversation.autoReplyEnabled && !isEscalated) list.push('Presencia ativo');
         return list;
     })();
 
@@ -255,7 +272,7 @@ export function ChatWindow({
                             return (
                                 <div
                                     key={msg.id}
-                                    className={`flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
+                                    className={`group flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
                                 >
                                     <div
                                         className={`flex max-w-[70%] flex-col ${isOutgoing ? 'items-end' : 'items-start'}`}
@@ -266,12 +283,76 @@ export function ChatWindow({
                                             </span>
                                         )}
                                         <div
-                                            className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                                            className={`relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                                                 isOutgoing
                                                     ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
                                                     : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                             }`}
                                         >
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setQuotedMessage({
+                                                        id: msg.id,
+                                                        senderLabel,
+                                                        preview:
+                                                            msg.contentText.length > 60
+                                                                ? `${msg.contentText.slice(0, 60)}...`
+                                                                : msg.contentText,
+                                                    })
+                                                }
+                                                className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100 ${
+                                                    isOutgoing ? '-left-9' : '-right-9'
+                                                }`}
+                                                aria-label="Responder"
+                                            >
+                                                <svg
+                                                    width="16"
+                                                    height="16"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                >
+                                                    <path d="M9 14 4 9l5-5" />
+                                                    <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                                                </svg>
+                                            </button>
+                                            {msg.replyTo && (
+                                                <div
+                                                    className={`mb-1.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs shadow-sm ${
+                                                        isOutgoing
+                                                            ? 'bg-card text-foreground'
+                                                            : 'bg-muted text-foreground'
+                                                    }`}
+                                                >
+                                                    <svg
+                                                        className="text-accent mt-0.5 shrink-0"
+                                                        width="13"
+                                                        height="13"
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2.2"
+                                                    >
+                                                        <path d="M9 14 4 9l5-5" />
+                                                        <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                                                    </svg>
+                                                    <div className="min-w-0">
+                                                        <span className="text-accent block font-semibold">
+                                                            {msg.replyTo.senderLabel === 'client'
+                                                                ? displayName
+                                                                : msg.replyTo.senderLabel ===
+                                                                    'presencia'
+                                                                  ? 'Presencia'
+                                                                  : 'Você'}
+                                                        </span>
+                                                        <span className="text-muted-foreground block overflow-hidden text-ellipsis whitespace-nowrap">
+                                                            {msg.replyTo.preview}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            )}
                                             {msg.contentText && (
                                                 <p className="wrap-break-words whitespace-pre-wrap">
                                                     {msg.contentText}
@@ -316,30 +397,83 @@ export function ChatWindow({
             </div>
 
             <div className="border-border-light bg-card shrink-0 border-t p-4">
+                {quotedMessage && (
+                    <div className="bg-muted mb-2 flex items-center justify-between rounded-lg px-3 py-2 text-xs">
+                        <div className="flex items-center gap-1.5 overflow-hidden">
+                            <svg
+                                className="text-accent shrink-0"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                            >
+                                <path d="M9 14 4 9l5-5" />
+                                <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                            </svg>
+                            <span className="text-accent font-semibold">
+                                Respondendo {quotedMessage.senderLabel}
+                            </span>
+                            <span className="text-muted-foreground overflow-hidden text-ellipsis whitespace-nowrap">
+                                {quotedMessage.preview}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setQuotedMessage(null)}
+                            className="text-muted-foreground hover:text-foreground shrink-0"
+                            aria-label="Cancelar citação"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    </div>
+                )}
                 <div className="mb-3 flex items-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => toggleAutoReply.mutate()}
-                        className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${
-                            conversation.autoReplyEnabled ? 'bg-accent' : 'bg-muted'
-                        }`}
-                    >
-                        <span
-                            className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
-                                conversation.autoReplyEnabled ? 'translate-x-5' : 'translate-x-1'
-                            }`}
-                        />
-                    </button>
-                    <span
-                        className={`flex items-center gap-1.5 text-xs font-medium ${
-                            conversation.autoReplyEnabled
-                                ? 'text-foreground'
-                                : 'text-muted-foreground'
-                        }`}
-                    >
-                        {conversation.autoReplyEnabled && <span className="text-accent">⚡</span>}
-                        Resposta automática
-                    </span>
+                    {(() => {
+                        const toggleColorClass = isEscalated
+                            ? 'bg-warning'
+                            : conversation.autoReplyEnabled
+                              ? 'bg-accent'
+                              : 'bg-muted';
+                        const labelColorClass = isEscalated
+                            ? 'text-warning'
+                            : conversation.autoReplyEnabled
+                              ? 'text-foreground'
+                              : 'text-muted-foreground';
+                        return (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={() => toggleAutoReply.mutate()}
+                                    disabled={isEscalated}
+                                    className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 ${toggleColorClass}`}
+                                >
+                                    <span
+                                        className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
+                                            conversation.autoReplyEnabled
+                                                ? 'translate-x-5'
+                                                : 'translate-x-1'
+                                        }`}
+                                    />
+                                </button>
+                                <span
+                                    className={`flex items-center gap-1.5 text-xs font-medium ${labelColorClass}`}
+                                >
+                                    {isEscalated ? (
+                                        '⚠️ Aguardando supervisor'
+                                    ) : (
+                                        <>
+                                            {conversation.autoReplyEnabled && (
+                                                <span className="text-accent">⚡</span>
+                                            )}
+                                            Resposta automática
+                                        </>
+                                    )}
+                                </span>
+                            </>
+                        );
+                    })()}
                 </div>
 
                 <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">
@@ -355,13 +489,17 @@ export function ChatWindow({
                         value={inputValue}
                         onChange={e => setInputValue(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleSend()}
-                        disabled={conversation.autoReplyEnabled || isWindowExpired}
+                        disabled={
+                            (conversation.autoReplyEnabled && !isEscalated) || isWindowExpired
+                        }
                         placeholder={
                             isWindowExpired
                                 ? 'Janela de 24h expirada. Envie um template para reabrir a conversa.'
-                                : conversation.autoReplyEnabled
-                                  ? 'Desative a resposta automática para digitar...'
-                                  : 'Digite uma mensagem...'
+                                : isEscalated
+                                  ? 'Aguardando supervisor. Digite para assumir a conversa manualmente...'
+                                  : conversation.autoReplyEnabled
+                                    ? 'Desative a resposta automática para digitar...'
+                                    : 'Digite uma mensagem...'
                         }
                         className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
                     />

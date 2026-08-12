@@ -4,6 +4,7 @@ export interface ConversationListItem {
     id: string;
     clientIdentifier: string;
     autoReplyEnabled: boolean;
+    presenciaEnabled: boolean;
     lastMessagePreview: string | null;
     lastMessageAt?: string | null;
     updatedAt: string;
@@ -14,6 +15,7 @@ export interface ConversationDetail {
     tenantId: string;
     clientIdentifier: string;
     autoReplyEnabled: boolean;
+    presenciaEnabled: boolean;
     createdAt: string;
     updatedAt: string;
     /** Fim da janela de 24h do WhatsApp. `null` = sem restrição (canal ou conexão não sujeitos à janela). */
@@ -29,6 +31,11 @@ export interface MessageDTO {
     contentImageUrl?: string;
     contentAudioUrl?: string;
     createdAt: string;
+    replyTo?: {
+        messageId: string;
+        senderLabel: string;
+        preview: string;
+    };
 }
 
 export interface SendMessageBody {
@@ -40,6 +47,8 @@ export interface SendMessageBody {
     templateName?: string;
     /** Idioma do template (ex.: `pt_BR`), enviado junto de `templateName`. */
     templateLanguage?: string;
+    /** Id interno da mensagem sendo citada, se houver. */
+    replyToMessageId?: string;
 }
 
 export interface SendMessageResponse {
