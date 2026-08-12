@@ -274,6 +274,41 @@ export function ChatWindow({
                                                     : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                             }`}
                                         >
+                                            {msg.replyTo && (
+                                                <div
+                                                    className={`mb-1.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs shadow-sm ${
+                                                        isOutgoing
+                                                            ? 'bg-card text-foreground'
+                                                            : 'bg-muted text-foreground'
+                                                    }`}
+                                                >
+                                                    <svg
+                                                        className="text-accent mt-0.5 shrink-0"
+                                                        width="13"
+                                                        height="13"
+                                                        viewBox="0 0 24 24"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2.2"
+                                                    >
+                                                        <path d="M9 14 4 9l5-5" />
+                                                        <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                                                    </svg>
+                                                    <div className="min-w-0">
+                                                        <span className="text-accent block font-semibold">
+                                                            {msg.replyTo.senderLabel === 'client'
+                                                                ? displayName
+                                                                : msg.replyTo.senderLabel ===
+                                                                    'presencia'
+                                                                  ? 'Presencia'
+                                                                  : 'Você'}
+                                                        </span>
+                                                        <span className="text-muted-foreground block overflow-hidden text-ellipsis whitespace-nowrap">
+                                                            {msg.replyTo.preview}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            )}
                                             {msg.contentText && (
                                                 <p className="wrap-break-words whitespace-pre-wrap">
                                                     {msg.contentText}
