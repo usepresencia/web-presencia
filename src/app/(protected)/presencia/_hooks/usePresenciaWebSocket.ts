@@ -19,6 +19,20 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
 
         let cancelled = false;
 
+        const tryReconnectWithFreshToken = (): void => {
+            getWsTokenAction()
+                .then(freshToken => {
+                    if (cancelled || !freshToken) return;
+                    tokenRef.current = freshToken;
+                    connect(freshToken);
+                })
+                .catch(() => {
+                    // Falha ao renovar token — agenda outra tentativa
+                    if (cancelled || !enabled || !sessionInfo?.currentTenantId) return;
+                    reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
+                });
+        };
+
         const connect = (token: string) => {
             if (cancelled) return;
             const url = getPresenciaWsUrl(token, sessionInfo.currentTenantId!);
@@ -33,18 +47,7 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
                 setConnected(false);
                 wsRef.current = null;
                 if (enabled && sessionInfo?.currentTenantId) {
-                    reconnectTimeoutRef.current = setTimeout(() => {
-                        getWsTokenAction()
-                            .then(freshToken => {
-                                if (cancelled || !freshToken) return;
-                                tokenRef.current = freshToken;
-                                connect(freshToken);
-                            })
-                            .catch(() => {
-                                // Falha ao renovar token — próxima tentativa de reconexão
-                                // (próximo onclose) tentará de novo.
-                            });
-                    }, 3000);
+                    reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
                 }
             };
             ws.onerror = () => {};
