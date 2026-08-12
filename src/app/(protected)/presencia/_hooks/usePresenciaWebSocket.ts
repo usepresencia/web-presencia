@@ -22,7 +22,12 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
         const tryReconnectWithFreshToken = (): void => {
             getWsTokenAction()
                 .then(freshToken => {
-                    if (cancelled || !freshToken) return;
+                    if (cancelled) return;
+                    if (!freshToken) {
+                        if (!enabled || !sessionInfo?.currentTenantId) return;
+                        reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
+                        return;
+                    }
                     tokenRef.current = freshToken;
                     connect(freshToken);
                 })

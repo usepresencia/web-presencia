@@ -9,7 +9,7 @@
 
 import type { ProfessionalContactDTO } from '@/api/contacts';
 import type { ConversationDetail } from '@/api/conversations';
-import { showToast } from '@/lib/errors/handler';
+import { normalizeErrorMessage, showToast } from '@/lib/errors/handler';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -117,9 +117,8 @@ export function ChatWindow({
         return (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                 <p className="text-muted-foreground text-center">
-                    {conversationError instanceof Error
-                        ? conversationError.message
-                        : 'Não foi possível carregar esta conversa.'}
+                    {normalizeErrorMessage(conversationError) ??
+                        'Não foi possível carregar esta conversa.'}
                 </p>
                 <button
                     type="button"
