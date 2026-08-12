@@ -53,7 +53,16 @@ export function ChatWindow({
     onReactivateContact,
     onLinkContact,
 }: ChatWindowProps) {
-    const { messages, conversation, toggleAutoReply, sendMessage } = useChat(conversationId);
+    const {
+        messages,
+        conversation,
+        isLoadingConversation,
+        isErrorConversation,
+        conversationError,
+        refetchConversation,
+        toggleAutoReply,
+        sendMessage,
+    } = useChat(conversationId);
     const [inputValue, setInputValue] = useState('');
     const [quotedMessage, setQuotedMessage] = useState<{
         id: string;
@@ -96,7 +105,32 @@ export function ChatWindow({
         setQuotedMessage(null);
     };
 
-    if (!conversation) return null;
+    if (isLoadingConversation && !conversation) {
+        return (
+            <div className="flex flex-1 items-center justify-center">
+                <div className="border-primary h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
+            </div>
+        );
+    }
+
+    if (isErrorConversation || !conversation) {
+        return (
+            <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
+                <p className="text-muted-foreground text-center">
+                    {conversationError instanceof Error
+                        ? conversationError.message
+                        : 'Não foi possível carregar esta conversa.'}
+                </p>
+                <button
+                    type="button"
+                    onClick={() => refetchConversation()}
+                    className="bg-primary-gradient text-primary-foreground rounded-lg px-4 py-2 text-sm font-medium hover:opacity-90"
+                >
+                    Tentar novamente
+                </button>
+            </div>
+        );
+    }
 
     const isWindowExpired =
         !!conversation.windowExpiresAt && new Date(conversation.windowExpiresAt) < new Date();

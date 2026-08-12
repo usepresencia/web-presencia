@@ -88,6 +88,9 @@ export function useChat(conversationId: string | null) {
         isLoadingMessages: messagesQuery.isLoading,
         conversation: conversationQuery.data,
         isLoadingConversation: conversationQuery.isLoading,
+        isErrorConversation: conversationQuery.isError,
+        conversationError: conversationQuery.error,
+        refetchConversation: conversationQuery.refetch,
         toggleAutoReply,
         sendMessage,
     };
