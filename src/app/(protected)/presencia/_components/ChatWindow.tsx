@@ -25,6 +25,7 @@ import {
     Smile,
     UserMinus,
     UserPlus,
+    X,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
@@ -54,6 +55,11 @@ export function ChatWindow({
 }: ChatWindowProps) {
     const { messages, conversation, toggleAutoReply, sendMessage } = useChat(conversationId);
     const [inputValue, setInputValue] = useState('');
+    const [quotedMessage, setQuotedMessage] = useState<{
+        id: string;
+        senderLabel: string;
+        preview: string;
+    } | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
     const scrollToBottom = () => {
@@ -69,8 +75,9 @@ export function ChatWindow({
 
     const handleSend = () => {
         if (!inputValue.trim()) return;
-        sendMessage.mutate({ content: inputValue });
+        sendMessage.mutate({ content: inputValue, replyToMessageId: quotedMessage?.id });
         setInputValue('');
+        setQuotedMessage(null);
     };
 
     const handleSendTemplate = (payload: {
@@ -257,7 +264,7 @@ export function ChatWindow({
                             return (
                                 <div
                                     key={msg.id}
-                                    className={`flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
+                                    className={`group flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
                                 >
                                     <div
                                         className={`flex max-w-[70%] flex-col ${isOutgoing ? 'items-end' : 'items-start'}`}
@@ -268,12 +275,41 @@ export function ChatWindow({
                                             </span>
                                         )}
                                         <div
-                                            className={`rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                                            className={`relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
                                                 isOutgoing
                                                     ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
                                                     : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                             }`}
                                         >
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setQuotedMessage({
+                                                        id: msg.id,
+                                                        senderLabel,
+                                                        preview:
+                                                            msg.contentText.length > 60
+                                                                ? `${msg.contentText.slice(0, 60)}...`
+                                                                : msg.contentText,
+                                                    })
+                                                }
+                                                className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 ${
+                                                    isOutgoing ? '-left-9' : '-right-9'
+                                                }`}
+                                                aria-label="Responder"
+                                            >
+                                                <svg
+                                                    width="16"
+                                                    height="16"
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                >
+                                                    <path d="M9 14 4 9l5-5" />
+                                                    <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                                                </svg>
+                                            </button>
                                             {msg.replyTo && (
                                                 <div
                                                     className={`mb-1.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs shadow-sm ${
@@ -353,6 +389,36 @@ export function ChatWindow({
             </div>
 
             <div className="border-border-light bg-card shrink-0 border-t p-4">
+                {quotedMessage && (
+                    <div className="bg-muted mb-2 flex items-center justify-between rounded-lg px-3 py-2 text-xs">
+                        <div className="flex items-center gap-1.5 overflow-hidden">
+                            <svg
+                                className="text-accent shrink-0"
+                                width="13"
+                                height="13"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                            >
+                                <path d="M9 14 4 9l5-5" />
+                                <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                            </svg>
+                            <span className="text-accent font-semibold">Respondendo</span>
+                            <span className="text-muted-foreground overflow-hidden text-ellipsis whitespace-nowrap">
+                                {quotedMessage.preview}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setQuotedMessage(null)}
+                            className="text-muted-foreground hover:text-foreground shrink-0"
+                            aria-label="Cancelar citação"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    </div>
+                )}
                 <div className="mb-3 flex items-center gap-2">
                     {(() => {
                         const toggleColorClass = isEscalated
