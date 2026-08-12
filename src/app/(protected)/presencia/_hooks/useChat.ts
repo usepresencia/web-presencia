@@ -58,6 +58,7 @@ export function useChat(conversationId: string | null) {
             content: string;
             templateName?: string;
             templateLanguage?: string;
+            replyToMessageId?: string;
         }) => {
             if (!conversationId) throw new Error('No conversation selected');
             return sendMessageAction(conversationId, {
@@ -65,6 +66,7 @@ export function useChat(conversationId: string | null) {
                 fromProfessional: true,
                 templateName: payload.templateName,
                 templateLanguage: payload.templateLanguage,
+                replyToMessageId: payload.replyToMessageId,
             });
         },
         onSuccess: () => {
