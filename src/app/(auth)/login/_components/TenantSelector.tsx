@@ -39,7 +39,7 @@ export function TenantSelector() {
             const id = getTenantId(match);
             setSelectedId(id);
             setIsSubmitting(true);
-            selectTenant(id);
+            selectTenant(id).catch(() => setIsSubmitting(false));
         }
     }, [tenantParam, tenants, selectTenant]);
 
@@ -120,7 +120,7 @@ export function TenantSelector() {
             return;
         }
         setIsSubmitting(true);
-        selectTenant(selectedId);
+        selectTenant(selectedId).catch(() => setIsSubmitting(false));
     };
 
     return (

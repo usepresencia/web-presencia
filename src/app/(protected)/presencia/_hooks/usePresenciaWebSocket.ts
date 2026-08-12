@@ -19,6 +19,25 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
 
         let cancelled = false;
 
+        const tryReconnectWithFreshToken = (): void => {
+            getWsTokenAction()
+                .then(freshToken => {
+                    if (cancelled) return;
+                    if (!freshToken) {
+                        if (!enabled || !sessionInfo?.currentTenantId) return;
+                        reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
+                        return;
+                    }
+                    tokenRef.current = freshToken;
+                    connect(freshToken);
+                })
+                .catch(() => {
+                    // Falha ao renovar token — agenda outra tentativa
+                    if (cancelled || !enabled || !sessionInfo?.currentTenantId) return;
+                    reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
+                });
+        };
+
         const connect = (token: string) => {
             if (cancelled) return;
             const url = getPresenciaWsUrl(token, sessionInfo.currentTenantId!);
@@ -32,29 +51,36 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
                 if (cancelled) return;
                 setConnected(false);
                 wsRef.current = null;
-                if (enabled && sessionInfo?.currentTenantId && tokenRef.current) {
-                    reconnectTimeoutRef.current = setTimeout(
-                        () => connect(tokenRef.current!),
-                        3000,
-                    );
+                if (enabled && sessionInfo?.currentTenantId) {
+                    reconnectTimeoutRef.current = setTimeout(tryReconnectWithFreshToken, 3000);
                 }
             };
             ws.onerror = () => {};
             ws.onmessage = event => {
                 const payload = parsePresenciaMessage(event.data as string);
-                if (payload?.event === 'new_message' && payload.data) {
+                if (!payload?.data) return;
+                if (payload.event === 'new_message') {
                     const { conversationId } = payload.data;
                     queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
+                    queryClient.invalidateQueries({ queryKey: ['conversations'] });
+                } else if (payload.event === 'presencia_status') {
+                    const { conversationId } = payload.data;
+                    queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
                     queryClient.invalidateQueries({ queryKey: ['conversations'] });
                 }
             };
         };
 
-        getWsTokenAction().then(token => {
-            if (cancelled || !token) return;
-            tokenRef.current = token;
-            connect(token);
-        });
+        getWsTokenAction()
+            .then(token => {
+                if (cancelled || !token) return;
+                tokenRef.current = token;
+                connect(token);
+            })
+            .catch(() => {
+                // Sem token, a conexão simplesmente não é estabelecida — o resto do app
+                // (React Query com polling) continua funcionando sem tempo real.
+            });
 
         return () => {
             cancelled = true;

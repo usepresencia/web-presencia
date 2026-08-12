@@ -4,6 +4,7 @@ import { AnimatedNumber } from '@/lib/ui/animated-number';
 import { Banknote } from 'lucide-react';
 import { useDashboardPeriod } from '../_context/DashboardPeriodContext';
 import { useProfessionalAppointmentStats } from '../_hooks/useProfessionalAppointmentStats';
+import { DashboardError } from './DashboardError';
 
 function isSingleDay(dateFrom: string, dateTo: string): boolean {
     return dateFrom.slice(0, 10) === dateTo.slice(0, 10);
@@ -19,11 +20,7 @@ function formatHours(hours: number): string {
 
 export function DailyOverviewCard() {
     const { periodDisplayLabel, dateFrom, dateTo } = useDashboardPeriod();
-    const { data: stats, isLoading } = useProfessionalAppointmentStats();
-
-    const singleDay = isSingleDay(dateFrom, dateTo);
-    const remainingHours = stats?.remainingHours ?? 0;
-    const revenueValue = (stats?.estimatedRevenueCents ?? 0) / 100;
+    const { data: stats, isLoading, isError, refetch } = useProfessionalAppointmentStats();
 
     if (isLoading) {
         return (
@@ -35,6 +32,13 @@ export function DailyOverviewCard() {
             </div>
         );
     }
+    if (isError) {
+        return <DashboardError onRetry={() => refetch()} />;
+    }
+
+    const singleDay = isSingleDay(dateFrom, dateTo);
+    const remainingHours = stats?.remainingHours ?? 0;
+    const revenueValue = (stats?.estimatedRevenueCents ?? 0) / 100;
 
     return (
         <div className="border-primary/15 bg-card rounded-xl border p-6 shadow-sm">

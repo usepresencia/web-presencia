@@ -69,6 +69,8 @@ export const WhatsApp = {
         'Não foi possível enviar o template. Verifique se ele está aprovado pela Meta.',
     sdkNotLoaded:
         'Integração com WhatsApp não está configurada. Configure o App ID da Meta no .env.',
+    signupTimeout:
+        'Tempo esgotado ao aguardar confirmação da Meta. Verifique se o navegador não bloqueou o pop-up e tente novamente.',
 } as const;
 
 /** Integração Calendário. */

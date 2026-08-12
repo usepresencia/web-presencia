@@ -32,14 +32,19 @@ export function EmailAction({ mode, oobCode }: Props) {
         if (hasApplied.current) return;
         hasApplied.current = true;
 
-        applyActionCodeAction(oobCode).then(result => {
-            if (result.success) {
-                setState('success');
-            } else {
-                setErrorMessage(result.error ?? AuthMessages.invalidActionCode);
+        applyActionCodeAction(oobCode)
+            .then(result => {
+                if (result.success) {
+                    setState('success');
+                } else {
+                    setErrorMessage(result.error ?? AuthMessages.invalidActionCode);
+                    setState('error');
+                }
+            })
+            .catch(() => {
+                setErrorMessage(AuthMessages.invalidActionCode);
                 setState('error');
-            }
-        });
+            });
     }, [oobCode]);
 
     if (state === 'applying') {

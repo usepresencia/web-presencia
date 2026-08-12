@@ -5,6 +5,7 @@ import { formatOccurredAt } from '@/app/(protected)/_utils/format-api-date';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Inbox } from 'lucide-react';
 import { useAutomationActivity } from '../_hooks/useAutomationActivity';
+import { DashboardError } from './DashboardError';
 import { DashboardLoading } from './DashboardLoading';
 import { DashboardTimelineCard } from './DashboardTimelineCard';
 
@@ -15,11 +16,14 @@ function stableKey(event: AutomationActivityEventDTO): string {
 }
 
 export function ReceptionQueueCard() {
-    const { automationActivity, isLoading } = useAutomationActivity();
+    const { automationActivity, isLoading, isError, refetch } = useAutomationActivity();
     const events = (automationActivity ?? []).slice(0, MAX_ITEMS);
 
     if (isLoading) {
         return <DashboardLoading />;
+    }
+    if (isError) {
+        return <DashboardError onRetry={() => refetch()} />;
     }
 
     return (

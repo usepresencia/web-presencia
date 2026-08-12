@@ -11,17 +11,21 @@ import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/forma
 import { History } from 'lucide-react';
 import { useRecentAppointments } from '../_hooks/useRecentAppointments';
 import { AppointmentStatusBadge } from './AppointmentStatusBadge';
+import { DashboardError } from './DashboardError';
 import { DashboardLoading } from './DashboardLoading';
 import { DashboardTimelineCard, TimelineItem } from './DashboardTimelineCard';
 
 const LIMIT = 5;
 
 export function RecentAppointments() {
-    const { data, isLoading } = useRecentAppointments(LIMIT);
+    const { data, isLoading, isError, refetch } = useRecentAppointments(LIMIT);
     const appointments = (data ?? []).slice(0, LIMIT);
 
     if (isLoading) {
         return <DashboardLoading />;
+    }
+    if (isError) {
+        return <DashboardError onRetry={() => refetch()} />;
     }
 
     return (
