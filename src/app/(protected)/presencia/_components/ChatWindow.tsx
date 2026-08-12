@@ -73,6 +73,13 @@ export function ChatWindow({
         scrollToBottom();
     }, [messages, conversation]);
 
+    // O ChatWindow não é remontado ao trocar de conversa (mesmo padrão de
+    // `inputValue`) — sem isto, uma citação aberta na conversa anterior
+    // vazaria pra próxima e enviaria um replyToMessageId de outro chat.
+    useEffect(() => {
+        setQuotedMessage(null);
+    }, [conversationId]);
+
     const handleSend = () => {
         if (!inputValue.trim()) return;
         sendMessage.mutate({ content: inputValue, replyToMessageId: quotedMessage?.id });
@@ -86,6 +93,7 @@ export function ChatWindow({
         content: string;
     }) => {
         sendMessage.mutate(payload);
+        setQuotedMessage(null);
     };
 
     if (!conversation) return null;
@@ -293,7 +301,7 @@ export function ChatWindow({
                                                                 : msg.contentText,
                                                     })
                                                 }
-                                                className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 ${
+                                                className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100 ${
                                                     isOutgoing ? '-left-9' : '-right-9'
                                                 }`}
                                                 aria-label="Responder"
@@ -404,7 +412,9 @@ export function ChatWindow({
                                 <path d="M9 14 4 9l5-5" />
                                 <path d="M4 9h11a5 5 0 0 1 5 5v2" />
                             </svg>
-                            <span className="text-accent font-semibold">Respondendo</span>
+                            <span className="text-accent font-semibold">
+                                Respondendo {quotedMessage.senderLabel}
+                            </span>
                             <span className="text-muted-foreground overflow-hidden text-ellipsis whitespace-nowrap">
                                 {quotedMessage.preview}
                             </span>
