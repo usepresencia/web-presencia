@@ -134,8 +134,18 @@ export function WhatsAppEmbeddedSignupStep({
 
         window.addEventListener('message', sessionInfoListener);
 
+        // Segurança: se o popup for bloqueado pelo navegador ou o SDK da Meta
+        // nunca invocar o callback de FB.login, o loading ficaria travado
+        // indefinidamente. Cancelado assim que o callback disparar normalmente.
+        const callbackTimeoutId = setTimeout(() => {
+            window.removeEventListener('message', sessionInfoListener);
+            setLoading(false);
+            setError(WhatsAppMessages.signupTimeout);
+        }, 60_000);
+
         FB.login(
             response => {
+                clearTimeout(callbackTimeoutId);
                 window.removeEventListener('message', sessionInfoListener);
                 setLoading(false);
 

@@ -55,8 +55,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             try {
                 await selectTenantAction(tenantId);
                 router.push('/dashboard');
-            } catch {
+            } catch (err) {
                 setSessionInfo(prev);
+                throw err;
             }
         },
         [router, sessionInfo],

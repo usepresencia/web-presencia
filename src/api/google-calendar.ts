@@ -14,7 +14,7 @@ export interface GoogleCalendarConnection {
 }
 
 export interface GoogleCalendarConnectionsResponse {
-    connection: GoogleCalendarConnection | null;
+    connections: GoogleCalendarConnection[];
 }
 
 export async function getGoogleCalendarAuthUrl(headers: Record<string, string>): Promise<string> {
@@ -33,10 +33,10 @@ export async function getGoogleCalendarConnections(
             '/professional/me/google-calendar/connections',
             headers,
         );
-        return data ?? { connection: null };
+        return data ?? { connections: [] };
     } catch (err) {
         if (err instanceof ApiError && err.status === 404) {
-            return { connection: null };
+            return { connections: [] };
         }
         throw err;
     }

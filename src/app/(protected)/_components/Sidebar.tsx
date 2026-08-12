@@ -170,7 +170,12 @@ function SidebarTenant() {
     const otherTenants = tenants.filter(t => getTenantId(t) !== sessionInfo?.currentTenantId);
 
     const handleSelectTenant = (tenantId: string) => {
-        selectTenant(tenantId);
+        selectTenant(tenantId).catch(() => {
+            // Falha já é revertida dentro de selectTenant (sessionInfo volta ao estado anterior);
+            // aqui só evitamos unhandled rejection. Este componente não tem um mecanismo de
+            // toast/erro local (diferente de TenantSelector.tsx), então não há feedback visível
+            // adicional a mostrar aqui.
+        });
         setTenantDropdownOpen(false);
         queryClient.invalidateQueries();
         router.refresh();

@@ -54,9 +54,8 @@ export function useCalendarioConnections() {
     });
 
     const connections = useMemo(() => {
-        const conn = connectionsResponse?.connection;
-        if (!conn) return [];
-        return [mapConnectionToListItem(conn)];
+        const conns = connectionsResponse?.connections ?? [];
+        return conns.map(mapConnectionToListItem);
     }, [connectionsResponse]);
 
     const loadError = error ? CalendarMessages.loadError : null;
