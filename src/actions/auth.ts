@@ -4,6 +4,7 @@
 import {
     firebaseApplyActionCode,
     firebaseConfirmPasswordReset,
+    firebaseRefreshToken,
     firebaseSendPasswordReset,
     firebaseSignIn,
     firebaseSignInWithCustomToken,
@@ -229,5 +230,24 @@ export async function sendPasswordResetAction(email: string): Promise<AuthRespon
 
 export async function getWsTokenAction(): Promise<string | null> {
     const session = await getSession();
-    return session?.token ?? null;
+    if (!session) return null;
+
+    // Firebase idTokens expiram em 1h, mas o cookie de sessão dura 7 dias
+    // (mesmo racional documentado em src/app/api/admin-redirect/route.ts).
+    // Sempre tenta renovar antes de entregar o token pro WebSocket.
+    let freshToken = session.token;
+    try {
+        const store = await cookies();
+        const refreshToken = store.get(COOKIE_REFRESH)?.value;
+        if (refreshToken) {
+            const result = await firebaseRefreshToken(refreshToken);
+            freshToken = result.id_token;
+        }
+    } catch {
+        // Se a renovação falhar, cai de volta pro token existente —
+        // o backend do WS rejeita se estiver mesmo expirado, e o loop
+        // de reconexão (usePresenciaWebSocket.ts) tenta de novo em 3s.
+    }
+
+    return freshToken;
 }
