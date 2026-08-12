@@ -2,6 +2,33 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.23](https://github.com/useagendaflow/web-presencia/compare/v0.0.22...v0.0.23) (2026-08-12)
+
+### Features
+
+- **presencia:** citação manual pelo profissional no painel ([29369a4](https://github.com/useagendaflow/web-presencia/commit/29369a438205decbf17927dabb031a5df333c1b0))
+- **presencia:** preview de citação na bolha do chat ([39b2394](https://github.com/useagendaflow/web-presencia/commit/39b2394cff9d8c8a3e64eaa9e727c9ede45670bb))
+- **presencia:** terceiro estado visual pra conversa escalada ([08a6467](https://github.com/useagendaflow/web-presencia/commit/08a6467489551ff53f317c46eb42d1289826b1c3))
+- **presencia:** tipos de citação no frontend ([67c38d3](https://github.com/useagendaflow/web-presencia/commit/67c38d31e92d4955f0a12a2530287aaae239b7dc))
+
+### Bug Fixes
+
+- **auth:** propaga falha de selectTenant e destrava o botão de troca ([a959a9b](https://github.com/useagendaflow/web-presencia/commit/a959a9b65ef9e9930164d127043da68c6089b95c))
+- **auth:** renova o idToken Firebase de fato em getWsTokenAction ([2ad49e3](https://github.com/useagendaflow/web-presencia/commit/2ad49e333913ee3ed7fabbb84fa07f99f12b32fb))
+- **auth:** trata falha de transporte na verificação de ação de e-mail ([547a04c](https://github.com/useagendaflow/web-presencia/commit/547a04cae83e4254f529ae072957dd1c6bcd58fe))
+- **auth:** trata falha de transporte na verificação de reset de senha ([7eb64ae](https://github.com/useagendaflow/web-presencia/commit/7eb64ae466e4ade34201131d23ad3907b4f039a5))
+- **calendario:** corrige mismatch de contrato na listagem de conexões ([7e4d811](https://github.com/useagendaflow/web-presencia/commit/7e4d81108dac8dbad9ba03143cfd1407e57c1375))
+- **calendario:** cria página de retorno do OAuth do Google Calendar ([ad2c3dd](https://github.com/useagendaflow/web-presencia/commit/ad2c3ddeab6bef58fd269402799b6f9bc836c6c7))
+- corrige achados da revisão final — retry token nulo, erro cru, DailyOverviewCard ([eecc784](https://github.com/useagendaflow/web-presencia/commit/eecc7844748ece69268209230205d0972b549218))
+- **dashboard:** mostra erro real em vez de dados zerados nos cards ([7ce69ce](https://github.com/useagendaflow/web-presencia/commit/7ce69ce64f00bdea744a2fd75acc27fcb5c41e5b))
+- **presencia:** busca token fresco na reconexão do WebSocket ([e0972da](https://github.com/useagendaflow/web-presencia/commit/e0972dae6a6820e4c831ca719cdbfc7ed4d9a55f))
+- **presencia:** corrige invalidação de query e libera input durante escalação ([0a4e4a9](https://github.com/useagendaflow/web-presencia/commit/0a4e4a98a456f8a34d3280619ec06e8368415e9b))
+- **presencia:** mantém retry de reconexão após falha na renovação do token ([a6c9dac](https://github.com/useagendaflow/web-presencia/commit/a6c9dacfdb6c6489896b11184e7ea84e4ba39460))
+- **presencia:** reconhece evento presencia_status no WebSocket ([a456d3b](https://github.com/useagendaflow/web-presencia/commit/a456d3bb93c42c5628bddaeabe201f7d1612f4a4))
+- **presencia:** resetar citação ao trocar de conversa e enviar template ([1eda753](https://github.com/useagendaflow/web-presencia/commit/1eda75360a5aa049b3d62909c56bcac6189f0be5))
+- **presencia:** trata erro ao carregar conversa em vez de tela em branco ([35e2000](https://github.com/useagendaflow/web-presencia/commit/35e2000bae97c76f5631eef72a519d94ea6032f9))
+- **whatsapp:** timeout de seguranca se o popup da Meta nao confirmar ([59bf837](https://github.com/useagendaflow/web-presencia/commit/59bf8376b61aea3443235c450a2bb610b7d2f4b5))
+
 ### [0.0.22](https://github.com/useagendaflow/web-presencia/compare/v0.0.21...v0.0.22) (2026-07-19)
 
 ### Bug Fixes
