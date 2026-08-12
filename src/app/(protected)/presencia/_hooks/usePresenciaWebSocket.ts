@@ -32,11 +32,19 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
                 if (cancelled) return;
                 setConnected(false);
                 wsRef.current = null;
-                if (enabled && sessionInfo?.currentTenantId && tokenRef.current) {
-                    reconnectTimeoutRef.current = setTimeout(
-                        () => connect(tokenRef.current!),
-                        3000,
-                    );
+                if (enabled && sessionInfo?.currentTenantId) {
+                    reconnectTimeoutRef.current = setTimeout(() => {
+                        getWsTokenAction()
+                            .then(freshToken => {
+                                if (cancelled || !freshToken) return;
+                                tokenRef.current = freshToken;
+                                connect(freshToken);
+                            })
+                            .catch(() => {
+                                // Falha ao renovar token — próxima tentativa de reconexão
+                                // (próximo onclose) tentará de novo.
+                            });
+                    }, 3000);
                 }
             };
             ws.onerror = () => {};
@@ -55,11 +63,16 @@ export function usePresenciaWebSocket(enabled: boolean = true) {
             };
         };
 
-        getWsTokenAction().then(token => {
-            if (cancelled || !token) return;
-            tokenRef.current = token;
-            connect(token);
-        });
+        getWsTokenAction()
+            .then(token => {
+                if (cancelled || !token) return;
+                tokenRef.current = token;
+                connect(token);
+            })
+            .catch(() => {
+                // Sem token, a conexão simplesmente não é estabelecida — o resto do app
+                // (React Query com polling) continua funcionando sem tempo real.
+            });
 
         return () => {
             cancelled = true;
