@@ -72,6 +72,7 @@ export function useChat(conversationId: string | null) {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['messages', conversationId] });
             queryClient.invalidateQueries({ queryKey: ['conversations'] });
+            queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
         },
         onError: (err, variables) => {
             handleError(err, {
