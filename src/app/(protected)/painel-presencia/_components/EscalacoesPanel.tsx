@@ -38,6 +38,7 @@ export function EscalacoesPanel() {
     const {
         escalations,
         pagination,
+        filters,
         loading,
         loadError,
         load,
@@ -282,9 +283,10 @@ export function EscalacoesPanel() {
                                                                 escalationReplied={
                                                                     detail.escalationReplied
                                                                 }
-                                                                onResolved={() =>
-                                                                    selectEscalation(null)
-                                                                }
+                                                                onResolved={() => {
+                                                                    selectEscalation(null);
+                                                                    load(filters);
+                                                                }}
                                                             />
                                                         </div>
                                                     )}
