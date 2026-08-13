@@ -1,17 +1,13 @@
 'use client';
 
-import {
-    getEscalationAction,
-    listEscalationsAction,
-    resolveEscalationAction,
-} from '@/actions/presencia-policies';
+import { sendMessageAction } from '@/actions/conversations';
+import { getEscalationAction, listEscalationsAction } from '@/actions/presencia-policies';
 import type {
     EscalationDetailDTO,
     EscalationListItemDTO,
     ListEscalationsQueryDTO,
-    ResolveEscalationDTO,
 } from '@/api/presencia-policies';
-import { handleError, showToast } from '@/lib/errors/handler';
+import { handleError } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
 
 type LoadError = 'forbidden' | 'error' | null;
@@ -32,7 +28,7 @@ export function useEscalacoes() {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [detail, setDetail] = useState<EscalationDetailDTO | null>(null);
     const [detailLoading, setDetailLoading] = useState(false);
-    const [resolving, setResolving] = useState(false);
+    const [sendingReply, setSendingReply] = useState(false);
 
     const load = useCallback(async (q: ListEscalationsQueryDTO) => {
         setLoading(true);
@@ -77,26 +73,22 @@ export function useEscalacoes() {
         }
     }, []);
 
-    const resolve = useCallback(
-        async (id: string, body: ResolveEscalationDTO) => {
-            setResolving(true);
+    const sendReply = useCallback(
+        async (conversationId: string, content: string) => {
+            setSendingReply(true);
             try {
-                await resolveEscalationAction(id, body);
-                showToast({
-                    title: 'Resolvido',
-                    message: 'Escalação encerrada.',
-                    variant: 'success',
+                await sendMessageAction(conversationId, {
+                    contentText: content,
+                    fromProfessional: true,
                 });
-                setSelectedId(null);
-                setDetail(null);
-                await load(filters);
+                if (selectedId) await selectEscalation(selectedId);
             } catch (err) {
                 handleError(err, { toast: true });
             } finally {
-                setResolving(false);
+                setSendingReply(false);
             }
         },
-        [filters, load],
+        [selectedId, selectEscalation],
     );
 
     return {
@@ -108,10 +100,10 @@ export function useEscalacoes() {
         selectedId,
         detail,
         detailLoading,
-        resolving,
+        sendingReply,
         load,
         applyFilter,
         selectEscalation,
-        resolve,
+        sendReply,
     };
 }
