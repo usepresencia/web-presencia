@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.24](https://github.com/useagendaflow/web-presencia/compare/v0.0.23...v0.0.24) (2026-08-13)
+
+### Features
+
+- **presencia:** badge 'Aguardando supervisor' sempre visível na sidebar ([32261c7](https://github.com/useagendaflow/web-presencia/commit/32261c787d1e00c0ea335f82f29ab939db49c0bc))
+- **presencia:** card de escalação resolvida mostra a nota, não expande mais ([fb78c48](https://github.com/useagendaflow/web-presencia/commit/fb78c48f4edb01a61098b7177f125b2cf3530e60))
+- **presencia:** ConversationDetail ganha activeEscalationId e escalationReplied ([34e844b](https://github.com/useagendaflow/web-presencia/commit/34e844b63156e8bb1aecc3fd7d570e94d557ab83))
+- **presencia:** cria EscalationResolveToggle compartilhado ([afc2b2a](https://github.com/useagendaflow/web-presencia/commit/afc2b2aab80049271ce2316baf87aff129caf0ba))
+- **presencia:** cria ResolveEscalationModal compartilhado ([5ec5065](https://github.com/useagendaflow/web-presencia/commit/5ec50652bb2383fe7a82eed0c3b2ee00c284d643))
+- **presencia:** integra EscalationResolveToggle no ChatWindow ([09ea23c](https://github.com/useagendaflow/web-presencia/commit/09ea23c4b87ad2b1c2291a3a783b2af7ddd1a517))
+- **presencia:** painel de escalações ganha chat de verdade e reaproveita o toggle de resolução ([58fd26f](https://github.com/useagendaflow/web-presencia/commit/58fd26f8c74a17eafdcafdc4e4b73b5b639735c1))
+
+### Bug Fixes
+
+- 3 achados importantes da revisão final de branch ([bb7b6ed](https://github.com/useagendaflow/web-presencia/commit/bb7b6ed4fc418c1cafe5bef0aac54783a0fb2f51))
+- **presencia:** EscalacoesPanel recarrega lista após resolver escalação ([7c186b3](https://github.com/useagendaflow/web-presencia/commit/7c186b3a0de2e73d65e950c57b70e07b3238a337))
+- **presencia:** EscalationResolveToggle não engole erro de resolveEscalationAction ([d6ad9c6](https://github.com/useagendaflow/web-presencia/commit/d6ad9c6b598a84113a2e920459f416892cc38397))
+- **presencia:** ResolveEscalationModal agora trata rejeições em onConfirm ([98931bb](https://github.com/useagendaflow/web-presencia/commit/98931bb2db23563498c2808f47f16f51fd77af54))
+- **presencia:** trata activeEscalationId ausente com isEscalated=true no ChatWindow ([5799521](https://github.com/useagendaflow/web-presencia/commit/5799521f76140ab1179efd1a6d3f1c7835903921))
+
 ### [0.0.23](https://github.com/useagendaflow/web-presencia/compare/v0.0.22...v0.0.23) (2026-08-12)
 
 ### Features
