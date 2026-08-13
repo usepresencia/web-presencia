@@ -83,6 +83,7 @@ export interface EscalationListItemDTO {
     createdAt: string;
     notificationSentAt?: string;
     resolvedAt?: string;
+    resolutionNotes?: string;
     conversationPreview: string[];
 }
 
@@ -99,6 +100,8 @@ export interface EscalationDetailDTO {
     createdAt: string;
     notificationSentAt?: string;
     resolvedAt?: string;
+    resolutionNotes?: string;
+    escalationReplied: boolean;
     conversationHistory: Array<{ sender: string; message: string; timestamp: string }>;
 }
 
@@ -119,7 +122,6 @@ export interface ListEscalationsQueryDTO {
 
 export interface ResolveEscalationDTO {
     notes?: string;
-    reactivatePresencia?: boolean;
 }
 
 const BASE = '/admin/presencia';

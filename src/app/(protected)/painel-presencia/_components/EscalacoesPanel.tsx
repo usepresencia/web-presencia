@@ -2,8 +2,10 @@
 
 import type { EscalationReason, EscalationStatus } from '@/api/presencia-policies';
 import { Button } from '@/lib/ui/button';
-import { ChevronDown, ChevronUp, Loader2, LockKeyhole } from 'lucide-react';
+import { ChevronDown, ChevronUp, Loader2, LockKeyhole, Send } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { EscalationResolveToggle } from '../../presencia/_components/EscalationResolveToggle';
 import { useEscalacoes } from '../_hooks/useEscalacoes';
 
 const REASON_LABELS: Record<EscalationReason, string> = {
@@ -37,6 +39,7 @@ export function EscalacoesPanel() {
     const {
         escalations,
         pagination,
+        filters,
         loading,
         loadError,
         load,
@@ -44,20 +47,24 @@ export function EscalacoesPanel() {
         selectedId,
         detail,
         detailLoading,
-        resolving,
+        sendingReply,
         selectEscalation,
-        resolve,
+        sendReply,
     } = useEscalacoes();
 
-    const [resolveNotes, setResolveNotes] = useState('');
-    const [reactivate, setReactivate] = useState(false);
+    const [replyText, setReplyText] = useState('');
     const [statusFilter, setStatusFilter] = useState<EscalationStatus | ''>('');
 
     useEffect(() => {
-        setResolveNotes('');
-        setReactivate(false);
+        setReplyText('');
     }, [selectedId]);
     const [reasonFilter, setReasonFilter] = useState<EscalationReason | ''>('');
+
+    const handleSendReply = async () => {
+        if (!detail || !replyText.trim()) return;
+        const success = await sendReply(detail.conversationId, replyText);
+        if (success) setReplyText('');
+    };
 
     const handleFilter = (status: EscalationStatus | '', reason: EscalationReason | '') => {
         setStatusFilter(status);
@@ -66,16 +73,6 @@ export function EscalacoesPanel() {
             status: status || undefined,
             reason: reason || undefined,
         });
-    };
-
-    const handleResolve = async () => {
-        if (!selectedId) return;
-        await resolve(selectedId, {
-            notes: resolveNotes || undefined,
-            reactivatePresencia: reactivate,
-        });
-        setResolveNotes('');
-        setReactivate(false);
     };
 
     const selectClass =
@@ -170,8 +167,11 @@ export function EscalacoesPanel() {
                                     {/* Card row */}
                                     <button
                                         type="button"
-                                        className="flex w-full items-start gap-3 text-left"
-                                        onClick={() => selectEscalation(isOpen ? null : esc.id)}
+                                        className={`flex w-full items-start gap-3 text-left ${esc.resolvedAt ? 'cursor-default' : ''}`}
+                                        onClick={() => {
+                                            if (esc.resolvedAt) return;
+                                            selectEscalation(isOpen ? null : esc.id);
+                                        }}
                                     >
                                         <div className="min-w-0 flex-1">
                                             <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -195,17 +195,27 @@ export function EscalacoesPanel() {
                                             <p className="text-muted-foreground text-xs">
                                                 {esc.contactPhone} · {formatDate(esc.createdAt)}
                                             </p>
-                                            {esc.conversationPreview.length > 0 && (
+                                            {esc.resolvedAt ? (
+                                                esc.resolutionNotes && (
+                                                    <div className="glass-light border-accent! text-foreground mt-2 rounded-md border-l-3! px-2.5 py-2 text-xs">
+                                                        <span className="text-muted-foreground mb-0.5 block text-[10px] font-semibold tracking-wide uppercase">
+                                                            Nota da resolução
+                                                        </span>
+                                                        {esc.resolutionNotes}
+                                                    </div>
+                                                )
+                                            ) : esc.conversationPreview.length > 0 ? (
                                                 <p className="text-muted-foreground mt-1 truncate text-xs">
                                                     {esc.conversationPreview[0]}
                                                 </p>
-                                            )}
+                                            ) : null}
                                         </div>
-                                        {isOpen ? (
-                                            <ChevronUp className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
-                                        ) : (
-                                            <ChevronDown className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
-                                        )}
+                                        {!esc.resolvedAt &&
+                                            (isOpen ? (
+                                                <ChevronUp className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
+                                            ) : (
+                                                <ChevronDown className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
+                                            ))}
                                     </button>
 
                                     {/* Detalhe expandido */}
@@ -219,68 +229,87 @@ export function EscalacoesPanel() {
                                                 <div className="space-y-4">
                                                     {/* Histórico */}
                                                     <div>
-                                                        <h4 className="text-foreground mb-2 text-sm font-semibold">
-                                                            Histórico da conversa
-                                                        </h4>
+                                                        <div className="mb-2 flex items-center justify-between">
+                                                            <h4 className="text-foreground text-sm font-semibold">
+                                                                Histórico da conversa
+                                                            </h4>
+                                                            <Link
+                                                                href={`/presencia/${detail.conversationId}`}
+                                                                className="text-accent text-xs hover:underline"
+                                                            >
+                                                                Abrir no chat
+                                                            </Link>
+                                                        </div>
                                                         <div className="space-y-2">
                                                             {detail.conversationHistory.map(
-                                                                (msg, i) => (
-                                                                    <div
-                                                                        key={i}
-                                                                        className={`flex gap-2 text-xs ${msg.sender === 'assistant' ? 'flex-row-reverse' : ''}`}
-                                                                    >
-                                                                        <span
-                                                                            className={`rounded px-2 py-1 ${msg.sender === 'assistant' ? 'bg-accent/10 text-accent' : 'bg-card text-foreground'} max-w-[80%]`}
+                                                                (msg, i) => {
+                                                                    const isOutgoing =
+                                                                        msg.sender ===
+                                                                            'professional' ||
+                                                                        msg.sender === 'presencia';
+                                                                    return (
+                                                                        <div
+                                                                            key={i}
+                                                                            className={`flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'}`}
                                                                         >
-                                                                            {msg.message}
-                                                                        </span>
-                                                                    </div>
-                                                                ),
+                                                                            <span
+                                                                                className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                                                                                    isOutgoing
+                                                                                        ? 'bg-accent text-accent-foreground rounded-tr-none'
+                                                                                        : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
+                                                                                }`}
+                                                                            >
+                                                                                {msg.message}
+                                                                            </span>
+                                                                        </div>
+                                                                    );
+                                                                },
                                                             )}
                                                         </div>
+                                                    </div>
+                                                    <div className="bg-muted focus-within:ring-accent/20 focus-within:bg-card relative flex items-center gap-2 rounded-xl p-2 ring-1 ring-transparent transition-all">
+                                                        <input
+                                                            type="text"
+                                                            value={replyText}
+                                                            onChange={e =>
+                                                                setReplyText(e.target.value)
+                                                            }
+                                                            onKeyDown={e =>
+                                                                e.key === 'Enter' &&
+                                                                void handleSendReply()
+                                                            }
+                                                            disabled={sendingReply}
+                                                            placeholder="Responder ao cliente…"
+                                                            className="placeholder:text-muted-foreground flex-1 bg-transparent text-sm outline-none disabled:cursor-default"
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => void handleSendReply()}
+                                                            disabled={
+                                                                sendingReply || !replyText.trim()
+                                                            }
+                                                            className="bg-accent text-accent-foreground rounded-lg p-2 shadow-sm transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                                                        >
+                                                            <Send className="h-4 w-4" />
+                                                        </button>
                                                     </div>
 
                                                     {/* Resolução (apenas se pendente) */}
                                                     {!detail.resolvedAt && (
-                                                        <div className="border-primary/15 space-y-3 border-t pt-4">
-                                                            <h4 className="text-foreground text-sm font-semibold">
-                                                                Resolver escalação
-                                                            </h4>
-                                                            <textarea
-                                                                className="border-primary/15 bg-card focus:border-accent focus:ring-accent w-full resize-none rounded-lg border px-3 py-2 text-sm focus:ring-1 focus:outline-none"
-                                                                rows={3}
-                                                                placeholder="Notas sobre a resolução (opcional)…"
-                                                                value={resolveNotes}
-                                                                onChange={e =>
-                                                                    setResolveNotes(e.target.value)
+                                                        <div className="border-primary/15 border-t pt-4">
+                                                            <EscalationResolveToggle
+                                                                conversationId={
+                                                                    detail.conversationId
                                                                 }
+                                                                activeEscalationId={detail.id}
+                                                                escalationReplied={
+                                                                    detail.escalationReplied
+                                                                }
+                                                                onResolved={() => {
+                                                                    selectEscalation(null);
+                                                                    load(filters);
+                                                                }}
                                                             />
-                                                            <div className="flex items-center gap-3">
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() =>
-                                                                        setReactivate(v => !v)
-                                                                    }
-                                                                    className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${reactivate ? 'bg-accent' : 'bg-muted'}`}
-                                                                >
-                                                                    <span
-                                                                        className={`bg-card inline-block h-3.5 w-3.5 transform rounded-full transition-transform ${reactivate ? 'translate-x-4' : 'translate-x-1'}`}
-                                                                    />
-                                                                </button>
-                                                                <span className="text-foreground text-sm">
-                                                                    Reativar Presencia após
-                                                                    resolução
-                                                                </span>
-                                                            </div>
-                                                            <Button
-                                                                onClick={handleResolve}
-                                                                disabled={resolving}
-                                                            >
-                                                                {resolving && (
-                                                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                                                )}
-                                                                Marcar como resolvido
-                                                            </Button>
                                                         </div>
                                                     )}
                                                 </div>

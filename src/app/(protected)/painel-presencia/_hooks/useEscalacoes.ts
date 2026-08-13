@@ -1,15 +1,11 @@
 'use client';
 
-import {
-    getEscalationAction,
-    listEscalationsAction,
-    resolveEscalationAction,
-} from '@/actions/presencia-policies';
+import { sendMessageAction } from '@/actions/conversations';
+import { getEscalationAction, listEscalationsAction } from '@/actions/presencia-policies';
 import type {
     EscalationDetailDTO,
     EscalationListItemDTO,
     ListEscalationsQueryDTO,
-    ResolveEscalationDTO,
 } from '@/api/presencia-policies';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
@@ -32,7 +28,7 @@ export function useEscalacoes() {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [detail, setDetail] = useState<EscalationDetailDTO | null>(null);
     const [detailLoading, setDetailLoading] = useState(false);
-    const [resolving, setResolving] = useState(false);
+    const [sendingReply, setSendingReply] = useState(false);
 
     const load = useCallback(async (q: ListEscalationsQueryDTO) => {
         setLoading(true);
@@ -77,26 +73,35 @@ export function useEscalacoes() {
         }
     }, []);
 
-    const resolve = useCallback(
-        async (id: string, body: ResolveEscalationDTO) => {
-            setResolving(true);
+    const sendReply = useCallback(
+        async (conversationId: string, content: string) => {
+            setSendingReply(true);
             try {
-                await resolveEscalationAction(id, body);
-                showToast({
-                    title: 'Resolvido',
-                    message: 'Escalação encerrada.',
-                    variant: 'success',
+                await sendMessageAction(conversationId, {
+                    contentText: content,
+                    fromProfessional: true,
                 });
-                setSelectedId(null);
-                setDetail(null);
-                await load(filters);
+                if (selectedId) await selectEscalation(selectedId);
+                return true;
             } catch (err) {
-                handleError(err, { toast: true });
+                const isWindowExpired =
+                    err instanceof Error && err.message.includes('A janela de 24h');
+                if (isWindowExpired) {
+                    showToast({
+                        title: 'Janela de 24h expirada',
+                        message:
+                            'Abra a conversa no chat pra enviar um template aprovado e reabrir o atendimento.',
+                        variant: 'warning',
+                    });
+                } else {
+                    handleError(err, { toast: true });
+                }
+                return false;
             } finally {
-                setResolving(false);
+                setSendingReply(false);
             }
         },
-        [filters, load],
+        [selectedId, selectEscalation],
     );
 
     return {
@@ -108,10 +113,10 @@ export function useEscalacoes() {
         selectedId,
         detail,
         detailLoading,
-        resolving,
+        sendingReply,
         load,
         applyFilter,
         selectEscalation,
-        resolve,
+        sendReply,
     };
 }
