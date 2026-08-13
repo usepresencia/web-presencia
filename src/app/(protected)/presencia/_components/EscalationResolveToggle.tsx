@@ -10,7 +10,7 @@
 'use client';
 
 import { resolveEscalationAction } from '@/actions/presencia-policies';
-import { handleError, showToast } from '@/lib/errors/handler';
+import { showToast } from '@/lib/errors/handler';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ResolveEscalationModal } from './ResolveEscalationModal';
@@ -32,19 +32,15 @@ export function EscalationResolveToggle({
     const [modalOpen, setModalOpen] = useState(false);
 
     const handleConfirm = async (notes: string) => {
-        try {
-            await resolveEscalationAction(activeEscalationId, { notes: notes || undefined });
-            showToast({
-                title: 'Resolvido',
-                message: 'Escalação encerrada.',
-                variant: 'success',
-            });
-            queryClient.invalidateQueries({ queryKey: ['conversations'] });
-            queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
-            onResolved?.();
-        } catch (err) {
-            handleError(err, { toast: true });
-        }
+        await resolveEscalationAction(activeEscalationId, { notes: notes || undefined });
+        showToast({
+            title: 'Resolvido',
+            message: 'Escalação encerrada.',
+            variant: 'success',
+        });
+        queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        queryClient.invalidateQueries({ queryKey: ['conversation', conversationId] });
+        onResolved?.();
     };
 
     return (
