@@ -8,6 +8,7 @@
 
 'use client';
 
+import { handleError } from '@/lib/errors/handler';
 import {
     AlertDialog,
     AlertDialogAction,
@@ -40,6 +41,8 @@ export function ResolveEscalationModal({
             await Promise.resolve(onConfirm(notes));
             setNotes('');
             onOpenChange(false);
+        } catch (err) {
+            handleError(err, { toast: true });
         } finally {
             setIsLoading(false);
         }
