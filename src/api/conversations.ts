@@ -20,6 +20,10 @@ export interface ConversationDetail {
     updatedAt: string;
     /** Fim da janela de 24h do WhatsApp. `null` = sem restrição (canal ou conexão não sujeitos à janela). */
     windowExpiresAt?: string | null;
+    /** EscalationLog não resolvida desta conversa, ou `null` se não houver nenhuma pendente. */
+    activeEscalationId: string | null;
+    /** Se o profissional já mandou ≥1 mensagem manual durante a escalação ativa. */
+    escalationReplied: boolean;
 }
 
 export interface MessageDTO {
