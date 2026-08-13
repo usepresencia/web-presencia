@@ -176,6 +176,11 @@ export function PresenciaSidebar({
                                                 Presencia Inativo
                                             </span>
                                         )}
+                                        {isEscalated && (
+                                            <span className="bg-warning text-warning-foreground inline-flex shrink-0 items-center rounded px-2 py-1 text-[10px] font-medium tracking-wide uppercase">
+                                                Aguardando supervisor
+                                            </span>
+                                        )}
                                     </div>
                                 </button>
                             );
