@@ -166,8 +166,11 @@ export function EscalacoesPanel() {
                                     {/* Card row */}
                                     <button
                                         type="button"
-                                        className="flex w-full items-start gap-3 text-left"
-                                        onClick={() => selectEscalation(isOpen ? null : esc.id)}
+                                        className={`flex w-full items-start gap-3 text-left ${esc.resolvedAt ? 'cursor-default' : ''}`}
+                                        onClick={() => {
+                                            if (esc.resolvedAt) return;
+                                            selectEscalation(isOpen ? null : esc.id);
+                                        }}
                                     >
                                         <div className="min-w-0 flex-1">
                                             <div className="mb-1 flex flex-wrap items-center gap-2">
@@ -191,17 +194,27 @@ export function EscalacoesPanel() {
                                             <p className="text-muted-foreground text-xs">
                                                 {esc.contactPhone} · {formatDate(esc.createdAt)}
                                             </p>
-                                            {esc.conversationPreview.length > 0 && (
+                                            {esc.resolvedAt ? (
+                                                esc.resolutionNotes && (
+                                                    <div className="glass-light border-accent! text-foreground mt-2 rounded-md border-l-3! px-2.5 py-2 text-xs">
+                                                        <span className="text-muted-foreground mb-0.5 block text-[10px] font-semibold tracking-wide uppercase">
+                                                            Nota da resolução
+                                                        </span>
+                                                        {esc.resolutionNotes}
+                                                    </div>
+                                                )
+                                            ) : esc.conversationPreview.length > 0 ? (
                                                 <p className="text-muted-foreground mt-1 truncate text-xs">
                                                     {esc.conversationPreview[0]}
                                                 </p>
-                                            )}
+                                            ) : null}
                                         </div>
-                                        {isOpen ? (
-                                            <ChevronUp className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
-                                        ) : (
-                                            <ChevronDown className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
-                                        )}
+                                        {!esc.resolvedAt &&
+                                            (isOpen ? (
+                                                <ChevronUp className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
+                                            ) : (
+                                                <ChevronDown className="text-muted-foreground mt-0.5 h-4 w-4 shrink-0" />
+                                            ))}
                                     </button>
 
                                     {/* Detalhe expandido */}
