@@ -31,6 +31,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { useChat } from '../_hooks/useChat';
 import { ChatTemplateSelector } from './ChatTemplateSelector';
+import { EscalationResolveToggle } from './EscalationResolveToggle';
 
 interface ChatWindowProps {
     conversationId: string;
@@ -464,23 +465,28 @@ export function ChatWindow({
                 )}
                 <div className="mb-3 flex items-center gap-2">
                     {(() => {
-                        const toggleColorClass = isEscalated
-                            ? 'bg-warning'
-                            : conversation.autoReplyEnabled
-                              ? 'bg-accent'
-                              : 'bg-muted';
-                        const labelColorClass = isEscalated
-                            ? 'text-warning'
-                            : conversation.autoReplyEnabled
-                              ? 'text-foreground'
-                              : 'text-muted-foreground';
+                        if (isEscalated && conversation.activeEscalationId) {
+                            return (
+                                <EscalationResolveToggle
+                                    conversationId={conversation.id}
+                                    activeEscalationId={conversation.activeEscalationId}
+                                    escalationReplied={conversation.escalationReplied}
+                                />
+                            );
+                        }
+
+                        const toggleColorClass = conversation.autoReplyEnabled
+                            ? 'bg-accent'
+                            : 'bg-muted';
+                        const labelColorClass = conversation.autoReplyEnabled
+                            ? 'text-foreground'
+                            : 'text-muted-foreground';
                         return (
                             <>
                                 <button
                                     type="button"
                                     onClick={() => toggleAutoReply.mutate()}
-                                    disabled={isEscalated}
-                                    className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-70 ${toggleColorClass}`}
+                                    className={`focus:ring-accent relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none ${toggleColorClass}`}
                                 >
                                     <span
                                         className={`bg-card inline-block h-3 w-3 transform rounded-full transition-transform ${
@@ -493,16 +499,10 @@ export function ChatWindow({
                                 <span
                                     className={`flex items-center gap-1.5 text-xs font-medium ${labelColorClass}`}
                                 >
-                                    {isEscalated ? (
-                                        '⚠️ Aguardando supervisor'
-                                    ) : (
-                                        <>
-                                            {conversation.autoReplyEnabled && (
-                                                <span className="text-accent">⚡</span>
-                                            )}
-                                            Resposta automática
-                                        </>
+                                    {conversation.autoReplyEnabled && (
+                                        <span className="text-accent">⚡</span>
                                     )}
+                                    Resposta automática
                                 </span>
                             </>
                         );
