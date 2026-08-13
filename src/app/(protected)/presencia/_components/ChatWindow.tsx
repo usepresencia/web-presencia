@@ -475,6 +475,27 @@ export function ChatWindow({
                             );
                         }
 
+                        // Fallback de segurança: conversa marcada como escalada mas sem
+                        // EscalationLog ativa vinculada (dado inconsistente). Mantém o
+                        // comportamento travado que existia antes desta task, em vez de
+                        // cair no toggle normal habilitado.
+                        if (isEscalated) {
+                            return (
+                                <>
+                                    <button
+                                        type="button"
+                                        disabled
+                                        className="focus:ring-accent bg-warning relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
+                                    >
+                                        <span className="bg-card inline-block h-3 w-3 translate-x-5 transform rounded-full transition-transform" />
+                                    </button>
+                                    <span className="text-warning flex items-center gap-1.5 text-xs font-medium">
+                                        ⚠️ Aguardando supervisor
+                                    </span>
+                                </>
+                            );
+                        }
+
                         const toggleColorClass = conversation.autoReplyEnabled
                             ? 'bg-accent'
                             : 'bg-muted';
