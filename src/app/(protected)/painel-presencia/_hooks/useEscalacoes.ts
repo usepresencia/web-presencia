@@ -7,7 +7,7 @@ import type {
     EscalationListItemDTO,
     ListEscalationsQueryDTO,
 } from '@/api/presencia-policies';
-import { handleError } from '@/lib/errors/handler';
+import { handleError, showToast } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
 
 type LoadError = 'forbidden' | 'error' | null;
@@ -82,8 +82,21 @@ export function useEscalacoes() {
                     fromProfessional: true,
                 });
                 if (selectedId) await selectEscalation(selectedId);
+                return true;
             } catch (err) {
-                handleError(err, { toast: true });
+                const isWindowExpired =
+                    err instanceof Error && err.message.includes('A janela de 24h');
+                if (isWindowExpired) {
+                    showToast({
+                        title: 'Janela de 24h expirada',
+                        message:
+                            'Abra a conversa no chat pra enviar um template aprovado e reabrir o atendimento.',
+                        variant: 'warning',
+                    });
+                } else {
+                    handleError(err, { toast: true });
+                }
+                return false;
             } finally {
                 setSendingReply(false);
             }

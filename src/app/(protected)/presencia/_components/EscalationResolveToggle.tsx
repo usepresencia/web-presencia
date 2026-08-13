@@ -50,6 +50,11 @@ export function EscalationResolveToggle({
                     type="button"
                     onClick={() => escalationReplied && setModalOpen(true)}
                     disabled={!escalationReplied}
+                    title={
+                        !escalationReplied
+                            ? 'Responda ao cliente para liberar a resolução'
+                            : undefined
+                    }
                     className="focus:ring-accent bg-muted relative inline-flex h-5 w-9 items-center rounded-full transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed"
                 >
                     <span className="bg-card inline-block h-3 w-3 translate-x-1 transform rounded-full transition-transform" />

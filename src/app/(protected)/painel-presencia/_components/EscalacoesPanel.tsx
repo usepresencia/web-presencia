@@ -3,6 +3,7 @@
 import type { EscalationReason, EscalationStatus } from '@/api/presencia-policies';
 import { Button } from '@/lib/ui/button';
 import { ChevronDown, ChevronUp, Loader2, LockKeyhole, Send } from 'lucide-react';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { EscalationResolveToggle } from '../../presencia/_components/EscalationResolveToggle';
 import { useEscalacoes } from '../_hooks/useEscalacoes';
@@ -61,8 +62,8 @@ export function EscalacoesPanel() {
 
     const handleSendReply = async () => {
         if (!detail || !replyText.trim()) return;
-        await sendReply(detail.conversationId, replyText);
-        setReplyText('');
+        const success = await sendReply(detail.conversationId, replyText);
+        if (success) setReplyText('');
     };
 
     const handleFilter = (status: EscalationStatus | '', reason: EscalationReason | '') => {
@@ -228,9 +229,17 @@ export function EscalacoesPanel() {
                                                 <div className="space-y-4">
                                                     {/* Histórico */}
                                                     <div>
-                                                        <h4 className="text-foreground mb-2 text-sm font-semibold">
-                                                            Histórico da conversa
-                                                        </h4>
+                                                        <div className="mb-2 flex items-center justify-between">
+                                                            <h4 className="text-foreground text-sm font-semibold">
+                                                                Histórico da conversa
+                                                            </h4>
+                                                            <Link
+                                                                href={`/presencia/${detail.conversationId}`}
+                                                                className="text-accent text-xs hover:underline"
+                                                            >
+                                                                Abrir no chat
+                                                            </Link>
+                                                        </div>
                                                         <div className="space-y-2">
                                                             {detail.conversationHistory.map(
                                                                 (msg, i) => {
