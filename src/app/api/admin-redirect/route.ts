@@ -11,11 +11,11 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
     }
 
-    // Require an explicit INTERNAL_ADMIN or INTERNAL_SUPPORT platformRole.
+    // Require an explicit INTERNAL_ADMIN, INTERNAL_SUPPORT or COPYWRITE platformRole.
     // isInternalUser() has a fallback for stale cookies (isPlatformUser without platformRole)
     // that would incorrectly admit INTERNAL_BILLING users whose pre-deploy sessions lack the field.
     const role = session.user.platformRole;
-    if (role !== 'INTERNAL_ADMIN' && role !== 'INTERNAL_SUPPORT') {
+    if (role !== 'INTERNAL_ADMIN' && role !== 'INTERNAL_SUPPORT' && role !== 'COPYWRITE') {
         return new Response('Forbidden', { status: 403 });
     }
 

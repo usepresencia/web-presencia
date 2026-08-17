@@ -24,9 +24,15 @@ export function LoginRightPanel() {
     const searchParams = useSearchParams();
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
+    const isCopywriter = user?.platformRole === 'COPYWRITE';
 
     useEffect(() => {
         if (isLoading) return;
+        // Copywriters nunca veem a UI do web-presencia, redireciona direto pro admin console.
+        if (isAuthenticated && isCopywriter) {
+            window.location.href = '/api/admin-redirect';
+            return;
+        }
         // Internal users always land on TenantSelector to choose tenant or admin panel.
         if (!isInternal && isAuthenticated && currentTenantId && !isFirstLogin) {
             router.replace('/dashboard');
@@ -43,9 +49,10 @@ export function LoginRightPanel() {
         needsPasswordSetup,
         router,
         isInternal,
+        isCopywriter,
     ]);
 
-    if (isLoading) {
+    if (isLoading || (isAuthenticated && isCopywriter)) {
         return (
             <div className="flex w-full max-w-md items-center justify-center py-12">
                 <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
