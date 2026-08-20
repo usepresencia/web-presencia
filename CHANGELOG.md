@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.25](https://github.com/useagendaflow/web-presencia/compare/v0.0.24...v0.0.25) (2026-08-20)
+
+### Bug Fixes
+
+- **security:** atualiza Next.js e React para corrigir RCE crítico (CVE-2025-55182) ([c5b9270](https://github.com/useagendaflow/web-presencia/commit/c5b9270e2f8f4fad19946c7ab43e4f9e36e0de1a))
+
 ### [0.0.24](https://github.com/useagendaflow/web-presencia/compare/v0.0.23...v0.0.24) (2026-08-13)
 
 ### Features
