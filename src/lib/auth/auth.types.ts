@@ -1,7 +1,7 @@
 // src/lib/auth/auth.types.ts
 
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
-export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING';
+export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING' | 'COPYWRITE';
 
 export interface ApiSessionSuccess {
     user: {
