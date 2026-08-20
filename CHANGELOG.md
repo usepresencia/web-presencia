@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.26](https://github.com/useagendaflow/web-presencia/compare/v0.0.25...v0.0.26) (2026-08-20)
+
+### Features
+
+- **auth:** role COPYWRITE com redirecionamento automático pro admin console ([a56f978](https://github.com/useagendaflow/web-presencia/commit/a56f9782e4db83a9f2a85615ad732a5898c8a39c))
+
+### Bug Fixes
+
+- **auth:** isInternalUser reconhece platformRole COPYWRITE ([fa5579c](https://github.com/useagendaflow/web-presencia/commit/fa5579cab4b8cfe73b9273e50c809d20331970a9))
+
 ### [0.0.25](https://github.com/useagendaflow/web-presencia/compare/v0.0.24...v0.0.25) (2026-08-20)
 
 ### Bug Fixes
