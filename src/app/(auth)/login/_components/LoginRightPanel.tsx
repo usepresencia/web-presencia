@@ -25,12 +25,18 @@ export function LoginRightPanel() {
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
     const isCopywriter = user?.platformRole === 'COPYWRITE';
+    const isOuvidoria = user?.ouvidoriaAccess === true;
 
     useEffect(() => {
         if (isLoading) return;
         // Copywriters nunca veem a UI do web-presencia, redireciona direto pro admin console.
         if (isAuthenticated && isCopywriter) {
             window.location.href = '/api/admin-redirect';
+            return;
+        }
+        // Funcionários da ouvidoria nunca veem a UI do web-presencia, redireciona pro ouvidoria-municipal.
+        if (isAuthenticated && isOuvidoria) {
+            window.location.href = '/api/ouvidoria-redirect';
             return;
         }
         // Internal users always land on TenantSelector to choose tenant or admin panel.
@@ -50,9 +56,10 @@ export function LoginRightPanel() {
         router,
         isInternal,
         isCopywriter,
+        isOuvidoria,
     ]);
 
-    if (isLoading || (isAuthenticated && isCopywriter)) {
+    if (isLoading || (isAuthenticated && (isCopywriter || isOuvidoria))) {
         return (
             <div className="flex w-full max-w-md items-center justify-center py-12">
                 <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
