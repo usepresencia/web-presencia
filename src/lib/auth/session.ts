@@ -122,6 +122,7 @@ export function mapApiResponseToSessionInfo(
         avatarUrl: api.user.avatarUrl ?? undefined,
         isPlatformUser: api.user.isPlatformUser ?? false,
         platformRole: api.user.platformRole ?? null,
+        ouvidoriaAccess: api.user.ouvidoriaAccess ?? false,
     };
 
     const activeTenants = tenants.filter(t => t.isActive);

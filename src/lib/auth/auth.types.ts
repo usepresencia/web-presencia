@@ -13,6 +13,7 @@ export interface ApiSessionSuccess {
         isFounder: boolean;
         isPlatformUser?: boolean;
         platformRole?: PlatformRole | null;
+        ouvidoriaAccess?: boolean;
     };
     tenants: Array<{
         tenantId: string;
@@ -39,6 +40,7 @@ export interface User {
     avatarUrl?: string;
     isPlatformUser?: boolean;
     platformRole?: PlatformRole | null;
+    ouvidoriaAccess?: boolean;
 }
 
 export interface Tenant {
