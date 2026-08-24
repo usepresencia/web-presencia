@@ -19,13 +19,14 @@ import { SetupPasswordForm } from './SetupPasswordForm';
 import { TenantSelector } from './TenantSelector';
 
 export function LoginRightPanel() {
-    const { isAuthenticated, currentTenantId, isLoading, isFirstLogin, user } = useAuth();
+    const { isAuthenticated, currentTenantId, isLoading, isFirstLogin, user, sessionInfo } =
+        useAuth();
     const router = useRouter();
     const searchParams = useSearchParams();
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
     const isCopywriter = user?.platformRole === 'COPYWRITE';
-    const isOuvidoria = user?.ouvidoriaAccess === true;
+    const isOuvidoria = sessionInfo?.tenants.some(t => t.plan === 'ouvidoria') === true;
 
     useEffect(() => {
         if (isLoading) return;

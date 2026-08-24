@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
     }
 
-    if (!session.user.ouvidoriaAccess) {
+    if (!session.tenants.some(t => t.plan === 'ouvidoria')) {
         return new Response('Forbidden', { status: 403 });
     }
 
