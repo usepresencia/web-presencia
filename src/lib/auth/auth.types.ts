@@ -13,7 +13,6 @@ export interface ApiSessionSuccess {
         isFounder: boolean;
         isPlatformUser?: boolean;
         platformRole?: PlatformRole | null;
-        ouvidoriaAccess?: boolean;
     };
     tenants: Array<{
         tenantId: string;
@@ -22,6 +21,7 @@ export interface ApiSessionSuccess {
         role: MembershipRole;
         isActive: boolean;
         joinedAt: string | null;
+        plan: string | null;
     }>;
     isFirstLogin: boolean;
 }
@@ -40,7 +40,6 @@ export interface User {
     avatarUrl?: string;
     isPlatformUser?: boolean;
     platformRole?: PlatformRole | null;
-    ouvidoriaAccess?: boolean;
 }
 
 export interface Tenant {
@@ -51,6 +50,7 @@ export interface Tenant {
     role: MembershipRole;
     isActive: boolean;
     joinedAt?: string;
+    plan: string | null;
 }
 
 /** Client-facing session data — no token. */

@@ -113,6 +113,7 @@ export function mapApiResponseToSessionInfo(
         role: t.role,
         isActive: t.isActive,
         joinedAt: t.joinedAt ?? undefined,
+        plan: t.plan ?? null,
     }));
 
     const user: User = {
@@ -122,7 +123,6 @@ export function mapApiResponseToSessionInfo(
         avatarUrl: api.user.avatarUrl ?? undefined,
         isPlatformUser: api.user.isPlatformUser ?? false,
         platformRole: api.user.platformRole ?? null,
-        ouvidoriaAccess: api.user.ouvidoriaAccess ?? false,
     };
 
     const activeTenants = tenants.filter(t => t.isActive);
