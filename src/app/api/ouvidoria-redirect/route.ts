@@ -1,4 +1,5 @@
 import { firebaseRefreshToken } from '@/api/auth';
+import { hasOuvidoriaPlan } from '@/lib/auth/auth.utils';
 import { COOKIE_REFRESH, getSession } from '@/lib/auth/session';
 import { clientEnv } from '@/lib/config/env.client';
 import { cookies } from 'next/headers';
@@ -11,7 +12,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
     }
 
-    if (!session.tenants.some(t => t.plan === 'ouvidoria')) {
+    if (!hasOuvidoriaPlan(session.user, session.tenants)) {
         return new Response('Forbidden', { status: 403 });
     }
 

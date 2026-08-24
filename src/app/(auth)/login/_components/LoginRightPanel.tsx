@@ -10,7 +10,7 @@
 
 'use client';
 
-import { isInternalUser } from '@/lib/auth/auth.utils';
+import { hasOuvidoriaPlan, isInternalUser } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
@@ -26,7 +26,7 @@ export function LoginRightPanel() {
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
     const isCopywriter = user?.platformRole === 'COPYWRITE';
-    const isOuvidoria = sessionInfo?.tenants.some(t => t.plan === 'ouvidoria') === true;
+    const isOuvidoria = hasOuvidoriaPlan(user, sessionInfo?.tenants);
 
     useEffect(() => {
         if (isLoading) return;

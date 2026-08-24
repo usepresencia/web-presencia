@@ -77,3 +77,24 @@ export function isInternalUser(user: User | null): boolean {
     // BILLING cookie, which resolves on next login.
     return user?.isPlatformUser === true;
 }
+
+/**
+ * Indica se a sessão pertence a um tenant com plano ouvidoria.
+ *
+ * Plataforma/internos são excluídos de propósito: o endpoint de bootstrap de sessão
+ * retorna todos os tenants do banco para usuários internos (INTERNAL_ADMIN,
+ * INTERNAL_SUPPORT, etc), não apenas os tenants dos quais o usuário é membro. Sem essa
+ * checagem, a existência do tenant da Prefeitura (plan: 'ouvidoria') faria qualquer
+ * usuário interno ser redirecionado para o app da ouvidoria a cada login.
+ *
+ * @param user - Usuário atual (client User ou server Session/SessionInfo user).
+ * @param tenants - Lista de tenants da sessão.
+ * @returns true se algum tenant tem plan === 'ouvidoria' e o usuário não é da plataforma.
+ */
+export function hasOuvidoriaPlan(
+    user: User | null | undefined,
+    tenants: Tenant[] | undefined,
+): boolean {
+    if (user?.isPlatformUser === true) return false;
+    return tenants?.some(t => t.plan === 'ouvidoria') === true;
+}
