@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.29](https://github.com/useagendaflow/web-presencia/compare/v0.0.28...v0.0.29) (2026-08-25)
+
+### Features
+
+- add cross-app logout endpoint ([5006fe6](https://github.com/useagendaflow/web-presencia/commit/5006fe6f1745cea7b5f20b5052ce0408d0199b24))
+
 ### [0.0.28](https://github.com/useagendaflow/web-presencia/compare/v0.0.27...v0.0.28) (2026-08-25)
 
 ### Bug Fixes
