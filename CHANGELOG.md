@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.27](https://github.com/useagendaflow/web-presencia/compare/v0.0.26...v0.0.27) (2026-08-25)
+
+### Features
+
+- add the ouvidoria-redirect route ([435ff15](https://github.com/useagendaflow/web-presencia/commit/435ff158871ad8a3ce6dcf38ebdfbbd4a2f98df2))
+- **auth:** redirect ouvidoria staff to the ouvidoria-redirect route on login ([6d16b27](https://github.com/useagendaflow/web-presencia/commit/6d16b27fe1f4c9169d1d28354cb21172b91249aa))
+- **auth:** thread ouvidoriaAccess through the session mapper ([ec3b616](https://github.com/useagendaflow/web-presencia/commit/ec3b616ea5fb44a255f77d68ddc29ee94ea0b8ef))
+- carry the tenant plan through the session, drop ouvidoriaAccess ([4e5838d](https://github.com/useagendaflow/web-presencia/commit/4e5838d506e04792e8fcfbd1c9dc0d7ee51bafe5))
+- **config:** add NEXT_PUBLIC_OUVIDORIA_DOMAIN ([0a94f9a](https://github.com/useagendaflow/web-presencia/commit/0a94f9a41348de5f7e05a93c1c49d435f4db421b))
+
+### Bug Fixes
+
+- exclude platform users from ouvidoria redirect check ([8b08b74](https://github.com/useagendaflow/web-presencia/commit/8b08b7417d0dcc2be593c2c82be8a3b1a46ae040))
+- narrow tenant plan field to closed PlanCode union ([4f5985a](https://github.com/useagendaflow/web-presencia/commit/4f5985a1716b84331a0d35ca63ed8352c69b1299))
+- redirect to ouvidoria-municipal based on tenant plan, not a claim ([74f8ab6](https://github.com/useagendaflow/web-presencia/commit/74f8ab6f0f3769179543e89c3cbd8399f471ef57))
+
 ### [0.0.26](https://github.com/useagendaflow/web-presencia/compare/v0.0.25...v0.0.26) (2026-08-20)
 
 ### Features
