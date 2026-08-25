@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.30](https://github.com/useagendaflow/web-presencia/compare/v0.0.29...v0.0.30) (2026-08-25)
+
+### Bug Fixes
+
+- use APP_DOMAIN instead of raw request origin in redirect routes ([5d8ede9](https://github.com/useagendaflow/web-presencia/commit/5d8ede9b3605e1835eca45a372912857818fe814))
+
 ### [0.0.29](https://github.com/useagendaflow/web-presencia/compare/v0.0.28...v0.0.29) (2026-08-25)
 
 ### Features
