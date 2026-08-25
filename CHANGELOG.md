@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.28](https://github.com/useagendaflow/web-presencia/compare/v0.0.27...v0.0.28) (2026-08-25)
+
+### Bug Fixes
+
+- wire NEXT_PUBLIC_OUVIDORIA_DOMAIN into build so /api/ouvidoria-redirect works ([2495cde](https://github.com/useagendaflow/web-presencia/commit/2495cde1b6e5ea6a2c5e43a45515567ffa763a28))
+
 ### [0.0.27](https://github.com/useagendaflow/web-presencia/compare/v0.0.26...v0.0.27) (2026-08-25)
 
 ### Features
