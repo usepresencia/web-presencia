@@ -2,6 +2,7 @@ import { firebaseRefreshToken } from '@/api/auth';
 import { hasOuvidoriaPlan } from '@/lib/auth/auth.utils';
 import { COOKIE_REFRESH, getSession } from '@/lib/auth/session';
 import { clientEnv } from '@/lib/config/env.client';
+import { getSiteOrigin } from '@/lib/config/siteOrigin';
 import { cookies } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
 
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
     const session = await getSession();
 
     if (!session) {
-        return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
+        return NextResponse.redirect(new URL('/login', getSiteOrigin(request)));
     }
 
     if (!hasOuvidoriaPlan(session.user, session.tenants)) {

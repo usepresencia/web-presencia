@@ -1,6 +1,7 @@
 import { firebaseRefreshToken } from '@/api/auth';
 import { COOKIE_REFRESH, getSession } from '@/lib/auth/session';
 import { clientEnv } from '@/lib/config/env.client';
+import { getSiteOrigin } from '@/lib/config/siteOrigin';
 import { cookies } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
 
@@ -8,7 +9,7 @@ export async function GET(request: NextRequest) {
     const session = await getSession();
 
     if (!session) {
-        return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
+        return NextResponse.redirect(new URL('/login', getSiteOrigin(request)));
     }
 
     // Require an explicit INTERNAL_ADMIN, INTERNAL_SUPPORT or COPYWRITE platformRole.

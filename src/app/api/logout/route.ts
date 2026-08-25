@@ -1,4 +1,5 @@
 import { clearSessionCookies } from '@/lib/auth/session';
+import { getSiteOrigin } from '@/lib/config/siteOrigin';
 import { type NextRequest, NextResponse } from 'next/server';
 
 // Cross-app logout entrypoint: reachable via a plain browser navigation (unlike
@@ -8,5 +9,5 @@ import { type NextRequest, NextResponse } from 'next/server';
 // instead of just their own local session cookie.
 export async function GET(request: NextRequest) {
     await clearSessionCookies();
-    return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
+    return NextResponse.redirect(new URL('/login', getSiteOrigin(request)));
 }
