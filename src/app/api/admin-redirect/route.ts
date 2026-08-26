@@ -39,8 +39,13 @@ export async function GET(request: NextRequest) {
         // The admin app will reject it if it's expired.
     }
 
-    const callbackUrl = new URL('/api/auth/callback', clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN);
-    callbackUrl.searchParams.set('token', freshToken);
+    // Token vai no fragmento da URL (#token=...), não na query string: o
+    // navegador nunca envia o fragmento ao servidor, então o ID token do
+    // Firebase não vaza pra logs de acesso nem trafega entre domínios ao
+    // atravessar de web.presencia.com.br pra admin.presencia.com.br. A
+    // página /sso-callback do destino lê o fragmento no cliente.
+    const callbackUrl = new URL('/sso-callback', clientEnv.NEXT_PUBLIC_ADMIN_DOMAIN);
+    callbackUrl.hash = `token=${freshToken}`;
 
     return NextResponse.redirect(callbackUrl.toString(), { status: 302 });
 }
