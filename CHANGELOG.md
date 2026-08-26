@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.32](https://github.com/useagendaflow/web-presencia/compare/v0.0.31...v0.0.32) (2026-08-26)
+
+### Bug Fixes
+
+- move SSO handoff token from URL query to fragment ([8682330](https://github.com/useagendaflow/web-presencia/commit/868233009ac33d522100a975ecdb2262f9587396))
+
 ### [0.0.31](https://github.com/useagendaflow/web-presencia/compare/v0.0.30...v0.0.31) (2026-08-25)
 
 ### Bug Fixes
