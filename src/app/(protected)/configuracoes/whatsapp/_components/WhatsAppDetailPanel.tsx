@@ -11,15 +11,30 @@ import type {
     WhatsAppMessagingTier,
     WhatsAppQualityRating,
 } from '@/api/whatsapp';
+import { formatApiDateLong, formatRelativeTime } from '@/app/(protected)/_utils/format-api-date';
 import { cn } from '@/lib/ui/_utils/cn';
 import { Button } from '@/lib/ui/button';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
+import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
-import { ArrowRight, Check, Smartphone } from 'lucide-react';
+import {
+    ArrowRight,
+    Check,
+    ExternalLink,
+    MoreVertical,
+    RefreshCw,
+    Smartphone,
+    Star,
+    Trash2,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { WizardStep } from '../_hooks/useWhatsAppConnections';
+import { WhatsAppConnectionSelector } from './WhatsAppConnectionSelector';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
 import { WhatsAppQrCodeMock } from './WhatsAppQrCodeMock';
+
+const META_BUSINESS_MANAGER_URL = 'https://business.facebook.com/wa/manage/phone-numbers/';
 
 const QUALITY_TONE: Record<WhatsAppQualityRating, { label: string; dot: string; text: string }> = {
     high: { label: 'Alta qualidade', dot: 'bg-success', text: 'text-success' },
@@ -101,6 +116,12 @@ function WizardStepper({ current }: { current: 1 | 2 }) {
 
 interface WhatsAppDetailPanelProps {
     connections: WhatsAppConnectionListItem[];
+    selectedId: string | null;
+    onSelect: (id: string) => void;
+    onSetDefault: (id: string) => void;
+    onDelete: (id: string) => void;
+    onRefresh: () => void;
+    refreshing: boolean;
     isAddMode: boolean;
     wizardStep: WizardStep;
     resultMessage: string;
@@ -130,17 +151,14 @@ function statusLabel(status: string): string {
     return map[status] ?? status;
 }
 
-function detectedModeLabel(mode: string): string {
-    const map: Record<string, string> = {
-        coexistence: 'Coexistência (mesmo número do app WhatsApp Business)',
-        cloud_api: 'Exclusivo Cloud API',
-        unknown: 'Ainda não identificado',
-    };
-    return map[mode] ?? mode;
-}
-
 export function WhatsAppDetailPanel({
     connections,
+    selectedId,
+    onSelect,
+    onSetDefault,
+    onDelete,
+    onRefresh,
+    refreshing,
     isAddMode,
     wizardStep,
     resultMessage,
@@ -156,6 +174,9 @@ export function WhatsAppDetailPanel({
     onSelectMethod,
 }: WhatsAppDetailPanelProps) {
     const [showQrMock, setShowQrMock] = useState(false);
+    const [connectionToDelete, setConnectionToDelete] = useState<WhatsAppConnectionListItem | null>(
+        null,
+    );
 
     // Wizard reinicia (startAddMode/exitAddMode) sempre zerando selectedMethod —
     // usa esse sinal pra também sair da tela de QR Code, senão reabrir o fluxo
@@ -166,7 +187,7 @@ export function WhatsAppDetailPanel({
 
     if (connections.length === 0 && !isAddMode) {
         return (
-            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border shadow-sm">
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
                     <div className="relative mb-2">
                         <div className="bg-success/20 absolute inset-0 -z-10 animate-pulse rounded-3xl blur-2xl" />
@@ -208,7 +229,7 @@ export function WhatsAppDetailPanel({
     if (isAddMode) {
         if (wizardStep === 'method') {
             return (
-                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
                     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
                         <WizardStepper current={1} />
                         <h3 className="text-foreground mt-5 text-lg font-semibold">
@@ -254,7 +275,7 @@ export function WhatsAppDetailPanel({
 
         if (wizardStep === 'result') {
             return (
-                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
                     <WizardStepper current={2} />
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                         <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
@@ -287,17 +308,168 @@ export function WhatsAppDetailPanel({
 
     if (selectedConnection) {
         return (
-            <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                <div className="px-4 pt-4 pb-0 sm:px-6">
-                    <h3 className="text-foreground text-lg font-semibold">Detalhes da conexão</h3>
-                    <p className="text-muted-foreground mt-1 text-sm">Informações desta conexão.</p>
-                    <div
-                        className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
-                        aria-hidden
-                    />
+            <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
+                <div className="flex items-start justify-between gap-4 px-4 pt-4 sm:px-6">
+                    <div className="flex items-start gap-3">
+                        <div className="relative shrink-0">
+                            <div className="bg-success-muted flex h-12 w-12 items-center justify-center rounded-2xl">
+                                <WhatsAppIcon className="text-success h-6 w-6" />
+                            </div>
+                            {selectedConnection.status === 'connected' && (
+                                <span className="bg-success ring-card absolute -right-1 -bottom-1 flex h-4 w-4 items-center justify-center rounded-full ring-2">
+                                    <Check className="h-2.5 w-2.5 text-white" strokeWidth={3} />
+                                </span>
+                            )}
+                        </div>
+                        <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                                {connections.length > 1 ? (
+                                    <WhatsAppConnectionSelector
+                                        connections={connections}
+                                        selectedId={selectedId}
+                                        onSelect={onSelect}
+                                    />
+                                ) : (
+                                    <h3 className="text-foreground text-lg font-semibold">
+                                        {selectedConnection.displayName ??
+                                            selectedConnection.phoneNumberMasked}
+                                    </h3>
+                                )}
+                                <span
+                                    className={cn(
+                                        'rounded-full px-2 py-0.5 text-xs font-medium',
+                                        selectedConnection.status === 'connected'
+                                            ? 'bg-success-muted text-success'
+                                            : 'bg-muted text-muted-foreground',
+                                    )}
+                                >
+                                    {statusLabel(selectedConnection.status)}
+                                </span>
+                                <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-medium">
+                                    {connectionTypeLabel(selectedConnection.connectionType)}
+                                </span>
+                            </div>
+                            <p className="text-muted-foreground mt-0.5 text-sm">
+                                {selectedConnection.phoneNumberMasked}
+                            </p>
+                        </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={onRefresh}
+                            disabled={refreshing}
+                            title="Atualizar dados da Meta"
+                            className="border-primary/15 hover:bg-muted flex h-9 w-9 items-center justify-center rounded-full border disabled:opacity-50"
+                        >
+                            <RefreshCw className={cn('h-4 w-4', refreshing && 'animate-spin')} />
+                        </button>
+                        <a
+                            href={META_BUSINESS_MANAGER_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border-primary/15 hover:bg-muted rounded-full border px-3 py-1.5 text-sm font-medium"
+                        >
+                            Gerenciar
+                        </a>
+                        <DropdownMenu
+                            hideChevron
+                            triggerSize="icon"
+                            options={[
+                                ...(!selectedConnection.isDefault
+                                    ? [
+                                          {
+                                              label: 'Definir como padrão',
+                                              Icon: <Star className="h-4 w-4" />,
+                                              onClick: () => onSetDefault(selectedConnection.id),
+                                          },
+                                      ]
+                                    : []),
+                                {
+                                    label: 'Desconectar',
+                                    Icon: <Trash2 className="h-4 w-4" />,
+                                    onClick: () => setConnectionToDelete(selectedConnection),
+                                },
+                            ]}
+                        >
+                            <span className="border-primary/15 hover:bg-muted flex h-9 w-9 items-center justify-center rounded-full border">
+                                <MoreVertical className="h-4 w-4" />
+                            </span>
+                        </DropdownMenu>
+                    </div>
                 </div>
                 <div className="px-4 py-6 sm:px-8">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                        <div>
+                            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                                Conectado em
+                            </p>
+                            <p className="text-foreground mt-1 text-sm font-semibold">
+                                {formatApiDateLong(selectedConnection.connectedAt)}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                                Última sincronização
+                            </p>
+                            <p className="text-foreground mt-1 text-sm font-semibold">
+                                {selectedConnection.lastHealthCheckAt
+                                    ? formatRelativeTime(selectedConnection.lastHealthCheckAt)
+                                    : 'Nunca'}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                                Assinatura
+                            </p>
+                            <p className="text-foreground mt-1 text-sm font-semibold">
+                                {selectedConnection.planCode ?? 'Não disponível'}
+                            </p>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                                Bot
+                            </p>
+                            <p
+                                className={cn(
+                                    'mt-1 text-sm font-semibold',
+                                    selectedConnection.botActive
+                                        ? 'text-success'
+                                        : 'text-muted-foreground',
+                                )}
+                            >
+                                {selectedConnection.botActive === null
+                                    ? 'Não disponível'
+                                    : selectedConnection.botActive
+                                      ? 'Ativo'
+                                      : 'Inativo'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="border-primary/10 my-6 border-t" />
+
+                    <div className="flex items-center justify-between gap-4">
+                        <div>
+                            <h4 className="text-foreground font-semibold">Saúde do número</h4>
+                            <p className="text-muted-foreground text-xs">
+                                Dados retornados pela Meta
+                                {selectedConnection.lastHealthCheckAt &&
+                                    ` · atualizado ${formatRelativeTime(selectedConnection.lastHealthCheckAt)}`}
+                            </p>
+                        </div>
+                        <a
+                            href={META_BUSINESS_MANAGER_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border-primary/15 hover:bg-muted flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium"
+                        >
+                            Meta Business Manager
+                            <ExternalLink className="h-3 w-3" />
+                        </a>
+                    </div>
+
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                         <div className="border-primary/15 rounded-xl border p-4">
                             <p className="text-muted-foreground text-xs font-medium">Qualidade</p>
                             <div className="mt-1.5 flex items-center gap-2">
@@ -310,7 +482,7 @@ export function WhatsAppDetailPanel({
                                 />
                                 <span
                                     className={cn(
-                                        'text-sm font-medium',
+                                        'text-lg font-semibold',
                                         QUALITY_TONE[selectedConnection.qualityRating].text,
                                     )}
                                 >
@@ -337,94 +509,87 @@ export function WhatsAppDetailPanel({
                             </div>
                         </div>
                     </div>
-                    <div className="mt-6 space-y-4">
-                        <div>
-                            <p className="text-muted-foreground text-sm font-medium">Número</p>
-                            <p className="text-foreground">
-                                {selectedConnection.phoneNumberMasked}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm font-medium">Tipo</p>
-                            <p className="text-foreground">
-                                {connectionTypeLabel(selectedConnection.connectionType)}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm font-medium">
-                                Modo detectado
-                            </p>
-                            <p className="text-foreground">
-                                {detectedModeLabel(selectedConnection.detectedMode)}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm font-medium">Capacidades</p>
-                            <p className="text-foreground">
-                                {selectedConnection.canReceive
-                                    ? 'Recebe mensagens e responde na janela de 24h.'
-                                    : 'Ainda não recebe mensagens.'}
-                            </p>
-                            <p className="text-foreground">
-                                {selectedConnection.canSendBusinessInitiated
-                                    ? 'Envio de templates liberado.'
-                                    : 'Envio de templates bloqueado até resolver as pendências na Meta.'}
-                            </p>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm font-medium">Status</p>
-                            <p className="text-foreground">
-                                {statusLabel(selectedConnection.status)}
-                            </p>
-                        </div>
-                        {selectedConnection.displayName && (
-                            <div>
-                                <p className="text-muted-foreground text-sm font-medium">Nome</p>
-                                <p className="text-foreground">{selectedConnection.displayName}</p>
-                            </div>
-                        )}
-                        {(selectedConnection.blockers ?? []).length > 0 && (
-                            <div>
-                                <p className="text-muted-foreground text-sm font-medium">
-                                    Pendências na Meta
+
+                    {(selectedConnection.blockers ?? []).length > 0 && (
+                        <div className="mt-6">
+                            <div className="flex items-center justify-between">
+                                <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+                                    Warnings da Meta
                                 </p>
-                                <ul className="mt-2 space-y-3">
-                                    {(selectedConnection.blockers ?? []).map((blocker, index) => (
-                                        <li
-                                            key={`${blocker.code}-${index}`}
-                                            className="border-primary/15 rounded-lg border p-3"
-                                        >
-                                            <p className="text-foreground text-sm">
-                                                {blocker.message}
-                                            </p>
-                                            {blocker.solution && (
-                                                <p className="text-muted-foreground mt-1 text-sm">
-                                                    {blocker.solution}
-                                                </p>
-                                            )}
-                                            {blocker.actionUrl && (
-                                                <a
-                                                    href={blocker.actionUrl}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                    className="text-primary mt-1 inline-block text-sm underline"
-                                                >
-                                                    Resolver na Meta
-                                                </a>
-                                            )}
-                                        </li>
-                                    ))}
-                                </ul>
+                                <span className="bg-warning-muted text-warning rounded-full px-2 py-0.5 text-xs font-medium">
+                                    {(selectedConnection.blockers ?? []).length} alerta
+                                    {(selectedConnection.blockers ?? []).length > 1 ? 's' : ''}
+                                </span>
                             </div>
-                        )}
-                    </div>
+                            <ul className="mt-2 space-y-2">
+                                {(selectedConnection.blockers ?? []).map((blocker, index) => (
+                                    <li
+                                        key={`${blocker.code}-${index}`}
+                                        className={cn(
+                                            'rounded-lg border p-3',
+                                            blocker.entity === 'BUSINESS' ||
+                                                blocker.entity === 'APP'
+                                                ? 'border-destructive/20 bg-destructive/5'
+                                                : 'border-warning/20 bg-warning-muted/40',
+                                        )}
+                                    >
+                                        <p className="text-foreground text-sm font-medium">
+                                            {blocker.message}
+                                        </p>
+                                        {blocker.solution && (
+                                            <p className="text-muted-foreground mt-1 text-sm">
+                                                {blocker.solution}
+                                            </p>
+                                        )}
+                                        {blocker.actionUrl && (
+                                            <a
+                                                href={blocker.actionUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-primary mt-1 inline-block text-sm underline"
+                                            >
+                                                Resolver na Meta
+                                            </a>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {selectedConnection.displayName && (
+                        <div className="mt-6">
+                            <p className="text-muted-foreground text-sm font-medium">Nome</p>
+                            <p className="text-foreground">{selectedConnection.displayName}</p>
+                        </div>
+                    )}
                 </div>
+                <ConfirmationDialog
+                    open={!!connectionToDelete}
+                    onOpenChange={open => !open && setConnectionToDelete(null)}
+                    title="Desconectar número?"
+                    description={
+                        connectionToDelete
+                            ? `Desconectar ${connectionToDelete.phoneNumberMasked}? Você poderá reconectar depois.`
+                            : ''
+                    }
+                    confirmLabel="Desconectar"
+                    cancelLabel="Cancelar"
+                    onConfirm={() => {
+                        if (connectionToDelete) {
+                            onDelete(connectionToDelete.id);
+                            setConnectionToDelete(null);
+                        }
+                    }}
+                    variant="destructive"
+                    icon={<Trash2 className="opacity-80" size={16} strokeWidth={2} />}
+                />
             </div>
         );
     }
 
     return (
-        <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+        <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
             <div className="flex flex-1 items-center justify-center p-8">
                 <p className="text-muted-foreground">
                     Selecione uma conexão ou adicione um número.

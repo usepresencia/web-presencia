@@ -36,6 +36,7 @@ export function useWhatsAppConnections() {
     const [resultStatus, setResultStatus] = useState<ResultStatus>('idle');
     const [resultMessage, setResultMessage] = useState<string>('');
     const [selectedMethod, setSelectedMethod] = useState<'coex' | 'embedded_signup' | null>(null);
+    const [refreshing, setRefreshing] = useState(false);
 
     const fetchConnections = useCallback(async () => {
         try {
@@ -165,6 +166,19 @@ export function useWhatsAppConnections() {
         [fetchConnections, selectedId],
     );
 
+    const refreshSelected = useCallback(async () => {
+        if (!selectedId || selectedId.startsWith(DEV_SIMULATED_ID_PREFIX)) return;
+        setRefreshing(true);
+        try {
+            const updated = await refreshWhatsAppConnectionAction(selectedId);
+            setConnections(prev => prev.map(c => (c.id === updated.id ? updated : c)));
+        } catch (err) {
+            handleError(err, { toast: true, message: WhatsAppMessages.loadError });
+        } finally {
+            setRefreshing(false);
+        }
+    }, [selectedId]);
+
     const handleEmbeddedSignupSuccess = useCallback(
         async (payload: {
             code: string;
@@ -253,5 +267,7 @@ export function useWhatsAppConnections() {
         fetchConnections,
         selectedMethod,
         setSelectedMethod,
+        refreshing,
+        refreshSelected,
     };
 }

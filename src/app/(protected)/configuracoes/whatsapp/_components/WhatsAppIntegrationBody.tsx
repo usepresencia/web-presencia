@@ -10,7 +10,6 @@
 import { useCallback } from 'react';
 import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
-import { WhatsAppConnectionsSidebar } from './WhatsAppConnectionsSidebar';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
@@ -34,6 +33,8 @@ export function WhatsAppIntegrationBody() {
         handleEmbeddedSignupSuccess,
         selectedMethod,
         setSelectedMethod,
+        refreshing,
+        refreshSelected,
     } = useWhatsAppConnections();
 
     const {
@@ -82,20 +83,35 @@ export function WhatsAppIntegrationBody() {
     }
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:flex-row">
-            {connections.length > 0 && (
-                <WhatsAppConnectionsSidebar
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            {connections.length > 0 && !isAddMode && (
+                <div className="flex items-center justify-between px-1 pb-3">
+                    <div>
+                        <h2 className="text-foreground text-xl font-semibold">
+                            WhatsApp conectado
+                        </h2>
+                        <p className="text-muted-foreground text-sm">
+                            Gerencie seus números e os templates aprovados pela Meta.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={startAddMode}
+                        className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
+                    >
+                        + Adicionar número
+                    </button>
+                </div>
+            )}
+            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border shadow-sm">
+                <WhatsAppDetailPanel
                     connections={connections}
                     selectedId={selectedId}
                     onSelect={handleSelect}
                     onSetDefault={handleSetDefault}
                     onDelete={handleDelete}
-                    onAddConnection={startAddMode}
-                />
-            )}
-            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border border-l-0 shadow-sm">
-                <WhatsAppDetailPanel
-                    connections={connections}
+                    onRefresh={refreshSelected}
+                    refreshing={refreshing}
                     isAddMode={isAddMode}
                     wizardStep={wizardStep}
                     resultMessage={resultMessage}
