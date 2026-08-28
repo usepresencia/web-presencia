@@ -105,6 +105,10 @@ export function WhatsAppIntegrationBody() {
     }
 
     const showTabs = connections.length > 0 && !isAddMode;
+    // Templates são um recurso da API oficial da Meta — conexões via QR Code
+    // (Evolution API) não têm WABA real, então a aba nem faz sentido existir.
+    const templatesAvailable = selectedConnection?.connectionType !== 'coex';
+    const effectiveSubTab: SubTab = templatesAvailable ? subTab : 'numbers';
 
     return (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
@@ -119,7 +123,7 @@ export function WhatsAppIntegrationBody() {
                                 Gerencie seus números e os templates aprovados pela Meta.
                             </p>
                         </div>
-                        {subTab === 'numbers' && (
+                        {effectiveSubTab === 'numbers' && (
                             <button
                                 type="button"
                                 onClick={startAddMode}
@@ -130,7 +134,7 @@ export function WhatsAppIntegrationBody() {
                         )}
                     </div>
                 )}
-                {showTabs && (
+                {showTabs && templatesAvailable && (
                     <div className="border-border/60 bg-muted mx-4 mt-4 inline-flex w-fit items-center gap-1 rounded-2xl border p-1 sm:mx-6">
                         {(
                             [
@@ -138,7 +142,7 @@ export function WhatsAppIntegrationBody() {
                                 { key: 'templates' as const, label: 'Templates', icon: FileText },
                             ] as const
                         ).map(({ key, label, icon: Icon }) => {
-                            const active = subTab === key;
+                            const active = effectiveSubTab === key;
                             return (
                                 <button
                                     key={key}
@@ -170,7 +174,7 @@ export function WhatsAppIntegrationBody() {
                         })}
                     </div>
                 )}
-                {(isAddMode || !showTabs || subTab === 'numbers') && (
+                {(isAddMode || !showTabs || effectiveSubTab === 'numbers') && (
                     <WhatsAppDetailPanel
                         connections={connections}
                         selectedId={selectedId}
@@ -197,7 +201,7 @@ export function WhatsAppIntegrationBody() {
                         onEditTemplate={() => setSubTab('templates')}
                     />
                 )}
-                {showTabs && subTab === 'templates' && (
+                {showTabs && templatesAvailable && effectiveSubTab === 'templates' && (
                     <WhatsAppTemplatesPanel
                         templates={templates}
                         isLoading={templatesLoading}

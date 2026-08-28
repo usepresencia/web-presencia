@@ -191,12 +191,13 @@ export function useWhatsAppConnections() {
             // com "Falha ao autenticar com Meta"). Fabrica a conexão só no estado
             // local, pra exercitar a UI sem depender do backend/Meta.
             if (payload.code === DEV_SIMULATION_CODE) {
+                const uniqueSuffix = Date.now().toString().slice(-4);
                 const fake: WhatsAppConnectionListItem = {
                     id: `${DEV_SIMULATED_ID_PREFIX}${Date.now()}`,
                     connectionType: payload.connection_type ?? 'embedded_signup',
                     detectedMode: 'unknown',
                     phoneNumberMasked: '+55 11 9****-0000 (simulado)',
-                    displayName: 'Conexão simulada (dev)',
+                    displayName: `Conexão simulada (dev) #${uniqueSuffix}`,
                     isDefault: connections.length === 0,
                     status: 'connected',
                     canReceive: true,

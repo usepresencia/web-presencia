@@ -93,7 +93,7 @@ export function DropdownMenu({
                     {options?.length ? (
                         options.map((option, index) => (
                             <motion.button
-                                key={option.label}
+                                key={`${option.label}-${index}`}
                                 type="button"
                                 role="menuitem"
                                 initial={{ opacity: 0, x: 4 }}

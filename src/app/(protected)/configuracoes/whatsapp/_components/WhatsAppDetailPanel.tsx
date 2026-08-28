@@ -657,14 +657,16 @@ export function WhatsAppDetailPanel({
                                         className={cn('h-4 w-4', refreshing && 'animate-spin')}
                                     />
                                 </button>
-                                <a
-                                    href={META_BUSINESS_MANAGER_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="border-primary/15 bg-card hover:bg-muted rounded-xl border px-4 py-2.5 text-sm font-medium"
-                                >
-                                    Gerenciar
-                                </a>
+                                {selectedConnection.connectionType !== 'coex' && (
+                                    <a
+                                        href={META_BUSINESS_MANAGER_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="border-primary/15 bg-card hover:bg-muted rounded-xl border px-4 py-2.5 text-sm font-medium"
+                                    >
+                                        Gerenciar
+                                    </a>
+                                )}
                                 <DropdownMenu
                                     hideChevron
                                     triggerSize="icon"
