@@ -141,3 +141,18 @@ export async function deleteWhatsAppTemplate(
 ): Promise<void> {
     return apiDelete(`/whatsapp/templates/${id}`, headers);
 }
+
+export interface WhatsAppDashboardStats {
+    conversationsToday: number;
+    conversationsDeltaPct: number | null;
+    appointmentsToday: number;
+    appointmentsDeltaPct: number | null;
+    avgResponseTimeSeconds: number | null;
+    avgResponseTimeDeltaPct: number | null;
+}
+
+export async function getWhatsAppDashboardStats(
+    headers: Record<string, string>,
+): Promise<WhatsAppDashboardStats> {
+    return apiGet<WhatsAppDashboardStats>('/whatsapp/dashboard-stats', headers);
+}

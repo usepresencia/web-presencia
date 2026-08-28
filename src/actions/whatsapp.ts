@@ -6,16 +6,23 @@ import {
     deleteWhatsAppConnection,
     deleteWhatsAppTemplate,
     getWhatsAppConnections,
+    getWhatsAppDashboardStats,
     getWhatsAppTemplates,
     refreshWhatsAppConnection,
     setDefaultWhatsAppConnection,
     type CreateWhatsAppTemplateBody,
     type PostWhatsAppConnectionBody,
     type WhatsAppConnectionListItem,
+    type WhatsAppDashboardStats,
     type WhatsAppTemplate,
 } from '@/api/whatsapp';
 import { requireSession } from '@/lib/auth/session';
 import { buildHeaders } from './_client';
+
+export async function getWhatsAppDashboardStatsAction(): Promise<WhatsAppDashboardStats> {
+    const session = await requireSession();
+    return getWhatsAppDashboardStats(buildHeaders(session));
+}
 
 export async function getWhatsAppConnectionsAction(): Promise<WhatsAppConnectionListItem[]> {
     const session = await requireSession();

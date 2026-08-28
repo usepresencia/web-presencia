@@ -8,6 +8,7 @@
 
 import type {
     WhatsAppConnectionListItem,
+    WhatsAppDashboardStats,
     WhatsAppMessagingTier,
     WhatsAppQualityRating,
     WhatsAppTemplate,
@@ -66,6 +67,45 @@ function QualityTrendBadge({ trend }: { trend: 'up' | 'down' | 'stable' | null }
             <Icon className="h-3 w-3" />
             {label} em relação a ontem
         </p>
+    );
+}
+
+function formatResponseTime(seconds: number): string {
+    if (seconds < 60) return `${seconds}s`;
+    const minutes = Math.floor(seconds / 60);
+    const rest = seconds % 60;
+    return rest > 0 ? `${minutes}m ${rest}s` : `${minutes}m`;
+}
+
+function DashboardStatCard({
+    label,
+    value,
+    deltaPct,
+}: {
+    label: string;
+    value: string;
+    deltaPct: number | null;
+}) {
+    return (
+        <div className="border-primary/15 bg-card rounded-xl border p-4 shadow-sm">
+            <div className="flex items-center justify-between">
+                <p className="text-muted-foreground text-xs font-medium">{label}</p>
+                {deltaPct !== null && (
+                    <span
+                        className={cn(
+                            'rounded-full px-1.5 py-0.5 text-xs font-medium',
+                            deltaPct >= 0
+                                ? 'bg-success-muted text-success'
+                                : 'bg-destructive/10 text-destructive',
+                        )}
+                    >
+                        {deltaPct > 0 ? '+' : ''}
+                        {deltaPct}%
+                    </span>
+                )}
+            </div>
+            <p className="text-foreground mt-1 text-xl font-semibold">{value}</p>
+        </div>
     );
 }
 
@@ -172,6 +212,7 @@ interface WhatsAppDetailPanelProps {
     selectedMethod: 'coex' | 'embedded_signup' | null;
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
     pausedTemplates: WhatsAppTemplate[];
+    dashboardStats: WhatsAppDashboardStats | null;
 }
 
 function connectionTypeLabel(type: string): string {
@@ -210,6 +251,7 @@ export function WhatsAppDetailPanel({
     selectedMethod,
     onSelectMethod,
     pausedTemplates,
+    dashboardStats,
 }: WhatsAppDetailPanelProps) {
     const [showQrMock, setShowQrMock] = useState(false);
     const [connectionToDelete, setConnectionToDelete] = useState<WhatsAppConnectionListItem | null>(
@@ -347,6 +389,29 @@ export function WhatsAppDetailPanel({
     if (selectedConnection) {
         return (
             <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
+                {dashboardStats && (
+                    <div className="grid grid-cols-1 gap-3 px-4 pt-4 sm:grid-cols-3 sm:px-6">
+                        <DashboardStatCard
+                            label="Conversas hoje"
+                            value={dashboardStats.conversationsToday.toLocaleString('pt-BR')}
+                            deltaPct={dashboardStats.conversationsDeltaPct}
+                        />
+                        <DashboardStatCard
+                            label="Agendamentos"
+                            value={dashboardStats.appointmentsToday.toLocaleString('pt-BR')}
+                            deltaPct={dashboardStats.appointmentsDeltaPct}
+                        />
+                        <DashboardStatCard
+                            label="Tempo médio de resposta"
+                            value={
+                                dashboardStats.avgResponseTimeSeconds !== null
+                                    ? formatResponseTime(dashboardStats.avgResponseTimeSeconds)
+                                    : 'Sem dado ainda'
+                            }
+                            deltaPct={dashboardStats.avgResponseTimeDeltaPct}
+                        />
+                    </div>
+                )}
                 <div className="flex items-start justify-between gap-4 px-4 pt-4 sm:px-6">
                     <div className="flex items-start gap-3">
                         <div className="relative shrink-0">

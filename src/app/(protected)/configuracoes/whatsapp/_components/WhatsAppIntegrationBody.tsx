@@ -10,6 +10,7 @@
 import { useCallback } from 'react';
 import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
+import { useWhatsAppDashboardStats } from '../_hooks/useWhatsAppDashboardStats';
 import { useWhatsAppTemplates } from '../_hooks/useWhatsAppTemplates';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
@@ -55,6 +56,8 @@ export function WhatsAppIntegrationBody() {
     } = useWhatsAppTemplates();
 
     const pausedTemplates = templates.filter(t => t.status === 'PAUSED' || t.status === 'DISABLED');
+
+    const dashboardStats = useWhatsAppDashboardStats();
 
     // QR Code via Evolution API ainda não tem backend real — a "leitura" é só
     // uma tela de exemplo, e "conectar" reusa o mesmo caminho de fabricação
@@ -139,6 +142,7 @@ export function WhatsAppIntegrationBody() {
                     selectedMethod={selectedMethod}
                     onSelectMethod={setSelectedMethod}
                     pausedTemplates={pausedTemplates}
+                    dashboardStats={dashboardStats}
                 />
                 {connections.length > 0 && !isAddMode && (
                     <>
