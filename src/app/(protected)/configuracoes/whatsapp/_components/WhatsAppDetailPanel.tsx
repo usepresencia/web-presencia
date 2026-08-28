@@ -139,6 +139,10 @@ function formatResponseTime(seconds: number): string {
     return rest > 0 ? `${minutes}m ${rest}s` : `${minutes}m`;
 }
 
+function capitalize(text: string): string {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function DashboardStatCard({
     icon: Icon,
     tone,
@@ -703,15 +707,15 @@ export function WhatsAppDetailPanel({
                             />
                             <MetaRow
                                 label="Última sincronização"
-                                value={
+                                value={capitalize(
                                     selectedConnection.lastHealthCheckAt
                                         ? formatRelativeTime(selectedConnection.lastHealthCheckAt)
-                                        : 'Nunca'
-                                }
+                                        : 'nunca',
+                                )}
                             />
                             <MetaRow
                                 label="Assinatura"
-                                value={selectedConnection.planCode ?? 'Não disponível'}
+                                value={capitalize(selectedConnection.planCode ?? 'não disponível')}
                             />
                             <MetaRow
                                 label="Bot"
