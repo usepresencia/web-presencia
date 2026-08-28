@@ -10,7 +10,16 @@
 
 import { cn } from '@/lib/ui/_utils/cn';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
-import { Bot, Check, QrCode, ShieldCheck, Smartphone, Wallet, type LucideIcon } from 'lucide-react';
+import {
+    Bot,
+    Check,
+    MessageCircle,
+    QrCode,
+    ShieldCheck,
+    Smartphone,
+    Wallet,
+    type LucideIcon,
+} from 'lucide-react';
 
 type Method = 'coex' | 'embedded_signup';
 
@@ -37,10 +46,10 @@ const OPTIONS: {
     {
         key: 'embedded_signup',
         icon: Smartphone,
-        badgeIcon: Bot,
+        badgeIcon: MessageCircle,
         title: 'Conectar com a API oficial da Meta',
         description:
-            'Durante a conexão você escolhe: manter o WhatsApp Business no celular (coexistência) ou registrar um número novo dedicado ao Presencia.',
+            'Durante a conexão você escolhe: manter o WhatsApp Business no celular ou registrar um número novo dedicado ao Presencia.',
         badge: 'Recomendado',
         badgeTone: 'success',
         verified: true,
