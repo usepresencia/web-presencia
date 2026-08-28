@@ -1,16 +1,10 @@
 'use client';
 
-import {
-    createWhatsAppTemplateAction,
-    deleteWhatsAppTemplateAction,
-    getWhatsAppTemplatesAction,
-} from '@/actions/whatsapp';
 import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
-import { handleError, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { Loader2, Trash2 } from 'lucide-react';
-import { type FormEvent, useCallback, useEffect, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 
 type Category = 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
 
@@ -20,74 +14,46 @@ const CATEGORY_LABELS: Record<Category, string> = {
     AUTHENTICATION: 'Autenticação',
 };
 
-export function WhatsAppTemplatesPanel() {
-    const [templates, setTemplates] = useState<WhatsAppTemplate[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isDeleting, setIsDeleting] = useState<string | null>(null);
-    const [unavailable, setUnavailable] = useState(false);
+interface WhatsAppTemplatesPanelProps {
+    templates: WhatsAppTemplate[];
+    isLoading: boolean;
+    unavailable: boolean;
+    creating: boolean;
+    deletingId: string | null;
+    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<boolean>;
+    onDelete: (id: string) => void;
+}
 
+export function WhatsAppTemplatesPanel({
+    templates,
+    isLoading,
+    unavailable,
+    creating,
+    deletingId,
+    onCreate,
+    onDelete,
+}: WhatsAppTemplatesPanelProps) {
     const [name, setName] = useState('');
     const [wabaId, setWabaId] = useState('');
     const [category, setCategory] = useState<Category>('UTILITY');
     const [language, setLanguage] = useState('pt_BR');
     const [bodyText, setBodyText] = useState('');
 
-    const load = useCallback(async () => {
-        try {
-            const data = await getWhatsAppTemplatesAction();
-            setTemplates(data);
-        } catch (err) {
-            const error = err as Error & { status?: number };
-            if (error.status === 403) {
-                setUnavailable(true);
-            } else {
-                handleError(err, { toast: true });
-            }
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        load();
-    }, [load]);
-
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-        setIsSubmitting(true);
-        try {
-            const body: CreateWhatsAppTemplateBody = {
-                name,
-                language,
-                category,
-                waba_id: wabaId,
-                bodyText: bodyText || undefined,
-            };
-            const created = await createWhatsAppTemplateAction(body);
-            setTemplates(prev => [...prev, created]);
-            showToast({ title: 'Template cadastrado', message: name, variant: 'success' });
+        const ok = await onCreate({
+            name,
+            language,
+            category,
+            waba_id: wabaId,
+            bodyText: bodyText || undefined,
+        });
+        if (ok) {
             setName('');
             setWabaId('');
             setCategory('UTILITY');
             setLanguage('pt_BR');
             setBodyText('');
-        } catch (err) {
-            handleError(err, { toast: true });
-        } finally {
-            setIsSubmitting(false);
-        }
-    };
-
-    const handleDelete = async (id: string) => {
-        setIsDeleting(id);
-        try {
-            await deleteWhatsAppTemplateAction(id);
-            setTemplates(prev => prev.filter(t => t.id !== id));
-        } catch (err) {
-            handleError(err, { toast: true });
-        } finally {
-            setIsDeleting(null);
         }
     };
 
@@ -105,7 +71,10 @@ export function WhatsAppTemplatesPanel() {
     return (
         <>
             <div className="px-4 pt-4 pb-0 sm:px-6">
-                <h3 className="text-foreground text-lg font-semibold">Templates de Mensagem</h3>
+                <h3 className="text-foreground text-lg font-semibold">
+                    Templates de Mensagem
+                    {!isLoading && templates.length > 0 && ` (${templates.length})`}
+                </h3>
                 <p className="text-muted-foreground mt-1 text-sm">
                     Gerencie os templates aprovados para iniciar conversas via WhatsApp.
                 </p>
@@ -148,6 +117,7 @@ export function WhatsAppTemplatesPanel() {
                                             </p>
                                             <p className="text-muted-foreground text-xs">
                                                 {t.language} · {t.category}
+                                                {t.status && ` · ${t.status}`}
                                             </p>
                                             {t.bodyText && (
                                                 <p className="text-muted-foreground mt-0.5 truncate text-xs">
@@ -157,12 +127,12 @@ export function WhatsAppTemplatesPanel() {
                                         </div>
                                         <button
                                             type="button"
-                                            disabled={isDeleting === t.id}
-                                            onClick={() => handleDelete(t.id)}
+                                            disabled={deletingId === t.id}
+                                            onClick={() => onDelete(t.id)}
                                             className="text-muted-foreground hover:text-destructive ml-3 shrink-0 transition-colors disabled:opacity-50"
                                             title="Remover"
                                         >
-                                            {isDeleting === t.id ? (
+                                            {deletingId === t.id ? (
                                                 <Loader2 className="h-4 w-4 animate-spin" />
                                             ) : (
                                                 <Trash2 className="h-4 w-4" />
@@ -275,14 +245,8 @@ export function WhatsAppTemplatesPanel() {
                                         className="border-input bg-background placeholder:text-muted-foreground focus-visible:ring-ring w-full rounded-md border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
                                     />
                                 </div>
-                                <Button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                    className="self-start"
-                                >
-                                    {isSubmitting && (
-                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    )}
+                                <Button type="submit" disabled={creating} className="self-start">
+                                    {creating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                     Cadastrar
                                 </Button>
                             </form>
