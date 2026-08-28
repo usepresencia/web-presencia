@@ -7,6 +7,7 @@
 
 'use client';
 
+import { cn } from '@/lib/ui/_utils/cn';
 import { ArrowRight, Bell, Calendar, Mail } from 'lucide-react';
 
 const WHATSAPP_SVG = (
@@ -60,9 +61,9 @@ const SECTIONS: {
 ];
 
 const TONE_BG: Record<'success' | 'info' | 'primary', string> = {
-    success: 'bg-success/15',
-    info: 'bg-info/15',
-    primary: 'bg-primary/15',
+    success: 'bg-success-muted text-success',
+    info: 'bg-info-muted text-info',
+    primary: 'bg-primary/15 text-primary',
 };
 
 export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSidebarProps) {
@@ -104,31 +105,39 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
                                     key={section.id}
                                     type="button"
                                     onClick={() => onSelect(section.id)}
-                                    className={`flex w-full items-center gap-3 rounded-xl border bg-white p-4 text-left transition-all duration-200 ${
+                                    className={cn(
+                                        'group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-200',
                                         isSelected
-                                            ? 'border-primary/50 bg-primary/5'
-                                            : 'border-border-light hover:scale-[1.02]'
-                                    }`}
+                                            ? 'border-primary/40 bg-card ring-primary/20 shadow-(--shadow-elevated) ring-1'
+                                            : 'border-border-light bg-card/60 hover:border-border hover:bg-card hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
+                                    )}
                                 >
                                     <span
-                                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONE_BG[section.tone]}`}
+                                        className={cn(
+                                            'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform',
+                                            TONE_BG[section.tone],
+                                            isSelected && 'scale-105',
+                                        )}
                                     >
                                         {section.icon}
                                     </span>
                                     <span className="min-w-0 flex-1">
-                                        <span className="text-foreground block font-semibold">
+                                        <span className="text-foreground block text-[15px] font-semibold">
                                             {section.label}
                                         </span>
-                                        <span className="text-muted-foreground block truncate text-xs">
+                                        <span className="text-muted-foreground mt-0.5 block truncate text-xs">
                                             {section.description}
                                         </span>
                                     </span>
-                                    {isSelected && (
-                                        <ArrowRight
-                                            className="text-primary h-4 w-4 shrink-0"
-                                            aria-hidden
-                                        />
-                                    )}
+                                    <ArrowRight
+                                        className={cn(
+                                            'h-4 w-4 shrink-0 transition-all',
+                                            isSelected
+                                                ? 'text-primary translate-x-0 opacity-100'
+                                                : 'text-muted-foreground -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100',
+                                        )}
+                                        aria-hidden
+                                    />
                                 </button>
                             );
                         })}

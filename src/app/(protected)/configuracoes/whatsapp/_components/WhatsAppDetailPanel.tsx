@@ -75,8 +75,11 @@ export function WhatsAppDetailPanel({
         return (
             <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
-                    <div className="bg-success/15 flex h-20 w-20 items-center justify-center rounded-2xl shadow-sm">
-                        <WhatsAppIcon className="text-success h-10 w-10" />
+                    <div className="relative mb-2">
+                        <div className="bg-success/20 absolute inset-0 -z-10 animate-pulse rounded-3xl blur-2xl" />
+                        <div className="bg-success-muted flex h-20 w-20 items-center justify-center rounded-2xl shadow-sm">
+                            <WhatsAppIcon className="text-success h-10 w-10" />
+                        </div>
                     </div>
                     <h2 className="text-foreground max-w-md text-xl font-semibold text-balance">
                         Conecte seu primeiro número WhatsApp para o Presencia começar a trabalhar.
@@ -88,7 +91,7 @@ export function WhatsAppDetailPanel({
                     <Button
                         type="button"
                         onClick={onStartAdd}
-                        className="bg-primary-gradient text-primary-foreground mt-2 gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground mt-2 gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:opacity-90"
                     >
                         Conectar seu primeiro número WhatsApp
                         <ArrowRight className="h-4 w-4" />
