@@ -44,6 +44,11 @@ export interface WhatsAppConnectionListItem {
     /** business_verification_status cru da Meta (ex.: 'verified', 'not_verified'). Null se nunca consultado. */
     businessVerificationStatus: string | null;
     messagingTier: WhatsAppMessagingTier | null;
+    connectedAt: string;
+    /** Entitlement.plan do tenant. Null se o tenant não tem entitlement configurado. */
+    planCode: string | null;
+    /** AssistantProfile.isActive do perfil padrão do tenant. Null se não há perfil default. */
+    botActive: boolean | null;
 }
 
 export interface WhatsAppConnectionsResponse {

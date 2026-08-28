@@ -192,6 +192,9 @@ export function useWhatsAppConnections() {
                     qualityRating: 'high',
                     businessVerificationStatus: 'verified',
                     messagingTier: { current: 1_000, next: 10_000, usedToday: 47 },
+                    connectedAt: new Date().toISOString(),
+                    planCode: 'pro',
+                    botActive: true,
                 };
                 setConnections(prev => [...prev, fake]);
                 setIsAddMode(false);
