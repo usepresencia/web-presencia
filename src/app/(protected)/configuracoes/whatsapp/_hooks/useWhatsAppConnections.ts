@@ -17,9 +17,13 @@ import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
+import { DEV_SIMULATION_CODE } from './useMetaEmbeddedSignup';
 
 export type WizardStep = 'method' | 'result';
 export type ResultStatus = 'idle' | 'success' | 'error';
+
+/** Prefixo dos ids fabricados pelo dev bypass — nunca existem no backend real. */
+const DEV_SIMULATED_ID_PREFIX = 'dev-simulated-';
 
 export function useWhatsAppConnections() {
     const [connections, setConnections] = useState<WhatsAppConnectionListItem[]>([]);
@@ -71,7 +75,7 @@ export function useWhatsAppConnections() {
 
     // Ao abrir o detalhe de uma conexão, re-consulta o status fresco na Meta.
     useEffect(() => {
-        if (!selectedId) return;
+        if (!selectedId || selectedId.startsWith(DEV_SIMULATED_ID_PREFIX)) return;
         let cancelled = false;
         refreshWhatsAppConnectionAction(selectedId)
             .then(updated => {
@@ -162,6 +166,31 @@ export function useWhatsAppConnections() {
             phone_number_id: string;
             connection_type?: 'coex' | 'embedded_signup';
         }) => {
+            // Dev bypass: esse "code" nunca existiu de verdade na Meta, então não
+            // adianta chamar o backend real (ele tentaria trocar o code e falharia
+            // com "Falha ao autenticar com Meta"). Fabrica a conexão só no estado
+            // local, pra exercitar a UI sem depender do backend/Meta.
+            if (payload.code === DEV_SIMULATION_CODE) {
+                const fake: WhatsAppConnectionListItem = {
+                    id: `${DEV_SIMULATED_ID_PREFIX}${Date.now()}`,
+                    connectionType: payload.connection_type ?? 'embedded_signup',
+                    detectedMode: 'unknown',
+                    phoneNumberMasked: '+55 11 9****-0000 (simulado)',
+                    displayName: 'Conexão simulada (dev)',
+                    isDefault: connections.length === 0,
+                    status: 'connected',
+                    canReceive: true,
+                    canSendBusinessInitiated: true,
+                    blockers: [],
+                    lastHealthCheckAt: new Date().toISOString(),
+                };
+                setConnections(prev => [...prev, fake]);
+                setSelectedId(fake.id);
+                setResultStatus('success');
+                setResultMessage('Conexão simulada (dev) — não foi persistida no backend.');
+                setWizardStep('result');
+                return;
+            }
             try {
                 await createWhatsAppConnectionAction(payload);
                 showToast({
@@ -180,7 +209,7 @@ export function useWhatsAppConnections() {
                 setWizardStep('result');
             }
         },
-        [fetchConnections],
+        [fetchConnections, connections.length],
     );
 
     const selectedConnection = selectedId

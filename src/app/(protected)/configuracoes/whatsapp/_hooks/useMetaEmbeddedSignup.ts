@@ -12,6 +12,13 @@ import { getMetaAppId, getMetaConfigId } from '@/lib/config/env.client';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+/**
+ * Sentinela do payload simulado (dev bypass) — useWhatsAppConnections usa esse
+ * mesmo valor pra reconhecer que não deve chamar o backend real (que tentaria
+ * validar esse "code" com a Meta de verdade e sempre falharia).
+ */
+export const DEV_SIMULATION_CODE = 'dev-simulation-code';
+
 export interface EmbeddedSignupSuccessPayload {
     code: string;
     waba_id: string;
@@ -73,7 +80,7 @@ export function useMetaEmbeddedSignup(
         setError(null);
         onSuccessRef
             .current({
-                code: 'dev-simulation-code',
+                code: DEV_SIMULATION_CODE,
                 waba_id: 'dev-waba-id',
                 phone_number_id: 'dev-phone-number-id',
                 connection_type: connectionType,
