@@ -8,7 +8,7 @@
 
 import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { Button } from '@/lib/ui/button';
-import { Check, Smartphone } from 'lucide-react';
+import { ArrowRight, Check, Smartphone } from 'lucide-react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -74,24 +74,36 @@ export function WhatsAppDetailPanel({
     if (connections.length === 0 && !isAddMode) {
         return (
             <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
-                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-                    <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-xl">
-                        <WhatsAppIcon className="text-success h-8 w-8" />
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
+                    <div className="bg-success/15 flex h-20 w-20 items-center justify-center rounded-2xl shadow-sm">
+                        <WhatsAppIcon className="text-success h-10 w-10" />
                     </div>
-                    <p className="text-muted-foreground text-center">
+                    <h2 className="text-foreground max-w-md text-xl font-semibold text-balance">
                         Conecte seu primeiro número WhatsApp para o Presencia começar a trabalhar.
-                    </p>
-                    <p className="text-muted-foreground text-center text-sm">
-                        Escolha entre usar o mesmo número do WhatsApp Business ou com um número
+                    </h2>
+                    <p className="text-muted-foreground max-w-md text-sm">
+                        Escolha entre usar o mesmo número do WhatsApp Business ou um número
                         exclusivo para o Presencia.
                     </p>
                     <Button
                         type="button"
                         onClick={onStartAdd}
-                        className="bg-primary-gradient text-primary-foreground rounded-lg px-6 py-2.5 shadow-sm hover:opacity-90"
+                        className="bg-primary-gradient text-primary-foreground mt-2 gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-sm hover:opacity-90"
                     >
                         Conectar seu primeiro número WhatsApp
+                        <ArrowRight className="h-4 w-4" />
                     </Button>
+                    <div className="text-muted-foreground mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
+                        <span className="flex items-center gap-1.5">
+                            <Check className="text-success h-3.5 w-3.5" /> Seguro
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Check className="text-success h-3.5 w-3.5" /> Configuração em 2 min
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <Check className="text-success h-3.5 w-3.5" /> Sem cartão
+                        </span>
+                    </div>
                 </div>
             </div>
         );
