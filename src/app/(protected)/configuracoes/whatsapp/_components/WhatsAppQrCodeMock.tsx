@@ -155,9 +155,6 @@ export function WhatsAppQrCodeMock({
                     {loading ? 'Conectando…' : 'Simular leitura do QR Code'}
                 </button>
             </div>
-            <p className="text-muted-foreground mt-3 text-xs">
-                Tela de exemplo — a integração real com a Evolution API ainda vai ser implementada.
-            </p>
         </div>
     );
 }
