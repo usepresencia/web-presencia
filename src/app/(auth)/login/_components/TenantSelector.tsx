@@ -157,6 +157,15 @@ export function TenantSelector() {
                         Continuar
                     </button>
 
+                    <button
+                        type="button"
+                        onClick={() => logout()}
+                        className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                    >
+                        <LogOut className="h-4 w-4" aria-hidden="true" />
+                        Voltar
+                    </button>
+
                     {isInternal && (
                         <a
                             href="/api/admin-redirect"
