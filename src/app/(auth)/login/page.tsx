@@ -66,7 +66,9 @@ export default function LoginPage() {
 
                     <Suspense
                         fallback={
-                            <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
+                            <div className="flex w-full items-center justify-center py-12">
+                                <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
+                            </div>
                         }
                     >
                         <LoginRightPanel />
