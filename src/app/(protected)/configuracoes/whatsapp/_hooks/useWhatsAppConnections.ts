@@ -183,6 +183,9 @@ export function useWhatsAppConnections() {
                     canSendBusinessInitiated: true,
                     blockers: [],
                     lastHealthCheckAt: new Date().toISOString(),
+                    qualityRating: 'high',
+                    businessVerificationStatus: 'verified',
+                    messagingTier: { current: 1_000, next: 10_000, usedToday: 47 },
                 };
                 setConnections(prev => [...prev, fake]);
                 setSelectedId(fake.id);

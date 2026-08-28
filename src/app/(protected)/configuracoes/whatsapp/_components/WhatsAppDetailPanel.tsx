@@ -6,15 +6,69 @@
  */
 'use client';
 
-import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
+import type {
+    WhatsAppConnectionListItem,
+    WhatsAppMessagingTier,
+    WhatsAppQualityRating,
+} from '@/api/whatsapp';
 import { cn } from '@/lib/ui/_utils/cn';
 import { Button } from '@/lib/ui/button';
+import { VerifiedBadge } from '@/lib/ui/verified-badge';
 import { ArrowRight, Check, Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
 import { WhatsAppQrCodeMock } from './WhatsAppQrCodeMock';
+
+const QUALITY_TONE: Record<WhatsAppQualityRating, { label: string; dot: string; text: string }> = {
+    high: { label: 'Alta qualidade', dot: 'bg-success', text: 'text-success' },
+    medium: { label: 'Qualidade média', dot: 'bg-warning', text: 'text-warning' },
+    low: { label: 'Qualidade baixa', dot: 'bg-destructive', text: 'text-destructive' },
+    unknown: {
+        label: 'Ainda não avaliada',
+        dot: 'bg-muted-foreground/40',
+        text: 'text-muted-foreground',
+    },
+};
+
+function VerificationStat({ status }: { status: string | null }) {
+    if (status === 'verified') {
+        return <VerifiedBadge label="Negócio verificado" size="sm" />;
+    }
+    return <span className="text-muted-foreground text-sm">Não verificado</span>;
+}
+
+function MessagingLimitStat({ tier }: { tier: WhatsAppMessagingTier | null }) {
+    if (!tier) {
+        return <p className="text-muted-foreground text-sm">Ainda não disponível</p>;
+    }
+    if (tier.current === null) {
+        return (
+            <div>
+                <p className="text-foreground text-sm font-medium">Ilimitado</p>
+                <p className="text-muted-foreground text-xs">
+                    {tier.usedToday.toLocaleString('pt-BR')} conversas hoje
+                </p>
+            </div>
+        );
+    }
+    const pct = Math.min(100, Math.round((tier.usedToday / tier.current) * 100));
+    return (
+        <div>
+            <p className="text-foreground text-sm font-medium">
+                {tier.usedToday.toLocaleString('pt-BR')} de {tier.current.toLocaleString('pt-BR')}{' '}
+                hoje
+            </p>
+            <div className="bg-muted mt-1.5 h-1.5 w-full overflow-hidden rounded-full">
+                <div
+                    className="bg-primary h-full rounded-full transition-all"
+                    style={{ width: `${pct}%` }}
+                />
+            </div>
+        </div>
+    );
+}
 
 const STEPPER_LABELS = ['Tipo de conexão', 'Pronto'] as const;
 
@@ -265,7 +319,47 @@ export function WhatsAppDetailPanel({
                     />
                 </div>
                 <div className="px-4 py-6 sm:px-8">
-                    <div className="space-y-4">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div className="border-primary/15 rounded-xl border p-4">
+                            <p className="text-muted-foreground text-xs font-medium">Qualidade</p>
+                            <div className="mt-1.5 flex items-center gap-2">
+                                <span
+                                    className={cn(
+                                        'h-2 w-2 rounded-full',
+                                        QUALITY_TONE[selectedConnection.qualityRating].dot,
+                                    )}
+                                    aria-hidden
+                                />
+                                <span
+                                    className={cn(
+                                        'text-sm font-medium',
+                                        QUALITY_TONE[selectedConnection.qualityRating].text,
+                                    )}
+                                >
+                                    {QUALITY_TONE[selectedConnection.qualityRating].label}
+                                </span>
+                            </div>
+                        </div>
+                        <div className="border-primary/15 rounded-xl border p-4">
+                            <p className="text-muted-foreground text-xs font-medium">
+                                Verificação do negócio
+                            </p>
+                            <div className="mt-1.5">
+                                <VerificationStat
+                                    status={selectedConnection.businessVerificationStatus}
+                                />
+                            </div>
+                        </div>
+                        <div className="border-primary/15 rounded-xl border p-4">
+                            <p className="text-muted-foreground text-xs font-medium">
+                                Limite de mensagens
+                            </p>
+                            <div className="mt-1.5">
+                                <MessagingLimitStat tier={selectedConnection.messagingTier} />
+                            </div>
+                        </div>
+                    </div>
+                    <div className="mt-6 space-y-4">
                         <div>
                             <p className="text-muted-foreground text-sm font-medium">Número</p>
                             <p className="text-foreground">

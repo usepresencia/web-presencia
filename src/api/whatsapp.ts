@@ -18,6 +18,16 @@ export interface WhatsAppBlocker {
     actionUrl?: string;
 }
 
+export type WhatsAppQualityRating = 'high' | 'medium' | 'low' | 'unknown';
+
+export interface WhatsAppMessagingTier {
+    /** Limite atual de conversas iniciadas pelo negócio em 24h corridas. Null = ilimitado. */
+    current: number | null;
+    /** Próximo tier acima do atual. Null se já no topo ou tier não reconhecido. */
+    next: number | null;
+    usedToday: number;
+}
+
 export interface WhatsAppConnectionListItem {
     id: string;
     connectionType: WhatsAppConnectionType;
@@ -30,6 +40,10 @@ export interface WhatsAppConnectionListItem {
     canSendBusinessInitiated: boolean;
     blockers: WhatsAppBlocker[];
     lastHealthCheckAt?: string | null;
+    qualityRating: WhatsAppQualityRating;
+    /** business_verification_status cru da Meta (ex.: 'verified', 'not_verified'). Null se nunca consultado. */
+    businessVerificationStatus: string | null;
+    messagingTier: WhatsAppMessagingTier | null;
 }
 
 export interface WhatsAppConnectionsResponse {
