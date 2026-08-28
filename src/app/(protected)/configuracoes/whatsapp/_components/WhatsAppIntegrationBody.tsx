@@ -10,6 +10,7 @@
 import { useCallback } from 'react';
 import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
+import { useWhatsAppTemplates } from '../_hooks/useWhatsAppTemplates';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
@@ -42,6 +43,18 @@ export function WhatsAppIntegrationBody() {
         loading: launchLoading,
         error: launchError,
     } = useMetaEmbeddedSignup(handleEmbeddedSignupSuccess);
+
+    const {
+        templates,
+        isLoading: templatesLoading,
+        unavailable: templatesUnavailable,
+        creating: templateCreating,
+        deletingId: templateDeletingId,
+        createTemplate,
+        deleteTemplate,
+    } = useWhatsAppTemplates();
+
+    const pausedTemplates = templates.filter(t => t.status === 'PAUSED' || t.status === 'DISABLED');
 
     // QR Code via Evolution API ainda não tem backend real — a "leitura" é só
     // uma tela de exemplo, e "conectar" reusa o mesmo caminho de fabricação
@@ -125,11 +138,22 @@ export function WhatsAppIntegrationBody() {
                     onSimulateEvolutionConnection={simulateEvolutionConnection}
                     selectedMethod={selectedMethod}
                     onSelectMethod={setSelectedMethod}
+                    pausedTemplates={pausedTemplates}
                 />
                 {connections.length > 0 && !isAddMode && (
                     <>
                         <div className="border-primary/10 mx-4 border-t sm:mx-6" />
-                        <WhatsAppTemplatesPanel />
+                        <div id="whatsapp-templates-panel">
+                            <WhatsAppTemplatesPanel
+                                templates={templates}
+                                isLoading={templatesLoading}
+                                unavailable={templatesUnavailable}
+                                creating={templateCreating}
+                                deletingId={templateDeletingId}
+                                onCreate={createTemplate}
+                                onDelete={deleteTemplate}
+                            />
+                        </div>
                     </>
                 )}
             </div>

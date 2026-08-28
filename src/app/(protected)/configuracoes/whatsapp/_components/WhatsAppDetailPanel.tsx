@@ -10,6 +10,7 @@ import type {
     WhatsAppConnectionListItem,
     WhatsAppMessagingTier,
     WhatsAppQualityRating,
+    WhatsAppTemplate,
 } from '@/api/whatsapp';
 import { formatApiDateLong, formatRelativeTime } from '@/app/(protected)/_utils/format-api-date';
 import { cn } from '@/lib/ui/_utils/cn';
@@ -170,6 +171,7 @@ interface WhatsAppDetailPanelProps {
     onSimulateEvolutionConnection: () => void;
     selectedMethod: 'coex' | 'embedded_signup' | null;
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
+    pausedTemplates: WhatsAppTemplate[];
 }
 
 function connectionTypeLabel(type: string): string {
@@ -207,6 +209,7 @@ export function WhatsAppDetailPanel({
     onSimulateEvolutionConnection,
     selectedMethod,
     onSelectMethod,
+    pausedTemplates,
 }: WhatsAppDetailPanelProps) {
     const [showQrMock, setShowQrMock] = useState(false);
     const [connectionToDelete, setConnectionToDelete] = useState<WhatsAppConnectionListItem | null>(
@@ -549,18 +552,54 @@ export function WhatsAppDetailPanel({
                         </div>
                     </div>
 
-                    {(selectedConnection.blockers ?? []).length > 0 && (
+                    {((selectedConnection.blockers ?? []).length > 0 ||
+                        pausedTemplates.length > 0) && (
                         <div className="mt-6">
                             <div className="flex items-center justify-between">
                                 <p className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
                                     Warnings da Meta
                                 </p>
                                 <span className="bg-warning-muted text-warning rounded-full px-2 py-0.5 text-xs font-medium">
-                                    {(selectedConnection.blockers ?? []).length} alerta
-                                    {(selectedConnection.blockers ?? []).length > 1 ? 's' : ''}
+                                    {(selectedConnection.blockers ?? []).length +
+                                        pausedTemplates.length}{' '}
+                                    alerta
+                                    {(selectedConnection.blockers ?? []).length +
+                                        pausedTemplates.length >
+                                    1
+                                        ? 's'
+                                        : ''}
                                 </span>
                             </div>
                             <ul className="mt-2 space-y-2">
+                                {pausedTemplates.map(t => (
+                                    <li
+                                        key={t.id}
+                                        className="border-destructive/20 bg-destructive/5 rounded-lg border p-3"
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <p className="text-foreground text-sm font-medium">
+                                                Template {t.name}{' '}
+                                                {t.status === 'PAUSED' ? 'pausado' : 'desativado'}
+                                            </p>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    document
+                                                        .getElementById('whatsapp-templates-panel')
+                                                        ?.scrollIntoView({ behavior: 'smooth' })
+                                                }
+                                                className="border-primary/15 hover:bg-muted shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium"
+                                            >
+                                                Editar template
+                                            </button>
+                                        </div>
+                                        <p className="text-muted-foreground mt-1 text-sm">
+                                            A Meta {t.status === 'PAUSED' ? 'pausou' : 'desativou'}{' '}
+                                            este template. Ajuste o conteúdo e reenvie para
+                                            aprovação.
+                                        </p>
+                                    </li>
+                                ))}
                                 {(selectedConnection.blockers ?? []).map((blocker, index) => (
                                     <li
                                         key={`${blocker.code}-${index}`}
