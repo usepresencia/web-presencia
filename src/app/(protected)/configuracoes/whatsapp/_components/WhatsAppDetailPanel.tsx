@@ -725,197 +725,205 @@ export function WhatsAppDetailPanel({
                             />
                         </div>
 
-                        <div className="border-primary/10 bg-background/60 border-t px-5 py-5">
-                            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                                <div className="flex items-center gap-2.5">
-                                    <div
-                                        className={cn(
-                                            'flex h-8 w-8 items-center justify-center rounded-lg',
-                                            qualityTone.chip,
-                                        )}
+                        {selectedConnection.connectionType !== 'coex' && (
+                            <div className="border-primary/10 bg-background/60 border-t px-5 py-5">
+                                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div className="flex items-center gap-2.5">
+                                        <div
+                                            className={cn(
+                                                'flex h-8 w-8 items-center justify-center rounded-lg',
+                                                qualityTone.chip,
+                                            )}
+                                        >
+                                            <Activity className="h-4 w-4" strokeWidth={2.4} />
+                                        </div>
+                                        <div>
+                                            <p className="text-foreground text-sm font-semibold">
+                                                Saúde do número
+                                            </p>
+                                            <p className="text-muted-foreground text-[11px]">
+                                                Dados retornados pela Meta
+                                                {selectedConnection.lastHealthCheckAt &&
+                                                    ` · atualizado ${formatRelativeTime(selectedConnection.lastHealthCheckAt)}`}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <a
+                                        href={META_BUSINESS_MANAGER_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="border-primary/15 bg-card hover:bg-muted flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium"
                                     >
-                                        <Activity className="h-4 w-4" strokeWidth={2.4} />
-                                    </div>
-                                    <div>
-                                        <p className="text-foreground text-sm font-semibold">
-                                            Saúde do número
+                                        Meta Business Manager
+                                        <ExternalLink className="h-3 w-3" />
+                                    </a>
+                                </div>
+
+                                <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                                    <div className="border-primary/15 bg-card rounded-xl border p-3">
+                                        <div className="mb-1.5 flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <Gauge
+                                                    className={cn('h-3.5 w-3.5', qualityTone.icon)}
+                                                    strokeWidth={2.4}
+                                                />
+                                                <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
+                                                    Quality rating
+                                                </p>
+                                            </div>
+                                            <span
+                                                className={cn(
+                                                    'h-2 w-2 rounded-full ring-2',
+                                                    qualityTone.dot,
+                                                    qualityTone.ring,
+                                                )}
+                                            />
+                                        </div>
+                                        <p className="text-foreground text-lg font-semibold">
+                                            {QUALITY_TONE[selectedConnection.qualityRating].label}
                                         </p>
-                                        <p className="text-muted-foreground text-[11px]">
-                                            Dados retornados pela Meta
-                                            {selectedConnection.lastHealthCheckAt &&
-                                                ` · atualizado ${formatRelativeTime(selectedConnection.lastHealthCheckAt)}`}
+                                        <p className="text-muted-foreground mt-0.5 text-[11px]">
+                                            Baseado nos últimos 7 dias
                                         </p>
-                                    </div>
-                                </div>
-                                <a
-                                    href={META_BUSINESS_MANAGER_URL}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="border-primary/15 bg-card hover:bg-muted flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium"
-                                >
-                                    Meta Business Manager
-                                    <ExternalLink className="h-3 w-3" />
-                                </a>
-                            </div>
-
-                            <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                                <div className="border-primary/15 bg-card rounded-xl border p-3">
-                                    <div className="mb-1.5 flex items-center justify-between">
-                                        <div className="flex items-center gap-1.5">
-                                            <Gauge
-                                                className={cn('h-3.5 w-3.5', qualityTone.icon)}
-                                                strokeWidth={2.4}
-                                            />
-                                            <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
-                                                Quality rating
-                                            </p>
-                                        </div>
-                                        <span
-                                            className={cn(
-                                                'h-2 w-2 rounded-full ring-2',
-                                                qualityTone.dot,
-                                                qualityTone.ring,
-                                            )}
+                                        <QualityTrendBadge
+                                            trend={selectedConnection.qualityRatingTrend}
                                         />
                                     </div>
-                                    <p className="text-foreground text-lg font-semibold">
-                                        {QUALITY_TONE[selectedConnection.qualityRating].label}
-                                    </p>
-                                    <p className="text-muted-foreground mt-0.5 text-[11px]">
-                                        Baseado nos últimos 7 dias
-                                    </p>
-                                    <QualityTrendBadge
-                                        trend={selectedConnection.qualityRatingTrend}
-                                    />
-                                </div>
 
-                                <div className="border-primary/15 bg-card rounded-xl border p-3">
-                                    <div className="mb-1.5 flex items-center justify-between">
-                                        <div className="flex items-center gap-1.5">
-                                            <ShieldCheck
-                                                className={cn('h-3.5 w-3.5', verificationTone.icon)}
-                                                strokeWidth={2.4}
+                                    <div className="border-primary/15 bg-card rounded-xl border p-3">
+                                        <div className="mb-1.5 flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <ShieldCheck
+                                                    className={cn(
+                                                        'h-3.5 w-3.5',
+                                                        verificationTone.icon,
+                                                    )}
+                                                    strokeWidth={2.4}
+                                                />
+                                                <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
+                                                    Verificação da empresa
+                                                </p>
+                                            </div>
+                                            <span
+                                                className={cn(
+                                                    'h-2 w-2 rounded-full ring-2',
+                                                    verificationTone.dot,
+                                                    verificationTone.ring,
+                                                )}
                                             />
-                                            <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
-                                                Verificação da empresa
-                                            </p>
                                         </div>
-                                        <span
-                                            className={cn(
-                                                'h-2 w-2 rounded-full ring-2',
-                                                verificationTone.dot,
-                                                verificationTone.ring,
-                                            )}
+                                        <VerificationStat
+                                            status={selectedConnection.businessVerificationStatus}
                                         />
                                     </div>
-                                    <VerificationStat
-                                        status={selectedConnection.businessVerificationStatus}
-                                    />
-                                </div>
 
-                                <div className="border-primary/15 bg-card rounded-xl border p-3">
-                                    <div className="mb-1.5 flex items-center justify-between">
-                                        <div className="flex items-center gap-1.5">
-                                            <TrendingUp
-                                                className={cn('h-3.5 w-3.5', messagingTone.icon)}
-                                                strokeWidth={2.4}
+                                    <div className="border-primary/15 bg-card rounded-xl border p-3">
+                                        <div className="mb-1.5 flex items-center justify-between">
+                                            <div className="flex items-center gap-1.5">
+                                                <TrendingUp
+                                                    className={cn(
+                                                        'h-3.5 w-3.5',
+                                                        messagingTone.icon,
+                                                    )}
+                                                    strokeWidth={2.4}
+                                                />
+                                                <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
+                                                    Limite de mensagens
+                                                </p>
+                                            </div>
+                                            <span
+                                                className={cn(
+                                                    'h-2 w-2 rounded-full ring-2',
+                                                    messagingTone.dot,
+                                                    messagingTone.ring,
+                                                )}
                                             />
-                                            <p className="text-muted-foreground text-[11px] font-medium tracking-wider uppercase">
-                                                Limite de mensagens
-                                            </p>
                                         </div>
-                                        <span
-                                            className={cn(
-                                                'h-2 w-2 rounded-full ring-2',
-                                                messagingTone.dot,
-                                                messagingTone.ring,
-                                            )}
+                                        <MessagingLimitStat
+                                            tier={selectedConnection.messagingTier}
+                                            trendPct={selectedConnection.messagingUsageTrendPct}
                                         />
                                     </div>
-                                    <MessagingLimitStat
-                                        tier={selectedConnection.messagingTier}
-                                        trendPct={selectedConnection.messagingUsageTrendPct}
-                                    />
                                 </div>
-                            </div>
 
-                            <div className="space-y-2">
-                                <div className="flex items-center justify-between">
-                                    <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-                                        Warnings da Meta
-                                    </p>
-                                    {totalWarnings > 0 && (
-                                        <span className="bg-warning-muted text-warning rounded-full px-2 py-0.5 text-[10px] font-semibold">
-                                            {totalWarnings}{' '}
-                                            {totalWarnings === 1 ? 'alerta' : 'alertas'}
-                                        </span>
+                                <div className="space-y-2">
+                                    <div className="flex items-center justify-between">
+                                        <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+                                            Warnings da Meta
+                                        </p>
+                                        {totalWarnings > 0 && (
+                                            <span className="bg-warning-muted text-warning rounded-full px-2 py-0.5 text-[10px] font-semibold">
+                                                {totalWarnings}{' '}
+                                                {totalWarnings === 1 ? 'alerta' : 'alertas'}
+                                            </span>
+                                        )}
+                                    </div>
+
+                                    {totalWarnings === 0 ? (
+                                        <div
+                                            className={cn(
+                                                'flex items-center gap-3 rounded-xl border p-3',
+                                                HEALTH_TONE.success.soft,
+                                            )}
+                                        >
+                                            <Check
+                                                className={cn('h-4 w-4', HEALTH_TONE.success.icon)}
+                                                strokeWidth={3}
+                                            />
+                                            <p className="text-foreground text-sm">
+                                                Nenhum alerta ativo. Seu número está saudável.
+                                            </p>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            {pausedTemplates.map(t => (
+                                                <WarningItem
+                                                    key={t.id}
+                                                    tone="destructive"
+                                                    icon={CircleAlert}
+                                                    title={`Template ${t.name} ${t.status === 'PAUSED' ? 'pausado' : 'desativado'}`}
+                                                    description={`A Meta ${t.status === 'PAUSED' ? 'pausou' : 'desativou'} este template. Ajuste o conteúdo e reenvie para aprovação.`}
+                                                    action={{
+                                                        label: 'Editar template',
+                                                        onClick: onEditTemplate,
+                                                    }}
+                                                />
+                                            ))}
+                                            {(selectedConnection.blockers ?? []).map(
+                                                (blocker, index) => {
+                                                    const tone: HealthTone =
+                                                        blocker.entity === 'BUSINESS' ||
+                                                        blocker.entity === 'APP'
+                                                            ? 'destructive'
+                                                            : 'warning';
+                                                    return (
+                                                        <WarningItem
+                                                            key={`${blocker.code}-${index}`}
+                                                            tone={tone}
+                                                            icon={
+                                                                tone === 'destructive'
+                                                                    ? CircleAlert
+                                                                    : AlertTriangle
+                                                            }
+                                                            title={blocker.message}
+                                                            description={blocker.solution}
+                                                            action={
+                                                                blocker.actionUrl
+                                                                    ? {
+                                                                          label: 'Resolver na Meta',
+                                                                          href: blocker.actionUrl,
+                                                                      }
+                                                                    : undefined
+                                                            }
+                                                        />
+                                                    );
+                                                },
+                                            )}
+                                        </>
                                     )}
                                 </div>
-
-                                {totalWarnings === 0 ? (
-                                    <div
-                                        className={cn(
-                                            'flex items-center gap-3 rounded-xl border p-3',
-                                            HEALTH_TONE.success.soft,
-                                        )}
-                                    >
-                                        <Check
-                                            className={cn('h-4 w-4', HEALTH_TONE.success.icon)}
-                                            strokeWidth={3}
-                                        />
-                                        <p className="text-foreground text-sm">
-                                            Nenhum alerta ativo. Seu número está saudável.
-                                        </p>
-                                    </div>
-                                ) : (
-                                    <>
-                                        {pausedTemplates.map(t => (
-                                            <WarningItem
-                                                key={t.id}
-                                                tone="destructive"
-                                                icon={CircleAlert}
-                                                title={`Template ${t.name} ${t.status === 'PAUSED' ? 'pausado' : 'desativado'}`}
-                                                description={`A Meta ${t.status === 'PAUSED' ? 'pausou' : 'desativou'} este template. Ajuste o conteúdo e reenvie para aprovação.`}
-                                                action={{
-                                                    label: 'Editar template',
-                                                    onClick: onEditTemplate,
-                                                }}
-                                            />
-                                        ))}
-                                        {(selectedConnection.blockers ?? []).map(
-                                            (blocker, index) => {
-                                                const tone: HealthTone =
-                                                    blocker.entity === 'BUSINESS' ||
-                                                    blocker.entity === 'APP'
-                                                        ? 'destructive'
-                                                        : 'warning';
-                                                return (
-                                                    <WarningItem
-                                                        key={`${blocker.code}-${index}`}
-                                                        tone={tone}
-                                                        icon={
-                                                            tone === 'destructive'
-                                                                ? CircleAlert
-                                                                : AlertTriangle
-                                                        }
-                                                        title={blocker.message}
-                                                        description={blocker.solution}
-                                                        action={
-                                                            blocker.actionUrl
-                                                                ? {
-                                                                      label: 'Resolver na Meta',
-                                                                      href: blocker.actionUrl,
-                                                                  }
-                                                                : undefined
-                                                        }
-                                                    />
-                                                );
-                                            },
-                                        )}
-                                    </>
-                                )}
                             </div>
-                        </div>
+                        )}
                     </div>
 
                     <button
