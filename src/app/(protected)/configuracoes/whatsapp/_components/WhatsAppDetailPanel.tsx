@@ -147,16 +147,19 @@ export function WhatsAppDetailPanel({
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <WizardStepper current={1} />
-                    <div className="px-4 pt-3 pb-0 sm:px-6">
+                    <div className="mx-auto w-full max-w-3xl px-4 pt-3 pb-0 sm:px-6">
                         <h3 className="text-foreground text-lg font-semibold">
                             Como deseja conectar?
                         </h3>
                         <p className="text-muted-foreground mt-1 text-sm">
                             Escolha o tipo de conexão com o WhatsApp.
                         </p>
-                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                        <div
+                            className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
+                            aria-hidden
+                        />
                     </div>
-                    <div className="flex-1 px-4 py-6 sm:px-8">
+                    <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">
                         <WhatsAppMethodChoice
                             selectedMethod={selectedMethod}
                             onSelectMethod={onSelectMethod}
@@ -172,7 +175,7 @@ export function WhatsAppDetailPanel({
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <WizardStepper current={2} />
-                    <div className="px-4 pt-3 pb-0 sm:px-6">
+                    <div className="mx-auto w-full max-w-3xl px-4 pt-3 pb-0 sm:px-6">
                         <h3 className="text-foreground text-lg font-semibold">
                             Conecte com o WhatsApp
                         </h3>
@@ -180,9 +183,12 @@ export function WhatsAppDetailPanel({
                             Você será redirecionado para a Meta para fazer login e escolher o
                             número. Não compartilhamos sua senha.
                         </p>
-                        <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                        <div
+                            className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
+                            aria-hidden
+                        />
                     </div>
-                    <div className="flex-1 px-4 py-6 sm:px-8">
+                    <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">
                         <WhatsAppEmbeddedSignupStep
                             connectionType={selectedMethod ?? 'embedded_signup'}
                             onSuccess={onEmbeddedSignupSuccess}
@@ -252,7 +258,10 @@ export function WhatsAppDetailPanel({
                 <div className="px-4 pt-4 pb-0 sm:px-6">
                     <h3 className="text-foreground text-lg font-semibold">Detalhes da conexão</h3>
                     <p className="text-muted-foreground mt-1 text-sm">Informações desta conexão.</p>
-                    <div className="bg-primary/30 mt-4 h-px w-[60%]" aria-hidden />
+                    <div
+                        className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
+                        aria-hidden
+                    />
                 </div>
                 <div className="px-4 py-6 sm:px-8">
                     <div className="space-y-4">

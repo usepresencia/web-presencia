@@ -21,7 +21,7 @@ interface WhatsAppMethodChoiceProps {
 
 const OPTIONS: {
     key: Method;
-    subtitle: string;
+    subtitle?: string;
     title: string;
     description: string;
     badge: string;
@@ -45,7 +45,6 @@ const OPTIONS: {
     },
     {
         key: 'embedded_signup',
-        subtitle: 'API Oficial do WhatsApp',
         title: 'Número exclusivo para o Presencia',
         description:
             'Um número só para automação, com API oficial Meta. Não é possível usar o app no celular para este número.',
@@ -127,9 +126,11 @@ export function WhatsAppMethodChoice({
                             </div>
 
                             <div className="relative">
-                                <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-                                    {opt.subtitle}
-                                </p>
+                                {opt.subtitle && (
+                                    <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+                                        {opt.subtitle}
+                                    </p>
+                                )}
                                 <h4 className="text-foreground mt-1 text-base font-semibold">
                                     {opt.title}
                                 </h4>
