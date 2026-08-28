@@ -26,7 +26,6 @@ import {
     Check,
     CircleAlert,
     Clock,
-    ExternalLink,
     Gauge,
     MessageSquare,
     Minus,
@@ -733,36 +732,25 @@ export function WhatsAppDetailPanel({
 
                         {selectedConnection.connectionType !== 'coex' && (
                             <div className="border-primary/10 bg-background/60 border-t px-5 py-5">
-                                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                                    <div className="flex items-center gap-2.5">
-                                        <div
-                                            className={cn(
-                                                'flex h-8 w-8 items-center justify-center rounded-lg',
-                                                qualityTone.chip,
-                                            )}
-                                        >
-                                            <Activity className="h-4 w-4" strokeWidth={2.4} />
-                                        </div>
-                                        <div>
-                                            <p className="text-foreground text-sm font-semibold">
-                                                Saúde do número
-                                            </p>
-                                            <p className="text-muted-foreground text-[11px]">
-                                                Dados retornados pela Meta
-                                                {selectedConnection.lastHealthCheckAt &&
-                                                    ` · atualizado ${formatRelativeTime(selectedConnection.lastHealthCheckAt)}`}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <a
-                                        href={META_BUSINESS_MANAGER_URL}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="border-primary/15 bg-card hover:bg-muted flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium"
+                                <div className="mb-4 flex items-center gap-2.5">
+                                    <div
+                                        className={cn(
+                                            'flex h-8 w-8 items-center justify-center rounded-lg',
+                                            qualityTone.chip,
+                                        )}
                                     >
-                                        Meta Business Manager
-                                        <ExternalLink className="h-3 w-3" />
-                                    </a>
+                                        <Activity className="h-4 w-4" strokeWidth={2.4} />
+                                    </div>
+                                    <div>
+                                        <p className="text-foreground text-sm font-semibold">
+                                            Saúde do número
+                                        </p>
+                                        <p className="text-muted-foreground text-[11px]">
+                                            Dados retornados pela Meta
+                                            {selectedConnection.lastHealthCheckAt &&
+                                                ` · atualizado ${formatRelativeTime(selectedConnection.lastHealthCheckAt)}`}
+                                        </p>
+                                    </div>
                                 </div>
 
                                 <div className="mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
