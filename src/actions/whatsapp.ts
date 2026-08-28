@@ -7,11 +7,9 @@ import {
     deleteWhatsAppTemplate,
     getWhatsAppConnections,
     getWhatsAppTemplates,
-    patchWhatsAppConnection,
     refreshWhatsAppConnection,
     setDefaultWhatsAppConnection,
     type CreateWhatsAppTemplateBody,
-    type PatchWhatsAppConnectionBody,
     type PostWhatsAppConnectionBody,
     type WhatsAppConnectionListItem,
     type WhatsAppTemplate,
@@ -29,14 +27,6 @@ export async function createWhatsAppConnectionAction(
 ): Promise<WhatsAppConnectionListItem> {
     const session = await requireSession();
     return createWhatsAppConnection(body, buildHeaders(session));
-}
-
-export async function patchWhatsAppConnectionAction(
-    id: string,
-    body: PatchWhatsAppConnectionBody,
-): Promise<WhatsAppConnectionListItem> {
-    const session = await requireSession();
-    return patchWhatsAppConnection(id, body, buildHeaders(session));
 }
 
 export async function deleteWhatsAppConnectionAction(id: string): Promise<void> {

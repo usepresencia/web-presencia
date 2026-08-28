@@ -43,11 +43,6 @@ export interface PostWhatsAppConnectionBody {
     connection_type?: WhatsAppConnectionType;
 }
 
-export interface PatchWhatsAppConnectionBody {
-    displayName?: string | null;
-    isDefault?: boolean;
-}
-
 export async function getWhatsAppConnections(
     headers: Record<string, string>,
 ): Promise<WhatsAppConnectionListItem[]> {
@@ -64,14 +59,6 @@ export async function createWhatsAppConnection(
     headers: Record<string, string>,
 ): Promise<WhatsAppConnectionListItem> {
     return apiPost<WhatsAppConnectionListItem>('/whatsapp/connections', body, headers);
-}
-
-export async function patchWhatsAppConnection(
-    id: string,
-    body: PatchWhatsAppConnectionBody,
-    headers: Record<string, string>,
-): Promise<WhatsAppConnectionListItem> {
-    return apiPatch<WhatsAppConnectionListItem>(`/whatsapp/connections/${id}`, body, headers);
 }
 
 export async function deleteWhatsAppConnection(
