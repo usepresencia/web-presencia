@@ -29,6 +29,19 @@ const OPTIONS: {
     features: { icon: typeof Check; text: string }[];
 }[] = [
     {
+        key: 'embedded_signup',
+        title: 'Número exclusivo para o Presencia',
+        description:
+            'Um número só para automação, com API oficial Meta. Não é possível usar o app no celular para este número.',
+        badge: 'Recomendado',
+        badgeTone: 'success',
+        verified: true,
+        features: [
+            { icon: Bot, text: 'Atendimento automatizado 24/7' },
+            { icon: Wifi, text: 'Não precisa estar online no celular' },
+        ],
+    },
+    {
         key: 'coex',
         title: 'Usar meu número do WhatsApp Business',
         description:
@@ -40,19 +53,6 @@ const OPTIONS: {
             { icon: Smartphone, text: 'Mantenha o WhatsApp Business no celular' },
             { icon: Zap, text: 'Usa o número que seus clientes já conhecem' },
             { icon: Bot, text: 'Atendimento automatizado 24/7' },
-        ],
-    },
-    {
-        key: 'embedded_signup',
-        title: 'Número exclusivo para o Presencia',
-        description:
-            'Um número só para automação, com API oficial Meta. Não é possível usar o app no celular para este número.',
-        badge: 'Recomendado',
-        badgeTone: 'success',
-        verified: true,
-        features: [
-            { icon: Bot, text: 'Atendimento automatizado 24/7' },
-            { icon: Wifi, text: 'Não precisa estar online no celular' },
         ],
     },
 ];
