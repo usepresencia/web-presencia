@@ -11,6 +11,7 @@
 import { cn } from '@/lib/ui/_utils/cn';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
 import {
+    ArrowRight,
     Bot,
     Check,
     MessageCircle,
@@ -193,7 +194,7 @@ export function WhatsAppMethodChoice({
                         disabled={loading}
                         className="border-border-light bg-background text-foreground hover:bg-muted rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-50"
                     >
-                        Cancelar
+                        Voltar
                     </button>
                     <button
                         type="button"
@@ -206,7 +207,8 @@ export function WhatsAppMethodChoice({
                                 : 'bg-primary/40 text-primary-foreground/80 cursor-not-allowed',
                         )}
                     >
-                        {loading ? 'Conectando…' : 'Continuar'}
+                        {loading ? 'Conectando…' : 'Conectar'}
+                        {!loading && <ArrowRight className="h-4 w-4" />}
                     </button>
                 </div>
             </div>
