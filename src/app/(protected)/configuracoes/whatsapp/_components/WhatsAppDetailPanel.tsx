@@ -21,11 +21,14 @@ import {
     ArrowRight,
     Check,
     ExternalLink,
+    Minus,
     MoreVertical,
     RefreshCw,
     Smartphone,
     Star,
     Trash2,
+    TrendingDown,
+    TrendingUp,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { WizardStep } from '../_hooks/useWhatsAppConnections';
@@ -47,6 +50,24 @@ const QUALITY_TONE: Record<WhatsAppQualityRating, { label: string; dot: string; 
     },
 };
 
+const QUALITY_TREND_COPY: Record<'up' | 'down' | 'stable', { label: string; className: string }> = {
+    up: { label: 'Melhorou', className: 'text-success' },
+    down: { label: 'Piorou', className: 'text-destructive' },
+    stable: { label: 'Estável', className: 'text-muted-foreground' },
+};
+
+function QualityTrendBadge({ trend }: { trend: 'up' | 'down' | 'stable' | null }) {
+    if (!trend) return null;
+    const Icon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : Minus;
+    const { label, className } = QUALITY_TREND_COPY[trend];
+    return (
+        <p className={cn('mt-1 flex items-center gap-1 text-xs font-medium', className)}>
+            <Icon className="h-3 w-3" />
+            {label} em relação a ontem
+        </p>
+    );
+}
+
 function VerificationStat({ status }: { status: string | null }) {
     if (status === 'verified') {
         return <VerifiedBadge label="Negócio verificado" size="sm" />;
@@ -54,10 +75,22 @@ function VerificationStat({ status }: { status: string | null }) {
     return <span className="text-muted-foreground text-sm">Não verificado</span>;
 }
 
-function MessagingLimitStat({ tier }: { tier: WhatsAppMessagingTier | null }) {
+function MessagingLimitStat({
+    tier,
+    trendPct,
+}: {
+    tier: WhatsAppMessagingTier | null;
+    trendPct: number | null;
+}) {
     if (!tier) {
         return <p className="text-muted-foreground text-sm">Ainda não disponível</p>;
     }
+    const trendLabel = trendPct !== null && (
+        <p className="text-muted-foreground mt-1 text-xs">
+            {trendPct > 0 ? '+' : ''}
+            {trendPct}% em relação a ontem
+        </p>
+    );
     if (tier.current === null) {
         return (
             <div>
@@ -65,6 +98,7 @@ function MessagingLimitStat({ tier }: { tier: WhatsAppMessagingTier | null }) {
                 <p className="text-muted-foreground text-xs">
                     {tier.usedToday.toLocaleString('pt-BR')} conversas hoje
                 </p>
+                {trendLabel}
             </div>
         );
     }
@@ -81,6 +115,7 @@ function MessagingLimitStat({ tier }: { tier: WhatsAppMessagingTier | null }) {
                     style={{ width: `${pct}%` }}
                 />
             </div>
+            {trendLabel}
         </div>
     );
 }
@@ -489,6 +524,7 @@ export function WhatsAppDetailPanel({
                                     {QUALITY_TONE[selectedConnection.qualityRating].label}
                                 </span>
                             </div>
+                            <QualityTrendBadge trend={selectedConnection.qualityRatingTrend} />
                         </div>
                         <div className="border-primary/15 rounded-xl border p-4">
                             <p className="text-muted-foreground text-xs font-medium">
@@ -505,7 +541,10 @@ export function WhatsAppDetailPanel({
                                 Limite de mensagens
                             </p>
                             <div className="mt-1.5">
-                                <MessagingLimitStat tier={selectedConnection.messagingTier} />
+                                <MessagingLimitStat
+                                    tier={selectedConnection.messagingTier}
+                                    trendPct={selectedConnection.messagingUsageTrendPct}
+                                />
                             </div>
                         </div>
                     </div>

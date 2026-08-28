@@ -20,6 +20,8 @@ export interface WhatsAppBlocker {
 
 export type WhatsAppQualityRating = 'high' | 'medium' | 'low' | 'unknown';
 
+export type WhatsAppQualityTrend = 'up' | 'down' | 'stable' | null;
+
 export interface WhatsAppMessagingTier {
     /** Limite atual de conversas iniciadas pelo negócio em 24h corridas. Null = ilimitado. */
     current: number | null;
@@ -49,6 +51,8 @@ export interface WhatsAppConnectionListItem {
     planCode: string | null;
     /** AssistantProfile.isActive do perfil padrão do tenant. Null se não há perfil default. */
     botActive: boolean | null;
+    qualityRatingTrend: WhatsAppQualityTrend;
+    messagingUsageTrendPct: number | null;
 }
 
 export interface WhatsAppConnectionsResponse {

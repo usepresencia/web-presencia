@@ -209,6 +209,8 @@ export function useWhatsAppConnections() {
                     connectedAt: new Date().toISOString(),
                     planCode: 'pro',
                     botActive: true,
+                    qualityRatingTrend: 'down',
+                    messagingUsageTrendPct: 18,
                 };
                 setConnections(prev => [...prev, fake]);
                 setIsAddMode(false);
