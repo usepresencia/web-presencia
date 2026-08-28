@@ -1,9 +1,10 @@
 // src/api/auth.ts
 import type { ApiClaimRedeemResponse, ApiSessionResponse } from '@/lib/auth/auth.types';
 import { serverEnv } from '@/lib/config/env.server';
+import { FIREBASE_IDENTITY_BASE_URL, FIREBASE_TOKEN_BASE_URL } from '@/lib/config/firebaseEmulator';
 
-const FIREBASE_IDENTITY_URL = 'https://identitytoolkit.googleapis.com/v1';
-const FIREBASE_TOKEN_URL = 'https://securetoken.googleapis.com/v1';
+const FIREBASE_IDENTITY_URL = FIREBASE_IDENTITY_BASE_URL;
+const FIREBASE_TOKEN_URL = FIREBASE_TOKEN_BASE_URL;
 
 interface FirebaseErrorEnvelope {
     error?: { message?: string };
