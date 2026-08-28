@@ -8,7 +8,7 @@
 
 import { cn } from '@/lib/ui/_utils/cn';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
-import { Bot, Check, Smartphone, Wifi, Zap } from 'lucide-react';
+import { Bot, Check, Smartphone, Wallet, Wifi, Zap } from 'lucide-react';
 
 type Method = 'coex' | 'embedded_signup';
 
@@ -50,7 +50,7 @@ const OPTIONS: {
         badgeTone: 'primary',
         verified: false,
         features: [
-            { icon: Smartphone, text: 'Mantenha o WhatsApp Business no celular' },
+            { icon: Wallet, text: 'Sem custo de número adicional' },
             { icon: Zap, text: 'Usa o número que seus clientes já conhecem' },
             { icon: Bot, text: 'Atendimento automatizado 24/7' },
         ],
