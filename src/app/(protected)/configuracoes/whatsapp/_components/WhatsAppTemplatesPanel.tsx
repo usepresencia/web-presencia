@@ -5,7 +5,6 @@ import {
     deleteWhatsAppTemplateAction,
     getWhatsAppTemplatesAction,
 } from '@/actions/whatsapp';
-import { ApiError } from '@/api/_client';
 import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
@@ -39,7 +38,8 @@ export function WhatsAppTemplatesPanel() {
             const data = await getWhatsAppTemplatesAction();
             setTemplates(data);
         } catch (err) {
-            if (err instanceof ApiError && err.status === 403) {
+            const error = err as Error & { status?: number };
+            if (error.status === 403) {
                 setUnavailable(true);
             } else {
                 handleError(err, { toast: true });
