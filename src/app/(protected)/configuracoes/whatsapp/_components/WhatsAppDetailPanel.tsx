@@ -422,7 +422,7 @@ export function WhatsAppDetailPanel({
 
     if (connections.length === 0 && !isAddMode) {
         return (
-            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border shadow-sm">
+            <div className="flex min-h-0 flex-1 flex-col">
                 <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
                     <div className="relative mb-2">
                         <div className="bg-success/20 absolute inset-0 -z-10 animate-pulse rounded-3xl blur-2xl" />
@@ -464,7 +464,7 @@ export function WhatsAppDetailPanel({
     if (isAddMode) {
         if (wizardStep === 'method') {
             return (
-                <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
+                <div className="flex flex-1 flex-col">
                     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
                         <WizardStepper current={1} />
                         <h3 className="text-foreground mt-5 text-lg font-semibold">
@@ -510,7 +510,7 @@ export function WhatsAppDetailPanel({
 
         if (wizardStep === 'result') {
             return (
-                <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
+                <div className="flex flex-1 flex-col">
                     <WizardStepper current={2} />
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                         <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
@@ -559,7 +559,7 @@ export function WhatsAppDetailPanel({
         const totalWarnings = pausedTemplates.length + (selectedConnection.blockers ?? []).length;
 
         return (
-            <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border shadow-sm">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
                 <div className="flex-1 p-4 sm:p-6">
                     {dashboardStats && (
                         <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -953,7 +953,7 @@ export function WhatsAppDetailPanel({
     }
 
     return (
-        <div className="border-primary/15 bg-card flex flex-1 flex-col border shadow-sm">
+        <div className="flex flex-1 flex-col">
             <div className="flex flex-1 items-center justify-center p-8">
                 <p className="text-muted-foreground">
                     Selecione uma conexão ou adicione um número.

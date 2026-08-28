@@ -108,68 +108,68 @@ export function WhatsAppIntegrationBody() {
 
     return (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-            {showTabs && (
-                <div className="flex items-center justify-between px-1 pb-3">
-                    <div>
-                        <h2 className="text-foreground text-xl font-semibold">
-                            WhatsApp conectado
-                        </h2>
-                        <p className="text-muted-foreground text-sm">
-                            Gerencie seus números e os templates aprovados pela Meta.
-                        </p>
-                    </div>
-                    {subTab === 'numbers' && (
-                        <button
-                            type="button"
-                            onClick={startAddMode}
-                            className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
-                        >
-                            + Adicionar número
-                        </button>
-                    )}
-                </div>
-            )}
-            {showTabs && (
-                <div className="border-border/60 bg-muted mb-4 inline-flex w-fit items-center gap-1 rounded-2xl border p-1">
-                    {(
-                        [
-                            { key: 'numbers' as const, label: 'Números', icon: Smartphone },
-                            { key: 'templates' as const, label: 'Templates', icon: FileText },
-                        ] as const
-                    ).map(({ key, label, icon: Icon }) => {
-                        const active = subTab === key;
-                        return (
-                            <button
-                                key={key}
-                                type="button"
-                                onClick={() => setSubTab(key)}
-                                className={cn(
-                                    'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all',
-                                    active
-                                        ? 'bg-card text-foreground shadow-sm'
-                                        : 'text-muted-foreground hover:text-foreground',
-                                )}
-                            >
-                                <Icon className="h-4 w-4" />
-                                {label}
-                                {key === 'templates' && (
-                                    <span
-                                        className={cn(
-                                            'ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold',
-                                            active
-                                                ? 'bg-primary/15 text-primary'
-                                                : 'bg-background text-muted-foreground',
-                                        )}
-                                    >
-                                        {templates.length}
-                                    </span>
-                                )}
-                            </button>
-                        );
-                    })}
-                </div>
-            )}
             <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border shadow-sm">
+                {showTabs && (
+                    <div className="flex items-center justify-between px-4 pt-4 sm:px-6">
+                        <div>
+                            <h2 className="text-foreground text-xl font-semibold">
+                                WhatsApp conectado
+                            </h2>
+                            <p className="text-muted-foreground text-sm">
+                                Gerencie seus números e os templates aprovados pela Meta.
+                            </p>
+                        </div>
+                        {subTab === 'numbers' && (
+                            <button
+                                type="button"
+                                onClick={startAddMode}
+                                className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
+                            >
+                                + Adicionar número
+                            </button>
+                        )}
+                    </div>
+                )}
+                {showTabs && (
+                    <div className="border-border/60 bg-muted mx-4 mt-4 inline-flex w-fit items-center gap-1 rounded-2xl border p-1 sm:mx-6">
+                        {(
+                            [
+                                { key: 'numbers' as const, label: 'Números', icon: Smartphone },
+                                { key: 'templates' as const, label: 'Templates', icon: FileText },
+                            ] as const
+                        ).map(({ key, label, icon: Icon }) => {
+                            const active = subTab === key;
+                            return (
+                                <button
+                                    key={key}
+                                    type="button"
+                                    onClick={() => setSubTab(key)}
+                                    className={cn(
+                                        'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all',
+                                        active
+                                            ? 'bg-card text-foreground shadow-sm'
+                                            : 'text-muted-foreground hover:text-foreground',
+                                    )}
+                                >
+                                    <Icon className="h-4 w-4" />
+                                    {label}
+                                    {key === 'templates' && (
+                                        <span
+                                            className={cn(
+                                                'ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold',
+                                                active
+                                                    ? 'bg-primary/15 text-primary'
+                                                    : 'bg-background text-muted-foreground',
+                                            )}
+                                        >
+                                            {templates.length}
+                                        </span>
+                                    )}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
                 {(isAddMode || !showTabs || subTab === 'numbers') && (
                     <WhatsAppDetailPanel
                         connections={connections}
