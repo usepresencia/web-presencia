@@ -98,3 +98,23 @@ export function hasOuvidoriaPlan(
     if (user?.isPlatformUser === true) return false;
     return tenants?.some(t => t.plan === 'ouvidoria') === true;
 }
+
+/**
+ * Indica se o tenant ATIVO da sessão (currentTenantId) tem plano ouvidoria.
+ *
+ * Diferente de hasOuvidoriaPlan, aqui não há exclusão de usuário de plataforma: o
+ * objetivo é bloquear o web-presencia pra qualquer um, inclusive internal admin, que
+ * esteja de fato operando com um tenant ouvidoria selecionado — não olha a lista
+ * inteira de tenants do usuário, só o que está ativo no momento.
+ *
+ * @param tenants - Lista de tenants da sessão.
+ * @param tenantId - ID do tenant ativo (session.currentTenantId).
+ * @returns true se o tenant ativo tem plan === 'ouvidoria'.
+ */
+export function isOuvidoriaTenant(
+    tenants: Tenant[] | undefined,
+    tenantId: string | null | undefined,
+): boolean {
+    if (!tenantId) return false;
+    return tenants?.some(t => getTenantId(t) === tenantId && t.plan === 'ouvidoria') === true;
+}
