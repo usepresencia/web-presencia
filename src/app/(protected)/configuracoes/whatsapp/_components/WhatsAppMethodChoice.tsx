@@ -7,6 +7,7 @@
 'use client';
 
 import { cn } from '@/lib/ui/_utils/cn';
+import { VerifiedBadge } from '@/lib/ui/verified-badge';
 import { Bot, Check, ShieldCheck, Smartphone, Wifi, Zap } from 'lucide-react';
 
 type Method = 'coex' | 'embedded_signup';
@@ -25,6 +26,7 @@ const OPTIONS: {
     description: string;
     badge: string;
     badgeTone: 'success' | 'primary';
+    verified: boolean;
     features: { icon: typeof Check; text: string }[];
 }[] = [
     {
@@ -35,6 +37,7 @@ const OPTIONS: {
             'Mantenha o WhatsApp Business no celular e use o Presencia ao mesmo tempo. Ideal para quem já atende pelo app.',
         badge: 'Mais barato',
         badgeTone: 'primary',
+        verified: false,
         features: [
             { icon: Smartphone, text: 'Mantenha o WhatsApp Business no celular' },
             { icon: Zap, text: 'Usa o número que seus clientes já conhecem' },
@@ -48,6 +51,7 @@ const OPTIONS: {
             'Um número só para automação, com API oficial Meta. Não é possível usar o app no celular para este número.',
         badge: 'Recomendado',
         badgeTone: 'success',
+        verified: true,
         features: [
             { icon: ShieldCheck, text: 'API oficial Meta, mais estável' },
             { icon: Wifi, text: 'Não precisa estar online no celular' },
@@ -135,6 +139,11 @@ export function WhatsAppMethodChoice({
                             </div>
 
                             <ul className="border-border/60 relative mt-4 space-y-2 border-t pt-4">
+                                {opt.verified && (
+                                    <li className="text-foreground/80 text-xs">
+                                        <VerifiedBadge label="API Oficial WhatsApp" size="sm" />
+                                    </li>
+                                )}
                                 {opt.features.map(feature => (
                                     <li
                                         key={feature.text}

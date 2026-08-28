@@ -7,12 +7,42 @@
 'use client';
 
 import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
+import { cn } from '@/lib/ui/_utils/cn';
 import { Button } from '@/lib/ui/button';
 import { ArrowRight, Check, Smartphone } from 'lucide-react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
+
+const STEPPER_LABELS = ['Tipo de conexão', 'Autenticação', 'Pronto'] as const;
+
+function WizardStepper({ current }: { current: 1 | 2 | 3 }) {
+    return (
+        <div className="text-muted-foreground flex items-center gap-2 px-4 pt-4 text-xs font-medium sm:px-6">
+            {STEPPER_LABELS.map((label, index) => {
+                const step = (index + 1) as 1 | 2 | 3;
+                const reached = step <= current;
+                return (
+                    <div key={label} className="flex items-center gap-2">
+                        {index > 0 && <div className="bg-border mx-1 h-px w-8" aria-hidden />}
+                        <span
+                            className={cn(
+                                'flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold',
+                                reached
+                                    ? 'bg-primary text-primary-foreground'
+                                    : 'border-border bg-background border',
+                            )}
+                        >
+                            {step}
+                        </span>
+                        <span className={reached ? 'text-foreground' : undefined}>{label}</span>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
 
 interface WhatsAppDetailPanelProps {
     connections: WhatsAppConnectionListItem[];
@@ -116,7 +146,8 @@ export function WhatsAppDetailPanel({
         if (wizardStep === 'method') {
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <div className="px-4 pt-4 pb-0 sm:px-6">
+                    <WizardStepper current={1} />
+                    <div className="px-4 pt-3 pb-0 sm:px-6">
                         <h3 className="text-foreground text-lg font-semibold">
                             Como deseja conectar?
                         </h3>
@@ -140,7 +171,8 @@ export function WhatsAppDetailPanel({
         if (wizardStep === 'connect') {
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <div className="px-4 pt-4 pb-0 sm:px-6">
+                    <WizardStepper current={2} />
+                    <div className="px-4 pt-3 pb-0 sm:px-6">
                         <h3 className="text-foreground text-lg font-semibold">
                             Conecte com o WhatsApp
                         </h3>
@@ -165,6 +197,7 @@ export function WhatsAppDetailPanel({
             const isSuccess = resultStatus === 'success';
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
+                    <WizardStepper current={3} />
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                         {isSuccess ? (
                             <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-full">
