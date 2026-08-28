@@ -26,6 +26,12 @@ const FB_SDK_VERSION = 'v25.0';
 const hasAppId = !!META_APP_ID && META_APP_ID !== 'your_app_id_here';
 const hasConfigId = !!META_CONFIG_ID;
 
+// Fora de produção, nunca chama o SDK real da Meta (nem carrega o script) —
+// mesmo que META_APP_ID/CONFIG_ID estejam preenchidos no .env.local (podem
+// apontar pro app real). Sempre simula, pra testar o fluxo local sem depender
+// de login de verdade na Meta.
+const isDevBypass = process.env.NODE_ENV !== 'production';
+
 export function useMetaEmbeddedSignup(
     onSuccess: (payload: EmbeddedSignupSuccessPayload) => Promise<void>,
 ) {
@@ -38,7 +44,7 @@ export function useMetaEmbeddedSignup(
     }, [onSuccess]);
 
     useEffect(() => {
-        if (!hasAppId || typeof window === 'undefined') return;
+        if (isDevBypass || !hasAppId || typeof window === 'undefined') return;
         if ((window as unknown as { FB?: unknown }).FB) {
             setSdkReady(true);
             return;
@@ -82,9 +88,9 @@ export function useMetaEmbeddedSignup(
         (connectionType: 'coex' | 'embedded_signup') => {
             setError(null);
 
-            // Sem App ID/Config ID configurado (dev local): simula em vez de travar
-            // esperando um SDK que nunca vai carregar de verdade.
-            if (!hasAppId || !hasConfigId) {
+            // Fora de produção, ou sem App ID/Config ID configurado: simula em vez
+            // de chamar o SDK real da Meta.
+            if (isDevBypass || !hasAppId || !hasConfigId) {
                 simulate(connectionType);
                 return;
             }
