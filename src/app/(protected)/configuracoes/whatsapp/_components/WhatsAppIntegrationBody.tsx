@@ -7,6 +7,7 @@
  */
 'use client';
 
+import { useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppConnectionsSidebar } from './WhatsAppConnectionsSidebar';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
@@ -34,6 +35,12 @@ export function WhatsAppIntegrationBody() {
         selectedMethod,
         setSelectedMethod,
     } = useWhatsAppConnections();
+
+    const {
+        launch: launchMetaSignup,
+        loading: launchLoading,
+        error: launchError,
+    } = useMetaEmbeddedSignup(handleEmbeddedSignupSuccess);
 
     if (loading && connections.length === 0) {
         return (
@@ -85,7 +92,9 @@ export function WhatsAppIntegrationBody() {
                     onStartAdd={startAddMode}
                     onWizardStep={setWizardStep}
                     onExitAddMode={exitAddMode}
-                    onEmbeddedSignupSuccess={handleEmbeddedSignupSuccess}
+                    onLaunchMetaSignup={launchMetaSignup}
+                    launchLoading={launchLoading}
+                    launchError={launchError}
                     selectedMethod={selectedMethod}
                     onSelectMethod={setSelectedMethod}
                 />

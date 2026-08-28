@@ -17,6 +17,8 @@ interface WhatsAppMethodChoiceProps {
     onSelectMethod: (method: Method) => void;
     onNext: () => void;
     onCancel: () => void;
+    loading?: boolean;
+    error?: string | null;
 }
 
 const OPTIONS: {
@@ -62,6 +64,8 @@ export function WhatsAppMethodChoice({
     onSelectMethod,
     onNext,
     onCancel,
+    loading = false,
+    error = null,
 }: WhatsAppMethodChoiceProps) {
     return (
         <div className="space-y-6">
@@ -154,6 +158,12 @@ export function WhatsAppMethodChoice({
                 })}
             </div>
 
+            {error && (
+                <div className="border-destructive/30 bg-destructive/5 rounded-xl border p-3">
+                    <p className="text-destructive text-sm">{error}</p>
+                </div>
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-muted-foreground text-xs">
                     Precisa de ajuda?{' '}
@@ -165,22 +175,23 @@ export function WhatsAppMethodChoice({
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="border-border-light bg-background text-foreground hover:bg-muted rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors"
+                        disabled={loading}
+                        className="border-border-light bg-background text-foreground hover:bg-muted rounded-xl border px-5 py-2.5 text-sm font-medium transition-colors disabled:opacity-50"
                     >
                         Cancelar
                     </button>
                     <button
                         type="button"
-                        disabled={!selectedMethod}
+                        disabled={!selectedMethod || loading}
                         onClick={onNext}
                         className={cn(
                             'inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold transition-all',
-                            selectedMethod
+                            selectedMethod && !loading
                                 ? 'bg-primary-gradient text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:opacity-90'
                                 : 'bg-primary/40 text-primary-foreground/80 cursor-not-allowed',
                         )}
                     >
-                        Continuar
+                        {loading ? 'Conectando…' : 'Continuar'}
                     </button>
                 </div>
             </div>

@@ -18,7 +18,7 @@ import { handleError, showToast } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
 
-export type WizardStep = 'method' | 'connect' | 'result';
+export type WizardStep = 'method' | 'result';
 export type ResultStatus = 'idle' | 'success' | 'error';
 
 export function useWhatsAppConnections() {

@@ -11,17 +11,16 @@ import { cn } from '@/lib/ui/_utils/cn';
 import { Button } from '@/lib/ui/button';
 import { ArrowRight, Check, Smartphone } from 'lucide-react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
-import { WhatsAppEmbeddedSignupStep } from './WhatsAppEmbeddedSignupStep';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
 
-const STEPPER_LABELS = ['Tipo de conexão', 'Autenticação', 'Pronto'] as const;
+const STEPPER_LABELS = ['Tipo de conexão', 'Pronto'] as const;
 
-function WizardStepper({ current }: { current: 1 | 2 | 3 }) {
+function WizardStepper({ current }: { current: 1 | 2 }) {
     return (
         <div className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
             {STEPPER_LABELS.map((label, index) => {
-                const step = (index + 1) as 1 | 2 | 3;
+                const step = (index + 1) as 1 | 2;
                 const reached = step <= current;
                 return (
                     <div key={label} className="flex items-center gap-2">
@@ -54,12 +53,9 @@ interface WhatsAppDetailPanelProps {
     onStartAdd: () => void;
     onWizardStep: (step: WizardStep) => void;
     onExitAddMode: () => void;
-    onEmbeddedSignupSuccess: (payload: {
-        code: string;
-        waba_id: string;
-        phone_number_id: string;
-        connection_type?: 'coex' | 'embedded_signup';
-    }) => Promise<void>;
+    onLaunchMetaSignup: (method: 'coex' | 'embedded_signup') => void;
+    launchLoading: boolean;
+    launchError: string | null;
     selectedMethod: 'coex' | 'embedded_signup' | null;
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
 }
@@ -97,7 +93,9 @@ export function WhatsAppDetailPanel({
     onStartAdd,
     onWizardStep,
     onExitAddMode,
-    onEmbeddedSignupSuccess,
+    onLaunchMetaSignup,
+    launchLoading,
+    launchError,
     selectedMethod,
     onSelectMethod,
 }: WhatsAppDetailPanelProps) {
@@ -162,36 +160,10 @@ export function WhatsAppDetailPanel({
                             <WhatsAppMethodChoice
                                 selectedMethod={selectedMethod}
                                 onSelectMethod={onSelectMethod}
-                                onNext={() => onWizardStep('connect')}
+                                onNext={() => selectedMethod && onLaunchMetaSignup(selectedMethod)}
                                 onCancel={onExitAddMode}
-                            />
-                        </div>
-                    </div>
-                </div>
-            );
-        }
-
-        if (wizardStep === 'connect') {
-            return (
-                <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
-                        <WizardStepper current={2} />
-                        <h3 className="text-foreground mt-5 text-lg font-semibold">
-                            Conecte com o WhatsApp
-                        </h3>
-                        <p className="text-muted-foreground mt-1 text-sm">
-                            Você será redirecionado para a Meta para fazer login e escolher o
-                            número. Não compartilhamos sua senha.
-                        </p>
-                        <div
-                            className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
-                            aria-hidden
-                        />
-                        <div className="mt-6">
-                            <WhatsAppEmbeddedSignupStep
-                                connectionType={selectedMethod ?? 'embedded_signup'}
-                                onSuccess={onEmbeddedSignupSuccess}
-                                onBack={() => onWizardStep('method')}
+                                loading={launchLoading}
+                                error={launchError}
                             />
                         </div>
                     </div>
@@ -203,7 +175,7 @@ export function WhatsAppDetailPanel({
             const isSuccess = resultStatus === 'success';
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <WizardStepper current={3} />
+                    <WizardStepper current={2} />
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
                         {isSuccess ? (
                             <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-full">
