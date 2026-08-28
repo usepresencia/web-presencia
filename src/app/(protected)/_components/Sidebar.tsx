@@ -295,7 +295,7 @@ function ProfileFooter({
 
 export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: SidebarProps) {
     const pathname = usePathname();
-    const { user, sessionInfo, logout } = useAuth();
+    const { user, logout } = useAuth();
     const menuItems = buildMenuSections(isInternalUser(user));
 
     const handleSetOpen = (v: boolean | React.SetStateAction<boolean>) => {
