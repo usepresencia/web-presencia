@@ -111,6 +111,7 @@ export interface WhatsAppTemplate {
     language: string;
     category: string;
     bodyText?: string | null;
+    status?: string;
 }
 
 export interface CreateWhatsAppTemplateBody {
