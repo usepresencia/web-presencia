@@ -5,6 +5,7 @@ import {
     deleteWhatsAppTemplateAction,
     getWhatsAppTemplatesAction,
 } from '@/actions/whatsapp';
+import { ApiError } from '@/api/_client';
 import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
@@ -25,6 +26,7 @@ export function WhatsAppTemplatesPanel() {
     const [isLoading, setIsLoading] = useState(true);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isDeleting, setIsDeleting] = useState<string | null>(null);
+    const [unavailable, setUnavailable] = useState(false);
 
     const [name, setName] = useState('');
     const [wabaId, setWabaId] = useState('');
@@ -37,7 +39,11 @@ export function WhatsAppTemplatesPanel() {
             const data = await getWhatsAppTemplatesAction();
             setTemplates(data);
         } catch (err) {
-            handleError(err, { toast: true });
+            if (err instanceof ApiError && err.status === 403) {
+                setUnavailable(true);
+            } else {
+                handleError(err, { toast: true });
+            }
         } finally {
             setIsLoading(false);
         }
@@ -84,6 +90,17 @@ export function WhatsAppTemplatesPanel() {
             setIsDeleting(null);
         }
     };
+
+    if (unavailable) {
+        return (
+            <div className="px-4 py-6 sm:px-8">
+                <h4 className="text-foreground font-semibold">Templates</h4>
+                <p className="text-muted-foreground mt-1 text-sm">
+                    Disponível em breve para este número.
+                </p>
+            </div>
+        );
+    }
 
     return (
         <>
