@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.33](https://github.com/useagendaflow/web-presencia/compare/v0.0.32...v0.0.33) (2026-08-28)
+
+### Features
+
+- add back button to TenantSelector that clears session ([4a7c794](https://github.com/useagendaflow/web-presencia/commit/4a7c794ca3e67a4920d82a27a4e36b9a099763b8))
+
+### Bug Fixes
+
+- redirect active ouvidoria tenant away from web-presencia for any user ([37a477d](https://github.com/useagendaflow/web-presencia/commit/37a477d6f770b2a1c1646af2420328d1edc00b40))
+
 ### [0.0.32](https://github.com/useagendaflow/web-presencia/compare/v0.0.31...v0.0.32) (2026-08-26)
 
 ### Bug Fixes
