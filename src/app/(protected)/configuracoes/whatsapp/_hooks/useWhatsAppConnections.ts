@@ -49,17 +49,22 @@ export function useWhatsAppConnections() {
         }
     }, []);
 
+    // Sem dependência de selectedId de propósito: se dependesse, o efeito de
+    // mount abaixo (que depende de loadInitial) refaria o fetch real toda vez
+    // que uma conexão fosse selecionada — sobrescrevendo com o backend uma
+    // conexão recém-criada (ex.: fabricada pelo dev bypass, nunca persistida).
     const loadInitial = useCallback(async () => {
         setLoading(true);
         setLoadError(null);
         try {
             const list = await getWhatsAppConnectionsAction();
             setConnections(list);
-            if (list.length > 0 && !selectedId) {
+            setSelectedId(prev => {
+                if (list.length === 0) return null;
+                if (prev) return prev;
                 const defaultConn = list.find(c => c.isDefault) ?? list[0];
-                setSelectedId(defaultConn.id);
-            }
-            if (list.length === 0) setSelectedId(null);
+                return defaultConn.id;
+            });
         } catch (err) {
             handleError(err, { toast: true, message: WhatsAppMessages.loadError });
             setLoadError(WhatsAppMessages.loadError);
@@ -68,7 +73,7 @@ export function useWhatsAppConnections() {
         } finally {
             setLoading(false);
         }
-    }, [selectedId]);
+    }, []);
 
     useEffect(() => {
         loadInitial();
