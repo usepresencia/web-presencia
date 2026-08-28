@@ -1,5 +1,5 @@
 import { firebaseRefreshToken } from '@/api/auth';
-import { hasOuvidoriaPlan } from '@/lib/auth/auth.utils';
+import { isOuvidoriaTenant } from '@/lib/auth/auth.utils';
 import { COOKIE_REFRESH, getSession } from '@/lib/auth/session';
 import { clientEnv } from '@/lib/config/env.client';
 import { getSiteOrigin } from '@/lib/config/siteOrigin';
@@ -13,7 +13,11 @@ export async function GET(request: NextRequest) {
         return NextResponse.redirect(new URL('/login', getSiteOrigin(request)));
     }
 
-    if (!hasOuvidoriaPlan(session.user, session.tenants)) {
+    // isOuvidoriaTenant (não hasOuvidoriaPlan): esta rota é chamada tanto pelo
+    // funcionário da ouvidoria (tenant único, já vem auto-selecionado como
+    // currentTenantId) quanto pelo internal admin que selecionou o tenant ouvidoria
+    // no seletor — hasOuvidoriaPlan bloquearia esse segundo caso de propósito.
+    if (!isOuvidoriaTenant(session.tenants, session.currentTenantId)) {
         return new Response('Forbidden', { status: 403 });
     }
 
