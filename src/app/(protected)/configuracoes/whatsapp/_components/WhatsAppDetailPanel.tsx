@@ -562,7 +562,7 @@ export function WhatsAppDetailPanel({
 
         return (
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-                <div className="flex-1 p-4 sm:p-6">
+                <div className="flex flex-1 flex-col justify-center p-4 sm:p-6">
                     {dashboardStats && (
                         <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                             <DashboardStatCard
