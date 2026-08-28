@@ -7,7 +7,9 @@
  */
 'use client';
 
-import { useCallback } from 'react';
+import { cn } from '@/lib/ui/_utils/cn';
+import { FileText, Smartphone } from 'lucide-react';
+import { useCallback, useState } from 'react';
 import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { useWhatsAppDashboardStats } from '../_hooks/useWhatsAppDashboardStats';
@@ -15,7 +17,11 @@ import { useWhatsAppTemplates } from '../_hooks/useWhatsAppTemplates';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
+type SubTab = 'numbers' | 'templates';
+
 export function WhatsAppIntegrationBody() {
+    const [subTab, setSubTab] = useState<SubTab>('numbers');
+
     const {
         connections,
         selectedId,
@@ -98,9 +104,11 @@ export function WhatsAppIntegrationBody() {
         );
     }
 
+    const showTabs = connections.length > 0 && !isAddMode;
+
     return (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-            {connections.length > 0 && !isAddMode && (
+            {showTabs && (
                 <div className="flex items-center justify-between px-1 pb-3">
                     <div>
                         <h2 className="text-foreground text-xl font-semibold">
@@ -110,55 +118,95 @@ export function WhatsAppIntegrationBody() {
                             Gerencie seus números e os templates aprovados pela Meta.
                         </p>
                     </div>
-                    <button
-                        type="button"
-                        onClick={startAddMode}
-                        className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
-                    >
-                        + Adicionar número
-                    </button>
+                    {subTab === 'numbers' && (
+                        <button
+                            type="button"
+                            onClick={startAddMode}
+                            className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
+                        >
+                            + Adicionar número
+                        </button>
+                    )}
+                </div>
+            )}
+            {showTabs && (
+                <div className="border-border/60 bg-muted mb-4 inline-flex w-fit items-center gap-1 rounded-2xl border p-1">
+                    {(
+                        [
+                            { key: 'numbers' as const, label: 'Números', icon: Smartphone },
+                            { key: 'templates' as const, label: 'Templates', icon: FileText },
+                        ] as const
+                    ).map(({ key, label, icon: Icon }) => {
+                        const active = subTab === key;
+                        return (
+                            <button
+                                key={key}
+                                type="button"
+                                onClick={() => setSubTab(key)}
+                                className={cn(
+                                    'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all',
+                                    active
+                                        ? 'bg-card text-foreground shadow-sm'
+                                        : 'text-muted-foreground hover:text-foreground',
+                                )}
+                            >
+                                <Icon className="h-4 w-4" />
+                                {label}
+                                {key === 'templates' && (
+                                    <span
+                                        className={cn(
+                                            'ml-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold',
+                                            active
+                                                ? 'bg-primary/15 text-primary'
+                                                : 'bg-background text-muted-foreground',
+                                        )}
+                                    >
+                                        {templates.length}
+                                    </span>
+                                )}
+                            </button>
+                        );
+                    })}
                 </div>
             )}
             <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col overflow-y-auto border shadow-sm">
-                <WhatsAppDetailPanel
-                    connections={connections}
-                    selectedId={selectedId}
-                    onSelect={handleSelect}
-                    onSetDefault={handleSetDefault}
-                    onDelete={handleDelete}
-                    onRefresh={refreshSelected}
-                    refreshing={refreshing}
-                    isAddMode={isAddMode}
-                    wizardStep={wizardStep}
-                    resultMessage={resultMessage}
-                    selectedConnection={selectedConnection}
-                    onStartAdd={startAddMode}
-                    onWizardStep={setWizardStep}
-                    onExitAddMode={exitAddMode}
-                    onLaunchMetaSignup={launchMetaSignup}
-                    launchLoading={launchLoading}
-                    launchError={launchError}
-                    onSimulateEvolutionConnection={simulateEvolutionConnection}
-                    selectedMethod={selectedMethod}
-                    onSelectMethod={setSelectedMethod}
-                    pausedTemplates={pausedTemplates}
-                    dashboardStats={dashboardStats}
-                />
-                {connections.length > 0 && !isAddMode && (
-                    <>
-                        <div className="border-primary/10 mx-4 border-t sm:mx-6" />
-                        <div id="whatsapp-templates-panel">
-                            <WhatsAppTemplatesPanel
-                                templates={templates}
-                                isLoading={templatesLoading}
-                                unavailable={templatesUnavailable}
-                                creating={templateCreating}
-                                deletingId={templateDeletingId}
-                                onCreate={createTemplate}
-                                onDelete={deleteTemplate}
-                            />
-                        </div>
-                    </>
+                {(isAddMode || !showTabs || subTab === 'numbers') && (
+                    <WhatsAppDetailPanel
+                        connections={connections}
+                        selectedId={selectedId}
+                        onSelect={handleSelect}
+                        onSetDefault={handleSetDefault}
+                        onDelete={handleDelete}
+                        onRefresh={refreshSelected}
+                        refreshing={refreshing}
+                        isAddMode={isAddMode}
+                        wizardStep={wizardStep}
+                        resultMessage={resultMessage}
+                        selectedConnection={selectedConnection}
+                        onStartAdd={startAddMode}
+                        onWizardStep={setWizardStep}
+                        onExitAddMode={exitAddMode}
+                        onLaunchMetaSignup={launchMetaSignup}
+                        launchLoading={launchLoading}
+                        launchError={launchError}
+                        onSimulateEvolutionConnection={simulateEvolutionConnection}
+                        selectedMethod={selectedMethod}
+                        onSelectMethod={setSelectedMethod}
+                        pausedTemplates={pausedTemplates}
+                        dashboardStats={dashboardStats}
+                        onEditTemplate={() => setSubTab('templates')}
+                    />
+                )}
+                {showTabs && subTab === 'templates' && (
+                    <WhatsAppTemplatesPanel
+                        templates={templates}
+                        isLoading={templatesLoading}
+                        unavailable={templatesUnavailable}
+                        creating={templateCreating}
+                        deletingId={templateDeletingId}
+                        onCreate={createTemplate}
+                        onDelete={deleteTemplate}
+                    />
                 )}
             </div>
         </div>

@@ -71,10 +71,7 @@ export function WhatsAppTemplatesPanel({
     return (
         <>
             <div className="px-4 pt-4 pb-0 sm:px-6">
-                <h3 className="text-foreground text-lg font-semibold">
-                    Templates de Mensagem
-                    {!isLoading && templates.length > 0 && ` (${templates.length})`}
-                </h3>
+                <h3 className="text-foreground text-lg font-semibold">Templates de Mensagem</h3>
                 <p className="text-muted-foreground mt-1 text-sm">
                     Gerencie os templates aprovados para iniciar conversas via WhatsApp.
                 </p>
