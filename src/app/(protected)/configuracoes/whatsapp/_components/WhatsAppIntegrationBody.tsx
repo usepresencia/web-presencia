@@ -24,7 +24,6 @@ export function WhatsAppIntegrationBody() {
         loadInitial,
         isAddMode,
         wizardStep,
-        resultStatus,
         resultMessage,
         setWizardStep,
         startAddMode,
@@ -99,7 +98,6 @@ export function WhatsAppIntegrationBody() {
                     connections={connections}
                     isAddMode={isAddMode}
                     wizardStep={wizardStep}
-                    resultStatus={resultStatus}
                     resultMessage={resultMessage}
                     selectedConnection={selectedConnection}
                     onStartAdd={startAddMode}

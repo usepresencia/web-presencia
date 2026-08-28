@@ -16,7 +16,7 @@ import { Button } from '@/lib/ui/button';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
 import { ArrowRight, Check, Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
+import type { WizardStep } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
 import { WhatsAppQrCodeMock } from './WhatsAppQrCodeMock';
@@ -103,7 +103,6 @@ interface WhatsAppDetailPanelProps {
     connections: WhatsAppConnectionListItem[];
     isAddMode: boolean;
     wizardStep: WizardStep;
-    resultStatus: ResultStatus;
     resultMessage: string;
     selectedConnection: WhatsAppConnectionListItem | null;
     onStartAdd: () => void;
@@ -144,7 +143,6 @@ export function WhatsAppDetailPanel({
     connections,
     isAddMode,
     wizardStep,
-    resultStatus,
     resultMessage,
     selectedConnection,
     onStartAdd,
@@ -255,51 +253,31 @@ export function WhatsAppDetailPanel({
         }
 
         if (wizardStep === 'result') {
-            const isSuccess = resultStatus === 'success';
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
                     <WizardStepper current={2} />
                     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-                        {isSuccess ? (
-                            <div className="bg-success-muted flex h-14 w-14 items-center justify-center rounded-full">
-                                <Check className="text-success h-8 w-8" />
-                            </div>
-                        ) : (
-                            <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
-                                <Smartphone className="text-destructive h-8 w-8" />
-                            </div>
-                        )}
+                        <div className="bg-destructive/10 flex h-14 w-14 items-center justify-center rounded-full">
+                            <Smartphone className="text-destructive h-8 w-8" />
+                        </div>
                         <h3 className="text-foreground text-lg font-semibold">
-                            {isSuccess ? 'Pronto, número conectado' : 'Não foi possível conectar'}
+                            Não foi possível conectar
                         </h3>
                         <p className="text-muted-foreground text-center text-sm">
                             {resultMessage ||
-                                (isSuccess
-                                    ? 'O número está disponível no Presencia.'
-                                    : 'Verifique se o número está elegível para a API e tente novamente.')}
+                                'Verifique se o número está elegível para a API e tente novamente.'}
                         </p>
                         <div className="flex gap-2">
                             <Button type="button" variant="outline" onClick={onExitAddMode}>
-                                {isSuccess ? 'Voltar às conexões' : 'Cancelar'}
+                                Cancelar
                             </Button>
-                            {!isSuccess && (
-                                <Button
-                                    type="button"
-                                    onClick={() => onWizardStep('method')}
-                                    className="bg-primary-gradient text-primary-foreground hover:opacity-90"
-                                >
-                                    Tentar novamente
-                                </Button>
-                            )}
-                            {isSuccess && (
-                                <Button
-                                    type="button"
-                                    onClick={onStartAdd}
-                                    className="bg-primary-gradient text-primary-foreground hover:opacity-90"
-                                >
-                                    Adicionar outro número
-                                </Button>
-                            )}
+                            <Button
+                                type="button"
+                                onClick={() => onWizardStep('method')}
+                                className="bg-primary-gradient text-primary-foreground hover:opacity-90"
+                            >
+                                Tentar novamente
+                            </Button>
                         </div>
                     </div>
                 </div>

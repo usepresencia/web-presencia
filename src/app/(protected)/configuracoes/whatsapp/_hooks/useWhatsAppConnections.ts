@@ -20,7 +20,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { DEV_SIMULATION_CODE } from './useMetaEmbeddedSignup';
 
 export type WizardStep = 'method' | 'result';
-export type ResultStatus = 'idle' | 'success' | 'error';
+/** Sucesso no connect vai direto pro painel de detalhe — 'result' só é usado pro caminho de erro. */
+export type ResultStatus = 'idle' | 'error';
 
 /** Prefixo dos ids fabricados pelo dev bypass — nunca existem no backend real. */
 const DEV_SIMULATED_ID_PREFIX = 'dev-simulated-';
@@ -188,23 +189,25 @@ export function useWhatsAppConnections() {
                     messagingTier: { current: 1_000, next: 10_000, usedToday: 47 },
                 };
                 setConnections(prev => [...prev, fake]);
+                setIsAddMode(false);
+                setWizardStep('method');
                 setSelectedId(fake.id);
-                setResultStatus('success');
-                setResultMessage('Conexão simulada (dev) — não foi persistida no backend.');
-                setWizardStep('result');
                 return;
             }
             try {
-                await createWhatsAppConnectionAction(payload);
+                const created = await createWhatsAppConnectionAction(payload);
                 showToast({
                     title: 'Sucesso',
                     message: WhatsAppMessages.connectSuccess,
                     variant: 'success',
                 });
-                setResultStatus('success');
-                setResultMessage(WhatsAppMessages.connectSuccess);
-                setWizardStep('result');
                 await fetchConnections();
+                // Sucesso vai direto pro painel de detalhe da conexão recém-criada —
+                // a tela de confirmação intermediária ("Pronto, número conectado")
+                // só existe hoje pro caminho de erro (com botão de tentar de novo).
+                setIsAddMode(false);
+                setWizardStep('method');
+                setSelectedId(created.id);
             } catch (err) {
                 handleError(err, { toast: true, message: WhatsAppMessages.connectError });
                 setResultStatus('error');
