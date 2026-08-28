@@ -30,7 +30,6 @@ import {
     MessageSquare,
     Minus,
     MoreVertical,
-    Plus,
     RefreshCw,
     ShieldCheck,
     Smartphone,
@@ -919,15 +918,6 @@ export function WhatsAppDetailPanel({
                             </div>
                         )}
                     </div>
-
-                    <button
-                        type="button"
-                        onClick={onStartAdd}
-                        className="border-border hover:border-primary/50 hover:bg-primary/5 hover:text-primary text-muted-foreground bg-background/40 mt-4 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed px-5 py-6 text-sm font-medium transition-all"
-                    >
-                        <Plus className="h-4 w-4" />
-                        Conectar outro número
-                    </button>
                 </div>
 
                 <ConfirmationDialog
