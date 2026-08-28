@@ -1,5 +1,7 @@
 /**
- * Escolha do método de conexão: CoEx ou número exclusivo (Embedded Signup).
+ * Escolha do método de conexão: API oficial da Meta (Embedded Signup, cobre
+ * tanto coexistência quanto número novo — a escolha acontece dentro do próprio
+ * popup da Meta) ou QR Code via Evolution API (não oficial).
  *
  * @module WhatsAppMethodChoice
  * @author presencia.com.br
@@ -8,7 +10,7 @@
 
 import { cn } from '@/lib/ui/_utils/cn';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
-import { Bot, Check, Smartphone, Wallet, Wifi, Zap } from 'lucide-react';
+import { Bot, Check, QrCode, ShieldCheck, Smartphone, Wallet, type LucideIcon } from 'lucide-react';
 
 type Method = 'coex' | 'embedded_signup';
 
@@ -23,37 +25,43 @@ interface WhatsAppMethodChoiceProps {
 
 const OPTIONS: {
     key: Method;
+    icon: LucideIcon;
+    badgeIcon: LucideIcon;
     title: string;
     description: string;
     badge: string;
     badgeTone: 'success' | 'primary';
     verified: boolean;
-    features: { icon: typeof Check; text: string }[];
+    features: { icon: LucideIcon; text: string }[];
 }[] = [
     {
         key: 'embedded_signup',
-        title: 'Número exclusivo para o Presencia',
+        icon: Smartphone,
+        badgeIcon: Bot,
+        title: 'Conectar com a API oficial da Meta',
         description:
-            'Um número só para automação, com API oficial Meta. Não é possível usar o app no celular para este número.',
+            'Durante a conexão você escolhe: manter o WhatsApp Business no celular (coexistência) ou registrar um número novo dedicado ao Presencia.',
         badge: 'Recomendado',
         badgeTone: 'success',
         verified: true,
         features: [
             { icon: Bot, text: 'Atendimento automatizado 24/7' },
-            { icon: Wifi, text: 'Não precisa estar online no celular' },
+            { icon: ShieldCheck, text: 'Escolha manter seu número ou usar um novo' },
         ],
     },
     {
         key: 'coex',
-        title: 'Usar meu número do WhatsApp Business',
+        icon: QrCode,
+        badgeIcon: QrCode,
+        title: 'Conectar via QR Code',
         description:
-            'Mantenha o WhatsApp Business no celular e use o Presencia ao mesmo tempo. Ideal para quem já atende pelo app.',
+            'Escaneie um QR Code pra conectar seu WhatsApp Business, sem precisar de aprovação da Meta. Configuração mais rápida, mas não é a API oficial.',
         badge: 'Mais barato',
         badgeTone: 'primary',
         verified: false,
         features: [
+            { icon: QrCode, text: 'Conecta em segundos, sem aprovação da Meta' },
             { icon: Wallet, text: 'Sem custo de número adicional' },
-            { icon: Zap, text: 'Usa o número que seus clientes já conhecem' },
             { icon: Bot, text: 'Atendimento automatizado 24/7' },
         ],
     },
@@ -91,13 +99,11 @@ export function WhatsAppMethodChoice({
                             <div className="relative mb-4 flex items-start justify-between">
                                 <div className="relative">
                                     <span className="bg-success-muted text-success flex h-12 w-12 items-center justify-center rounded-2xl transition-transform group-hover:scale-105">
-                                        <Smartphone className="h-5 w-5" strokeWidth={2.2} />
+                                        <opt.icon className="h-5 w-5" strokeWidth={2.2} />
                                     </span>
-                                    {opt.key === 'embedded_signup' && (
-                                        <span className="bg-primary text-primary-foreground ring-card absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ring-2">
-                                            <Bot className="h-3 w-3" />
-                                        </span>
-                                    )}
+                                    <span className="bg-primary text-primary-foreground ring-card absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ring-2">
+                                        <opt.badgeIcon className="h-3 w-3" />
+                                    </span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <span

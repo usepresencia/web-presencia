@@ -7,7 +7,8 @@
  */
 'use client';
 
-import { useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
+import { useCallback } from 'react';
+import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppConnectionsSidebar } from './WhatsAppConnectionsSidebar';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
@@ -41,6 +42,18 @@ export function WhatsAppIntegrationBody() {
         loading: launchLoading,
         error: launchError,
     } = useMetaEmbeddedSignup(handleEmbeddedSignupSuccess);
+
+    // QR Code via Evolution API ainda não tem backend real — a "leitura" é só
+    // uma tela de exemplo, e "conectar" reusa o mesmo caminho de fabricação
+    // local que o dev bypass da Meta já usa (nunca chama o backend real).
+    const simulateEvolutionConnection = useCallback(() => {
+        handleEmbeddedSignupSuccess({
+            code: DEV_SIMULATION_CODE,
+            waba_id: 'evolution-mock-waba',
+            phone_number_id: 'evolution-mock-phone',
+            connection_type: 'coex',
+        });
+    }, [handleEmbeddedSignupSuccess]);
 
     if (loading && connections.length === 0) {
         return (
@@ -95,6 +108,7 @@ export function WhatsAppIntegrationBody() {
                     onLaunchMetaSignup={launchMetaSignup}
                     launchLoading={launchLoading}
                     launchError={launchError}
+                    onSimulateEvolutionConnection={simulateEvolutionConnection}
                     selectedMethod={selectedMethod}
                     onSelectMethod={setSelectedMethod}
                 />

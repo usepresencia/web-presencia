@@ -10,9 +10,11 @@ import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { cn } from '@/lib/ui/_utils/cn';
 import { Button } from '@/lib/ui/button';
 import { ArrowRight, Check, Smartphone } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import type { ResultStatus, WizardStep } from '../_hooks/useWhatsAppConnections';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { WhatsAppMethodChoice } from './WhatsAppMethodChoice';
+import { WhatsAppQrCodeMock } from './WhatsAppQrCodeMock';
 
 const STEPPER_LABELS = ['Tipo de conexão', 'Pronto'] as const;
 
@@ -56,12 +58,13 @@ interface WhatsAppDetailPanelProps {
     onLaunchMetaSignup: (method: 'coex' | 'embedded_signup') => void;
     launchLoading: boolean;
     launchError: string | null;
+    onSimulateEvolutionConnection: () => void;
     selectedMethod: 'coex' | 'embedded_signup' | null;
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
 }
 
 function connectionTypeLabel(type: string): string {
-    return type === 'coex' ? 'CoEx' : 'Exclusivo';
+    return type === 'coex' ? 'QR Code (não oficial)' : 'API oficial Meta';
 }
 
 function statusLabel(status: string): string {
@@ -96,9 +99,19 @@ export function WhatsAppDetailPanel({
     onLaunchMetaSignup,
     launchLoading,
     launchError,
+    onSimulateEvolutionConnection,
     selectedMethod,
     onSelectMethod,
 }: WhatsAppDetailPanelProps) {
+    const [showQrMock, setShowQrMock] = useState(false);
+
+    // Wizard reinicia (startAddMode/exitAddMode) sempre zerando selectedMethod —
+    // usa esse sinal pra também sair da tela de QR Code, senão reabrir o fluxo
+    // pode cair direto nela por causa de estado antigo.
+    useEffect(() => {
+        if (selectedMethod === null) setShowQrMock(false);
+    }, [selectedMethod]);
+
     if (connections.length === 0 && !isAddMode) {
         return (
             <div className="border-primary/15 bg-card flex min-h-0 flex-1 flex-col border border-l-0 shadow-sm">
@@ -147,24 +160,40 @@ export function WhatsAppDetailPanel({
                     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
                         <WizardStepper current={1} />
                         <h3 className="text-foreground mt-5 text-lg font-semibold">
-                            Como deseja conectar?
+                            {showQrMock ? 'Escaneie o QR Code' : 'Como deseja conectar?'}
                         </h3>
                         <p className="text-muted-foreground mt-1 text-sm">
-                            Escolha o tipo de conexão com o WhatsApp.
+                            {showQrMock
+                                ? 'Use o WhatsApp no celular que vai ficar conectado.'
+                                : 'Escolha o tipo de conexão com o WhatsApp.'}
                         </p>
                         <div
                             className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
                             aria-hidden
                         />
                         <div className="mt-6">
-                            <WhatsAppMethodChoice
-                                selectedMethod={selectedMethod}
-                                onSelectMethod={onSelectMethod}
-                                onNext={() => selectedMethod && onLaunchMetaSignup(selectedMethod)}
-                                onCancel={onExitAddMode}
-                                loading={launchLoading}
-                                error={launchError}
-                            />
+                            {showQrMock ? (
+                                <WhatsAppQrCodeMock
+                                    onBack={() => setShowQrMock(false)}
+                                    onSimulateConnected={onSimulateEvolutionConnection}
+                                />
+                            ) : (
+                                <WhatsAppMethodChoice
+                                    selectedMethod={selectedMethod}
+                                    onSelectMethod={onSelectMethod}
+                                    onNext={() => {
+                                        if (!selectedMethod) return;
+                                        if (selectedMethod === 'embedded_signup') {
+                                            onLaunchMetaSignup(selectedMethod);
+                                        } else {
+                                            setShowQrMock(true);
+                                        }
+                                    }}
+                                    onCancel={onExitAddMode}
+                                    loading={launchLoading}
+                                    error={launchError}
+                                />
+                            )}
                         </div>
                     </div>
                 </div>
