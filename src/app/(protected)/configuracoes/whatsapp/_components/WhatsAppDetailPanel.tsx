@@ -19,7 +19,7 @@ const STEPPER_LABELS = ['Tipo de conexão', 'Autenticação', 'Pronto'] as const
 
 function WizardStepper({ current }: { current: 1 | 2 | 3 }) {
     return (
-        <div className="text-muted-foreground flex items-center gap-2 px-4 pt-4 text-xs font-medium sm:px-6">
+        <div className="text-muted-foreground flex items-center gap-2 text-xs font-medium">
             {STEPPER_LABELS.map((label, index) => {
                 const step = (index + 1) as 1 | 2 | 3;
                 const reached = step <= current;
@@ -146,9 +146,9 @@ export function WhatsAppDetailPanel({
         if (wizardStep === 'method') {
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <WizardStepper current={1} />
-                    <div className="mx-auto w-full max-w-3xl px-4 pt-3 pb-0 sm:px-6">
-                        <h3 className="text-foreground text-lg font-semibold">
+                    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
+                        <WizardStepper current={1} />
+                        <h3 className="text-foreground mt-5 text-lg font-semibold">
                             Como deseja conectar?
                         </h3>
                         <p className="text-muted-foreground mt-1 text-sm">
@@ -158,14 +158,14 @@ export function WhatsAppDetailPanel({
                             className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
                             aria-hidden
                         />
-                    </div>
-                    <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">
-                        <WhatsAppMethodChoice
-                            selectedMethod={selectedMethod}
-                            onSelectMethod={onSelectMethod}
-                            onNext={() => onWizardStep('connect')}
-                            onCancel={onExitAddMode}
-                        />
+                        <div className="mt-6">
+                            <WhatsAppMethodChoice
+                                selectedMethod={selectedMethod}
+                                onSelectMethod={onSelectMethod}
+                                onNext={() => onWizardStep('connect')}
+                                onCancel={onExitAddMode}
+                            />
+                        </div>
                     </div>
                 </div>
             );
@@ -174,9 +174,9 @@ export function WhatsAppDetailPanel({
         if (wizardStep === 'connect') {
             return (
                 <div className="border-primary/15 bg-card flex flex-1 flex-col border border-l-0 shadow-sm">
-                    <WizardStepper current={2} />
-                    <div className="mx-auto w-full max-w-3xl px-4 pt-3 pb-0 sm:px-6">
-                        <h3 className="text-foreground text-lg font-semibold">
+                    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 py-8 sm:px-6">
+                        <WizardStepper current={2} />
+                        <h3 className="text-foreground mt-5 text-lg font-semibold">
                             Conecte com o WhatsApp
                         </h3>
                         <p className="text-muted-foreground mt-1 text-sm">
@@ -187,13 +187,13 @@ export function WhatsAppDetailPanel({
                             className="from-primary/30 mt-4 h-px w-[60%] bg-linear-to-r to-transparent"
                             aria-hidden
                         />
-                    </div>
-                    <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 sm:px-8">
-                        <WhatsAppEmbeddedSignupStep
-                            connectionType={selectedMethod ?? 'embedded_signup'}
-                            onSuccess={onEmbeddedSignupSuccess}
-                            onBack={() => onWizardStep('method')}
-                        />
+                        <div className="mt-6">
+                            <WhatsAppEmbeddedSignupStep
+                                connectionType={selectedMethod ?? 'embedded_signup'}
+                                onSuccess={onEmbeddedSignupSuccess}
+                                onBack={() => onWizardStep('method')}
+                            />
+                        </div>
                     </div>
                 </div>
             );

@@ -8,7 +8,7 @@
 
 import { cn } from '@/lib/ui/_utils/cn';
 import { VerifiedBadge } from '@/lib/ui/verified-badge';
-import { Bot, Check, ShieldCheck, Smartphone, Wifi, Zap } from 'lucide-react';
+import { Bot, Check, Smartphone, Wifi, Zap } from 'lucide-react';
 
 type Method = 'coex' | 'embedded_signup';
 
@@ -21,7 +21,6 @@ interface WhatsAppMethodChoiceProps {
 
 const OPTIONS: {
     key: Method;
-    subtitle?: string;
     title: string;
     description: string;
     badge: string;
@@ -31,7 +30,6 @@ const OPTIONS: {
 }[] = [
     {
         key: 'coex',
-        subtitle: 'API compartilhada com o app',
         title: 'Usar meu número do WhatsApp Business',
         description:
             'Mantenha o WhatsApp Business no celular e use o Presencia ao mesmo tempo. Ideal para quem já atende pelo app.',
@@ -41,6 +39,7 @@ const OPTIONS: {
         features: [
             { icon: Smartphone, text: 'Mantenha o WhatsApp Business no celular' },
             { icon: Zap, text: 'Usa o número que seus clientes já conhecem' },
+            { icon: Bot, text: 'Atendimento automatizado 24/7' },
         ],
     },
     {
@@ -52,7 +51,7 @@ const OPTIONS: {
         badgeTone: 'success',
         verified: true,
         features: [
-            { icon: ShieldCheck, text: 'API oficial Meta, mais estável' },
+            { icon: Bot, text: 'Atendimento automatizado 24/7' },
             { icon: Wifi, text: 'Não precisa estar online no celular' },
         ],
     },
@@ -126,12 +125,7 @@ export function WhatsAppMethodChoice({
                             </div>
 
                             <div className="relative">
-                                {opt.subtitle && (
-                                    <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-                                        {opt.subtitle}
-                                    </p>
-                                )}
-                                <h4 className="text-foreground mt-1 text-base font-semibold">
+                                <h4 className="text-foreground text-base font-semibold">
                                     {opt.title}
                                 </h4>
                                 <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
