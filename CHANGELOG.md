@@ -2,6 +2,65 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.34](https://github.com/useagendaflow/web-presencia/compare/v0.0.33...v0.0.34) (2026-08-29)
+
+### Features
+
+- add VerifiedBadge and wizard stepper to WhatsApp connection flow ([1989438](https://github.com/useagendaflow/web-presencia/commit/19894388682956af59682007b1ca95bdbb903243))
+- adiciona confirmacao antes de remover template e toast de sucesso no delete ([f7883ac](https://github.com/useagendaflow/web-presencia/commit/f7883ac66a1bc85f76729c7d9281d172f4dd83df))
+- adiciona suporte a abrir DropdownMenu pra cima, usa no dropdown de adicionar botao ([72e59c3](https://github.com/useagendaflow/web-presencia/commit/72e59c367d7490d40f8f712a7e1b6adb841ff154))
+- aproxima a tela WhatsApp conectado do mockup modern-ui-refresh ([bd20826](https://github.com/useagendaflow/web-presencia/commit/bd20826c3f9899af2ebabf250abda092855297a4))
+- exibir quality rating, verificação de negócio e limite de mensagens na conexão WhatsApp ([796c2fe](https://github.com/useagendaflow/web-presencia/commit/796c2fefa393b95b08173f8e75d2a7b07c47cc14))
+- hook useWhatsAppTemplates compartilhado entre painel de templates e warnings ([0d0c4bd](https://github.com/useagendaflow/web-presencia/commit/0d0c4bd5d03f61e3d4782f0ab05836880d64662a))
+- indicadores de tendência nos cards de qualidade e limite de mensagens ([f8b01df](https://github.com/useagendaflow/web-presencia/commit/f8b01df36f6c36788dbe7cca4d6ba13f211642de))
+- ir direto para o painel de detalhe após conectar o WhatsApp com sucesso ([3748680](https://github.com/useagendaflow/web-presencia/commit/3748680382b14bd2fb3ff35e7b52b6a2f8e61037))
+- linha de stats de dashboard (conversas, agendamentos, tempo médio) no card WhatsApp conectado ([e94012f](https://github.com/useagendaflow/web-presencia/commit/e94012fbc8138cd4093f0e66b11cc643cc47de70))
+- lista de templates fiel ao mockup e clicar no card edita e reenvia pra aprovacao ([14eec67](https://github.com/useagendaflow/web-presencia/commit/14eec67b9324e94bb72d80cb62378bd535488770))
+- modal de criacao de template com header, botoes e preview ao vivo ([c38a4cd](https://github.com/useagendaflow/web-presencia/commit/c38a4cd8099de3f785453039f3567dcc58ce9df8))
+- redesenha a lista de templates com filtros, busca e duplicar ([f207005](https://github.com/useagendaflow/web-presencia/commit/f2070056673f26b982ab68451410ef218ff744dc))
+- redesign WhatsApp connection method cards to match ouvidoria-municipal pattern ([0c17444](https://github.com/useagendaflow/web-presencia/commit/0c1744472b2754e4a1aa9df0387a1229d4f609e1))
+- refaz a busca de templates ao clicar na aba Templates ([6f73e1c](https://github.com/useagendaflow/web-presencia/commit/6f73e1c8a9f7b66495dcbb23d3988831328cb241))
+- restyle Configuracoes sidebar and WhatsApp empty state, add E-mail section ([27aee55](https://github.com/useagendaflow/web-presencia/commit/27aee5535a14b47dd6363ab096c0c5c49bfa57cc))
+- seletor de número, novo header e layout fiel ao mockup no card WhatsApp conectado ([680c02d](https://github.com/useagendaflow/web-presencia/commit/680c02d7267efc2b74ace694426904dd009c9947))
+- sincronizar tipo de conexão WhatsApp com o backend e adicionar formatRelativeTime ([31199d6](https://github.com/useagendaflow/web-presencia/commit/31199d6042cc3acef91b3f8faa93879f7d7dbbb2))
+- support Firebase Auth Emulator for local login testing ([364bda8](https://github.com/useagendaflow/web-presencia/commit/364bda8f1e4a40691b0db79632a4e8611a19f590))
+- tipos e upload de midia de template no frontend ([952f7e6](https://github.com/useagendaflow/web-presencia/commit/952f7e6f7d42b1bed7f59d3d046b501efbebd02f))
+- warnings de template pausado no painel de detalhe da conexão ([f58e8b0](https://github.com/useagendaflow/web-presencia/commit/f58e8b05f4a247ba643dd0be9c2400b5bac85d0c))
+
+### Bug Fixes
+
+- allow LAN IP dev origin for HMR websocket ([c535760](https://github.com/useagendaflow/web-presencia/commit/c5357601b33d00141516452c057f1441f149dc8f))
+- center Suspense fallback spinner on login page ([46a6d01](https://github.com/useagendaflow/web-presencia/commit/46a6d01d76d623105269c6666d6a0e68afb2bf60))
+- center wizard content, gradient divider, remove duplicate API oficial text ([302af43](https://github.com/useagendaflow/web-presencia/commit/302af4333f9daf814203072b10c438f0758e6e3b))
+- centraliza verticalmente o conteúdo do painel de detalhes ([af8c606](https://github.com/useagendaflow/web-presencia/commit/af8c606732d390d540fe419031c93c44b9e79534))
+- chave duplicada no DropdownMenu e esconde Gerenciar/aba Templates no QR Code ([d71e81b](https://github.com/useagendaflow/web-presencia/commit/d71e81b8c732f8e7ecdf89c137968c7b3bbe593e))
+- corrige cor de texto herdada do DropdownMenu que deixava icones/labels invisiveis no hover ([45e968f](https://github.com/useagendaflow/web-presencia/commit/45e968f078f326c59fbd93bd1056b569d98d8e24))
+- da mais espaco pra categoria e menos pro idioma no grid do modal de template ([d0df1ef](https://github.com/useagendaflow/web-presencia/commit/d0df1ef7d91d5bb7822bffafa993a3b0c072d101))
+- dev bypass fabricates connection locally instead of calling real backend ([bc90aa0](https://github.com/useagendaflow/web-presencia/commit/bc90aa09a365f4bba469166cc14f05733e8509a8))
+- diminui a altura do dropdown de idioma no modal de template ([801e3bd](https://github.com/useagendaflow/web-presencia/commit/801e3bd6a255dafd5b76ba89ec92740ac8f4a792))
+- esconde Saúde do número e Warnings da Meta para conexões via QR Code ([dbb93f2](https://github.com/useagendaflow/web-presencia/commit/dbb93f2468ead707d26f49da417fd23f787e65e0))
+- forca remontagem do modal de template por template/modo, corrigindo pre-carregamento no editar ([2a6712a](https://github.com/useagendaflow/web-presencia/commit/2a6712a223c3710fa7447e0bdf470d92f6b825e1))
+- header e abas ficam dentro do container, remove borda duplicada ([917fbd8](https://github.com/useagendaflow/web-presencia/commit/917fbd8d495d2a19565f49ad4b54ca21174b3898))
+- hover dos cards de selecao usa tonalidade primaria em vez de branco solido ([f72688d](https://github.com/useagendaflow/web-presencia/commit/f72688ddeb78096f4962159d1a5ba2515be067d0))
+- loadInitial não deve refazer fetch a cada seleção de conexão ([7bb3611](https://github.com/useagendaflow/web-presencia/commit/7bb36118e3701444b29e893baf38a79f6d469e9a))
+- match Configuracoes sidebar and WhatsApp empty state to modern-ui-refresh reference ([880813f](https://github.com/useagendaflow/web-presencia/commit/880813ff1afcca9a61190214c04ad66bbda85a95))
+- mostra o motivo real de rejeicao da Meta ao criar template e valida corpo obrigatorio ([2477295](https://github.com/useagendaflow/web-presencia/commit/24772952f23cd4b6c79dcfd6958e698e863969c7))
+- never call real Meta SDK outside production ([fc37868](https://github.com/useagendaflow/web-presencia/commit/fc378682030375f43f11c2661c1ad1459f3376ad))
+- painel de templates não mostra erro para tenants fora do sandbox ([6ad132a](https://github.com/useagendaflow/web-presencia/commit/6ad132a249f30180a8318c901dc4509dee05722a))
+- painel de templates quebrava a página inteira ao importar env de servidor no bundle client ([f25f038](https://github.com/useagendaflow/web-presencia/commit/f25f038b006266c2ebd57d4893ce0ccbb7605a6e))
+- preview fica fixa e some a barra de scroll na coluna de inputs do modal de template ([b73c5cd](https://github.com/useagendaflow/web-presencia/commit/b73c5cd494c35ef8bccfb6fd03bd394159068b18))
+- primeira letra maiúscula em Última sincronização e Assinatura ([37a4102](https://github.com/useagendaflow/web-presencia/commit/37a4102d7b1cdbaf1eacd8194316e123a69eb3d9))
+- relabel method choice buttons to Voltar/Conectar with icon ([cf46c5a](https://github.com/useagendaflow/web-presencia/commit/cf46c5a49c31173e7d0d9ac492a113dc393b8957))
+- remove aviso de tela de exemplo do QR Code ([d29f093](https://github.com/useagendaflow/web-presencia/commit/d29f093354d798a75eab57b3d7afcf1ec651c942))
+- remove botão redundante Conectar outro número no fim do detalhe ([cdd88c2](https://github.com/useagendaflow/web-presencia/commit/cdd88c25e870f00b1c5fb6e89d1b5c899c7ed73f))
+- remove duplicate WhatsApp Business phone text in coex card ([1c2aeb9](https://github.com/useagendaflow/web-presencia/commit/1c2aeb923b444d8d16dfb37f0eb30d174fdc9ab5))
+- remove link duplicado do Meta Business Manager na seção Saúde do número ([f3dcadd](https://github.com/useagendaflow/web-presencia/commit/f3dcadd4368431984e3cca495e0bb3aa263059f7))
+- remove parenthetical and swap badge icon to message bubble ([4212b97](https://github.com/useagendaflow/web-presencia/commit/4212b9725b81eecc0892a40bd0026b8ee5b4337e))
+- renderiza o modal de template via portal, evita conflito de stacking context ([e239594](https://github.com/useagendaflow/web-presencia/commit/e2395942a52807669d5090245f00741d0a254030))
+- show official API card before shared number option ([400044a](https://github.com/useagendaflow/web-presencia/commit/400044a9eee898a440d82b97908c4c0e02fbb7e2))
+- usa o wabaId real da Meta em vez do id interno da conexao ao criar/editar template ([0787f57](https://github.com/useagendaflow/web-presencia/commit/0787f57e417e98f4ee159b91b7c68e03be34d9fb))
+- vertically center wizard, align stepper to card width, fix duplicate feature text ([84349a7](https://github.com/useagendaflow/web-presencia/commit/84349a7f3225fe6eb4e44757f75a91718edacb53))
+
 ### [0.0.33](https://github.com/useagendaflow/web-presencia/compare/v0.0.32...v0.0.33) (2026-08-28)
 
 ### Features
