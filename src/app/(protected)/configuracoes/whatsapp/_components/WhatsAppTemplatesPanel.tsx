@@ -10,8 +10,13 @@
 
 import type { WhatsAppTemplate } from '@/api/whatsapp';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
-import { Copy, Globe, Info, KeyRound, Loader2, Megaphone, Trash2 } from 'lucide-react';
+import { Copy, Globe, Info, Loader2, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import {
+    extractTemplateVariables,
+    TEMPLATE_CATEGORY_META,
+    type TemplateCategory,
+} from '../_utils/templateFormat';
 
 type StatusFilter = 'ALL' | 'APPROVED' | 'PENDING' | 'REJECTED';
 
@@ -34,29 +39,6 @@ const STATUS_TONE: Record<string, { chip: string; dot: string }> = {
     IN_APPEAL: { chip: 'bg-info-muted text-info', dot: 'bg-info' },
     PENDING_DELETION: { chip: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
 };
-
-const CATEGORY_LABELS: Record<string, string> = {
-    MARKETING: 'Marketing',
-    UTILITY: 'Utilidade',
-    AUTHENTICATION: 'Autenticação',
-};
-
-const CATEGORY_ICON: Record<string, typeof Megaphone> = {
-    MARKETING: Megaphone,
-    UTILITY: Info,
-    AUTHENTICATION: KeyRound,
-};
-
-const CATEGORY_TONE: Record<string, string> = {
-    MARKETING: 'bg-primary/15 text-primary',
-    UTILITY: 'bg-info-muted text-info',
-    AUTHENTICATION: 'bg-success-muted text-success',
-};
-
-function countVariables(bodyText: string | null | undefined): number {
-    if (!bodyText) return 0;
-    return new Set(Array.from(bodyText.matchAll(/\{\{(\d+)\}\}/g)).map(m => m[1])).size;
-}
 
 function formatRelativeTime(iso: string | null | undefined): string | null {
     if (!iso) return null;
@@ -181,8 +163,9 @@ export function WhatsAppTemplatesPanel({
             ) : (
                 <div className="flex flex-col gap-2">
                     {filtered.map(t => {
-                        const Icon = CATEGORY_ICON[t.category] ?? Info;
-                        const variableCount = countVariables(t.bodyText);
+                        const categoryMeta = TEMPLATE_CATEGORY_META[t.category as TemplateCategory];
+                        const Icon = categoryMeta?.Icon ?? Info;
+                        const variableCount = extractTemplateVariables(t.bodyText).length;
                         const statusTone = t.status ? STATUS_TONE[t.status] : null;
                         const relativeTime = formatRelativeTime(t.updatedAt);
                         return (
@@ -197,7 +180,7 @@ export function WhatsAppTemplatesPanel({
                                 className="border-primary/15 bg-card hover:border-primary/30 flex cursor-pointer items-start gap-3 rounded-xl border p-4 shadow-sm transition-colors"
                             >
                                 <div
-                                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${CATEGORY_TONE[t.category] ?? 'bg-muted text-muted-foreground'}`}
+                                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${categoryMeta?.tone ?? 'bg-muted text-muted-foreground'}`}
                                 >
                                     <Icon className="h-5 w-5" />
                                 </div>
@@ -217,7 +200,7 @@ export function WhatsAppTemplatesPanel({
                                             </span>
                                         )}
                                         <span className="bg-muted text-foreground rounded-full px-2.5 py-0.5 text-xs">
-                                            {CATEGORY_LABELS[t.category] ?? t.category}
+                                            {categoryMeta?.label ?? t.category}
                                         </span>
                                         <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
                                             <Globe className="h-3.5 w-3.5" />

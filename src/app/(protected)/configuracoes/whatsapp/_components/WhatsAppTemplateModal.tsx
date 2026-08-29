@@ -17,29 +17,18 @@ import type {
     WhatsAppTemplate,
 } from '@/api/whatsapp';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import {
-    ArrowLeft,
-    Check,
-    FileText,
-    Info,
-    KeyRound,
-    Loader2,
-    Megaphone,
-    Plus,
-    Trash2,
-} from 'lucide-react';
+import { ArrowLeft, Check, FileText, Loader2, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import {
+    extractTemplateVariables,
+    TEMPLATE_CATEGORY_META,
+    TEMPLATE_CATEGORY_ORDER,
+    type TemplateCategory,
+} from '../_utils/templateFormat';
 
-type Category = 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
 type HeaderMode = 'TEXT' | TemplateHeaderFormat;
 type Step = 'form' | 'examples';
-
-const CATEGORY_OPTIONS: { value: Category; label: string; Icon: typeof Megaphone }[] = [
-    { value: 'MARKETING', label: 'Marketing', Icon: Megaphone },
-    { value: 'UTILITY', label: 'Utilidade', Icon: Info },
-    { value: 'AUTHENTICATION', label: 'Autenticação', Icon: KeyRound },
-];
 
 const LANGUAGE_OPTIONS: { value: string; label: string }[] = [
     { value: 'pt_BR', label: 'Português (Brasil)' },
@@ -67,14 +56,6 @@ const BUTTON_TYPE_LABELS: Record<TemplateButtonType, string> = {
 };
 
 const NAME_PATTERN = /^[a-z0-9_]{3,512}$/;
-
-function extractVariables(text: string): number[] {
-    const found = new Set<number>();
-    for (const match of text.matchAll(/\{\{(\d+)\}\}/g)) {
-        found.add(Number(match[1]));
-    }
-    return Array.from(found).sort((a, b) => a - b);
-}
 
 function buttonLimitReached(buttons: TemplateButtonInput[], type: TemplateButtonType): boolean {
     if (buttons.length >= 10) return true;
@@ -117,8 +98,8 @@ export function WhatsAppTemplateModal({
     const [name, setName] = useState(
         sourceTemplate ? (isEditing ? sourceTemplate.name : `${sourceTemplate.name}_copia`) : '',
     );
-    const [category, setCategory] = useState<Category>(
-        (sourceTemplate?.category as Category) ?? 'UTILITY',
+    const [category, setCategory] = useState<TemplateCategory>(
+        (sourceTemplate?.category as TemplateCategory) ?? 'UTILITY',
     );
     const [language, setLanguage] = useState(sourceTemplate?.language ?? 'pt_BR');
     const [bodyText, setBodyText] = useState(sourceTemplate?.bodyText ?? '');
@@ -132,7 +113,7 @@ export function WhatsAppTemplateModal({
     const [buttons, setButtons] = useState<TemplateButtonInput[]>(sourceTemplate?.buttons ?? []);
     const [error, setError] = useState<string | null>(null);
 
-    const variables = useMemo(() => extractVariables(bodyText), [bodyText]);
+    const variables = useMemo(() => extractTemplateVariables(bodyText), [bodyText]);
     const nameValid = NAME_PATTERN.test(name);
 
     if (!open) return null;
@@ -317,7 +298,8 @@ export function WhatsAppTemplateModal({
                                         Categoria
                                     </span>
                                     <div className="grid grid-cols-3 gap-2">
-                                        {CATEGORY_OPTIONS.map(({ value, label, Icon }) => {
+                                        {TEMPLATE_CATEGORY_ORDER.map(value => {
+                                            const { label, Icon } = TEMPLATE_CATEGORY_META[value];
                                             const active = category === value;
                                             return (
                                                 <button
