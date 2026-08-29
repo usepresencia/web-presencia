@@ -10,6 +10,7 @@ import {
     getWhatsAppTemplates,
     refreshWhatsAppConnection,
     setDefaultWhatsAppConnection,
+    uploadWhatsAppTemplateMedia,
     type CreateWhatsAppTemplateBody,
     type PostWhatsAppConnectionBody,
     type WhatsAppConnectionListItem,
@@ -68,4 +69,9 @@ export async function createWhatsAppTemplateAction(
 export async function deleteWhatsAppTemplateAction(id: string): Promise<void> {
     const session = await requireSession();
     return deleteWhatsAppTemplate(id, buildHeaders(session));
+}
+
+export async function uploadWhatsAppTemplateMediaAction(file: File): Promise<{ handle: string }> {
+    const session = await requireSession();
+    return uploadWhatsAppTemplateMedia(file, buildHeaders(session));
 }

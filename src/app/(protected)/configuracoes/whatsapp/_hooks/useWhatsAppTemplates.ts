@@ -12,6 +12,7 @@ import {
     createWhatsAppTemplateAction,
     deleteWhatsAppTemplateAction,
     getWhatsAppTemplatesAction,
+    uploadWhatsAppTemplateMediaAction,
 } from '@/actions/whatsapp';
 import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
@@ -23,6 +24,7 @@ export function useWhatsAppTemplates() {
     const [unavailable, setUnavailable] = useState(false);
     const [creating, setCreating] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [uploadingMedia, setUploadingMedia] = useState(false);
 
     const load = useCallback(async () => {
         try {
@@ -71,13 +73,28 @@ export function useWhatsAppTemplates() {
         }
     }, []);
 
+    const uploadMedia = useCallback(async (file: File): Promise<string | null> => {
+        setUploadingMedia(true);
+        try {
+            const { handle } = await uploadWhatsAppTemplateMediaAction(file);
+            return handle;
+        } catch (err) {
+            handleError(err, { toast: true });
+            return null;
+        } finally {
+            setUploadingMedia(false);
+        }
+    }, []);
+
     return {
         templates,
         isLoading,
         unavailable,
         creating,
         deletingId,
+        uploadingMedia,
         createTemplate,
         deleteTemplate,
+        uploadMedia,
     };
 }

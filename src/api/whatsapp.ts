@@ -1,4 +1,6 @@
+import { serverEnv } from '@/lib/config/env.server';
 import { apiDelete, apiGet, apiPatch, apiPost } from './_client';
+import { ApiError } from './errors';
 
 export type WhatsAppConnectionType = 'coex' | 'embedded_signup' | 'platform_exclusive';
 
@@ -105,12 +107,33 @@ export async function refreshWhatsAppConnection(
     return apiPost<WhatsAppConnectionListItem>(`/whatsapp/connections/${id}/refresh`, {}, headers);
 }
 
+export type TemplateHeaderFormat = 'TEXT' | 'IMAGE' | 'VIDEO' | 'DOCUMENT';
+export type TemplateButtonType = 'QUICK_REPLY' | 'URL' | 'PHONE_NUMBER' | 'COPY_CODE';
+
+export interface TemplateHeaderInput {
+    format: TemplateHeaderFormat;
+    text?: string;
+    mediaHandle?: string;
+}
+
+export interface TemplateButtonInput {
+    type: TemplateButtonType;
+    text: string;
+    url?: string;
+    phoneNumber?: string;
+}
+
 export interface WhatsAppTemplate {
     id: string;
     name: string;
     language: string;
     category: string;
     bodyText?: string | null;
+    headerFormat?: TemplateHeaderFormat | null;
+    headerText?: string | null;
+    headerMediaHandle?: string | null;
+    footerText?: string | null;
+    buttons: TemplateButtonInput[];
     status?: string;
 }
 
@@ -119,6 +142,10 @@ export interface CreateWhatsAppTemplateBody {
     language: string;
     category: 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
     bodyText?: string;
+    bodyExamples?: string[];
+    header?: TemplateHeaderInput;
+    footerText?: string;
+    buttons?: TemplateButtonInput[];
     waba_id: string;
 }
 
@@ -140,6 +167,27 @@ export async function deleteWhatsAppTemplate(
     headers: Record<string, string>,
 ): Promise<void> {
     return apiDelete(`/whatsapp/templates/${id}`, headers);
+}
+
+export async function uploadWhatsAppTemplateMedia(
+    file: File,
+    headers: Record<string, string>,
+): Promise<{ handle: string }> {
+    const formData = new FormData();
+    formData.append('file', file);
+    // Content-Type é omitido de propósito: o fetch define o boundary do multipart sozinho.
+    const authHeaders = { ...headers };
+    delete authHeaders['Content-Type'];
+    const res = await fetch(`${serverEnv.API_DOMAIN}/whatsapp/templates/media`, {
+        method: 'POST',
+        headers: authHeaders,
+        body: formData,
+    });
+    const text = await res.text();
+    if (!res.ok) {
+        throw new ApiError(res.status, text || `HTTP ${res.status}`);
+    }
+    return JSON.parse(text) as { handle: string };
 }
 
 export interface WhatsAppDashboardStats {
