@@ -108,17 +108,22 @@ export function useWhatsAppTemplates() {
         [createTemplate],
     );
 
-    const deleteTemplate = useCallback(async (id: string) => {
-        setDeletingId(id);
-        try {
-            await deleteWhatsAppTemplateAction(id);
-            setTemplates(prev => prev.filter(t => t.id !== id));
-        } catch (err) {
-            handleError(err, { toast: true });
-        } finally {
-            setDeletingId(null);
-        }
-    }, []);
+    const deleteTemplate = useCallback(
+        async (id: string) => {
+            setDeletingId(id);
+            const name = templates.find(t => t.id === id)?.name ?? id;
+            try {
+                await deleteWhatsAppTemplateAction(id);
+                setTemplates(prev => prev.filter(t => t.id !== id));
+                showToast({ title: 'Template removido', message: name, variant: 'success' });
+            } catch (err) {
+                handleError(err, { toast: true });
+            } finally {
+                setDeletingId(null);
+            }
+        },
+        [templates],
+    );
 
     const uploadMedia = useCallback(async (file: File): Promise<string | null> => {
         setUploadingMedia(true);

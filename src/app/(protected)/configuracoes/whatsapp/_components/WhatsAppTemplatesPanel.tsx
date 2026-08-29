@@ -9,6 +9,7 @@
 'use client';
 
 import type { WhatsAppTemplate } from '@/api/whatsapp';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { Copy, Globe, Info, KeyRound, Loader2, Megaphone, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
@@ -94,6 +95,7 @@ export function WhatsAppTemplatesPanel({
 }: WhatsAppTemplatesPanelProps) {
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
     const [search, setSearch] = useState('');
+    const [templateToDelete, setTemplateToDelete] = useState<WhatsAppTemplate | null>(null);
 
     const counts = useMemo(
         () => ({
@@ -246,7 +248,7 @@ export function WhatsAppTemplatesPanel({
                                             disabled={deletingId === t.id}
                                             onClick={e => {
                                                 e.stopPropagation();
-                                                onDelete(t.id);
+                                                setTemplateToDelete(t);
                                             }}
                                             className="text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
                                             title="Remover"
@@ -277,6 +279,24 @@ export function WhatsAppTemplatesPanel({
                     })}
                 </div>
             )}
+
+            <ConfirmationDialog
+                open={!!templateToDelete}
+                onOpenChange={open => !open && setTemplateToDelete(null)}
+                title="Remover template?"
+                description={
+                    templateToDelete
+                        ? `Remover "${templateToDelete.name}"? Essa ação não pode ser desfeita.`
+                        : ''
+                }
+                confirmLabel="Remover"
+                cancelLabel="Cancelar"
+                onConfirm={() => {
+                    if (templateToDelete) onDelete(templateToDelete.id);
+                }}
+                variant="destructive"
+                icon={<Trash2 className="opacity-80" size={16} strokeWidth={2} />}
+            />
         </div>
     );
 }
