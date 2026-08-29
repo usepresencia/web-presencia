@@ -461,6 +461,7 @@ export function WhatsAppTemplateModal({
                                     <DropdownMenu
                                         triggerSize="default"
                                         hideChevron
+                                        openUpward
                                         triggerClassName="text-primary text-xs font-medium px-2 py-1"
                                         options={(
                                             [
