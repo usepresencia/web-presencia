@@ -247,6 +247,7 @@ export function WhatsAppIntegrationBody() {
                 )}
             </div>
             <WhatsAppTemplateModal
+                key={`${templateModalSource?.id ?? 'new'}-${templateModalIsEditing ? 'edit' : 'dup'}`}
                 open={templateModalOpen}
                 onClose={() => setTemplateModalOpen(false)}
                 sourceTemplate={templateModalSource}
