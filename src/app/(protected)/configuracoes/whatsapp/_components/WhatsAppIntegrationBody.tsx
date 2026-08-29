@@ -7,6 +7,7 @@
  */
 'use client';
 
+import type { WhatsAppTemplate } from '@/api/whatsapp';
 import { cn } from '@/lib/ui/_utils/cn';
 import { FileText, Smartphone } from 'lucide-react';
 import { useCallback, useState } from 'react';
@@ -15,12 +16,15 @@ import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { useWhatsAppDashboardStats } from '../_hooks/useWhatsAppDashboardStats';
 import { useWhatsAppTemplates } from '../_hooks/useWhatsAppTemplates';
 import { WhatsAppDetailPanel } from './WhatsAppDetailPanel';
+import { WhatsAppTemplateModal } from './WhatsAppTemplateModal';
 import { WhatsAppTemplatesPanel } from './WhatsAppTemplatesPanel';
 
 type SubTab = 'numbers' | 'templates';
 
 export function WhatsAppIntegrationBody() {
     const [subTab, setSubTab] = useState<SubTab>('numbers');
+    const [templateModalOpen, setTemplateModalOpen] = useState(false);
+    const [duplicateTemplate, setDuplicateTemplate] = useState<WhatsAppTemplate | null>(null);
 
     const {
         connections,
@@ -134,6 +138,18 @@ export function WhatsAppIntegrationBody() {
                                 + Adicionar número
                             </button>
                         )}
+                        {effectiveSubTab === 'templates' && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDuplicateTemplate(null);
+                                    setTemplateModalOpen(true);
+                                }}
+                                className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
+                            >
+                                + Novo template
+                            </button>
+                        )}
                     </div>
                 )}
                 {showTabs && templatesAvailable && (
@@ -208,16 +224,25 @@ export function WhatsAppIntegrationBody() {
                         templates={templates}
                         isLoading={templatesLoading}
                         unavailable={templatesUnavailable}
-                        creating={templateCreating}
                         deletingId={templateDeletingId}
-                        uploadingMedia={templateUploadingMedia}
-                        wabaId={selectedConnection?.id ?? ''}
-                        onCreate={createTemplate}
                         onDelete={deleteTemplate}
-                        onUploadMedia={uploadMedia}
+                        onDuplicateTemplate={t => {
+                            setDuplicateTemplate(t);
+                            setTemplateModalOpen(true);
+                        }}
                     />
                 )}
             </div>
+            <WhatsAppTemplateModal
+                open={templateModalOpen}
+                onClose={() => setTemplateModalOpen(false)}
+                duplicateFrom={duplicateTemplate}
+                wabaId={selectedConnection?.id ?? ''}
+                creating={templateCreating}
+                uploadingMedia={templateUploadingMedia}
+                onUploadMedia={uploadMedia}
+                onCreate={createTemplate}
+            />
         </div>
     );
 }

@@ -7,10 +7,9 @@
  */
 'use client';
 
-import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
+import type { WhatsAppTemplate } from '@/api/whatsapp';
 import { Copy, FileText, Loader2, MessageCircle, ShieldCheck, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { WhatsAppTemplateModal } from './WhatsAppTemplateModal';
 
 type StatusFilter = 'ALL' | 'APPROVED' | 'PENDING' | 'REJECTED';
 
@@ -49,29 +48,19 @@ interface WhatsAppTemplatesPanelProps {
     templates: WhatsAppTemplate[];
     isLoading: boolean;
     unavailable: boolean;
-    creating: boolean;
     deletingId: string | null;
-    uploadingMedia: boolean;
-    wabaId: string;
-    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<true | string>;
     onDelete: (id: string) => void;
-    onUploadMedia: (file: File) => Promise<string | null>;
+    onDuplicateTemplate: (template: WhatsAppTemplate) => void;
 }
 
 export function WhatsAppTemplatesPanel({
     templates,
     isLoading,
     unavailable,
-    creating,
     deletingId,
-    uploadingMedia,
-    wabaId,
-    onCreate,
     onDelete,
-    onUploadMedia,
+    onDuplicateTemplate,
 }: WhatsAppTemplatesPanelProps) {
-    const [modalOpen, setModalOpen] = useState(false);
-    const [duplicateFrom, setDuplicateFrom] = useState<WhatsAppTemplate | null>(null);
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
     const [search, setSearch] = useState('');
 
@@ -142,16 +131,6 @@ export function WhatsAppTemplatesPanel({
                     placeholder="Buscar template..."
                     className="border-input bg-background ml-auto w-full max-w-56 rounded-md border px-3 py-1.5 text-sm"
                 />
-                <button
-                    type="button"
-                    onClick={() => {
-                        setDuplicateFrom(null);
-                        setModalOpen(true);
-                    }}
-                    className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
-                >
-                    + Novo template
-                </button>
             </div>
 
             {isLoading ? (
@@ -212,10 +191,7 @@ export function WhatsAppTemplatesPanel({
                                 <div className="flex shrink-0 items-center gap-2">
                                     <button
                                         type="button"
-                                        onClick={() => {
-                                            setDuplicateFrom(t);
-                                            setModalOpen(true);
-                                        }}
+                                        onClick={() => onDuplicateTemplate(t)}
                                         className="text-muted-foreground hover:text-foreground transition-colors"
                                         title="Duplicar"
                                     >
@@ -240,17 +216,6 @@ export function WhatsAppTemplatesPanel({
                     })}
                 </div>
             )}
-
-            <WhatsAppTemplateModal
-                open={modalOpen}
-                onClose={() => setModalOpen(false)}
-                duplicateFrom={duplicateFrom}
-                wabaId={wabaId}
-                creating={creating}
-                uploadingMedia={uploadingMedia}
-                onUploadMedia={onUploadMedia}
-                onCreate={onCreate}
-            />
         </div>
     );
 }
