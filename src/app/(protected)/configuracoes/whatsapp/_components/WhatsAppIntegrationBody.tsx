@@ -223,7 +223,7 @@ export function WhatsAppIntegrationBody() {
                         onSelectMethod={setSelectedMethod}
                         pausedTemplates={pausedTemplates}
                         dashboardStats={dashboardStats}
-                        onEditTemplate={() => setSubTab('templates')}
+                        onGoToTemplates={() => setSubTab('templates')}
                     />
                 )}
                 {showTabs && templatesAvailable && effectiveSubTab === 'templates' && (

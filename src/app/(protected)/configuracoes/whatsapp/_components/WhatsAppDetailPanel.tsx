@@ -368,7 +368,8 @@ interface WhatsAppDetailPanelProps {
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
     pausedTemplates: WhatsAppTemplate[];
     dashboardStats: WhatsAppDashboardStats | null;
-    onEditTemplate: () => void;
+    /** Troca pra aba Templates (não abre nenhum template específico — isso é WhatsAppTemplatesPanel.onEditTemplate). */
+    onGoToTemplates: () => void;
 }
 
 function connectionTypeLabel(type: string): string {
@@ -408,7 +409,7 @@ export function WhatsAppDetailPanel({
     onSelectMethod,
     pausedTemplates,
     dashboardStats,
-    onEditTemplate,
+    onGoToTemplates,
 }: WhatsAppDetailPanelProps) {
     const [showQrMock, setShowQrMock] = useState(false);
     const [connectionToDelete, setConnectionToDelete] = useState<WhatsAppConnectionListItem | null>(
@@ -878,7 +879,7 @@ export function WhatsAppDetailPanel({
                                                     description={`A Meta ${t.status === 'PAUSED' ? 'pausou' : 'desativou'} este template. Ajuste o conteúdo e reenvie para aprovação.`}
                                                     action={{
                                                         label: 'Editar template',
-                                                        onClick: onEditTemplate,
+                                                        onClick: onGoToTemplates,
                                                     }}
                                                 />
                                             ))}
