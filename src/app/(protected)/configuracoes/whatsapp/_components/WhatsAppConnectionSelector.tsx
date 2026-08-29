@@ -30,7 +30,7 @@ export function WhatsAppConnectionSelector({
         <DropdownMenu
             hideChevron
             triggerSize="default"
-            triggerClassName="border-primary/15 hover:bg-muted rounded-lg border px-3 py-1.5"
+            triggerClassName="border-primary/15 text-foreground hover:bg-muted hover:text-foreground rounded-lg border px-3 py-1.5"
             options={connections.map(c => ({
                 label: c.displayName ?? c.phoneNumberMasked ?? c.id,
                 onClick: () => onSelect(c.id),

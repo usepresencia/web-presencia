@@ -691,7 +691,7 @@ export function WhatsAppDetailPanel({
                                         },
                                     ]}
                                 >
-                                    <span className="border-primary/15 bg-card hover:bg-muted flex h-9 w-9 items-center justify-center rounded-xl border">
+                                    <span className="border-primary/15 bg-card hover:bg-muted text-foreground flex h-9 w-9 items-center justify-center rounded-xl border">
                                         <MoreVertical className="h-4 w-4" />
                                     </span>
                                 </DropdownMenu>
