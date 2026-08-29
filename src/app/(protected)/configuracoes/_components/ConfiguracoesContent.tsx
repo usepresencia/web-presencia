@@ -19,6 +19,7 @@ export function ConfiguracoesContent() {
     const validSection =
         sectionFromUrl === 'whatsapp' ||
         sectionFromUrl === 'calendar' ||
+        sectionFromUrl === 'email' ||
         sectionFromUrl === 'notificacoes'
             ? sectionFromUrl
             : null;

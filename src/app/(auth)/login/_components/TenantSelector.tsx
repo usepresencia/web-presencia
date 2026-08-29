@@ -55,26 +55,26 @@ export function TenantSelector() {
                             Acesse o painel administrativo da plataforma.
                         </p>
                     </div>
-                    <div className="mt-8 space-y-3">
+                    <div className="mt-8 flex gap-3">
+                        <button
+                            type="button"
+                            onClick={() => logout()}
+                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                        >
+                            <LogOut className="h-4 w-4" aria-hidden="true" />
+                            Voltar
+                        </button>
                         {/* <a> nativa: next/link faz RSC-prefetch ao montar, independente de
                         target, e essa rota sempre redireciona cross-origin (CORS). */}
                         <a
                             href="/api/admin-redirect"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full items-center justify-center gap-2 rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2"
+                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
                         >
-                            <UserCog className="h-5 w-5" aria-hidden="true" />
-                            Acessar Painel Administrador
+                            <UserCog className="h-4 w-4" aria-hidden="true" />
+                            Painel Administrador
                         </a>
-                        <button
-                            type="button"
-                            onClick={() => logout()}
-                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                        >
-                            <LogOut className="h-5 w-5" aria-hidden="true" />
-                            Sair
-                        </button>
                     </div>
                 </div>
             );
@@ -149,33 +149,55 @@ export function TenantSelector() {
                 </DropdownMenu>
 
                 <div className="space-y-3">
-                    <button
-                        type="submit"
-                        disabled={isSubmitting || !selectedId}
-                        className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                        Continuar
-                    </button>
+                    {isInternal ? (
+                        <>
+                            <button
+                                type="submit"
+                                disabled={isSubmitting || !selectedId}
+                                className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex w-full justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                Continuar
+                            </button>
 
-                    <button
-                        type="button"
-                        onClick={() => logout()}
-                        className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                    >
-                        <LogOut className="h-4 w-4" aria-hidden="true" />
-                        Voltar
-                    </button>
+                            <div className="flex gap-3">
+                                <button
+                                    type="button"
+                                    onClick={() => logout()}
+                                    className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                                >
+                                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                                    Voltar
+                                </button>
+                                <a
+                                    href="/api/admin-redirect"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                                >
+                                    <UserCog className="h-4 w-4" aria-hidden="true" />
+                                    Painel Administrador
+                                </a>
+                            </div>
+                        </>
+                    ) : (
+                        <div className="flex gap-3">
+                            <button
+                                type="submit"
+                                disabled={isSubmitting || !selectedId}
+                                className="bg-primary-gradient text-primary-foreground focus-visible:outline-ring flex flex-1 justify-center rounded-md px-3 py-2.5 text-sm font-semibold shadow-sm transition-all hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                Continuar
+                            </button>
 
-                    {isInternal && (
-                        <a
-                            href="/api/admin-redirect"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                        >
-                            <UserCog className="h-4 w-4" aria-hidden="true" />
-                            Painel Administrador
-                        </a>
+                            <button
+                                type="button"
+                                onClick={() => logout()}
+                                className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                            >
+                                <LogOut className="h-4 w-4" aria-hidden="true" />
+                                Voltar
+                            </button>
+                        </div>
                     )}
                 </div>
             </form>
