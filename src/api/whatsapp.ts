@@ -34,6 +34,8 @@ export interface WhatsAppMessagingTier {
 
 export interface WhatsAppConnectionListItem {
     id: string;
+    /** WABA real da Meta (whatsAppBusinessAccountId) — usar aqui, não `id`, sempre que precisar identificar o WABA junto da Meta. */
+    wabaId: string;
     connectionType: WhatsAppConnectionType;
     detectedMode: WhatsAppDetectedMode;
     phoneNumberMasked: string;

@@ -252,7 +252,7 @@ export function WhatsAppIntegrationBody() {
                 onClose={() => setTemplateModalOpen(false)}
                 sourceTemplate={templateModalSource}
                 isEditing={templateModalIsEditing}
-                wabaId={selectedConnection?.id ?? ''}
+                wabaId={selectedConnection?.wabaId ?? ''}
                 creating={templateCreating}
                 uploadingMedia={templateUploadingMedia}
                 onUploadMedia={uploadMedia}

@@ -194,6 +194,9 @@ export function useWhatsAppConnections() {
                 const uniqueSuffix = Date.now().toString().slice(-4);
                 const fake: WhatsAppConnectionListItem = {
                     id: `${DEV_SIMULATED_ID_PREFIX}${Date.now()}`,
+                    // Numérico de propósito: o DTO de criação de template exige waba_id
+                    // numérico (formato real de WABA da Meta), mesmo no sandbox.
+                    wabaId: `999${Date.now()}`,
                     connectionType: payload.connection_type ?? 'embedded_signup',
                     detectedMode: 'unknown',
                     phoneNumberMasked: '+55 11 9****-0000 (simulado)',
