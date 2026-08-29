@@ -57,8 +57,10 @@ export function WhatsAppIntegrationBody() {
         unavailable: templatesUnavailable,
         creating: templateCreating,
         deletingId: templateDeletingId,
+        uploadingMedia: templateUploadingMedia,
         createTemplate,
         deleteTemplate,
+        uploadMedia,
     } = useWhatsAppTemplates();
 
     const pausedTemplates = templates.filter(t => t.status === 'PAUSED' || t.status === 'DISABLED');
@@ -208,8 +210,11 @@ export function WhatsAppIntegrationBody() {
                         unavailable={templatesUnavailable}
                         creating={templateCreating}
                         deletingId={templateDeletingId}
+                        uploadingMedia={templateUploadingMedia}
+                        wabaId={selectedConnection?.id ?? ''}
                         onCreate={createTemplate}
                         onDelete={deleteTemplate}
+                        onUploadMedia={uploadMedia}
                     />
                 )}
             </div>
