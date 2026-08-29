@@ -316,7 +316,7 @@ export function WhatsAppTemplateModal({
                                     </span>
                                     <DropdownMenu
                                         triggerSize="default"
-                                        triggerClassName="border-input bg-muted/40 text-foreground w-full rounded-xl border px-4 py-3 text-sm hover:bg-muted hover:text-foreground"
+                                        triggerClassName="border-input bg-muted/40 text-foreground h-auto w-full rounded-xl border px-4 py-2 text-sm hover:bg-muted hover:text-foreground"
                                         options={LANGUAGE_OPTIONS.map(l => ({
                                             label: l.label,
                                             onClick: () => setLanguage(l.value),
