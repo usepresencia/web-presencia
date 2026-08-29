@@ -263,10 +263,10 @@ export function WhatsAppTemplateModal({
                 <form
                     id="whatsapp-template-form"
                     onSubmit={step === 'form' ? handleContinue : handleFinalSubmit}
-                    className="grid flex-1 grid-cols-1 gap-8 overflow-y-auto px-6 py-6 lg:grid-cols-[3fr_2fr]"
+                    className="scrollbar-none grid min-h-0 flex-1 grid-cols-1 gap-8 overflow-y-auto px-6 py-6 lg:grid-cols-[3fr_2fr] lg:overflow-visible"
                 >
                     {step === 'form' ? (
-                        <div className="flex flex-col gap-6">
+                        <div className="scrollbar-none flex min-h-0 flex-col gap-6 overflow-y-auto pr-1">
                             <div className="flex flex-col gap-1.5">
                                 <label className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
                                     Nome do template
@@ -528,7 +528,7 @@ export function WhatsAppTemplateModal({
                             </div>
                         </div>
                     ) : (
-                        <div className="flex flex-col gap-4">
+                        <div className="scrollbar-none flex min-h-0 flex-col gap-4 overflow-y-auto pr-1">
                             <p className="text-muted-foreground text-sm">
                                 A Meta exige um valor de exemplo por variável pra revisar o
                                 template.
