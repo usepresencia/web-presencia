@@ -28,6 +28,7 @@ export function useWhatsAppTemplates() {
     const [uploadingMedia, setUploadingMedia] = useState(false);
 
     const load = useCallback(async () => {
+        setIsLoading(true);
         try {
             const data = await getWhatsAppTemplatesAction();
             setTemplates(data);
@@ -123,5 +124,6 @@ export function useWhatsAppTemplates() {
         createTemplate,
         deleteTemplate,
         uploadMedia,
+        refetch: load,
     };
 }

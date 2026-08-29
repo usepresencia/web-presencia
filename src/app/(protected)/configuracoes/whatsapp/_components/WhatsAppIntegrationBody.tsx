@@ -65,6 +65,7 @@ export function WhatsAppIntegrationBody() {
         createTemplate,
         deleteTemplate,
         uploadMedia,
+        refetch: refetchTemplates,
     } = useWhatsAppTemplates();
 
     const pausedTemplates = templates.filter(t => t.status === 'PAUSED' || t.status === 'DISABLED');
@@ -165,7 +166,10 @@ export function WhatsAppIntegrationBody() {
                                 <button
                                     key={key}
                                     type="button"
-                                    onClick={() => setSubTab(key)}
+                                    onClick={() => {
+                                        setSubTab(key);
+                                        if (key === 'templates') refetchTemplates();
+                                    }}
                                     className={cn(
                                         'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all',
                                         active
