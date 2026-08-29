@@ -29,6 +29,7 @@ import {
     Trash2,
 } from 'lucide-react';
 import { type FormEvent, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 type Category = 'MARKETING' | 'UTILITY' | 'AUTHENTICATION';
 type HeaderMode = 'TEXT' | TemplateHeaderFormat;
@@ -224,7 +225,13 @@ export function WhatsAppTemplateModal({
 
     const busy = creating || uploadingMedia;
 
-    return (
+    // Portal pro <body>: a página de Configurações tem um cabeçalho com z-20
+    // (ConfiguracoesContent.tsx) num stacking context irmão do conteúdo onde
+    // este modal é renderizado — o z-50 daqui nunca compete com ele por estar
+    // "preso" dentro do contexto do pai. Renderizar no body evita o problema.
+    if (typeof document === 'undefined') return null;
+
+    return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
             <div className="border-primary/15 bg-card flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border shadow-sm">
                 <div className="border-primary/10 flex items-start justify-between gap-3 border-b px-6 py-5">
@@ -646,6 +653,7 @@ export function WhatsAppTemplateModal({
                     </div>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 }
