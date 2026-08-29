@@ -14,6 +14,7 @@ import {
     getWhatsAppTemplatesAction,
     uploadWhatsAppTemplateMediaAction,
 } from '@/actions/whatsapp';
+import { ApiError } from '@/api/errors';
 import type { CreateWhatsAppTemplateBody, WhatsAppTemplate } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { useCallback, useEffect, useState } from 'react';
@@ -46,20 +47,46 @@ export function useWhatsAppTemplates() {
         load();
     }, [load]);
 
-    const createTemplate = useCallback(async (body: CreateWhatsAppTemplateBody) => {
-        setCreating(true);
-        try {
-            const created = await createWhatsAppTemplateAction(body);
-            setTemplates(prev => [...prev, created]);
-            showToast({ title: 'Template cadastrado', message: body.name, variant: 'success' });
-            return true;
-        } catch (err) {
-            handleError(err, { toast: true });
-            return false;
-        } finally {
-            setCreating(false);
-        }
-    }, []);
+    /**
+     * Devolve `true` quando a Meta aceitou o template (ou, no sandbox, quando salvou
+     * localmente), ou a mensagem de erro específica quando a Meta rejeitou — pra o
+     * modal mostrar exatamente o motivo em vez de um erro genérico.
+     */
+    const createTemplate = useCallback(
+        async (body: CreateWhatsAppTemplateBody): Promise<true | string> => {
+            setCreating(true);
+            try {
+                const created = await createWhatsAppTemplateAction(body);
+                setTemplates(prev => [...prev, created]);
+                showToast(
+                    created.status
+                        ? {
+                              title: 'Enviado para aprovação da Meta',
+                              message: `"${body.name}" — status atual: ${created.status}.`,
+                              variant: 'success',
+                          }
+                        : {
+                              title: 'Template cadastrado',
+                              message: body.name,
+                              variant: 'success',
+                          },
+                );
+                return true;
+            } catch (err) {
+                // BadRequestException do backend carrega o motivo real da rejeição da
+                // Meta (errorUserMsg), já curado pra exibição — diferente do resto do
+                // app, aqui vale mostrar a mensagem específica, não uma genérica.
+                if (err instanceof ApiError && err.status === 400 && err.message) {
+                    return err.message;
+                }
+                handleError(err, { toast: true });
+                return 'Não foi possível enviar o template para a Meta. Tente novamente.';
+            } finally {
+                setCreating(false);
+            }
+        },
+        [],
+    );
 
     const deleteTemplate = useCallback(async (id: string) => {
         setDeletingId(id);

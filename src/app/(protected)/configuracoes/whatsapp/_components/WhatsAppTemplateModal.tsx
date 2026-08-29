@@ -93,7 +93,8 @@ interface WhatsAppTemplateModalProps {
     creating: boolean;
     uploadingMedia: boolean;
     onUploadMedia: (file: File) => Promise<string | null>;
-    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<boolean>;
+    /** `true` quando a Meta aceitou o template; a mensagem específica de rejeição caso contrário. */
+    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<true | string>;
 }
 
 export function WhatsAppTemplateModal({
@@ -162,6 +163,10 @@ export function WhatsAppTemplateModal({
             setError('Selecione um arquivo para o cabeçalho de mídia.');
             return;
         }
+        if (!bodyText.trim()) {
+            setError('O corpo da mensagem é obrigatório.');
+            return;
+        }
         if (variables.length > 0) {
             setStep('examples');
             return;
@@ -188,7 +193,7 @@ export function WhatsAppTemplateModal({
             ? variables.map(v => bodyExampleValues[v] ?? '')
             : undefined;
 
-        const ok = await onCreate({
+        const result = await onCreate({
             name,
             language,
             category,
@@ -199,7 +204,11 @@ export function WhatsAppTemplateModal({
             footerText: footerText || undefined,
             buttons: buttons.length ? buttons : undefined,
         });
-        if (ok) onClose();
+        if (result === true) {
+            onClose();
+        } else {
+            setError(result);
+        }
     };
 
     const goBack = () => {

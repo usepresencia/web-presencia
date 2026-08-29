@@ -53,7 +53,7 @@ interface WhatsAppTemplatesPanelProps {
     deletingId: string | null;
     uploadingMedia: boolean;
     wabaId: string;
-    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<boolean>;
+    onCreate: (body: CreateWhatsAppTemplateBody) => Promise<true | string>;
     onDelete: (id: string) => void;
     onUploadMedia: (file: File) => Promise<string | null>;
 }
