@@ -109,7 +109,7 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
                                         'group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-200',
                                         isSelected
                                             ? 'border-primary/40 bg-card ring-primary/20 shadow-(--shadow-elevated) ring-1'
-                                            : 'border-border-light bg-card/60 hover:border-border hover:bg-card hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
+                                            : 'border-border-light bg-card/60 hover:border-primary/30 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
                                     )}
                                 >
                                     <span

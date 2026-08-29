@@ -99,7 +99,7 @@ export function WhatsAppMethodChoice({
                                 'group relative flex flex-col overflow-hidden rounded-2xl border p-5 text-left transition-all duration-200',
                                 selected
                                     ? 'border-primary bg-primary/5 shadow-(--shadow-elevated)'
-                                    : 'border-border-light bg-card/60 hover:border-primary/30 hover:bg-card hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
+                                    : 'border-border-light bg-card/60 hover:border-primary/30 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
                             )}
                         >
                             {selected && (
