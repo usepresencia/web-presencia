@@ -10,8 +10,9 @@
 import type { WhatsAppTemplate } from '@/api/whatsapp';
 import { cn } from '@/lib/ui/_utils/cn';
 import { FileText, Smartphone } from 'lucide-react';
-import { useCallback, useState } from 'react';
-import { DEV_SIMULATION_CODE, useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
+import { useState } from 'react';
+import { useEvolutionQrConnection } from '../_hooks/useEvolutionQrConnection';
+import { useMetaEmbeddedSignup } from '../_hooks/useMetaEmbeddedSignup';
 import { useWhatsAppConnections } from '../_hooks/useWhatsAppConnections';
 import { useWhatsAppDashboardStats } from '../_hooks/useWhatsAppDashboardStats';
 import { useWhatsAppTemplates } from '../_hooks/useWhatsAppTemplates';
@@ -44,6 +45,7 @@ export function WhatsAppIntegrationBody() {
         handleSetDefault,
         handleDelete,
         handleEmbeddedSignupSuccess,
+        handleEvolutionConnected,
         selectedMethod,
         setSelectedMethod,
         refreshing,
@@ -74,17 +76,7 @@ export function WhatsAppIntegrationBody() {
 
     const dashboardStats = useWhatsAppDashboardStats();
 
-    // QR Code via Evolution API ainda não tem backend real — a "leitura" é só
-    // uma tela de exemplo, e "conectar" reusa o mesmo caminho de fabricação
-    // local que o dev bypass da Meta já usa (nunca chama o backend real).
-    const simulateEvolutionConnection = useCallback(() => {
-        handleEmbeddedSignupSuccess({
-            code: DEV_SIMULATION_CODE,
-            waba_id: 'evolution-mock-waba',
-            phone_number_id: 'evolution-mock-phone',
-            connection_type: 'coex',
-        });
-    }, [handleEmbeddedSignupSuccess]);
+    const evolutionQr = useEvolutionQrConnection(handleEvolutionConnected);
 
     if (loading && connections.length === 0) {
         return (
@@ -218,7 +210,7 @@ export function WhatsAppIntegrationBody() {
                         onLaunchMetaSignup={launchMetaSignup}
                         launchLoading={launchLoading}
                         launchError={launchError}
-                        onSimulateEvolutionConnection={simulateEvolutionConnection}
+                        evolutionQr={evolutionQr}
                         selectedMethod={selectedMethod}
                         onSelectMethod={setSelectedMethod}
                         pausedTemplates={pausedTemplates}

@@ -246,6 +246,16 @@ export function useWhatsAppConnections() {
         [fetchConnections, connections.length],
     );
 
+    const handleEvolutionConnected = useCallback(
+        async (connectionId: string) => {
+            await fetchConnections();
+            setIsAddMode(false);
+            setWizardStep('method');
+            setSelectedId(connectionId);
+        },
+        [fetchConnections],
+    );
+
     const selectedConnection = selectedId
         ? (connections.find(c => c.id === selectedId) ?? null)
         : null;
@@ -270,6 +280,7 @@ export function useWhatsAppConnections() {
         handleSetDefault,
         handleDelete,
         handleEmbeddedSignupSuccess,
+        handleEvolutionConnected,
         fetchConnections,
         selectedMethod,
         setSelectedMethod,
