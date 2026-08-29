@@ -87,39 +87,49 @@ function buttonLimitReached(buttons: TemplateButtonInput[], type: TemplateButton
 interface WhatsAppTemplateModalProps {
     open: boolean;
     onClose: () => void;
-    /** Presente quando o modal abriu a partir de "Duplicar" — pré-preenche os campos, exceto o nome. */
-    duplicateFrom: WhatsAppTemplate | null;
+    /** Presente quando o modal abriu a partir de "Duplicar" ou "Editar" — pré-preenche os campos. */
+    sourceTemplate: WhatsAppTemplate | null;
+    /** `true` quando sourceTemplate veio de "clicar no card pra editar" em vez de "Duplicar". */
+    isEditing: boolean;
     wabaId: string;
     creating: boolean;
     uploadingMedia: boolean;
     onUploadMedia: (file: File) => Promise<string | null>;
     /** `true` quando a Meta aceitou o template; a mensagem específica de rejeição caso contrário. */
     onCreate: (body: CreateWhatsAppTemplateBody) => Promise<true | string>;
+    /** Remove o template atual e recria com os dados editados (a Meta não suporta editar in-place). */
+    onUpdate: (id: string, body: CreateWhatsAppTemplateBody) => Promise<true | string>;
 }
 
 export function WhatsAppTemplateModal({
     open,
     onClose,
-    duplicateFrom,
+    sourceTemplate,
+    isEditing,
     wabaId,
     creating,
     uploadingMedia,
     onUploadMedia,
     onCreate,
+    onUpdate,
 }: WhatsAppTemplateModalProps) {
     const [step, setStep] = useState<Step>('form');
-    const [name, setName] = useState(duplicateFrom ? `${duplicateFrom.name}_copia` : '');
-    const [category, setCategory] = useState<Category>(
-        (duplicateFrom?.category as Category) ?? 'UTILITY',
+    const [name, setName] = useState(
+        sourceTemplate ? (isEditing ? sourceTemplate.name : `${sourceTemplate.name}_copia`) : '',
     );
-    const [language, setLanguage] = useState(duplicateFrom?.language ?? 'pt_BR');
-    const [bodyText, setBodyText] = useState(duplicateFrom?.bodyText ?? '');
+    const [category, setCategory] = useState<Category>(
+        (sourceTemplate?.category as Category) ?? 'UTILITY',
+    );
+    const [language, setLanguage] = useState(sourceTemplate?.language ?? 'pt_BR');
+    const [bodyText, setBodyText] = useState(sourceTemplate?.bodyText ?? '');
     const [bodyExampleValues, setBodyExampleValues] = useState<Record<number, string>>({});
-    const [headerMode, setHeaderMode] = useState<HeaderMode>(duplicateFrom?.headerFormat ?? 'TEXT');
-    const [headerText, setHeaderText] = useState(duplicateFrom?.headerText ?? '');
+    const [headerMode, setHeaderMode] = useState<HeaderMode>(
+        sourceTemplate?.headerFormat ?? 'TEXT',
+    );
+    const [headerText, setHeaderText] = useState(sourceTemplate?.headerText ?? '');
     const [headerFile, setHeaderFile] = useState<File | null>(null);
-    const [footerText, setFooterText] = useState(duplicateFrom?.footerText ?? '');
-    const [buttons, setButtons] = useState<TemplateButtonInput[]>(duplicateFrom?.buttons ?? []);
+    const [footerText, setFooterText] = useState(sourceTemplate?.footerText ?? '');
+    const [buttons, setButtons] = useState<TemplateButtonInput[]>(sourceTemplate?.buttons ?? []);
     const [error, setError] = useState<string | null>(null);
 
     const variables = useMemo(() => extractVariables(bodyText), [bodyText]);
@@ -143,8 +153,8 @@ export function WhatsAppTemplateModal({
             if (!handle) return 'blocked';
             return { format: headerMode, mediaHandle: handle };
         }
-        if (duplicateFrom?.headerMediaHandle) {
-            return { format: headerMode, mediaHandle: duplicateFrom.headerMediaHandle };
+        if (sourceTemplate?.headerMediaHandle) {
+            return { format: headerMode, mediaHandle: sourceTemplate.headerMediaHandle };
         }
         setError('Selecione um arquivo para o cabeçalho de mídia.');
         return 'blocked';
@@ -159,7 +169,7 @@ export function WhatsAppTemplateModal({
             );
             return;
         }
-        if (headerMode !== 'TEXT' && !headerFile && !duplicateFrom?.headerMediaHandle) {
+        if (headerMode !== 'TEXT' && !headerFile && !sourceTemplate?.headerMediaHandle) {
             setError('Selecione um arquivo para o cabeçalho de mídia.');
             return;
         }
@@ -193,7 +203,7 @@ export function WhatsAppTemplateModal({
             ? variables.map(v => bodyExampleValues[v] ?? '')
             : undefined;
 
-        const result = await onCreate({
+        const body: CreateWhatsAppTemplateBody = {
             name,
             language,
             category,
@@ -203,7 +213,11 @@ export function WhatsAppTemplateModal({
             header,
             footerText: footerText || undefined,
             buttons: buttons.length ? buttons : undefined,
-        });
+        };
+        const result =
+            isEditing && sourceTemplate
+                ? await onUpdate(sourceTemplate.id, body)
+                : await onCreate(body);
         if (result === true) {
             onClose();
         } else {
@@ -250,7 +264,11 @@ export function WhatsAppTemplateModal({
                         </div>
                         <div>
                             <h2 className="text-foreground text-xl font-semibold">
-                                {duplicateFrom ? 'Duplicar template' : 'Novo template'}
+                                {isEditing
+                                    ? 'Editar template'
+                                    : sourceTemplate
+                                      ? 'Duplicar template'
+                                      : 'Novo template'}
                             </h2>
                             <p className="text-muted-foreground mt-0.5 text-sm">
                                 {step === 'examples'
@@ -405,7 +423,7 @@ export function WhatsAppTemplateModal({
                                             {uploadingMedia && (
                                                 <Loader2 className="h-4 w-4 animate-spin" />
                                             )}
-                                            {!headerFile && duplicateFrom?.headerMediaHandle && (
+                                            {!headerFile && sourceTemplate?.headerMediaHandle && (
                                                 <span className="text-muted-foreground text-xs">
                                                     Mantendo mídia original
                                                 </span>
@@ -658,7 +676,11 @@ export function WhatsAppTemplateModal({
                             className="bg-primary-gradient text-primary-foreground inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold shadow-sm transition-opacity hover:opacity-90 disabled:opacity-40"
                         >
                             {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                            {duplicateFrom ? 'Duplicar' : 'Enviar para aprovação'}
+                            {isEditing
+                                ? 'Reenviar para aprovação'
+                                : sourceTemplate
+                                  ? 'Duplicar'
+                                  : 'Enviar para aprovação'}
                         </button>
                     </div>
                 </div>

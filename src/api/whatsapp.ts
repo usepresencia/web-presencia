@@ -135,6 +135,8 @@ export interface WhatsAppTemplate {
     footerText?: string | null;
     buttons: TemplateButtonInput[];
     status?: string;
+    /** Só existe pra templates sandbox (Prisma @updatedAt); a Meta não expõe timestamp de atualização. */
+    updatedAt?: string | null;
 }
 
 export interface CreateWhatsAppTemplateBody {

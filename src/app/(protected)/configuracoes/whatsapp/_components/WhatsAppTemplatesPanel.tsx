@@ -1,6 +1,7 @@
 /**
  * Lista de templates WhatsApp: banner informativo, filtro por status, busca
  * e cards ricos (categoria, status, preview, variáveis, duplicar, remover).
+ * Clicar no card abre o modal em modo de edição (editar e reenviar).
  *
  * @module WhatsAppTemplatesPanel
  * @author presencia.com.br
@@ -8,7 +9,7 @@
 'use client';
 
 import type { WhatsAppTemplate } from '@/api/whatsapp';
-import { Copy, FileText, Loader2, MessageCircle, ShieldCheck, Trash2 } from 'lucide-react';
+import { Copy, Globe, Info, KeyRound, Loader2, Megaphone, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 type StatusFilter = 'ALL' | 'APPROVED' | 'PENDING' | 'REJECTED';
@@ -23,25 +24,53 @@ const STATUS_LABELS: Record<string, string> = {
     PENDING_DELETION: 'Removendo',
 };
 
-const STATUS_TONE: Record<string, string> = {
-    APPROVED: 'bg-success-muted text-success',
-    PENDING: 'bg-warning-muted text-warning',
-    REJECTED: 'bg-destructive/15 text-destructive',
-    PAUSED: 'bg-warning-muted text-warning',
-    DISABLED: 'bg-muted text-muted-foreground',
-    IN_APPEAL: 'bg-info-muted text-info',
-    PENDING_DELETION: 'bg-muted text-muted-foreground',
+const STATUS_TONE: Record<string, { chip: string; dot: string }> = {
+    APPROVED: { chip: 'bg-success-muted text-success', dot: 'bg-success' },
+    PENDING: { chip: 'bg-warning-muted text-warning', dot: 'bg-warning' },
+    REJECTED: { chip: 'bg-destructive/15 text-destructive', dot: 'bg-destructive' },
+    PAUSED: { chip: 'bg-warning-muted text-warning', dot: 'bg-warning' },
+    DISABLED: { chip: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
+    IN_APPEAL: { chip: 'bg-info-muted text-info', dot: 'bg-info' },
+    PENDING_DELETION: { chip: 'bg-muted text-muted-foreground', dot: 'bg-muted-foreground' },
 };
 
-const CATEGORY_ICON: Record<string, typeof MessageCircle> = {
-    MARKETING: MessageCircle,
-    UTILITY: FileText,
-    AUTHENTICATION: ShieldCheck,
+const CATEGORY_LABELS: Record<string, string> = {
+    MARKETING: 'Marketing',
+    UTILITY: 'Utilidade',
+    AUTHENTICATION: 'Autenticação',
+};
+
+const CATEGORY_ICON: Record<string, typeof Megaphone> = {
+    MARKETING: Megaphone,
+    UTILITY: Info,
+    AUTHENTICATION: KeyRound,
+};
+
+const CATEGORY_TONE: Record<string, string> = {
+    MARKETING: 'bg-primary/15 text-primary',
+    UTILITY: 'bg-info-muted text-info',
+    AUTHENTICATION: 'bg-success-muted text-success',
 };
 
 function countVariables(bodyText: string | null | undefined): number {
     if (!bodyText) return 0;
     return new Set(Array.from(bodyText.matchAll(/\{\{(\d+)\}\}/g)).map(m => m[1])).size;
+}
+
+function formatRelativeTime(iso: string | null | undefined): string | null {
+    if (!iso) return null;
+    const diffMs = Date.now() - new Date(iso).getTime();
+    const minutes = Math.floor(diffMs / 60_000);
+    if (minutes < 1) return 'agora';
+    if (minutes < 60) return `há ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) return `há ${hours} ${hours === 1 ? 'hora' : 'horas'}`;
+    const days = Math.floor(hours / 24);
+    if (days < 7) return `há ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    const weeks = Math.floor(days / 7);
+    if (weeks < 5) return `há ${weeks} ${weeks === 1 ? 'semana' : 'semanas'}`;
+    const months = Math.floor(days / 30);
+    return `há ${months} ${months === 1 ? 'mês' : 'meses'}`;
 }
 
 interface WhatsAppTemplatesPanelProps {
@@ -51,6 +80,7 @@ interface WhatsAppTemplatesPanelProps {
     deletingId: string | null;
     onDelete: (id: string) => void;
     onDuplicateTemplate: (template: WhatsAppTemplate) => void;
+    onEditTemplate: (template: WhatsAppTemplate) => void;
 }
 
 export function WhatsAppTemplatesPanel({
@@ -60,6 +90,7 @@ export function WhatsAppTemplatesPanel({
     deletingId,
     onDelete,
     onDuplicateTemplate,
+    onEditTemplate,
 }: WhatsAppTemplatesPanelProps) {
     const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
     const [search, setSearch] = useState('');
@@ -148,68 +179,98 @@ export function WhatsAppTemplatesPanel({
             ) : (
                 <div className="flex flex-col gap-2">
                     {filtered.map(t => {
-                        const Icon = CATEGORY_ICON[t.category] ?? FileText;
+                        const Icon = CATEGORY_ICON[t.category] ?? Info;
                         const variableCount = countVariables(t.bodyText);
+                        const statusTone = t.status ? STATUS_TONE[t.status] : null;
+                        const relativeTime = formatRelativeTime(t.updatedAt);
                         return (
                             <div
                                 key={t.id}
-                                className="border-primary/15 bg-card flex items-start gap-3 rounded-xl border p-3 shadow-sm"
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => onEditTemplate(t)}
+                                onKeyDown={e => {
+                                    if (e.key === 'Enter' || e.key === ' ') onEditTemplate(t);
+                                }}
+                                className="border-primary/15 bg-card hover:border-primary/30 flex cursor-pointer items-start gap-3 rounded-xl border p-4 shadow-sm transition-colors"
                             >
-                                <div className="bg-primary/15 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
-                                    <Icon className="h-4 w-4" />
+                                <div
+                                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${CATEGORY_TONE[t.category] ?? 'bg-muted text-muted-foreground'}`}
+                                >
+                                    <Icon className="h-5 w-5" />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="text-foreground font-mono text-sm font-medium">
+                                        <span className="text-foreground font-mono text-sm font-bold">
                                             {t.name}
                                         </span>
-                                        {t.status && (
+                                        {t.status && statusTone && (
                                             <span
-                                                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${STATUS_TONE[t.status] ?? 'bg-muted text-muted-foreground'}`}
+                                                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusTone.chip}`}
                                             >
+                                                <span
+                                                    className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusTone.dot}`}
+                                                />
                                                 {STATUS_LABELS[t.status] ?? t.status}
                                             </span>
                                         )}
-                                        <span className="text-muted-foreground text-[10px] uppercase">
-                                            {t.category}
+                                        <span className="bg-muted text-foreground rounded-full px-2.5 py-0.5 text-xs">
+                                            {CATEGORY_LABELS[t.category] ?? t.category}
                                         </span>
-                                        <span className="text-muted-foreground text-[10px] uppercase">
+                                        <span className="text-muted-foreground inline-flex items-center gap-1 text-xs">
+                                            <Globe className="h-3.5 w-3.5" />
                                             {t.language}
                                         </span>
                                     </div>
                                     {t.bodyText && (
-                                        <p className="text-muted-foreground mt-1 truncate text-xs">
+                                        <p className="text-muted-foreground mt-1.5 truncate text-sm">
                                             {t.bodyText}
                                         </p>
                                     )}
-                                    {variableCount > 0 && (
-                                        <span className="text-muted-foreground mt-1 block text-[10px]">
-                                            {variableCount} VARIÁVEIS
-                                        </span>
-                                    )}
                                 </div>
-                                <div className="flex shrink-0 items-center gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() => onDuplicateTemplate(t)}
-                                        className="text-muted-foreground hover:text-foreground transition-colors"
-                                        title="Duplicar"
-                                    >
-                                        <Copy className="h-4 w-4" />
-                                    </button>
-                                    <button
-                                        type="button"
-                                        disabled={deletingId === t.id}
-                                        onClick={() => onDelete(t.id)}
-                                        className="text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
-                                        title="Remover"
-                                    >
-                                        {deletingId === t.id ? (
-                                            <Loader2 className="h-4 w-4 animate-spin" />
-                                        ) : (
-                                            <Trash2 className="h-4 w-4" />
+                                <div className="flex shrink-0 flex-col items-end gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={e => {
+                                                e.stopPropagation();
+                                                onDuplicateTemplate(t);
+                                            }}
+                                            className="text-muted-foreground hover:text-foreground transition-colors"
+                                            title="Duplicar"
+                                        >
+                                            <Copy className="h-4 w-4" />
+                                        </button>
+                                        <button
+                                            type="button"
+                                            disabled={deletingId === t.id}
+                                            onClick={e => {
+                                                e.stopPropagation();
+                                                onDelete(t.id);
+                                            }}
+                                            className="text-muted-foreground hover:text-destructive transition-colors disabled:opacity-50"
+                                            title="Remover"
+                                        >
+                                            {deletingId === t.id ? (
+                                                <Loader2 className="h-4 w-4 animate-spin" />
+                                            ) : (
+                                                <Trash2 className="h-4 w-4" />
+                                            )}
+                                        </button>
+                                    </div>
+                                    <div className="text-right">
+                                        {variableCount > 0 && (
+                                            <p className="text-foreground text-xs font-semibold">
+                                                {variableCount}{' '}
+                                                {variableCount === 1 ? 'VARIÁVEL' : 'VARIÁVEIS'}
+                                            </p>
                                         )}
-                                    </button>
+                                        {relativeTime && (
+                                            <p className="text-muted-foreground mt-0.5 text-xs">
+                                                atualizado {relativeTime}
+                                            </p>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
                         );

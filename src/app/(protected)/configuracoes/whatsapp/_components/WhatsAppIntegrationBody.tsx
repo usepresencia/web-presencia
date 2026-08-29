@@ -24,7 +24,8 @@ type SubTab = 'numbers' | 'templates';
 export function WhatsAppIntegrationBody() {
     const [subTab, setSubTab] = useState<SubTab>('numbers');
     const [templateModalOpen, setTemplateModalOpen] = useState(false);
-    const [duplicateTemplate, setDuplicateTemplate] = useState<WhatsAppTemplate | null>(null);
+    const [templateModalSource, setTemplateModalSource] = useState<WhatsAppTemplate | null>(null);
+    const [templateModalIsEditing, setTemplateModalIsEditing] = useState(false);
 
     const {
         connections,
@@ -63,6 +64,7 @@ export function WhatsAppIntegrationBody() {
         deletingId: templateDeletingId,
         uploadingMedia: templateUploadingMedia,
         createTemplate,
+        updateTemplate,
         deleteTemplate,
         uploadMedia,
         refetch: refetchTemplates,
@@ -143,7 +145,8 @@ export function WhatsAppIntegrationBody() {
                             <button
                                 type="button"
                                 onClick={() => {
-                                    setDuplicateTemplate(null);
+                                    setTemplateModalSource(null);
+                                    setTemplateModalIsEditing(false);
                                     setTemplateModalOpen(true);
                                 }}
                                 className="bg-primary-gradient text-primary-foreground shrink-0 rounded-full px-4 py-2 text-sm font-semibold shadow-sm hover:opacity-90"
@@ -231,7 +234,13 @@ export function WhatsAppIntegrationBody() {
                         deletingId={templateDeletingId}
                         onDelete={deleteTemplate}
                         onDuplicateTemplate={t => {
-                            setDuplicateTemplate(t);
+                            setTemplateModalSource(t);
+                            setTemplateModalIsEditing(false);
+                            setTemplateModalOpen(true);
+                        }}
+                        onEditTemplate={t => {
+                            setTemplateModalSource(t);
+                            setTemplateModalIsEditing(true);
                             setTemplateModalOpen(true);
                         }}
                     />
@@ -240,12 +249,14 @@ export function WhatsAppIntegrationBody() {
             <WhatsAppTemplateModal
                 open={templateModalOpen}
                 onClose={() => setTemplateModalOpen(false)}
-                duplicateFrom={duplicateTemplate}
+                sourceTemplate={templateModalSource}
+                isEditing={templateModalIsEditing}
                 wabaId={selectedConnection?.id ?? ''}
                 creating={templateCreating}
                 uploadingMedia={templateUploadingMedia}
                 onUploadMedia={uploadMedia}
                 onCreate={createTemplate}
+                onUpdate={updateTemplate}
             />
         </div>
     );

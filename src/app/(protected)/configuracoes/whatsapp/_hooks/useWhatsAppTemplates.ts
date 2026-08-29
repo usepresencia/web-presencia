@@ -89,6 +89,25 @@ export function useWhatsAppTemplates() {
         [],
     );
 
+    /**
+     * Edita e reenvia um template pra aprovação. A Meta não suporta editar um
+     * template já enviado, então isso remove o antigo e cria um novo com os
+     * dados atualizados — mesmo contrato de retorno do createTemplate.
+     */
+    const updateTemplate = useCallback(
+        async (id: string, body: CreateWhatsAppTemplateBody): Promise<true | string> => {
+            try {
+                await deleteWhatsAppTemplateAction(id);
+                setTemplates(prev => prev.filter(t => t.id !== id));
+            } catch (err) {
+                handleError(err, { toast: true });
+                return 'Não foi possível remover a versão anterior do template.';
+            }
+            return createTemplate(body);
+        },
+        [createTemplate],
+    );
+
     const deleteTemplate = useCallback(async (id: string) => {
         setDeletingId(id);
         try {
@@ -122,6 +141,7 @@ export function useWhatsAppTemplates() {
         deletingId,
         uploadingMedia,
         createTemplate,
+        updateTemplate,
         deleteTemplate,
         uploadMedia,
         refetch: load,
