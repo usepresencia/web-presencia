@@ -89,6 +89,12 @@ export function useWhatsAppTemplates() {
         [],
     );
 
+    /** Remove no backend e sincroniza o estado local — reaproveitado pelo delete e pelo primeiro passo do update. */
+    const removeTemplate = useCallback(async (id: string) => {
+        await deleteWhatsAppTemplateAction(id);
+        setTemplates(prev => prev.filter(t => t.id !== id));
+    }, []);
+
     /**
      * Edita e reenvia um template pra aprovação. A Meta não suporta editar um
      * template já enviado, então isso remove o antigo e cria um novo com os
@@ -97,15 +103,14 @@ export function useWhatsAppTemplates() {
     const updateTemplate = useCallback(
         async (id: string, body: CreateWhatsAppTemplateBody): Promise<true | string> => {
             try {
-                await deleteWhatsAppTemplateAction(id);
-                setTemplates(prev => prev.filter(t => t.id !== id));
+                await removeTemplate(id);
             } catch (err) {
                 handleError(err, { toast: true });
                 return 'Não foi possível remover a versão anterior do template.';
             }
             return createTemplate(body);
         },
-        [createTemplate],
+        [createTemplate, removeTemplate],
     );
 
     const deleteTemplate = useCallback(
@@ -113,8 +118,7 @@ export function useWhatsAppTemplates() {
             setDeletingId(id);
             const name = templates.find(t => t.id === id)?.name ?? id;
             try {
-                await deleteWhatsAppTemplateAction(id);
-                setTemplates(prev => prev.filter(t => t.id !== id));
+                await removeTemplate(id);
                 showToast({ title: 'Template removido', message: name, variant: 'success' });
             } catch (err) {
                 handleError(err, { toast: true });
@@ -122,7 +126,7 @@ export function useWhatsAppTemplates() {
                 setDeletingId(null);
             }
         },
-        [templates],
+        [templates, removeTemplate],
     );
 
     const uploadMedia = useCallback(async (file: File): Promise<string | null> => {
