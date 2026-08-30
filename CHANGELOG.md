@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.35](https://github.com/useagendaflow/web-presencia/compare/v0.0.34...v0.0.35) (2026-08-30)
+
+### Features
+
+- adiciona client/actions de start e regenerate QR Code evolution ([2ff6ac5](https://github.com/useagendaflow/web-presencia/commit/2ff6ac5fbe4d8704afec62ed6a43722b8e7bbc8a))
+- adiciona hook useEvolutionQrConnection ([b482c78](https://github.com/useagendaflow/web-presencia/commit/b482c783d25f8fc64a9ff8057cb3d433462e4735))
+- conecta a tela de QR Code ao fluxo real da Evolution API ([eb4dac8](https://github.com/useagendaflow/web-presencia/commit/eb4dac87773159835d73bf692a6bc2fb8c262d51))
+
+### Bug Fixes
+
+- corrige achados de code review no fluxo de conexão evolution ([97e8959](https://github.com/useagendaflow/web-presencia/commit/97e8959256c579bc7b1ce1c99405c5d445ff79d2))
+
 ### [0.0.34](https://github.com/useagendaflow/web-presencia/compare/v0.0.33...v0.0.34) (2026-08-29)
 
 ### Features
