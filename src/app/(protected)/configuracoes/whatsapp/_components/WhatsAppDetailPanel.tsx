@@ -432,7 +432,11 @@ export function WhatsAppDetailPanel({
             setShowQrMock(false);
             evolutionQr.reset();
         }
-    }, [selectedMethod, evolutionQr]);
+        // evolutionQr.reset (não evolutionQr inteiro) nas deps: o objeto é novo
+        // a cada render, o que faria este efeito rodar em todo re-render
+        // enquanto selectedMethod for null. reset é estável (useCallback([])).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedMethod, evolutionQr.reset]);
 
     if (connections.length === 0 && !isAddMode) {
         return (

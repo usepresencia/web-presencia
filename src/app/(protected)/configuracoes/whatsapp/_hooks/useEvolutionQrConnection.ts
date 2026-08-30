@@ -69,29 +69,38 @@ export function useEvolutionQrConnection(onConnected: (connectionId: string) => 
         setError(null);
     }, []);
 
+    // Chaveado por qrCodeBase64 (não por connectionId): a Evolution mantém a
+    // mesma instância entre um QR e o seguinte, então regenerate() troca a
+    // imagem sem trocar connectionId — se o timer dependesse só de
+    // connectionId, o QR regenerado nunca expiraria de novo na tela.
+    useEffect(() => {
+        if (!qrCodeBase64) return;
+        const expiryTimer = setTimeout(() => setExpired(true), QR_EXPIRY_MS);
+        return () => clearTimeout(expiryTimer);
+    }, [qrCodeBase64]);
+
     useEffect(() => {
         if (!connectionId) return;
         let cancelled = false;
 
-        const expiryTimer = setTimeout(() => {
-            if (!cancelled) setExpired(true);
-        }, QR_EXPIRY_MS);
-
         const pollTimer = setInterval(async () => {
-            const list = await getWhatsAppConnectionsAction();
-            if (cancelled) return;
-            const conn = list.find(c => c.id === connectionId);
-            if (conn?.status === 'connected') {
-                clearInterval(pollTimer);
-                clearTimeout(expiryTimer);
-                onConnectedRef.current(connectionId);
+            try {
+                const list = await getWhatsAppConnectionsAction();
+                if (cancelled) return;
+                const conn = list.find(c => c.id === connectionId);
+                if (conn?.status === 'connected') {
+                    clearInterval(pollTimer);
+                    onConnectedRef.current(connectionId);
+                }
+            } catch {
+                // Falha pontual de rede não derruba o polling: a próxima
+                // tentativa em POLL_INTERVAL_MS tenta de novo.
             }
         }, POLL_INTERVAL_MS);
 
         return () => {
             cancelled = true;
             clearInterval(pollTimer);
-            clearTimeout(expiryTimer);
         };
     }, [connectionId]);
 

@@ -179,6 +179,15 @@ export function useWhatsAppConnections() {
         }
     }, [selectedId]);
 
+    // Sucesso vai direto pro painel de detalhe da conexão recém-criada — a tela
+    // de confirmação intermediária ("Pronto, número conectado") só existe hoje
+    // pro caminho de erro (com botão de tentar de novo).
+    const finishConnectWizard = useCallback((connectionId: string) => {
+        setIsAddMode(false);
+        setWizardStep('method');
+        setSelectedId(connectionId);
+    }, []);
+
     const handleEmbeddedSignupSuccess = useCallback(
         async (payload: {
             code: string;
@@ -217,9 +226,7 @@ export function useWhatsAppConnections() {
                     messagingUsageTrendPct: 18,
                 };
                 setConnections(prev => [...prev, fake]);
-                setIsAddMode(false);
-                setWizardStep('method');
-                setSelectedId(fake.id);
+                finishConnectWizard(fake.id);
                 return;
             }
             try {
@@ -230,12 +237,7 @@ export function useWhatsAppConnections() {
                     variant: 'success',
                 });
                 await fetchConnections();
-                // Sucesso vai direto pro painel de detalhe da conexão recém-criada —
-                // a tela de confirmação intermediária ("Pronto, número conectado")
-                // só existe hoje pro caminho de erro (com botão de tentar de novo).
-                setIsAddMode(false);
-                setWizardStep('method');
-                setSelectedId(created.id);
+                finishConnectWizard(created.id);
             } catch (err) {
                 handleError(err, { toast: true, message: WhatsAppMessages.connectError });
                 setResultStatus('error');
@@ -243,17 +245,15 @@ export function useWhatsAppConnections() {
                 setWizardStep('result');
             }
         },
-        [fetchConnections, connections.length],
+        [fetchConnections, connections.length, finishConnectWizard],
     );
 
     const handleEvolutionConnected = useCallback(
         async (connectionId: string) => {
             await fetchConnections();
-            setIsAddMode(false);
-            setWizardStep('method');
-            setSelectedId(connectionId);
+            finishConnectWizard(connectionId);
         },
-        [fetchConnections],
+        [fetchConnections, finishConnectWizard],
     );
 
     const selectedConnection = selectedId
