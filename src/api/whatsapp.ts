@@ -109,6 +109,32 @@ export async function refreshWhatsAppConnection(
     return apiPost<WhatsAppConnectionListItem>(`/whatsapp/connections/${id}/refresh`, {}, headers);
 }
 
+export interface StartEvolutionConnectionResult {
+    connectionId: string;
+    qrCodeBase64: string;
+}
+
+export async function startEvolutionConnection(
+    headers: Record<string, string>,
+): Promise<StartEvolutionConnectionResult> {
+    return apiPost<StartEvolutionConnectionResult>(
+        '/whatsapp/connections/evolution/start',
+        {},
+        headers,
+    );
+}
+
+export async function regenerateEvolutionQrCode(
+    id: string,
+    headers: Record<string, string>,
+): Promise<{ qrCodeBase64: string }> {
+    return apiPost<{ qrCodeBase64: string }>(
+        `/whatsapp/connections/${id}/evolution/qrcode`,
+        {},
+        headers,
+    );
+}
+
 export type TemplateHeaderFormat = 'TEXT' | 'IMAGE' | 'VIDEO' | 'DOCUMENT';
 export type TemplateButtonType = 'QUICK_REPLY' | 'URL' | 'PHONE_NUMBER' | 'COPY_CODE';
 

@@ -363,7 +363,15 @@ interface WhatsAppDetailPanelProps {
     onLaunchMetaSignup: (method: 'coex' | 'embedded_signup') => void;
     launchLoading: boolean;
     launchError: string | null;
-    onSimulateEvolutionConnection: () => void;
+    evolutionQr: {
+        qrCodeBase64: string | null;
+        starting: boolean;
+        expired: boolean;
+        error: string | null;
+        start: () => Promise<void>;
+        regenerate: () => Promise<void>;
+        reset: () => void;
+    };
     selectedMethod: 'coex' | 'embedded_signup' | null;
     onSelectMethod: (method: 'coex' | 'embedded_signup') => void;
     pausedTemplates: WhatsAppTemplate[];
@@ -404,7 +412,7 @@ export function WhatsAppDetailPanel({
     onLaunchMetaSignup,
     launchLoading,
     launchError,
-    onSimulateEvolutionConnection,
+    evolutionQr,
     selectedMethod,
     onSelectMethod,
     pausedTemplates,
@@ -420,8 +428,15 @@ export function WhatsAppDetailPanel({
     // usa esse sinal pra também sair da tela de QR Code, senão reabrir o fluxo
     // pode cair direto nela por causa de estado antigo.
     useEffect(() => {
-        if (selectedMethod === null) setShowQrMock(false);
-    }, [selectedMethod]);
+        if (selectedMethod === null) {
+            setShowQrMock(false);
+            evolutionQr.reset();
+        }
+        // evolutionQr.reset (não evolutionQr inteiro) nas deps: o objeto é novo
+        // a cada render, o que faria este efeito rodar em todo re-render
+        // enquanto selectedMethod for null. reset é estável (useCallback([])).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedMethod, evolutionQr.reset]);
 
     if (connections.length === 0 && !isAddMode) {
         return (
@@ -485,8 +500,15 @@ export function WhatsAppDetailPanel({
                         <div className="mt-6">
                             {showQrMock ? (
                                 <WhatsAppQrCodeMock
-                                    onBack={() => setShowQrMock(false)}
-                                    onSimulateConnected={onSimulateEvolutionConnection}
+                                    qrCodeBase64={evolutionQr.qrCodeBase64}
+                                    starting={evolutionQr.starting}
+                                    expired={evolutionQr.expired}
+                                    error={evolutionQr.error}
+                                    onBack={() => {
+                                        setShowQrMock(false);
+                                        evolutionQr.reset();
+                                    }}
+                                    onRegenerate={evolutionQr.regenerate}
                                 />
                             ) : (
                                 <WhatsAppMethodChoice
@@ -498,6 +520,7 @@ export function WhatsAppDetailPanel({
                                             onLaunchMetaSignup(selectedMethod);
                                         } else {
                                             setShowQrMock(true);
+                                            evolutionQr.start();
                                         }
                                     }}
                                     onCancel={onExitAddMode}

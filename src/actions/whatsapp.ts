@@ -9,10 +9,13 @@ import {
     getWhatsAppDashboardStats,
     getWhatsAppTemplates,
     refreshWhatsAppConnection,
+    regenerateEvolutionQrCode,
     setDefaultWhatsAppConnection,
+    startEvolutionConnection,
     uploadWhatsAppTemplateMedia,
     type CreateWhatsAppTemplateBody,
     type PostWhatsAppConnectionBody,
+    type StartEvolutionConnectionResult,
     type WhatsAppConnectionListItem,
     type WhatsAppDashboardStats,
     type WhatsAppTemplate,
@@ -52,6 +55,18 @@ export async function refreshWhatsAppConnectionAction(
 ): Promise<WhatsAppConnectionListItem> {
     const session = await requireSession();
     return refreshWhatsAppConnection(id, buildHeaders(session));
+}
+
+export async function startEvolutionConnectionAction(): Promise<StartEvolutionConnectionResult> {
+    const session = await requireSession();
+    return startEvolutionConnection(buildHeaders(session));
+}
+
+export async function regenerateEvolutionQrCodeAction(
+    id: string,
+): Promise<{ qrCodeBase64: string }> {
+    const session = await requireSession();
+    return regenerateEvolutionQrCode(id, buildHeaders(session));
 }
 
 export async function getWhatsAppTemplatesAction(): Promise<WhatsAppTemplate[]> {
