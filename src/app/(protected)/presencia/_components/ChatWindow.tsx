@@ -9,7 +9,8 @@
 
 import type { ProfessionalContactDTO } from '@/api/contacts';
 import type { ConversationDetail } from '@/api/conversations';
-import { normalizeErrorMessage, showToast } from '@/lib/errors/handler';
+import { handleError, normalizeErrorMessage, showToast } from '@/lib/errors/handler';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -23,6 +24,7 @@ import {
     Paperclip,
     Send,
     Smile,
+    Trash2,
     UserMinus,
     UserPlus,
     X,
@@ -43,6 +45,8 @@ interface ChatWindowProps {
     onReactivateContact?: () => void;
     /** Abre o modal para cadastrar/vincular o contato da conversa na lista de contatos. */
     onLinkContact?: (payload: { name: string; phoneE164: string }) => void;
+    /** Chamado após apagar a conversa com sucesso — o pai deve desselecioná-la. */
+    onConversationDeleted?: () => void;
 }
 
 export function ChatWindow({
@@ -53,6 +57,7 @@ export function ChatWindow({
     onInactivateContact,
     onReactivateContact,
     onLinkContact,
+    onConversationDeleted,
 }: ChatWindowProps) {
     const {
         messages,
@@ -62,9 +67,11 @@ export function ChatWindow({
         conversationError,
         refetchConversation,
         toggleAutoReply,
+        deleteConversation,
         sendMessage,
     } = useChat(conversationId);
     const [inputValue, setInputValue] = useState('');
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [quotedMessage, setQuotedMessage] = useState<{
         id: string;
         senderLabel: string;
@@ -95,6 +102,23 @@ export function ChatWindow({
         sendMessage.mutate({ content: inputValue, replyToMessageId: quotedMessage?.id });
         setInputValue('');
         setQuotedMessage(null);
+    };
+
+    const handleDeleteConversation = async () => {
+        try {
+            await deleteConversation.mutateAsync();
+            showToast({
+                title: 'Conversa apagada',
+                message: 'A conversa foi removida da sua lista.',
+                variant: 'success',
+            });
+            onConversationDeleted?.();
+        } catch (err) {
+            handleError(err, {
+                toast: true,
+                message: 'Não foi possível apagar a conversa.',
+            });
+        }
     };
 
     const handleSendTemplate = (payload: {
@@ -231,6 +255,12 @@ export function ChatWindow({
                   Icon: <UserMinus className="h-4 w-4" />,
                   disabled: false,
               },
+        {
+            label: 'Apagar conversa',
+            onClick: () => setShowDeleteConfirm(true),
+            Icon: <Trash2 className="h-4 w-4" />,
+            disabled: false,
+        },
     ];
 
     const sameMinute = (a: { createdAt: string }, b: { createdAt: string }) =>
@@ -590,6 +620,18 @@ export function ChatWindow({
                     )}
                 </div>
             </div>
+
+            <ConfirmationDialog
+                open={showDeleteConfirm}
+                onOpenChange={setShowDeleteConfirm}
+                title="Apagar conversa?"
+                description="A conversa some da sua lista, mas o histórico é preservado — se o cliente escrever de novo, ela volta a aparecer."
+                confirmLabel="Apagar"
+                cancelLabel="Cancelar"
+                onConfirm={handleDeleteConversation}
+                variant="destructive"
+                icon={<Trash2 className="opacity-80" size={16} strokeWidth={2} />}
+            />
         </div>
     );
 }
