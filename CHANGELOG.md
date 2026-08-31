@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.36](https://github.com/useagendaflow/web-presencia/compare/v0.0.35...v0.0.36) (2026-08-31)
+
+### Features
+
+- adiciona apagar conversa no header do chat ([dbe4fda](https://github.com/useagendaflow/web-presencia/commit/dbe4fda3b2c00371a96157c78682308a4092224b))
+
 ### [0.0.35](https://github.com/useagendaflow/web-presencia/compare/v0.0.34...v0.0.35) (2026-08-30)
 
 ### Features
