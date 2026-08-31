@@ -1,6 +1,7 @@
 'use server';
 
 import {
+    deleteConversation,
     getConversation,
     getConversations,
     getMessages,
@@ -39,6 +40,11 @@ export async function getMessagesAction(
 export async function toggleAutoReplyAction(id: string): Promise<ToggleAutoReplyResponse> {
     const session = await requireSession();
     return toggleAutoReply(id, buildHeaders(session));
+}
+
+export async function deleteConversationAction(id: string): Promise<void> {
+    const session = await requireSession();
+    return deleteConversation(id, buildHeaders(session));
 }
 
 export async function sendMessageAction(
