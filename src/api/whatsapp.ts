@@ -232,5 +232,5 @@ export interface WhatsAppDashboardStats {
 export async function getWhatsAppDashboardStats(
     headers: Record<string, string>,
 ): Promise<WhatsAppDashboardStats> {
-    return apiGet<WhatsAppDashboardStats>('/whatsapp/dashboard-stats', headers);
+    return apiGet<WhatsAppDashboardStats>('/whatsapp/connections/dashboard-stats', headers);
 }
