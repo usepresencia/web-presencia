@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.38](https://github.com/useagendaflow/web-presencia/compare/v0.0.37...v0.0.38) (2026-09-18)
+
+### Bug Fixes
+
+- corrige path de dashboard-stats do WhatsApp ([8711547](https://github.com/useagendaflow/web-presencia/commit/8711547d6ca7946b403a5b8ee4dd30e07843b353))
+
 ### [0.0.37](https://github.com/useagendaflow/web-presencia/compare/v0.0.36...v0.0.37) (2026-08-31)
 
 ### Features
