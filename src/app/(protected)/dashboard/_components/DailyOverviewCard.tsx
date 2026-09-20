@@ -54,7 +54,7 @@ export function DailyOverviewCard() {
                     {singleDay ? 'Previsto hoje' : 'Previsto no período'}: R${' '}
                     <AnimatedNumber
                         value={revenueValue}
-                        options={{ minimumFractionDigits: 0, maximumFractionDigits: 0 }}
+                        options={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }}
                     />
                 </span>
             </div>
