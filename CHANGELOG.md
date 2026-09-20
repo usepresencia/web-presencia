@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.40](https://github.com/usepresencia/web-presencia/compare/v0.0.39...v0.0.40) (2026-09-20)
+
+### Bug Fixes
+
+- usa mask de moeda com 2 casas decimais no valor previsto ([5079c3f](https://github.com/usepresencia/web-presencia/commit/5079c3f15a98329f4b623a9b424498a30b2c4d82))
+
 ### [0.0.39](https://github.com/usepresencia/web-presencia/compare/v0.0.38...v0.0.39) (2026-09-20)
 
 ### Bug Fixes
