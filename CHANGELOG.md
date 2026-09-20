@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.39](https://github.com/usepresencia/web-presencia/compare/v0.0.38...v0.0.39) (2026-09-20)
+
+### Bug Fixes
+
+- período custom do dashboard cobre o dia inteiro, não só meio-dia ([26fbfca](https://github.com/usepresencia/web-presencia/commit/26fbfca847de2fe2864827bded42e2d60e845753))
+
 ### [0.0.38](https://github.com/useagendaflow/web-presencia/compare/v0.0.37...v0.0.38) (2026-09-18)
 
 ### Bug Fixes
