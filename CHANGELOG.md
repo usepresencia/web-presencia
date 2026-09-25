@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.41](https://github.com/usepresencia/web-presencia/compare/v0.0.40...v0.0.41) (2026-09-25)
+
+### Bug Fixes
+
+- **agenda:** cancelamento envia o id do agendamento e erros passam pelo handler generico ([dc0c402](https://github.com/usepresencia/web-presencia/commit/dc0c402d53734ed784bee9d751a8b0c3f684a2d2))
+
 ### [0.0.40](https://github.com/usepresencia/web-presencia/compare/v0.0.39...v0.0.40) (2026-09-20)
 
 ### Bug Fixes
