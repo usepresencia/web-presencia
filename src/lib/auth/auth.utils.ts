@@ -76,3 +76,13 @@ export function isInternalUser(user: User | null): boolean {
     // BILLING cookie, which resolves on next login.
     return user?.isPlatformUser === true;
 }
+
+/** Indica se o usuário pode entrar no Kontal (INTERNAL_ADMIN ou INTERNAL_BILLING). */
+export function canAccessKontal(user: User | null): boolean {
+    return isInternalAdmin(user) || isInternalBilling(user);
+}
+
+/** Indica se o Kontal é o único ambiente do usuário (INTERNAL_BILLING). */
+export function isKontalOnlyUser(user: User | null): boolean {
+    return isInternalBilling(user);
+}
