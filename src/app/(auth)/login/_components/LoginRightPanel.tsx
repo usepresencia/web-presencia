@@ -10,7 +10,7 @@
 
 'use client';
 
-import { isInternalUser } from '@/lib/auth/auth.utils';
+import { isInternalUser, isKontalOnlyUser } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
@@ -24,9 +24,15 @@ export function LoginRightPanel() {
     const searchParams = useSearchParams();
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
+    const isKontalOnly = isKontalOnlyUser(user);
 
     useEffect(() => {
         if (isLoading) return;
+        // Billing users have no Presencia environment: go straight to Kontal.
+        if (isAuthenticated && isKontalOnly && !isFirstLogin) {
+            window.location.href = '/api/kontal-redirect';
+            return;
+        }
         // Internal users always land on TenantSelector to choose tenant or admin panel.
         if (!isInternal && isAuthenticated && currentTenantId && !isFirstLogin) {
             router.replace('/dashboard');
@@ -43,6 +49,7 @@ export function LoginRightPanel() {
         needsPasswordSetup,
         router,
         isInternal,
+        isKontalOnly,
     ]);
 
     if (isLoading) {
@@ -59,6 +66,14 @@ export function LoginRightPanel() {
 
     if (isFirstLogin && needsPasswordSetup) {
         return <SetupPasswordForm />;
+    }
+
+    if (isKontalOnly) {
+        return (
+            <div className="flex w-full max-w-md items-center justify-center py-12">
+                <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
+            </div>
+        );
     }
 
     if (isInternal) {
