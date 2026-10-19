@@ -1,10 +1,11 @@
 // src/middleware.ts
 import { serverEnv } from '@/lib/config/env.server';
+import { FIREBASE_TOKEN_BASE_URL } from '@/lib/config/firebaseEmulator';
 import { type NextRequest, NextResponse } from 'next/server';
 
 const COOKIE_AUTH = 'presencia-auth';
 const COOKIE_REFRESH = 'presencia-refresh';
-const FIREBASE_TOKEN_URL = `https://securetoken.googleapis.com/v1/token?key=${serverEnv.FIREBASE_API_KEY}`;
+const FIREBASE_TOKEN_URL = `${FIREBASE_TOKEN_BASE_URL}/token?key=${serverEnv.FIREBASE_API_KEY}`;
 
 function decodeJwtPayload(token: string): { exp?: number } {
     try {

@@ -17,9 +17,14 @@ import type { WhatsAppConnectionListItem } from '@/api/whatsapp';
 import { handleError, showToast } from '@/lib/errors/handler';
 import { WhatsApp as WhatsAppMessages } from '@/lib/errors/messages';
 import { useCallback, useEffect, useState } from 'react';
+import { DEV_SIMULATION_CODE } from './useMetaEmbeddedSignup';
 
-export type WizardStep = 'method' | 'connect' | 'result';
-export type ResultStatus = 'idle' | 'success' | 'error';
+export type WizardStep = 'method' | 'result';
+/** Sucesso no connect vai direto pro painel de detalhe — 'result' só é usado pro caminho de erro. */
+export type ResultStatus = 'idle' | 'error';
+
+/** Prefixo dos ids fabricados pelo dev bypass — nunca existem no backend real. */
+const DEV_SIMULATED_ID_PREFIX = 'dev-simulated-';
 
 export function useWhatsAppConnections() {
     const [connections, setConnections] = useState<WhatsAppConnectionListItem[]>([]);
@@ -31,6 +36,7 @@ export function useWhatsAppConnections() {
     const [resultStatus, setResultStatus] = useState<ResultStatus>('idle');
     const [resultMessage, setResultMessage] = useState<string>('');
     const [selectedMethod, setSelectedMethod] = useState<'coex' | 'embedded_signup' | null>(null);
+    const [refreshing, setRefreshing] = useState(false);
 
     const fetchConnections = useCallback(async () => {
         try {
@@ -44,17 +50,22 @@ export function useWhatsAppConnections() {
         }
     }, []);
 
+    // Sem dependência de selectedId de propósito: se dependesse, o efeito de
+    // mount abaixo (que depende de loadInitial) refaria o fetch real toda vez
+    // que uma conexão fosse selecionada — sobrescrevendo com o backend uma
+    // conexão recém-criada (ex.: fabricada pelo dev bypass, nunca persistida).
     const loadInitial = useCallback(async () => {
         setLoading(true);
         setLoadError(null);
         try {
             const list = await getWhatsAppConnectionsAction();
             setConnections(list);
-            if (list.length > 0 && !selectedId) {
+            setSelectedId(prev => {
+                if (list.length === 0) return null;
+                if (prev) return prev;
                 const defaultConn = list.find(c => c.isDefault) ?? list[0];
-                setSelectedId(defaultConn.id);
-            }
-            if (list.length === 0) setSelectedId(null);
+                return defaultConn.id;
+            });
         } catch (err) {
             handleError(err, { toast: true, message: WhatsAppMessages.loadError });
             setLoadError(WhatsAppMessages.loadError);
@@ -63,7 +74,7 @@ export function useWhatsAppConnections() {
         } finally {
             setLoading(false);
         }
-    }, [selectedId]);
+    }, []);
 
     useEffect(() => {
         loadInitial();
@@ -71,7 +82,7 @@ export function useWhatsAppConnections() {
 
     // Ao abrir o detalhe de uma conexão, re-consulta o status fresco na Meta.
     useEffect(() => {
-        if (!selectedId) return;
+        if (!selectedId || selectedId.startsWith(DEV_SIMULATED_ID_PREFIX)) return;
         let cancelled = false;
         refreshWhatsAppConnectionAction(selectedId)
             .then(updated => {
@@ -155,6 +166,28 @@ export function useWhatsAppConnections() {
         [fetchConnections, selectedId],
     );
 
+    const refreshSelected = useCallback(async () => {
+        if (!selectedId || selectedId.startsWith(DEV_SIMULATED_ID_PREFIX)) return;
+        setRefreshing(true);
+        try {
+            const updated = await refreshWhatsAppConnectionAction(selectedId);
+            setConnections(prev => prev.map(c => (c.id === updated.id ? updated : c)));
+        } catch (err) {
+            handleError(err, { toast: true, message: WhatsAppMessages.loadError });
+        } finally {
+            setRefreshing(false);
+        }
+    }, [selectedId]);
+
+    // Sucesso vai direto pro painel de detalhe da conexão recém-criada — a tela
+    // de confirmação intermediária ("Pronto, número conectado") só existe hoje
+    // pro caminho de erro (com botão de tentar de novo).
+    const finishConnectWizard = useCallback((connectionId: string) => {
+        setIsAddMode(false);
+        setWizardStep('method');
+        setSelectedId(connectionId);
+    }, []);
+
     const handleEmbeddedSignupSuccess = useCallback(
         async (payload: {
             code: string;
@@ -162,17 +195,49 @@ export function useWhatsAppConnections() {
             phone_number_id: string;
             connection_type?: 'coex' | 'embedded_signup';
         }) => {
+            // Dev bypass: esse "code" nunca existiu de verdade na Meta, então não
+            // adianta chamar o backend real (ele tentaria trocar o code e falharia
+            // com "Falha ao autenticar com Meta"). Fabrica a conexão só no estado
+            // local, pra exercitar a UI sem depender do backend/Meta.
+            if (payload.code === DEV_SIMULATION_CODE) {
+                const uniqueSuffix = Date.now().toString().slice(-4);
+                const fake: WhatsAppConnectionListItem = {
+                    id: `${DEV_SIMULATED_ID_PREFIX}${Date.now()}`,
+                    // Numérico de propósito: o DTO de criação de template exige waba_id
+                    // numérico (formato real de WABA da Meta), mesmo no sandbox.
+                    wabaId: `999${Date.now()}`,
+                    connectionType: payload.connection_type ?? 'embedded_signup',
+                    detectedMode: 'unknown',
+                    phoneNumberMasked: '+55 11 9****-0000 (simulado)',
+                    displayName: `Conexão simulada (dev) #${uniqueSuffix}`,
+                    isDefault: connections.length === 0,
+                    status: 'connected',
+                    canReceive: true,
+                    canSendBusinessInitiated: true,
+                    blockers: [],
+                    lastHealthCheckAt: new Date().toISOString(),
+                    qualityRating: 'high',
+                    businessVerificationStatus: 'verified',
+                    messagingTier: { current: 1_000, next: 10_000, usedToday: 47 },
+                    connectedAt: new Date().toISOString(),
+                    planCode: 'pro',
+                    botActive: true,
+                    qualityRatingTrend: 'down',
+                    messagingUsageTrendPct: 18,
+                };
+                setConnections(prev => [...prev, fake]);
+                finishConnectWizard(fake.id);
+                return;
+            }
             try {
-                await createWhatsAppConnectionAction(payload);
+                const created = await createWhatsAppConnectionAction(payload);
                 showToast({
                     title: 'Sucesso',
                     message: WhatsAppMessages.connectSuccess,
                     variant: 'success',
                 });
-                setResultStatus('success');
-                setResultMessage(WhatsAppMessages.connectSuccess);
-                setWizardStep('result');
                 await fetchConnections();
+                finishConnectWizard(created.id);
             } catch (err) {
                 handleError(err, { toast: true, message: WhatsAppMessages.connectError });
                 setResultStatus('error');
@@ -180,7 +245,15 @@ export function useWhatsAppConnections() {
                 setWizardStep('result');
             }
         },
-        [fetchConnections],
+        [fetchConnections, connections.length, finishConnectWizard],
+    );
+
+    const handleEvolutionConnected = useCallback(
+        async (connectionId: string) => {
+            await fetchConnections();
+            finishConnectWizard(connectionId);
+        },
+        [fetchConnections, finishConnectWizard],
     );
 
     const selectedConnection = selectedId
@@ -207,8 +280,11 @@ export function useWhatsAppConnections() {
         handleSetDefault,
         handleDelete,
         handleEmbeddedSignupSuccess,
+        handleEvolutionConnected,
         fetchConnections,
         selectedMethod,
         setSelectedMethod,
+        refreshing,
+        refreshSelected,
     };
 }

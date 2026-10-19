@@ -6,18 +6,27 @@ import {
     deleteWhatsAppConnection,
     deleteWhatsAppTemplate,
     getWhatsAppConnections,
+    getWhatsAppDashboardStats,
     getWhatsAppTemplates,
-    patchWhatsAppConnection,
     refreshWhatsAppConnection,
+    regenerateEvolutionQrCode,
     setDefaultWhatsAppConnection,
+    startEvolutionConnection,
+    uploadWhatsAppTemplateMedia,
     type CreateWhatsAppTemplateBody,
-    type PatchWhatsAppConnectionBody,
     type PostWhatsAppConnectionBody,
+    type StartEvolutionConnectionResult,
     type WhatsAppConnectionListItem,
+    type WhatsAppDashboardStats,
     type WhatsAppTemplate,
 } from '@/api/whatsapp';
 import { requireSession } from '@/lib/auth/session';
 import { buildHeaders } from './_client';
+
+export async function getWhatsAppDashboardStatsAction(): Promise<WhatsAppDashboardStats> {
+    const session = await requireSession();
+    return getWhatsAppDashboardStats(buildHeaders(session));
+}
 
 export async function getWhatsAppConnectionsAction(): Promise<WhatsAppConnectionListItem[]> {
     const session = await requireSession();
@@ -29,14 +38,6 @@ export async function createWhatsAppConnectionAction(
 ): Promise<WhatsAppConnectionListItem> {
     const session = await requireSession();
     return createWhatsAppConnection(body, buildHeaders(session));
-}
-
-export async function patchWhatsAppConnectionAction(
-    id: string,
-    body: PatchWhatsAppConnectionBody,
-): Promise<WhatsAppConnectionListItem> {
-    const session = await requireSession();
-    return patchWhatsAppConnection(id, body, buildHeaders(session));
 }
 
 export async function deleteWhatsAppConnectionAction(id: string): Promise<void> {
@@ -56,6 +57,18 @@ export async function refreshWhatsAppConnectionAction(
     return refreshWhatsAppConnection(id, buildHeaders(session));
 }
 
+export async function startEvolutionConnectionAction(): Promise<StartEvolutionConnectionResult> {
+    const session = await requireSession();
+    return startEvolutionConnection(buildHeaders(session));
+}
+
+export async function regenerateEvolutionQrCodeAction(
+    id: string,
+): Promise<{ qrCodeBase64: string }> {
+    const session = await requireSession();
+    return regenerateEvolutionQrCode(id, buildHeaders(session));
+}
+
 export async function getWhatsAppTemplatesAction(): Promise<WhatsAppTemplate[]> {
     const session = await requireSession();
     return getWhatsAppTemplates(buildHeaders(session));
@@ -71,4 +84,9 @@ export async function createWhatsAppTemplateAction(
 export async function deleteWhatsAppTemplateAction(id: string): Promise<void> {
     const session = await requireSession();
     return deleteWhatsAppTemplate(id, buildHeaders(session));
+}
+
+export async function uploadWhatsAppTemplateMediaAction(file: File): Promise<{ handle: string }> {
+    const session = await requireSession();
+    return uploadWhatsAppTemplateMedia(file, buildHeaders(session));
 }

@@ -32,9 +32,7 @@ import {
     CalendarDays,
     ChevronDown,
     LayoutDashboard,
-    LifeBuoy,
     LogOut,
-    MessageSquareCode,
     Settings,
     UserCog,
     Users,
@@ -85,12 +83,6 @@ function buildMenuSections(internal: boolean): MenuSection[] {
         sections.push({
             section: 'SUPORTE',
             items: [
-                { icon: LifeBuoy, label: 'WhatsApp Sandbox', href: '/suporte/whatsapp' },
-                {
-                    icon: MessageSquareCode,
-                    label: 'Templates WhatsApp',
-                    href: '/suporte/whatsapp-templates',
-                },
                 {
                     icon: UserCog,
                     label: 'Painel Administrador',
@@ -295,7 +287,7 @@ function ProfileFooter({
 
 export function Sidebar({ mobileOpen = false, onMobileClose, setMobileOpen }: SidebarProps) {
     const pathname = usePathname();
-    const { user, sessionInfo, logout } = useAuth();
+    const { user, logout } = useAuth();
     const menuItems = buildMenuSections(isInternalUser(user));
 
     const handleSetOpen = (v: boolean | React.SetStateAction<boolean>) => {

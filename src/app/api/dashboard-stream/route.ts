@@ -5,6 +5,7 @@ export const runtime = 'nodejs';
 const STATS_INTERVAL_MS = 15_000;
 const ACTIVITY_INTERVAL_MS = 20_000;
 const HEARTBEAT_INTERVAL_MS = 30_000;
+const MAX_CONNECTION_LIFETIME_MS = 10 * 60_000;
 
 export async function GET(req: Request) {
     const session = await getSession();
@@ -18,12 +19,14 @@ export async function GET(req: Request) {
     let statsTimer: ReturnType<typeof setInterval>;
     let activityTimer: ReturnType<typeof setInterval>;
     let heartbeatTimer: ReturnType<typeof setInterval>;
+    let maxLifetimeTimer: ReturnType<typeof setTimeout>;
 
     const cleanup = () => {
         isClosing = true;
         clearInterval(statsTimer);
         clearInterval(activityTimer);
         clearInterval(heartbeatTimer);
+        clearTimeout(maxLifetimeTimer);
     };
 
     const stream = new ReadableStream({
@@ -47,6 +50,19 @@ export async function GET(req: Request) {
                 () => send('heartbeat', { ts: Date.now() }),
                 HEARTBEAT_INTERVAL_MS,
             );
+
+            // Rede de segurança: fecha a conexão periodicamente mesmo que o
+            // abort do req.signal não dispare (ex: timeout de proxy que não
+            // propaga o encerramento) — o EventSource do cliente reconecta
+            // sozinho, isso só limita o tempo de vida máximo de cada conexão.
+            maxLifetimeTimer = setTimeout(() => {
+                cleanup();
+                try {
+                    controller.close();
+                } catch {
+                    // stream may already be in errored state
+                }
+            }, MAX_CONNECTION_LIFETIME_MS);
 
             req.signal.addEventListener('abort', () => {
                 cleanup();

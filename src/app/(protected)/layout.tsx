@@ -1,4 +1,4 @@
-import { isKontalOnlyUser } from '@/lib/auth/auth.utils';
+import { isKontalOnlyUser, isOuvidoriaTenant } from '@/lib/auth/auth.utils';
 import { getSession } from '@/lib/auth/session';
 import { redirect } from 'next/navigation';
 import { ProtectedShell } from './_components/ProtectedShell';
@@ -7,6 +7,12 @@ export default async function ProtectedLayout({ children }: { children: React.Re
     const session = await getSession();
     if (!session) redirect('/login');
     if (isKontalOnlyUser(session.user)) redirect('/api/kontal-redirect');
+
+    // Tenant ouvidoria nunca opera dentro do web-presencia, nem selecionado por um
+    // internal admin: manda pro app da ouvidoria em vez de renderizar o dashboard.
+    if (isOuvidoriaTenant(session.tenants, session.currentTenantId)) {
+        redirect('/api/ouvidoria-redirect');
+    }
 
     return <ProtectedShell>{children}</ProtectedShell>;
 }

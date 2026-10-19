@@ -1,4 +1,4 @@
-import { apiGet, apiPost } from './_client';
+import { apiDelete, apiGet, apiPost } from './_client';
 
 export interface ConversationListItem {
     id: string;
@@ -99,6 +99,13 @@ export async function toggleAutoReply(
     headers: Record<string, string>,
 ): Promise<ToggleAutoReplyResponse> {
     return apiPost<ToggleAutoReplyResponse>(`/conversation/${id}/toggle-auto-reply`, {}, headers);
+}
+
+export async function deleteConversation(
+    id: string,
+    headers: Record<string, string>,
+): Promise<void> {
+    return apiDelete(`/conversation/${id}`, headers);
 }
 
 export async function sendMessage(

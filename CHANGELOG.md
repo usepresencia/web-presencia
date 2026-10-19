@@ -2,6 +2,269 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.41](https://github.com/usepresencia/web-presencia/compare/v0.0.40...v0.0.41) (2026-09-25)
+
+### Bug Fixes
+
+- **agenda:** cancelamento envia o id do agendamento e erros passam pelo handler generico ([dc0c402](https://github.com/usepresencia/web-presencia/commit/dc0c402d53734ed784bee9d751a8b0c3f684a2d2))
+
+### [0.0.40](https://github.com/usepresencia/web-presencia/compare/v0.0.39...v0.0.40) (2026-09-20)
+
+### Bug Fixes
+
+- usa mask de moeda com 2 casas decimais no valor previsto ([5079c3f](https://github.com/usepresencia/web-presencia/commit/5079c3f15a98329f4b623a9b424498a30b2c4d82))
+
+### [0.0.39](https://github.com/usepresencia/web-presencia/compare/v0.0.38...v0.0.39) (2026-09-20)
+
+### Bug Fixes
+
+- período custom do dashboard cobre o dia inteiro, não só meio-dia ([26fbfca](https://github.com/usepresencia/web-presencia/commit/26fbfca847de2fe2864827bded42e2d60e845753))
+
+### [0.0.38](https://github.com/useagendaflow/web-presencia/compare/v0.0.37...v0.0.38) (2026-09-18)
+
+### Bug Fixes
+
+- corrige path de dashboard-stats do WhatsApp ([8711547](https://github.com/useagendaflow/web-presencia/commit/8711547d6ca7946b403a5b8ee4dd30e07843b353))
+
+### [0.0.37](https://github.com/useagendaflow/web-presencia/compare/v0.0.36...v0.0.37) (2026-08-31)
+
+### Features
+
+- adiciona divisor de data entre mensagens de dias diferentes ([34168d5](https://github.com/useagendaflow/web-presencia/commit/34168d5acf74e55e7bef806e4e70b18c1e89d341))
+
+### [0.0.36](https://github.com/useagendaflow/web-presencia/compare/v0.0.35...v0.0.36) (2026-08-31)
+
+### Features
+
+- adiciona apagar conversa no header do chat ([dbe4fda](https://github.com/useagendaflow/web-presencia/commit/dbe4fda3b2c00371a96157c78682308a4092224b))
+
+### [0.0.35](https://github.com/useagendaflow/web-presencia/compare/v0.0.34...v0.0.35) (2026-08-30)
+
+### Features
+
+- adiciona client/actions de start e regenerate QR Code evolution ([2ff6ac5](https://github.com/useagendaflow/web-presencia/commit/2ff6ac5fbe4d8704afec62ed6a43722b8e7bbc8a))
+- adiciona hook useEvolutionQrConnection ([b482c78](https://github.com/useagendaflow/web-presencia/commit/b482c783d25f8fc64a9ff8057cb3d433462e4735))
+- conecta a tela de QR Code ao fluxo real da Evolution API ([eb4dac8](https://github.com/useagendaflow/web-presencia/commit/eb4dac87773159835d73bf692a6bc2fb8c262d51))
+
+### Bug Fixes
+
+- corrige achados de code review no fluxo de conexão evolution ([97e8959](https://github.com/useagendaflow/web-presencia/commit/97e8959256c579bc7b1ce1c99405c5d445ff79d2))
+
+### [0.0.34](https://github.com/useagendaflow/web-presencia/compare/v0.0.33...v0.0.34) (2026-08-29)
+
+### Features
+
+- add VerifiedBadge and wizard stepper to WhatsApp connection flow ([1989438](https://github.com/useagendaflow/web-presencia/commit/19894388682956af59682007b1ca95bdbb903243))
+- adiciona confirmacao antes de remover template e toast de sucesso no delete ([f7883ac](https://github.com/useagendaflow/web-presencia/commit/f7883ac66a1bc85f76729c7d9281d172f4dd83df))
+- adiciona suporte a abrir DropdownMenu pra cima, usa no dropdown de adicionar botao ([72e59c3](https://github.com/useagendaflow/web-presencia/commit/72e59c367d7490d40f8f712a7e1b6adb841ff154))
+- aproxima a tela WhatsApp conectado do mockup modern-ui-refresh ([bd20826](https://github.com/useagendaflow/web-presencia/commit/bd20826c3f9899af2ebabf250abda092855297a4))
+- exibir quality rating, verificação de negócio e limite de mensagens na conexão WhatsApp ([796c2fe](https://github.com/useagendaflow/web-presencia/commit/796c2fefa393b95b08173f8e75d2a7b07c47cc14))
+- hook useWhatsAppTemplates compartilhado entre painel de templates e warnings ([0d0c4bd](https://github.com/useagendaflow/web-presencia/commit/0d0c4bd5d03f61e3d4782f0ab05836880d64662a))
+- indicadores de tendência nos cards de qualidade e limite de mensagens ([f8b01df](https://github.com/useagendaflow/web-presencia/commit/f8b01df36f6c36788dbe7cca4d6ba13f211642de))
+- ir direto para o painel de detalhe após conectar o WhatsApp com sucesso ([3748680](https://github.com/useagendaflow/web-presencia/commit/3748680382b14bd2fb3ff35e7b52b6a2f8e61037))
+- linha de stats de dashboard (conversas, agendamentos, tempo médio) no card WhatsApp conectado ([e94012f](https://github.com/useagendaflow/web-presencia/commit/e94012fbc8138cd4093f0e66b11cc643cc47de70))
+- lista de templates fiel ao mockup e clicar no card edita e reenvia pra aprovacao ([14eec67](https://github.com/useagendaflow/web-presencia/commit/14eec67b9324e94bb72d80cb62378bd535488770))
+- modal de criacao de template com header, botoes e preview ao vivo ([c38a4cd](https://github.com/useagendaflow/web-presencia/commit/c38a4cd8099de3f785453039f3567dcc58ce9df8))
+- redesenha a lista de templates com filtros, busca e duplicar ([f207005](https://github.com/useagendaflow/web-presencia/commit/f2070056673f26b982ab68451410ef218ff744dc))
+- redesign WhatsApp connection method cards to match ouvidoria-municipal pattern ([0c17444](https://github.com/useagendaflow/web-presencia/commit/0c1744472b2754e4a1aa9df0387a1229d4f609e1))
+- refaz a busca de templates ao clicar na aba Templates ([6f73e1c](https://github.com/useagendaflow/web-presencia/commit/6f73e1c8a9f7b66495dcbb23d3988831328cb241))
+- restyle Configuracoes sidebar and WhatsApp empty state, add E-mail section ([27aee55](https://github.com/useagendaflow/web-presencia/commit/27aee5535a14b47dd6363ab096c0c5c49bfa57cc))
+- seletor de número, novo header e layout fiel ao mockup no card WhatsApp conectado ([680c02d](https://github.com/useagendaflow/web-presencia/commit/680c02d7267efc2b74ace694426904dd009c9947))
+- sincronizar tipo de conexão WhatsApp com o backend e adicionar formatRelativeTime ([31199d6](https://github.com/useagendaflow/web-presencia/commit/31199d6042cc3acef91b3f8faa93879f7d7dbbb2))
+- support Firebase Auth Emulator for local login testing ([364bda8](https://github.com/useagendaflow/web-presencia/commit/364bda8f1e4a40691b0db79632a4e8611a19f590))
+- tipos e upload de midia de template no frontend ([952f7e6](https://github.com/useagendaflow/web-presencia/commit/952f7e6f7d42b1bed7f59d3d046b501efbebd02f))
+- warnings de template pausado no painel de detalhe da conexão ([f58e8b0](https://github.com/useagendaflow/web-presencia/commit/f58e8b05f4a247ba643dd0be9c2400b5bac85d0c))
+
+### Bug Fixes
+
+- allow LAN IP dev origin for HMR websocket ([c535760](https://github.com/useagendaflow/web-presencia/commit/c5357601b33d00141516452c057f1441f149dc8f))
+- center Suspense fallback spinner on login page ([46a6d01](https://github.com/useagendaflow/web-presencia/commit/46a6d01d76d623105269c6666d6a0e68afb2bf60))
+- center wizard content, gradient divider, remove duplicate API oficial text ([302af43](https://github.com/useagendaflow/web-presencia/commit/302af4333f9daf814203072b10c438f0758e6e3b))
+- centraliza verticalmente o conteúdo do painel de detalhes ([af8c606](https://github.com/useagendaflow/web-presencia/commit/af8c606732d390d540fe419031c93c44b9e79534))
+- chave duplicada no DropdownMenu e esconde Gerenciar/aba Templates no QR Code ([d71e81b](https://github.com/useagendaflow/web-presencia/commit/d71e81b8c732f8e7ecdf89c137968c7b3bbe593e))
+- corrige cor de texto herdada do DropdownMenu que deixava icones/labels invisiveis no hover ([45e968f](https://github.com/useagendaflow/web-presencia/commit/45e968f078f326c59fbd93bd1056b569d98d8e24))
+- da mais espaco pra categoria e menos pro idioma no grid do modal de template ([d0df1ef](https://github.com/useagendaflow/web-presencia/commit/d0df1ef7d91d5bb7822bffafa993a3b0c072d101))
+- dev bypass fabricates connection locally instead of calling real backend ([bc90aa0](https://github.com/useagendaflow/web-presencia/commit/bc90aa09a365f4bba469166cc14f05733e8509a8))
+- diminui a altura do dropdown de idioma no modal de template ([801e3bd](https://github.com/useagendaflow/web-presencia/commit/801e3bd6a255dafd5b76ba89ec92740ac8f4a792))
+- esconde Saúde do número e Warnings da Meta para conexões via QR Code ([dbb93f2](https://github.com/useagendaflow/web-presencia/commit/dbb93f2468ead707d26f49da417fd23f787e65e0))
+- forca remontagem do modal de template por template/modo, corrigindo pre-carregamento no editar ([2a6712a](https://github.com/useagendaflow/web-presencia/commit/2a6712a223c3710fa7447e0bdf470d92f6b825e1))
+- header e abas ficam dentro do container, remove borda duplicada ([917fbd8](https://github.com/useagendaflow/web-presencia/commit/917fbd8d495d2a19565f49ad4b54ca21174b3898))
+- hover dos cards de selecao usa tonalidade primaria em vez de branco solido ([f72688d](https://github.com/useagendaflow/web-presencia/commit/f72688ddeb78096f4962159d1a5ba2515be067d0))
+- loadInitial não deve refazer fetch a cada seleção de conexão ([7bb3611](https://github.com/useagendaflow/web-presencia/commit/7bb36118e3701444b29e893baf38a79f6d469e9a))
+- match Configuracoes sidebar and WhatsApp empty state to modern-ui-refresh reference ([880813f](https://github.com/useagendaflow/web-presencia/commit/880813ff1afcca9a61190214c04ad66bbda85a95))
+- mostra o motivo real de rejeicao da Meta ao criar template e valida corpo obrigatorio ([2477295](https://github.com/useagendaflow/web-presencia/commit/24772952f23cd4b6c79dcfd6958e698e863969c7))
+- never call real Meta SDK outside production ([fc37868](https://github.com/useagendaflow/web-presencia/commit/fc378682030375f43f11c2661c1ad1459f3376ad))
+- painel de templates não mostra erro para tenants fora do sandbox ([6ad132a](https://github.com/useagendaflow/web-presencia/commit/6ad132a249f30180a8318c901dc4509dee05722a))
+- painel de templates quebrava a página inteira ao importar env de servidor no bundle client ([f25f038](https://github.com/useagendaflow/web-presencia/commit/f25f038b006266c2ebd57d4893ce0ccbb7605a6e))
+- preview fica fixa e some a barra de scroll na coluna de inputs do modal de template ([b73c5cd](https://github.com/useagendaflow/web-presencia/commit/b73c5cd494c35ef8bccfb6fd03bd394159068b18))
+- primeira letra maiúscula em Última sincronização e Assinatura ([37a4102](https://github.com/useagendaflow/web-presencia/commit/37a4102d7b1cdbaf1eacd8194316e123a69eb3d9))
+- relabel method choice buttons to Voltar/Conectar with icon ([cf46c5a](https://github.com/useagendaflow/web-presencia/commit/cf46c5a49c31173e7d0d9ac492a113dc393b8957))
+- remove aviso de tela de exemplo do QR Code ([d29f093](https://github.com/useagendaflow/web-presencia/commit/d29f093354d798a75eab57b3d7afcf1ec651c942))
+- remove botão redundante Conectar outro número no fim do detalhe ([cdd88c2](https://github.com/useagendaflow/web-presencia/commit/cdd88c25e870f00b1c5fb6e89d1b5c899c7ed73f))
+- remove duplicate WhatsApp Business phone text in coex card ([1c2aeb9](https://github.com/useagendaflow/web-presencia/commit/1c2aeb923b444d8d16dfb37f0eb30d174fdc9ab5))
+- remove link duplicado do Meta Business Manager na seção Saúde do número ([f3dcadd](https://github.com/useagendaflow/web-presencia/commit/f3dcadd4368431984e3cca495e0bb3aa263059f7))
+- remove parenthetical and swap badge icon to message bubble ([4212b97](https://github.com/useagendaflow/web-presencia/commit/4212b9725b81eecc0892a40bd0026b8ee5b4337e))
+- renderiza o modal de template via portal, evita conflito de stacking context ([e239594](https://github.com/useagendaflow/web-presencia/commit/e2395942a52807669d5090245f00741d0a254030))
+- show official API card before shared number option ([400044a](https://github.com/useagendaflow/web-presencia/commit/400044a9eee898a440d82b97908c4c0e02fbb7e2))
+- usa o wabaId real da Meta em vez do id interno da conexao ao criar/editar template ([0787f57](https://github.com/useagendaflow/web-presencia/commit/0787f57e417e98f4ee159b91b7c68e03be34d9fb))
+- vertically center wizard, align stepper to card width, fix duplicate feature text ([84349a7](https://github.com/useagendaflow/web-presencia/commit/84349a7f3225fe6eb4e44757f75a91718edacb53))
+
+### [0.0.33](https://github.com/useagendaflow/web-presencia/compare/v0.0.32...v0.0.33) (2026-08-28)
+
+### Features
+
+- add back button to TenantSelector that clears session ([4a7c794](https://github.com/useagendaflow/web-presencia/commit/4a7c794ca3e67a4920d82a27a4e36b9a099763b8))
+
+### Bug Fixes
+
+- redirect active ouvidoria tenant away from web-presencia for any user ([37a477d](https://github.com/useagendaflow/web-presencia/commit/37a477d6f770b2a1c1646af2420328d1edc00b40))
+
+### [0.0.32](https://github.com/useagendaflow/web-presencia/compare/v0.0.31...v0.0.32) (2026-08-26)
+
+### Bug Fixes
+
+- move SSO handoff token from URL query to fragment ([8682330](https://github.com/useagendaflow/web-presencia/commit/868233009ac33d522100a975ecdb2262f9587396))
+
+### [0.0.31](https://github.com/useagendaflow/web-presencia/compare/v0.0.30...v0.0.31) (2026-08-25)
+
+### Bug Fixes
+
+- replace logoutAction Server Action with the existing /api/logout route ([dd294de](https://github.com/useagendaflow/web-presencia/commit/dd294de6c67726c28bd2839ff12f1e5913516e0c))
+
+### [0.0.30](https://github.com/useagendaflow/web-presencia/compare/v0.0.29...v0.0.30) (2026-08-25)
+
+### Bug Fixes
+
+- use APP_DOMAIN instead of raw request origin in redirect routes ([5d8ede9](https://github.com/useagendaflow/web-presencia/commit/5d8ede9b3605e1835eca45a372912857818fe814))
+
+### [0.0.29](https://github.com/useagendaflow/web-presencia/compare/v0.0.28...v0.0.29) (2026-08-25)
+
+### Features
+
+- add cross-app logout endpoint ([5006fe6](https://github.com/useagendaflow/web-presencia/commit/5006fe6f1745cea7b5f20b5052ce0408d0199b24))
+
+### [0.0.28](https://github.com/useagendaflow/web-presencia/compare/v0.0.27...v0.0.28) (2026-08-25)
+
+### Bug Fixes
+
+- wire NEXT_PUBLIC_OUVIDORIA_DOMAIN into build so /api/ouvidoria-redirect works ([2495cde](https://github.com/useagendaflow/web-presencia/commit/2495cde1b6e5ea6a2c5e43a45515567ffa763a28))
+
+### [0.0.27](https://github.com/useagendaflow/web-presencia/compare/v0.0.26...v0.0.27) (2026-08-25)
+
+### Features
+
+- add the ouvidoria-redirect route ([435ff15](https://github.com/useagendaflow/web-presencia/commit/435ff158871ad8a3ce6dcf38ebdfbbd4a2f98df2))
+- **auth:** redirect ouvidoria staff to the ouvidoria-redirect route on login ([6d16b27](https://github.com/useagendaflow/web-presencia/commit/6d16b27fe1f4c9169d1d28354cb21172b91249aa))
+- **auth:** thread ouvidoriaAccess through the session mapper ([ec3b616](https://github.com/useagendaflow/web-presencia/commit/ec3b616ea5fb44a255f77d68ddc29ee94ea0b8ef))
+- carry the tenant plan through the session, drop ouvidoriaAccess ([4e5838d](https://github.com/useagendaflow/web-presencia/commit/4e5838d506e04792e8fcfbd1c9dc0d7ee51bafe5))
+- **config:** add NEXT_PUBLIC_OUVIDORIA_DOMAIN ([0a94f9a](https://github.com/useagendaflow/web-presencia/commit/0a94f9a41348de5f7e05a93c1c49d435f4db421b))
+
+### Bug Fixes
+
+- exclude platform users from ouvidoria redirect check ([8b08b74](https://github.com/useagendaflow/web-presencia/commit/8b08b7417d0dcc2be593c2c82be8a3b1a46ae040))
+- narrow tenant plan field to closed PlanCode union ([4f5985a](https://github.com/useagendaflow/web-presencia/commit/4f5985a1716b84331a0d35ca63ed8352c69b1299))
+- redirect to ouvidoria-municipal based on tenant plan, not a claim ([74f8ab6](https://github.com/useagendaflow/web-presencia/commit/74f8ab6f0f3769179543e89c3cbd8399f471ef57))
+
+### [0.0.26](https://github.com/useagendaflow/web-presencia/compare/v0.0.25...v0.0.26) (2026-08-20)
+
+### Features
+
+- **auth:** role COPYWRITE com redirecionamento automático pro admin console ([a56f978](https://github.com/useagendaflow/web-presencia/commit/a56f9782e4db83a9f2a85615ad732a5898c8a39c))
+
+### Bug Fixes
+
+- **auth:** isInternalUser reconhece platformRole COPYWRITE ([fa5579c](https://github.com/useagendaflow/web-presencia/commit/fa5579cab4b8cfe73b9273e50c809d20331970a9))
+
+### [0.0.25](https://github.com/useagendaflow/web-presencia/compare/v0.0.24...v0.0.25) (2026-08-20)
+
+### Bug Fixes
+
+- **security:** atualiza Next.js e React para corrigir RCE crítico (CVE-2025-55182) ([c5b9270](https://github.com/useagendaflow/web-presencia/commit/c5b9270e2f8f4fad19946c7ab43e4f9e36e0de1a))
+
+### [0.0.24](https://github.com/useagendaflow/web-presencia/compare/v0.0.23...v0.0.24) (2026-08-13)
+
+### Features
+
+- **presencia:** badge 'Aguardando supervisor' sempre visível na sidebar ([32261c7](https://github.com/useagendaflow/web-presencia/commit/32261c787d1e00c0ea335f82f29ab939db49c0bc))
+- **presencia:** card de escalação resolvida mostra a nota, não expande mais ([fb78c48](https://github.com/useagendaflow/web-presencia/commit/fb78c48f4edb01a61098b7177f125b2cf3530e60))
+- **presencia:** ConversationDetail ganha activeEscalationId e escalationReplied ([34e844b](https://github.com/useagendaflow/web-presencia/commit/34e844b63156e8bb1aecc3fd7d570e94d557ab83))
+- **presencia:** cria EscalationResolveToggle compartilhado ([afc2b2a](https://github.com/useagendaflow/web-presencia/commit/afc2b2aab80049271ce2316baf87aff129caf0ba))
+- **presencia:** cria ResolveEscalationModal compartilhado ([5ec5065](https://github.com/useagendaflow/web-presencia/commit/5ec50652bb2383fe7a82eed0c3b2ee00c284d643))
+- **presencia:** integra EscalationResolveToggle no ChatWindow ([09ea23c](https://github.com/useagendaflow/web-presencia/commit/09ea23c4b87ad2b1c2291a3a783b2af7ddd1a517))
+- **presencia:** painel de escalações ganha chat de verdade e reaproveita o toggle de resolução ([58fd26f](https://github.com/useagendaflow/web-presencia/commit/58fd26f8c74a17eafdcafdc4e4b73b5b639735c1))
+
+### Bug Fixes
+
+- 3 achados importantes da revisão final de branch ([bb7b6ed](https://github.com/useagendaflow/web-presencia/commit/bb7b6ed4fc418c1cafe5bef0aac54783a0fb2f51))
+- **presencia:** EscalacoesPanel recarrega lista após resolver escalação ([7c186b3](https://github.com/useagendaflow/web-presencia/commit/7c186b3a0de2e73d65e950c57b70e07b3238a337))
+- **presencia:** EscalationResolveToggle não engole erro de resolveEscalationAction ([d6ad9c6](https://github.com/useagendaflow/web-presencia/commit/d6ad9c6b598a84113a2e920459f416892cc38397))
+- **presencia:** ResolveEscalationModal agora trata rejeições em onConfirm ([98931bb](https://github.com/useagendaflow/web-presencia/commit/98931bb2db23563498c2808f47f16f51fd77af54))
+- **presencia:** trata activeEscalationId ausente com isEscalated=true no ChatWindow ([5799521](https://github.com/useagendaflow/web-presencia/commit/5799521f76140ab1179efd1a6d3f1c7835903921))
+
+### [0.0.23](https://github.com/useagendaflow/web-presencia/compare/v0.0.22...v0.0.23) (2026-08-12)
+
+### Features
+
+- **presencia:** citação manual pelo profissional no painel ([29369a4](https://github.com/useagendaflow/web-presencia/commit/29369a438205decbf17927dabb031a5df333c1b0))
+- **presencia:** preview de citação na bolha do chat ([39b2394](https://github.com/useagendaflow/web-presencia/commit/39b2394cff9d8c8a3e64eaa9e727c9ede45670bb))
+- **presencia:** terceiro estado visual pra conversa escalada ([08a6467](https://github.com/useagendaflow/web-presencia/commit/08a6467489551ff53f317c46eb42d1289826b1c3))
+- **presencia:** tipos de citação no frontend ([67c38d3](https://github.com/useagendaflow/web-presencia/commit/67c38d31e92d4955f0a12a2530287aaae239b7dc))
+
+### Bug Fixes
+
+- **auth:** propaga falha de selectTenant e destrava o botão de troca ([a959a9b](https://github.com/useagendaflow/web-presencia/commit/a959a9b65ef9e9930164d127043da68c6089b95c))
+- **auth:** renova o idToken Firebase de fato em getWsTokenAction ([2ad49e3](https://github.com/useagendaflow/web-presencia/commit/2ad49e333913ee3ed7fabbb84fa07f99f12b32fb))
+- **auth:** trata falha de transporte na verificação de ação de e-mail ([547a04c](https://github.com/useagendaflow/web-presencia/commit/547a04cae83e4254f529ae072957dd1c6bcd58fe))
+- **auth:** trata falha de transporte na verificação de reset de senha ([7eb64ae](https://github.com/useagendaflow/web-presencia/commit/7eb64ae466e4ade34201131d23ad3907b4f039a5))
+- **calendario:** corrige mismatch de contrato na listagem de conexões ([7e4d811](https://github.com/useagendaflow/web-presencia/commit/7e4d81108dac8dbad9ba03143cfd1407e57c1375))
+- **calendario:** cria página de retorno do OAuth do Google Calendar ([ad2c3dd](https://github.com/useagendaflow/web-presencia/commit/ad2c3ddeab6bef58fd269402799b6f9bc836c6c7))
+- corrige achados da revisão final — retry token nulo, erro cru, DailyOverviewCard ([eecc784](https://github.com/useagendaflow/web-presencia/commit/eecc7844748ece69268209230205d0972b549218))
+- **dashboard:** mostra erro real em vez de dados zerados nos cards ([7ce69ce](https://github.com/useagendaflow/web-presencia/commit/7ce69ce64f00bdea744a2fd75acc27fcb5c41e5b))
+- **presencia:** busca token fresco na reconexão do WebSocket ([e0972da](https://github.com/useagendaflow/web-presencia/commit/e0972dae6a6820e4c831ca719cdbfc7ed4d9a55f))
+- **presencia:** corrige invalidação de query e libera input durante escalação ([0a4e4a9](https://github.com/useagendaflow/web-presencia/commit/0a4e4a98a456f8a34d3280619ec06e8368415e9b))
+- **presencia:** mantém retry de reconexão após falha na renovação do token ([a6c9dac](https://github.com/useagendaflow/web-presencia/commit/a6c9dacfdb6c6489896b11184e7ea84e4ba39460))
+- **presencia:** reconhece evento presencia_status no WebSocket ([a456d3b](https://github.com/useagendaflow/web-presencia/commit/a456d3bb93c42c5628bddaeabe201f7d1612f4a4))
+- **presencia:** resetar citação ao trocar de conversa e enviar template ([1eda753](https://github.com/useagendaflow/web-presencia/commit/1eda75360a5aa049b3d62909c56bcac6189f0be5))
+- **presencia:** trata erro ao carregar conversa em vez de tela em branco ([35e2000](https://github.com/useagendaflow/web-presencia/commit/35e2000bae97c76f5631eef72a519d94ea6032f9))
+- **whatsapp:** timeout de seguranca se o popup da Meta nao confirmar ([59bf837](https://github.com/useagendaflow/web-presencia/commit/59bf8376b61aea3443235c450a2bb610b7d2f4b5))
+
+### [0.0.22](https://github.com/useagendaflow/web-presencia/compare/v0.0.21...v0.0.22) (2026-07-19)
+
+### Bug Fixes
+
+- **dashboard:** adiciona limite de tempo de vida na conexao SSE do dashboard ([c481cd2](https://github.com/useagendaflow/web-presencia/commit/c481cd24776f29f1e56327e73b256879b839b321))
+
+### [0.0.21](https://github.com/useagendaflow/web-presencia/compare/v0.0.20...v0.0.21) (2026-07-09)
+
+### Bug Fixes
+
+- **auth:** corrige recorrência do erro de CORS no Painel Administrador ([729668a](https://github.com/useagendaflow/web-presencia/commit/729668af66c2f961ad084b673146aaf321f1238a))
+- **presencia:** ChatWindow sempre abria no topo em vez da última mensagem ([057e382](https://github.com/useagendaflow/web-presencia/commit/057e382842353625e71527128355f55c744a1b3f))
+
+### [0.0.20](https://github.com/useagendaflow/web-presencia/compare/v0.0.19...v0.0.20) (2026-07-09)
+
+### Bug Fixes
+
+- **painel-presencia:** botão Salvar não aparecia ao editar perfil existente ([b318c7f](https://github.com/useagendaflow/web-presencia/commit/b318c7f04c85ff83145eeb2918f7f282b9425c01))
+- **presencia:** mensagens da Presencia e nome do contato na sidebar ([5548a40](https://github.com/useagendaflow/web-presencia/commit/5548a40ea1b1aff478b148a76c13b7d6e17b2f3b))
+
+### [0.0.19](https://github.com/useagendaflow/web-presencia/compare/v0.0.18...v0.0.19) (2026-07-08)
+
+### Bug Fixes
+
+- **auth:** corrige erro de CORS ao acessar o Painel Administrador ([105f1de](https://github.com/useagendaflow/web-presencia/commit/105f1dee111ab5ca036b42e11c5cb82f4c69ca39))
+
+### [0.0.18](https://github.com/useagendaflow/web-presencia/compare/v0.0.17...v0.0.18) (2026-07-07)
+
+### Features
+
+- show detected mode, capabilities and Meta blockers in WhatsApp panel ([#40](https://github.com/useagendaflow/web-presencia/issues/40)) ([4bf60e3](https://github.com/useagendaflow/web-presencia/commit/4bf60e31b586873bd50e5fd01aba66614c4d10ac))
+
+### Bug Fixes
+
+- adiciona feedback visual em falha de envio de mensagem e template ([#43](https://github.com/useagendaflow/web-presencia/issues/43)) ([b6d4d95](https://github.com/useagendaflow/web-presencia/commit/b6d4d95bc4e334cbf13d385107f7b3abbae01010))
+- **chat:** bloqueia texto livre fora da janela de 24h e envia template no chat ([#42](https://github.com/useagendaflow/web-presencia/issues/42)) ([686e698](https://github.com/useagendaflow/web-presencia/commit/686e698d18b8ed50d39c723f0b55c4095e62daed))
+
 ### [0.0.17](https://github.com/useagendaflow/web-presencia/compare/v0.0.16...v0.0.17) (2026-07-06)
 
 ### Features

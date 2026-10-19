@@ -18,7 +18,6 @@ import {
 import type { AuthResponse, LoginCredentials, SessionInfo } from '@/lib/auth/auth.types';
 import {
     COOKIE_REFRESH,
-    clearSessionCookies,
     getSession,
     getSessionInfo,
     mapApiResponseToSessionInfo,
@@ -59,11 +58,6 @@ export async function loginAction(credentials: LoginCredentials): Promise<AuthRe
         }
         return { success: false, error: AuthMessages.invalidCredentials };
     }
-}
-
-export async function logoutAction(): Promise<void> {
-    await clearSessionCookies();
-    redirect('/login');
 }
 
 export async function selectTenantAction(tenantId: string): Promise<void> {

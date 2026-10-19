@@ -325,6 +325,7 @@ export function PresenciaContent({ conversationId: conversationIdProp }: Presenc
                             onInactivateContact={handleInactivateContact}
                             onReactivateContact={handleReactivateContact}
                             onLinkContact={handleOpenLinkContact}
+                            onConversationDeleted={() => router.push('/presencia')}
                         />
                     ) : (
                         <PresenciaEmptyState
