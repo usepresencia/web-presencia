@@ -6,6 +6,7 @@
  */
 
 import {
+    deleteConversationAction,
     getConversationAction,
     getConversationsAction,
     getMessagesAction,
@@ -53,6 +54,16 @@ export function useChat(conversationId: string | null) {
         },
     });
 
+    const deleteConversation = useMutation({
+        mutationFn: () => {
+            if (!conversationId) throw new Error('No conversation selected');
+            return deleteConversationAction(conversationId);
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        },
+    });
+
     const sendMessage = useMutation({
         mutationFn: (payload: {
             content: string;
@@ -93,6 +104,7 @@ export function useChat(conversationId: string | null) {
         conversationError: conversationQuery.error,
         refetchConversation: conversationQuery.refetch,
         toggleAutoReply,
+        deleteConversation,
         sendMessage,
     };
 }

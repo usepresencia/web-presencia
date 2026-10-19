@@ -4,7 +4,6 @@
 import {
     getSessionInfoAction,
     loginAction,
-    logoutAction,
     selectTenantAction,
     setupPasswordAction,
 } from '@/actions/auth';
@@ -38,14 +37,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
     }, []);
 
+    // Navegação de página cheia pro Route Handler, não uma Server Action:
+    // logoutAction() mutava cookies e era chamada como um bare `await` num
+    // client component, o que faz o Next.js revalidar a rota atual
+    // automaticamente antes do redirect() surtir efeito. Páginas protegidas
+    // usam requireSession() sem tratamento de erro (dezenas de actions em
+    // src/actions/*), então essa revalidação quebrava com uma exceção não
+    // tratada em vez de navegar, deixando o usuário preso numa tela de
+    // "não autorizado" mesmo com os cookies já limpos no servidor.
     const logout = useCallback(async () => {
-        setIsLoading(true);
-        try {
-            await logoutAction();
-        } finally {
-            setSessionInfo(null);
-            setIsLoading(false);
-        }
+        window.location.href = '/api/logout';
     }, []);
 
     const selectTenant = useCallback(

@@ -100,3 +100,20 @@ export function formatOccurredAt(isoString: string): string {
         return '';
     }
 }
+
+/**
+ * Formata um instante passado como "agora", "há X min" ou "há X h" (até 24h);
+ * além disso, cai para `formatApiDateTimeLong`. Usado pra "Última sincronização".
+ */
+export function formatRelativeTime(isoString: string): string {
+    if (!isoString) return '—';
+    const then = parseApiDate(isoString).getTime();
+    if (Number.isNaN(then)) return '—';
+    const diffMs = Date.now() - then;
+    const diffMin = Math.floor(diffMs / 60_000);
+    if (diffMin < 1) return 'agora';
+    if (diffMin < 60) return `há ${diffMin} min`;
+    const diffHours = Math.floor(diffMin / 60);
+    if (diffHours < 24) return `há ${diffHours} h`;
+    return formatApiDateTimeLong(isoString);
+}

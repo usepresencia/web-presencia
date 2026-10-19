@@ -1,7 +1,9 @@
 // src/lib/auth/auth.types.ts
 
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
-export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING';
+export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING' | 'COPYWRITE';
+/** Mirrors the PlanCode enum in api-agendaflow's Prisma schema. */
+export type PlanCode = 'essential' | 'pro' | 'studio' | 'ouvidoria';
 
 export interface ApiSessionSuccess {
     user: {
@@ -21,6 +23,7 @@ export interface ApiSessionSuccess {
         role: MembershipRole;
         isActive: boolean;
         joinedAt: string | null;
+        plan: PlanCode | null;
     }>;
     isFirstLogin: boolean;
 }
@@ -49,6 +52,7 @@ export interface Tenant {
     role: MembershipRole;
     isActive: boolean;
     joinedAt?: string;
+    plan: PlanCode | null;
 }
 
 /** Client-facing session data — no token. */

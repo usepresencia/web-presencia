@@ -9,9 +9,10 @@
 
 import type { ProfessionalContactDTO } from '@/api/contacts';
 import type { ConversationDetail } from '@/api/conversations';
-import { normalizeErrorMessage, showToast } from '@/lib/errors/handler';
+import { handleError, normalizeErrorMessage, showToast } from '@/lib/errors/handler';
+import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import { format } from 'date-fns';
+import { format, isSameDay, isToday, isYesterday } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import {
     CalendarPlus,
@@ -23,12 +24,13 @@ import {
     Paperclip,
     Send,
     Smile,
+    Trash2,
     UserMinus,
     UserPlus,
     X,
 } from 'lucide-react';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useChat } from '../_hooks/useChat';
 import { ChatTemplateSelector } from './ChatTemplateSelector';
 import { EscalationResolveToggle } from './EscalationResolveToggle';
@@ -43,6 +45,16 @@ interface ChatWindowProps {
     onReactivateContact?: () => void;
     /** Abre o modal para cadastrar/vincular o contato da conversa na lista de contatos. */
     onLinkContact?: (payload: { name: string; phoneE164: string }) => void;
+    /** Chamado após apagar a conversa com sucesso — o pai deve desselecioná-la. */
+    onConversationDeleted?: () => void;
+}
+
+/** "Hoje" / "Ontem" / "15 de agosto" (ou com ano quando é de um ano diferente do atual). */
+function formatDayDivider(date: Date): string {
+    if (isToday(date)) return 'Hoje';
+    if (isYesterday(date)) return 'Ontem';
+    const sameYear = date.getFullYear() === new Date().getFullYear();
+    return format(date, sameYear ? "d 'de' MMMM" : "d 'de' MMMM 'de' yyyy", { locale: ptBR });
 }
 
 export function ChatWindow({
@@ -53,6 +65,7 @@ export function ChatWindow({
     onInactivateContact,
     onReactivateContact,
     onLinkContact,
+    onConversationDeleted,
 }: ChatWindowProps) {
     const {
         messages,
@@ -62,9 +75,11 @@ export function ChatWindow({
         conversationError,
         refetchConversation,
         toggleAutoReply,
+        deleteConversation,
         sendMessage,
     } = useChat(conversationId);
     const [inputValue, setInputValue] = useState('');
+    const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [quotedMessage, setQuotedMessage] = useState<{
         id: string;
         senderLabel: string;
@@ -95,6 +110,23 @@ export function ChatWindow({
         sendMessage.mutate({ content: inputValue, replyToMessageId: quotedMessage?.id });
         setInputValue('');
         setQuotedMessage(null);
+    };
+
+    const handleDeleteConversation = async () => {
+        try {
+            await deleteConversation.mutateAsync();
+            showToast({
+                title: 'Conversa apagada',
+                message: 'A conversa foi removida da sua lista.',
+                variant: 'success',
+            });
+            onConversationDeleted?.();
+        } catch (err) {
+            handleError(err, {
+                toast: true,
+                message: 'Não foi possível apagar a conversa.',
+            });
+        }
     };
 
     const handleSendTemplate = (payload: {
@@ -231,6 +263,12 @@ export function ChatWindow({
                   Icon: <UserMinus className="h-4 w-4" />,
                   disabled: false,
               },
+        {
+            label: 'Apagar conversa',
+            onClick: () => setShowDeleteConfirm(true),
+            Icon: <Trash2 className="h-4 w-4" />,
+            disabled: false,
+        },
     ];
 
     const sameMinute = (a: { createdAt: string }, b: { createdAt: string }) =>
@@ -300,129 +338,146 @@ export function ChatWindow({
                             const isFirstInGroup = !sameSenderAsPrev;
                             const isLastInMinute =
                                 !next || next.sender !== msg.sender || !sameMinute(msg, next);
-                            const spacingClass =
-                                index === 0 ? '' : sameSenderAsPrev ? 'mt-1.5' : 'mt-6';
+                            const showDayDivider =
+                                !prev ||
+                                !isSameDay(new Date(prev.createdAt), new Date(msg.createdAt));
+                            const spacingClass = showDayDivider
+                                ? ''
+                                : sameSenderAsPrev
+                                  ? 'mt-1.5'
+                                  : 'mt-6';
 
                             return (
-                                <div
-                                    key={msg.id}
-                                    className={`group flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
-                                >
-                                    <div
-                                        className={`flex max-w-[70%] flex-col ${isOutgoing ? 'items-end' : 'items-start'}`}
-                                    >
-                                        {isFirstInGroup && (
-                                            <span className="text-muted-foreground mb-1 px-1 text-xs font-medium">
-                                                {senderLabel}
-                                            </span>
-                                        )}
+                                <Fragment key={msg.id}>
+                                    {showDayDivider && (
                                         <div
-                                            className={`relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
-                                                isOutgoing
-                                                    ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
-                                                    : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
-                                            }`}
+                                            className={`flex items-center justify-center ${index === 0 ? '' : 'mt-6'} mb-2`}
                                         >
-                                            <button
-                                                type="button"
-                                                onClick={() =>
-                                                    setQuotedMessage({
-                                                        id: msg.id,
-                                                        senderLabel,
-                                                        preview:
-                                                            msg.contentText.length > 60
-                                                                ? `${msg.contentText.slice(0, 60)}...`
-                                                                : msg.contentText,
-                                                    })
-                                                }
-                                                className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100 ${
-                                                    isOutgoing ? '-left-9' : '-right-9'
+                                            <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-xs font-medium">
+                                                {formatDayDivider(new Date(msg.createdAt))}
+                                            </span>
+                                        </div>
+                                    )}
+                                    <div
+                                        className={`group flex w-full ${isOutgoing ? 'justify-end' : 'justify-start'} ${spacingClass}`}
+                                    >
+                                        <div
+                                            className={`flex max-w-[70%] flex-col ${isOutgoing ? 'items-end' : 'items-start'}`}
+                                        >
+                                            {isFirstInGroup && (
+                                                <span className="text-muted-foreground mb-1 px-1 text-xs font-medium">
+                                                    {senderLabel}
+                                                </span>
+                                            )}
+                                            <div
+                                                className={`relative rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+                                                    isOutgoing
+                                                        ? 'bg-accent text-accent-foreground border-primary/15 rounded-tr-none border'
+                                                        : 'bg-card text-foreground border-primary/15 rounded-tl-none border'
                                                 }`}
-                                                aria-label="Responder"
                                             >
-                                                <svg
-                                                    width="16"
-                                                    height="16"
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    strokeWidth="2"
-                                                >
-                                                    <path d="M9 14 4 9l5-5" />
-                                                    <path d="M4 9h11a5 5 0 0 1 5 5v2" />
-                                                </svg>
-                                            </button>
-                                            {msg.replyTo && (
-                                                <div
-                                                    className={`mb-1.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs shadow-sm ${
-                                                        isOutgoing
-                                                            ? 'bg-card text-foreground'
-                                                            : 'bg-muted text-foreground'
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        setQuotedMessage({
+                                                            id: msg.id,
+                                                            senderLabel,
+                                                            preview:
+                                                                msg.contentText.length > 60
+                                                                    ? `${msg.contentText.slice(0, 60)}...`
+                                                                    : msg.contentText,
+                                                        })
+                                                    }
+                                                    className={`bg-card text-muted-foreground hover:text-accent absolute top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full opacity-0 shadow-sm transition-opacity group-hover:opacity-100 focus-visible:opacity-100 ${
+                                                        isOutgoing ? '-left-9' : '-right-9'
                                                     }`}
+                                                    aria-label="Responder"
                                                 >
                                                     <svg
-                                                        className="text-accent mt-0.5 shrink-0"
-                                                        width="13"
-                                                        height="13"
+                                                        width="16"
+                                                        height="16"
                                                         viewBox="0 0 24 24"
                                                         fill="none"
                                                         stroke="currentColor"
-                                                        strokeWidth="2.2"
+                                                        strokeWidth="2"
                                                     >
                                                         <path d="M9 14 4 9l5-5" />
                                                         <path d="M4 9h11a5 5 0 0 1 5 5v2" />
                                                     </svg>
-                                                    <div className="min-w-0">
-                                                        <span className="text-accent block font-semibold">
-                                                            {msg.replyTo.senderLabel === 'client'
-                                                                ? displayName
-                                                                : msg.replyTo.senderLabel ===
-                                                                    'presencia'
-                                                                  ? 'Presencia'
-                                                                  : 'Você'}
-                                                        </span>
-                                                        <span className="text-muted-foreground block overflow-hidden text-ellipsis whitespace-nowrap">
-                                                            {msg.replyTo.preview}
-                                                        </span>
+                                                </button>
+                                                {msg.replyTo && (
+                                                    <div
+                                                        className={`mb-1.5 flex items-start gap-1.5 rounded-lg px-2 py-1.5 text-xs shadow-sm ${
+                                                            isOutgoing
+                                                                ? 'bg-card text-foreground'
+                                                                : 'bg-muted text-foreground'
+                                                        }`}
+                                                    >
+                                                        <svg
+                                                            className="text-accent mt-0.5 shrink-0"
+                                                            width="13"
+                                                            height="13"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth="2.2"
+                                                        >
+                                                            <path d="M9 14 4 9l5-5" />
+                                                            <path d="M4 9h11a5 5 0 0 1 5 5v2" />
+                                                        </svg>
+                                                        <div className="min-w-0">
+                                                            <span className="text-accent block font-semibold">
+                                                                {msg.replyTo.senderLabel ===
+                                                                'client'
+                                                                    ? displayName
+                                                                    : msg.replyTo.senderLabel ===
+                                                                        'presencia'
+                                                                      ? 'Presencia'
+                                                                      : 'Você'}
+                                                            </span>
+                                                            <span className="text-muted-foreground block overflow-hidden text-ellipsis whitespace-nowrap">
+                                                                {msg.replyTo.preview}
+                                                            </span>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            )}
-                                            {msg.contentText && (
-                                                <p className="wrap-break-words whitespace-pre-wrap">
-                                                    {msg.contentText}
-                                                </p>
-                                            )}
-                                            {msg.contentImageUrl && (
-                                                <div className="mt-2">
-                                                    <Image
-                                                        src={msg.contentImageUrl}
-                                                        alt=""
-                                                        width={192}
-                                                        height={192}
-                                                        className="max-h-48 max-w-full rounded object-cover"
-                                                        unoptimized
-                                                    />
+                                                )}
+                                                {msg.contentText && (
+                                                    <p className="wrap-break-words whitespace-pre-wrap">
+                                                        {msg.contentText}
+                                                    </p>
+                                                )}
+                                                {msg.contentImageUrl && (
+                                                    <div className="mt-2">
+                                                        <Image
+                                                            src={msg.contentImageUrl}
+                                                            alt=""
+                                                            width={192}
+                                                            height={192}
+                                                            className="max-h-48 max-w-full rounded object-cover"
+                                                            unoptimized
+                                                        />
+                                                    </div>
+                                                )}
+                                            </div>
+                                            {isLastInMinute && (
+                                                <div
+                                                    className={`mt-1 flex items-center gap-1 px-1 ${!isOutgoing ? 'flex-row-reverse' : ''}`}
+                                                >
+                                                    <span className="text-muted-foreground text-[10px]">
+                                                        {format(new Date(msg.createdAt), 'HH:mm', {
+                                                            locale: ptBR,
+                                                        })}
+                                                    </span>
+                                                    {isOutgoing && (
+                                                        <span title="Lida">
+                                                            <CheckCheck className="text-info h-3 w-3" />
+                                                        </span>
+                                                    )}
                                                 </div>
                                             )}
                                         </div>
-                                        {isLastInMinute && (
-                                            <div
-                                                className={`mt-1 flex items-center gap-1 px-1 ${!isOutgoing ? 'flex-row-reverse' : ''}`}
-                                            >
-                                                <span className="text-muted-foreground text-[10px]">
-                                                    {format(new Date(msg.createdAt), 'HH:mm', {
-                                                        locale: ptBR,
-                                                    })}
-                                                </span>
-                                                {isOutgoing && (
-                                                    <span title="Lida">
-                                                        <CheckCheck className="text-info h-3 w-3" />
-                                                    </span>
-                                                )}
-                                            </div>
-                                        )}
                                     </div>
-                                </div>
+                                </Fragment>
                             );
                         })}
                     </div>
@@ -590,6 +645,18 @@ export function ChatWindow({
                     )}
                 </div>
             </div>
+
+            <ConfirmationDialog
+                open={showDeleteConfirm}
+                onOpenChange={setShowDeleteConfirm}
+                title="Apagar conversa?"
+                description="A conversa some da sua lista, mas o histórico é preservado — se o cliente escrever de novo, ela volta a aparecer."
+                confirmLabel="Apagar"
+                cancelLabel="Cancelar"
+                onConfirm={handleDeleteConversation}
+                variant="destructive"
+                icon={<Trash2 className="opacity-80" size={16} strokeWidth={2} />}
+            />
         </div>
     );
 }

@@ -11,7 +11,7 @@ import type { ProfessionalAppointmentDTO } from '@/api/appointments';
 import type { ProfessionalContactStage } from '@/api/contacts';
 import { formatApiDateLong, formatApiTime } from '@/app/(protected)/_utils/format-api-date';
 import { STAGE_LABELS } from '@/app/(protected)/contatos/_utils/constants';
-import { showToast } from '@/lib/errors/handler';
+import { normalizeErrorMessage, showToast } from '@/lib/errors/handler';
 import { Button } from '@/lib/ui/button';
 import { ConfirmationDialog } from '@/lib/ui/confirmation-dialog';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -68,8 +68,10 @@ export function AppointmentDetailModal({
         enabled: open && !!appointmentId,
     });
 
+    // O id vai como variável da mutação: o TanStack troca a mutationFn de uma mutação
+    // pendente a cada render, e o closure passaria a ver o appointmentId já zerado.
     const cancelMutation = useMutation({
-        mutationFn: () => cancelAppointmentAction(appointmentId!),
+        mutationFn: (id: string) => cancelAppointmentAction(id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['professional', 'appointments'] });
             showToast({
@@ -79,10 +81,10 @@ export function AppointmentDetailModal({
             });
             onClose();
         },
-        onError: (err: { message?: string }) => {
+        onError: err => {
             showToast({
                 title: 'Erro ao cancelar.',
-                message: err?.message ?? '',
+                message: normalizeErrorMessage(err),
                 variant: 'error',
             });
         },
@@ -116,7 +118,7 @@ export function AppointmentDetailModal({
                 ) : isError || !appointment ? (
                     <div className="space-y-4 p-6">
                         <p id="appointment-detail-title" className="text-destructive">
-                            {error instanceof Error ? error.message : 'Agendamento não encontrado.'}
+                            {error ? normalizeErrorMessage(error) : 'Agendamento não encontrado.'}
                         </p>
                         <Button variant="outline" onClick={onClose}>
                             Fechar
@@ -130,21 +132,24 @@ export function AppointmentDetailModal({
                         primaryAction={primaryAction}
                     />
                 )}
-            </div>
 
-            <ConfirmationDialog
-                open={confirmCancelOpen}
-                onOpenChange={setConfirmCancelOpen}
-                title="Cancelar agendamento?"
-                description="Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita."
-                confirmLabel="Sim, cancelar"
-                cancelLabel="Manter"
-                variant="destructive"
-                icon={<XCircle className="h-4 w-4" />}
-                onConfirm={async () => {
-                    await cancelMutation.mutateAsync();
-                }}
-            />
+                {/* Dentro do card: eventos do portal sobem pela árvore React, e fora dele o
+                    clique em "Sim, cancelar" chegaria ao backdrop e fecharia o modal. */}
+                <ConfirmationDialog
+                    open={confirmCancelOpen}
+                    onOpenChange={setConfirmCancelOpen}
+                    title="Cancelar agendamento?"
+                    description="Tem certeza que deseja cancelar este agendamento? Esta ação não pode ser desfeita."
+                    confirmLabel="Sim, cancelar"
+                    cancelLabel="Manter"
+                    variant="destructive"
+                    icon={<XCircle className="h-4 w-4" />}
+                    onConfirm={async () => {
+                        if (!appointmentId) return;
+                        await cancelMutation.mutateAsync(appointmentId);
+                    }}
+                />
+            </div>
         </div>
     );
 }

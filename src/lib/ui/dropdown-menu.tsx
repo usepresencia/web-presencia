@@ -26,6 +26,8 @@ export type DropdownMenuProps = {
     triggerSize?: 'default' | 'icon';
     /** Cursor ao passar sobre itens desabilitados. Padrão: not-allowed. Use "default" no chat para evitar ícone de bloqueado. */
     disabledOptionCursor?: 'default' | 'not-allowed';
+    /** Abre o menu acima do trigger em vez de abaixo. Útil perto do fim de um container com scroll. */
+    openUpward?: boolean;
 };
 
 export function DropdownMenu({
@@ -35,9 +37,14 @@ export function DropdownMenu({
     triggerClassName,
     triggerSize = 'icon',
     disabledOptionCursor = 'not-allowed',
+    openUpward = false,
 }: DropdownMenuProps) {
     const [isOpen, setIsOpen] = useState(false);
-    const [position, setPosition] = useState<{ top: number; right: number } | null>(null);
+    const [position, setPosition] = useState<{
+        top?: number;
+        bottom?: number;
+        right: number;
+    } | null>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -47,11 +54,18 @@ export function DropdownMenu({
     useLayoutEffect(() => {
         if (!isOpen || !triggerRef.current) return;
         const rect = triggerRef.current.getBoundingClientRect();
-        setPosition({
-            top: rect.bottom + 4,
-            right: window.innerWidth - rect.right,
-        });
-    }, [isOpen]);
+        setPosition(
+            openUpward
+                ? {
+                      bottom: window.innerHeight - rect.top + 4,
+                      right: window.innerWidth - rect.right,
+                  }
+                : {
+                      top: rect.bottom + 4,
+                      right: window.innerWidth - rect.right,
+                  },
+        );
+    }, [isOpen, openUpward]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -76,9 +90,9 @@ export function DropdownMenu({
                 <motion.div
                     ref={menuRef}
                     role="menu"
-                    initial={{ y: -4, scale: 0.98, opacity: 0 }}
+                    initial={{ y: openUpward ? 4 : -4, scale: 0.98, opacity: 0 }}
                     animate={{ y: 0, scale: 1, opacity: 1 }}
-                    exit={{ y: -4, scale: 0.98, opacity: 0 }}
+                    exit={{ y: openUpward ? 4 : -4, scale: 0.98, opacity: 0 }}
                     transition={{ duration: 0.15, ease: 'easeOut' }}
                     className={cn(
                         'border-primary/15 fixed z-100 w-full max-w-48 min-w-48 rounded-xl border',
@@ -86,6 +100,7 @@ export function DropdownMenu({
                     )}
                     style={{
                         top: position.top,
+                        bottom: position.bottom,
                         right: position.right,
                         left: 'auto',
                     }}
@@ -93,7 +108,7 @@ export function DropdownMenu({
                     {options?.length ? (
                         options.map((option, index) => (
                             <motion.button
-                                key={option.label}
+                                key={`${option.label}-${index}`}
                                 type="button"
                                 role="menuitem"
                                 initial={{ opacity: 0, x: 4 }}

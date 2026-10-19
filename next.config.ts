@@ -29,6 +29,12 @@ const ContentSecurityPolicy = `
 const nextConfig: NextConfig = {
     output: 'standalone',
     reactCompiler: true,
+    // Só afeta modo dev: libera o HMR (webpack-hmr websocket) quando acessado pelo
+    // IP da rede local em vez de localhost (ex: "Network: http://192.168.1.x:3000"
+    // que o próprio next dev imprime). Sem isso, o HMR fica bloqueado por padrão
+    // (proteção contra cross-origin) e o dev fica sem live-reload. Ajuste o IP se
+    // mudar de rede.
+    allowedDevOrigins: ['192.168.1.12'],
     env: {
         NEXT_PUBLIC_APP_VERSION: pkg.version ?? '0.0.0',
     },

@@ -113,6 +113,7 @@ export function mapApiResponseToSessionInfo(
         role: t.role,
         isActive: t.isActive,
         joinedAt: t.joinedAt ?? undefined,
+        plan: t.plan ?? null,
     }));
 
     const user: User = {

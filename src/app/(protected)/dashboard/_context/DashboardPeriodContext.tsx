@@ -205,12 +205,14 @@ function getDateRange(
         }
         case 'custom':
             if (customStart && customEnd) {
-                // Usar meio-dia local (YYYY-MM-DD + T12:00:00) para que o dia do calendário
-                // seja sempre o correto: slice(0,10) e parseDate ficam certos; evita
-                // endOfDayISO gerar ISO no dia seguinte em UTC (ex.: 21 → 22T02:59:59Z).
+                // parseDate ancora em meio-dia local pra evitar que "YYYY-MM-DD" seja
+                // interpretado como UTC e vire o dia anterior em fusos negativos — mas o
+                // filtro em si precisa cobrir o dia inteiro (00:00 a 23:59:59.999), senão
+                // um agendamento à tarde no último dia do intervalo fica de fora (dateTo
+                // ficando em "T12:00:00" cortava a tarde e a noite desse dia).
                 return {
-                    dateFrom: customStart + 'T12:00:00',
-                    dateTo: customEnd + 'T12:00:00',
+                    dateFrom: startOfDayISO(parseDate(customStart)),
+                    dateTo: endOfDayISO(parseDate(customEnd)),
                 };
             }
             return {

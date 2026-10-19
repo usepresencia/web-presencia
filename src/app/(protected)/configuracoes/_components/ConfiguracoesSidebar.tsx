@@ -7,7 +7,8 @@
 
 'use client';
 
-import { Bell, Calendar } from 'lucide-react';
+import { cn } from '@/lib/ui/_utils/cn';
+import { ArrowRight, Bell, Calendar, Mail } from 'lucide-react';
 
 const WHATSAPP_SVG = (
     <svg className="text-success h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -15,22 +16,55 @@ const WHATSAPP_SVG = (
     </svg>
 );
 
-export type ConfiguracoesSectionId = 'whatsapp' | 'calendar' | 'notificacoes';
+export type ConfiguracoesSectionId = 'whatsapp' | 'calendar' | 'email' | 'notificacoes';
 
 interface ConfiguracoesSidebarProps {
     selectedId: ConfiguracoesSectionId | null;
     onSelect: (id: ConfiguracoesSectionId) => void;
 }
 
-const SECTIONS: { id: ConfiguracoesSectionId; label: string; icon: React.ReactNode }[] = [
-    { id: 'whatsapp', label: 'WhatsApp', icon: WHATSAPP_SVG },
-    { id: 'calendar', label: 'Calendar', icon: <Calendar className="text-info h-5 w-5" /> },
+const SECTIONS: {
+    id: ConfiguracoesSectionId;
+    label: string;
+    description: string;
+    icon: React.ReactNode;
+    tone: 'success' | 'info' | 'primary';
+}[] = [
+    {
+        id: 'whatsapp',
+        label: 'WhatsApp',
+        description: 'Conexão de números',
+        icon: WHATSAPP_SVG,
+        tone: 'success',
+    },
+    {
+        id: 'calendar',
+        label: 'Calendar',
+        description: 'Sincronização de agenda',
+        icon: <Calendar className="text-info h-5 w-5" />,
+        tone: 'info',
+    },
+    {
+        id: 'email',
+        label: 'E-mail',
+        description: 'Envio e recebimento',
+        icon: <Mail className="text-primary h-5 w-5" />,
+        tone: 'primary',
+    },
     {
         id: 'notificacoes',
         label: 'Notificações',
-        icon: <Bell className="text-info h-5 w-5" />,
+        description: 'Alertas e lembretes',
+        icon: <Bell className="text-primary h-5 w-5" />,
+        tone: 'primary',
     },
 ];
+
+const TONE_BG: Record<'success' | 'info' | 'primary', string> = {
+    success: 'bg-success-muted text-success',
+    info: 'bg-info-muted text-info',
+    primary: 'bg-primary/15 text-primary',
+};
 
 export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSidebarProps) {
     return (
@@ -64,27 +98,49 @@ export function ConfiguracoesSidebar({ selectedId, onSelect }: ConfiguracoesSide
             <div className="border-border-light bg-muted hidden w-80 shrink-0 border-r md:block">
                 <div className="p-6">
                     <div className="space-y-2">
-                        {SECTIONS.map(section => (
-                            <button
-                                key={section.id}
-                                type="button"
-                                onClick={() => onSelect(section.id)}
-                                className={`flex w-full items-center gap-3 rounded-lg border bg-white p-4 text-left transition-all duration-200 ${
-                                    selectedId === section.id
-                                        ? 'border-accent/50'
-                                        : 'border-border-light hover:scale-[1.02]'
-                                }`}
-                            >
-                                <span
-                                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selectedId === section.id ? 'bg-accent/10' : 'bg-background/80'}`}
+                        {SECTIONS.map(section => {
+                            const isSelected = selectedId === section.id;
+                            return (
+                                <button
+                                    key={section.id}
+                                    type="button"
+                                    onClick={() => onSelect(section.id)}
+                                    className={cn(
+                                        'group flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-200',
+                                        isSelected
+                                            ? 'border-primary/40 bg-card ring-primary/20 shadow-(--shadow-elevated) ring-1'
+                                            : 'border-border-light bg-card/60 hover:border-primary/30 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-(--shadow-card)',
+                                    )}
                                 >
-                                    {section.icon}
-                                </span>
-                                <span className="text-foreground font-semibold">
-                                    {section.label}
-                                </span>
-                            </button>
-                        ))}
+                                    <span
+                                        className={cn(
+                                            'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform',
+                                            TONE_BG[section.tone],
+                                            isSelected && 'scale-105',
+                                        )}
+                                    >
+                                        {section.icon}
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="text-foreground block text-[15px] font-semibold">
+                                            {section.label}
+                                        </span>
+                                        <span className="text-muted-foreground mt-0.5 block truncate text-xs">
+                                            {section.description}
+                                        </span>
+                                    </span>
+                                    <ArrowRight
+                                        className={cn(
+                                            'h-4 w-4 shrink-0 transition-all',
+                                            isSelected
+                                                ? 'text-primary translate-x-0 opacity-100'
+                                                : 'text-muted-foreground -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100',
+                                        )}
+                                        aria-hidden
+                                    />
+                                </button>
+                            );
+                        })}
                     </div>
                 </div>
             </div>

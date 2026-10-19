@@ -70,7 +70,8 @@ export function isInternalUser(user: User | null): boolean {
     const role = user?.platformRole;
     // platformRole is the authoritative source — set by the API for all platform users.
     // INTERNAL_BILLING is excluded: it is not an operator of the app and goes straight to Kontal.
-    if (role) return role === 'INTERNAL_ADMIN' || role === 'INTERNAL_SUPPORT';
+    if (role)
+        return role === 'INTERNAL_ADMIN' || role === 'INTERNAL_SUPPORT' || role === 'COPYWRITE';
     // Fallback for stale session cookies predating platformRole mapping.
     // Worst case is a stale BILLING cookie, which resolves on next login.
     return user?.isPlatformUser === true;
@@ -84,4 +85,45 @@ export function canAccessKontal(user: User | null): boolean {
 /** Indica se o Kontal é o único ambiente do usuário (INTERNAL_BILLING). */
 export function isKontalOnlyUser(user: User | null): boolean {
     return isInternalBilling(user);
+}
+
+/**
+ * Indica se a sessão pertence a um tenant com plano ouvidoria.
+ *
+ * Plataforma/internos são excluídos de propósito: o endpoint de bootstrap de sessão
+ * retorna todos os tenants do banco para usuários internos (INTERNAL_ADMIN,
+ * INTERNAL_SUPPORT, etc), não apenas os tenants dos quais o usuário é membro. Sem essa
+ * checagem, a existência do tenant da Prefeitura (plan: 'ouvidoria') faria qualquer
+ * usuário interno ser redirecionado para o app da ouvidoria a cada login.
+ *
+ * @param user - Usuário atual (client User ou server Session/SessionInfo user).
+ * @param tenants - Lista de tenants da sessão.
+ * @returns true se algum tenant tem plan === 'ouvidoria' e o usuário não é da plataforma.
+ */
+export function hasOuvidoriaPlan(
+    user: User | null | undefined,
+    tenants: Tenant[] | undefined,
+): boolean {
+    if (user?.isPlatformUser === true) return false;
+    return tenants?.some(t => t.plan === 'ouvidoria') === true;
+}
+
+/**
+ * Indica se o tenant ATIVO da sessão (currentTenantId) tem plano ouvidoria.
+ *
+ * Diferente de hasOuvidoriaPlan, aqui não há exclusão de usuário de plataforma: o
+ * objetivo é bloquear o web-presencia pra qualquer um, inclusive internal admin, que
+ * esteja de fato operando com um tenant ouvidoria selecionado — não olha a lista
+ * inteira de tenants do usuário, só o que está ativo no momento.
+ *
+ * @param tenants - Lista de tenants da sessão.
+ * @param tenantId - ID do tenant ativo (session.currentTenantId).
+ * @returns true se o tenant ativo tem plan === 'ouvidoria'.
+ */
+export function isOuvidoriaTenant(
+    tenants: Tenant[] | undefined,
+    tenantId: string | null | undefined,
+): boolean {
+    if (!tenantId) return false;
+    return tenants?.some(t => getTenantId(t) === tenantId && t.plan === 'ouvidoria') === true;
 }
