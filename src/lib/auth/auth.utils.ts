@@ -69,13 +69,22 @@ export function isInternalBilling(user: User | null): boolean {
 export function isInternalUser(user: User | null): boolean {
     const role = user?.platformRole;
     // platformRole is the authoritative source — set by the API for all platform users.
-    // INTERNAL_BILLING is excluded: blocked at login, and not an operator of the app.
+    // INTERNAL_BILLING is excluded: it is not an operator of the app and goes straight to Kontal.
     if (role)
         return role === 'INTERNAL_ADMIN' || role === 'INTERNAL_SUPPORT' || role === 'COPYWRITE';
     // Fallback for stale session cookies predating platformRole mapping.
-    // BILLING users can't reach this point (blocked at login); worst case is a stale
-    // BILLING cookie, which resolves on next login.
+    // Worst case is a stale BILLING cookie, which resolves on next login.
     return user?.isPlatformUser === true;
+}
+
+/** Indica se o usuário pode entrar no Kontal (INTERNAL_ADMIN ou INTERNAL_BILLING). */
+export function canAccessKontal(user: User | null): boolean {
+    return isInternalAdmin(user) || isInternalBilling(user);
+}
+
+/** Indica se o Kontal é o único ambiente do usuário (INTERNAL_BILLING). */
+export function isKontalOnlyUser(user: User | null): boolean {
+    return isInternalBilling(user);
 }
 
 /**

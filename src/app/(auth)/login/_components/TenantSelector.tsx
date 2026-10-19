@@ -7,18 +7,24 @@
 
 'use client';
 
-import { getTenantId, getTenantLabel, isInternalUser } from '@/lib/auth/auth.utils';
+import {
+    getTenantId,
+    getTenantLabel,
+    isInternalAdmin,
+    isInternalUser,
+} from '@/lib/auth/auth.utils';
 import { validateTenantSelector } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import { Building2, LogOut, UserCog } from 'lucide-react';
+import { Building2, Calculator, LogOut, UserCog } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
 export function TenantSelector() {
     const { sessionInfo, selectTenant, logout, user } = useAuth();
     const isInternal = isInternalUser(user);
+    const canOpenKontal = isInternalAdmin(user);
     const tenants = useMemo(
         () => (sessionInfo?.tenants ?? []).filter(t => t.isActive),
         [sessionInfo?.tenants],
@@ -55,26 +61,39 @@ export function TenantSelector() {
                             Acesse o painel administrativo da plataforma.
                         </p>
                     </div>
-                    <div className="mt-8 flex gap-3">
-                        <button
-                            type="button"
-                            onClick={() => logout()}
-                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                        >
-                            <LogOut className="h-4 w-4" aria-hidden="true" />
-                            Voltar
-                        </button>
-                        {/* <a> nativa: next/link faz RSC-prefetch ao montar, independente de
+                    <div className="mt-8 space-y-3">
+                        <div className="flex gap-3">
+                            <button
+                                type="button"
+                                onClick={() => logout()}
+                                className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                            >
+                                <LogOut className="h-4 w-4" aria-hidden="true" />
+                                Voltar
+                            </button>
+                            {/* <a> nativa: next/link faz RSC-prefetch ao montar, independente de
                         target, e essa rota sempre redireciona cross-origin (CORS). */}
-                        <a
-                            href="/api/admin-redirect"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                        >
-                            <UserCog className="h-4 w-4" aria-hidden="true" />
-                            Painel Administrador
-                        </a>
+                            <a
+                                href="/api/admin-redirect"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex flex-1 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                            >
+                                <UserCog className="h-4 w-4" aria-hidden="true" />
+                                Painel Administrador
+                            </a>
+                        </div>
+                        {canOpenKontal && (
+                            <a
+                                href="/api/kontal-redirect"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                            >
+                                <Calculator className="h-5 w-5" aria-hidden="true" />
+                                Acessar Kontal
+                            </a>
+                        )}
                     </div>
                 </div>
             );
@@ -198,6 +217,18 @@ export function TenantSelector() {
                                 Voltar
                             </button>
                         </div>
+                    )}
+
+                    {canOpenKontal && (
+                        <a
+                            href="/api/kontal-redirect"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
+                        >
+                            <Calculator className="h-4 w-4" aria-hidden="true" />
+                            Kontal
+                        </a>
                     )}
                 </div>
             </form>

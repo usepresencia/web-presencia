@@ -43,10 +43,6 @@ export async function loginAction(credentials: LoginCredentials): Promise<AuthRe
             return { success: false, error: AuthMessages.notActivated };
         }
 
-        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
-            return { success: false, error: AuthMessages.billingAccessDenied };
-        }
-
         await setSessionCookies({ idToken, refreshToken, sessionInfo });
 
         return { success: true, sessionInfo };
@@ -131,10 +127,6 @@ export async function activateWithCodeAction(code: string): Promise<{
 
         if (!sessionInfo) throw new Error(AuthMessages.notActivated);
 
-        if (sessionInfo.user.platformRole === 'INTERNAL_BILLING') {
-            throw new Error(AuthMessages.billingAccessDenied);
-        }
-
         await setSessionCookies({
             idToken: apiResponse.auth.idToken,
             refreshToken: apiResponse.auth.refreshToken,
@@ -144,7 +136,6 @@ export async function activateWithCodeAction(code: string): Promise<{
         return { tenantParam: sessionInfo.currentTenantId ?? null };
     } catch (err) {
         const msg = err instanceof Error ? err.message : '';
-        if (msg === AuthMessages.billingAccessDenied) throw err;
         if (msg === AuthMessages.notActivated) throw err;
         throw new Error(AuthMessages.notActivated);
     }
