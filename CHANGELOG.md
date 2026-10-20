@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.43](https://github.com/usepresencia/web-presencia/compare/v0.0.42...v0.0.43) (2026-10-20)
+
+### Bug Fixes
+
+- **auth:** usa a origem pública no redirecionamento do Kontal sem sessão ([9d1b40d](https://github.com/usepresencia/web-presencia/commit/9d1b40d96bb5600dfba997fe96a5c76c2581082c))
+
 ### [0.0.42](https://github.com/usepresencia/web-presencia/compare/v0.0.41...v0.0.42) (2026-10-19)
 
 ### Features
