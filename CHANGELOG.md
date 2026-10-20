@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.42](https://github.com/usepresencia/web-presencia/compare/v0.0.41...v0.0.42) (2026-10-19)
+
+### Features
+
+- **auth:** adiciona a rota de SSO para o Kontal ([3d9c49e](https://github.com/usepresencia/web-presencia/commit/3d9c49e40000e6d6784d33573e75b0c3af8a3e52))
+- **auth:** adiciona as regras de acesso ao Kontal e a variável do domínio ([226bc94](https://github.com/usepresencia/web-presencia/commit/226bc94c6303faf75a9c82920ba45b67f46fde04))
+- **login:** adiciona o botão Kontal para o admin no seletor de ambiente ([f3e7d2d](https://github.com/usepresencia/web-presencia/commit/f3e7d2d0d6fb241f9e260df1c3d71fa75f27ac5c))
+- **login:** libera o INTERNAL_BILLING e o redireciona direto ao Kontal ([dbda6a9](https://github.com/usepresencia/web-presencia/commit/dbda6a959eb7f0b6ad999e5486634bd541b0546b))
+
+### Bug Fixes
+
+- **auth:** aponta o domínio local do Kontal para a porta 3002 ([286a876](https://github.com/usepresencia/web-presencia/commit/286a87650d366481067177db1a3055fbe31f3204))
+
 ### [0.0.41](https://github.com/usepresencia/web-presencia/compare/v0.0.40...v0.0.41) (2026-09-25)
 
 ### Bug Fixes
