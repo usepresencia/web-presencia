@@ -42,6 +42,7 @@ jobs:
                   build-args: |
                       NEXT_PUBLIC_API_DOMAIN=${{ secrets.NEXT_PUBLIC_API_DOMAIN }}
                       NEXT_PUBLIC_ADMIN_DOMAIN=${{ secrets.NEXT_PUBLIC_ADMIN_DOMAIN }}
+                      NEXT_PUBLIC_KONTAL_DOMAIN=${{ secrets.NEXT_PUBLIC_KONTAL_DOMAIN }}
                       NEXT_PUBLIC_OUVIDORIA_DOMAIN=${{ secrets.NEXT_PUBLIC_OUVIDORIA_DOMAIN }}
                       NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=${{ secrets.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME }}
                       NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=${{ secrets.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET }}
