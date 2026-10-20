@@ -2,13 +2,14 @@ import { canAccessKontal } from '@/lib/auth/auth.utils';
 import { getSession } from '@/lib/auth/session';
 import { buildFragmentCallbackUrl, refreshIdToken } from '@/lib/auth/sso-redirect';
 import { clientEnv } from '@/lib/config/env.client';
+import { getSiteOrigin } from '@/lib/config/siteOrigin';
 import { type NextRequest, NextResponse } from 'next/server';
 
 export async function GET(request: NextRequest) {
     const session = await getSession();
 
     if (!session) {
-        return NextResponse.redirect(new URL('/login', request.nextUrl.origin));
+        return NextResponse.redirect(new URL('/login', getSiteOrigin(request)));
     }
 
     // canAccessKontal exige platformRole explícito, sem o fallback de cookies antigos de isInternalUser.
