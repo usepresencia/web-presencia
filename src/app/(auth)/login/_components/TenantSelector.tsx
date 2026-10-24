@@ -17,7 +17,8 @@ import { validateTenantSelector } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import { Building2, Calculator, LogOut, UserCog } from 'lucide-react';
+import { KontalLink } from '@/lib/ui/kontal-link';
+import { Building2, LogOut, UserCog } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -84,15 +85,9 @@ export function TenantSelector() {
                             </a>
                         </div>
                         {canOpenKontal && (
-                            <a
-                                href="/api/kontal-redirect"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                            >
-                                <Calculator className="h-5 w-5" aria-hidden="true" />
+                            <KontalLink href="/api/kontal-redirect" markClassName="h-5 w-6">
                                 Acessar Kontal
-                            </a>
+                            </KontalLink>
                         )}
                     </div>
                 </div>
@@ -219,17 +214,7 @@ export function TenantSelector() {
                         </div>
                     )}
 
-                    {canOpenKontal && (
-                        <a
-                            href="/api/kontal-redirect"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="border-input bg-background text-foreground ring-input hover:bg-muted focus-visible:ring-accent flex w-full items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-sm font-medium ring-1 ring-inset focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline"
-                        >
-                            <Calculator className="h-4 w-4" aria-hidden="true" />
-                            Kontal
-                        </a>
-                    )}
+                    {canOpenKontal && <KontalLink href="/api/kontal-redirect">Kontal</KontalLink>}
                 </div>
             </form>
         </div>
