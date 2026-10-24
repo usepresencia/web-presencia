@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.44](https://github.com/usepresencia/web-presencia/compare/v0.0.43...v0.0.44) (2026-10-24)
+
+### Features
+
+- **login:** aplica a identidade visual do Kontal nos botões de acesso ([4a44342](https://github.com/usepresencia/web-presencia/commit/4a443427c7b788f6a063e390c0a8d49cc669c72e))
+
 ### [0.0.43](https://github.com/usepresencia/web-presencia/compare/v0.0.42...v0.0.43) (2026-10-20)
 
 ### Bug Fixes
