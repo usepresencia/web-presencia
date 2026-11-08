@@ -2,7 +2,7 @@
  * Painel direito do login que orquestra os passos de autenticação.
  *
  * Fluxo de ativação: /auth/claim?token → (ClaimHandler) → LoginForm → SetupPasswordForm → TenantSelector → /dashboard
- * Fluxo de login normal: LoginForm → TenantSelector → /dashboard
+ * Após autenticar, next=kontal retorna por /api/kontal-redirect; demais acessos seguem para TenantSelector → /dashboard.
  *
  * @module LoginRightPanel
  * @author presencia.com.br
@@ -23,6 +23,7 @@ export function LoginRightPanel() {
         useAuth();
     const router = useRouter();
     const searchParams = useSearchParams();
+    const returnToKontal = searchParams.get('next') === 'kontal';
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
     const isKontalOnly = isKontalOnlyUser(user);
@@ -34,6 +35,10 @@ export function LoginRightPanel() {
         // Copywriters nunca veem a UI do web-presencia, redireciona direto pro admin console.
         if (isAuthenticated && isCopywriter) {
             window.location.href = '/api/admin-redirect';
+            return;
+        }
+        if (isAuthenticated && returnToKontal && !isFirstLogin) {
+            window.location.href = '/api/kontal-redirect';
             return;
         }
         // Funcionários da ouvidoria nunca veem a UI do web-presencia, redireciona pro ouvidoria-municipal.
@@ -52,7 +57,7 @@ export function LoginRightPanel() {
             return;
         }
         if (isAuthenticated && isFirstLogin && !needsPasswordSetup) {
-            router.replace('/login?setup=1');
+            router.replace(returnToKontal ? '/login?setup=1&next=kontal' : '/login?setup=1');
         }
     }, [
         isAuthenticated,
@@ -60,6 +65,7 @@ export function LoginRightPanel() {
         isLoading,
         isFirstLogin,
         needsPasswordSetup,
+        returnToKontal,
         router,
         isInternal,
         isKontalOnly,
