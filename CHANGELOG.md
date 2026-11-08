@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.45](https://github.com/usepresencia/web-presencia/compare/v0.0.44...v0.0.45) (2026-11-08)
+
+### Features
+
+- **auth:** permite SSO de membros e convidados do Kontal ([68c7344](https://github.com/usepresencia/web-presencia/commit/68c7344f7ba9746390a7532d8f3bced8a7b0067a))
+
 ### [0.0.44](https://github.com/usepresencia/web-presencia/compare/v0.0.43...v0.0.44) (2026-10-24)
 
 ### Features
