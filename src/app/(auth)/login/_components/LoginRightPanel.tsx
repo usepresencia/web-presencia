@@ -10,7 +10,12 @@
 
 'use client';
 
-import { hasOuvidoriaPlan, isInternalUser, isKontalOnlyUser } from '@/lib/auth/auth.utils';
+import {
+    hasKontalPlan,
+    hasOuvidoriaPlan,
+    isInternalUser,
+    isKontalOnlyUser,
+} from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
@@ -29,6 +34,7 @@ export function LoginRightPanel() {
     const isKontalOnly = isKontalOnlyUser(user);
     const isCopywriter = user?.platformRole === 'COPYWRITE';
     const isOuvidoria = hasOuvidoriaPlan(user, sessionInfo?.tenants);
+    const isKontalClient = hasKontalPlan(user, sessionInfo?.tenants);
 
     useEffect(() => {
         if (isLoading) return;
@@ -44,6 +50,12 @@ export function LoginRightPanel() {
         // Funcionários da ouvidoria nunca veem a UI do web-presencia, redireciona pro ouvidoria-municipal.
         if (isAuthenticated && isOuvidoria) {
             window.location.href = '/api/ouvidoria-redirect';
+            return;
+        }
+        // Clientes do plano Kontal não têm ambiente no Presencia: vão direto ao Kontal (depois de
+        // definir a senha, na primeira entrada).
+        if (isAuthenticated && isKontalClient && !isFirstLogin) {
+            window.location.href = '/api/kontal-redirect';
             return;
         }
         // Billing users have no Presencia environment: go straight to Kontal.
@@ -71,9 +83,13 @@ export function LoginRightPanel() {
         isKontalOnly,
         isCopywriter,
         isOuvidoria,
+        isKontalClient,
     ]);
 
-    if (isLoading || (isAuthenticated && (isCopywriter || isOuvidoria))) {
+    if (
+        isLoading ||
+        (isAuthenticated && (isCopywriter || isOuvidoria || (isKontalClient && !isFirstLogin)))
+    ) {
         return (
             <div className="flex w-full max-w-md items-center justify-center py-12">
                 <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
