@@ -82,9 +82,13 @@ export function canAccessKontal(user: User | null): boolean {
     return isInternalAdmin(user) || isInternalBilling(user);
 }
 
-/** Indica se o Kontal é o único ambiente do usuário (INTERNAL_BILLING). */
-export function isKontalOnlyUser(user: User | null): boolean {
-    return isInternalBilling(user);
+/**
+ * Indica se o Kontal é o único ambiente do usuário: a cobrança interna (INTERNAL_BILLING) ou
+ * quem tem acesso ao Kontal e nenhum tenant no Presencia (ex.: convidado pelo próprio Kontal).
+ */
+export function isKontalOnlyUser(user: User | null, tenants: Tenant[] | undefined = []): boolean {
+    if (isInternalBilling(user)) return true;
+    return user?.hasKontalAccess === true && (tenants?.length ?? 0) === 0;
 }
 
 /**

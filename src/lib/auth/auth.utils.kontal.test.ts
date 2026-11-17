@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Tenant, User } from './auth.types';
-import { hasKontalPlan, isKontalTenant } from './auth.utils';
+import { hasKontalPlan, isKontalOnlyUser, isKontalTenant } from './auth.utils';
 
 const tenant = (id: string, plan: Tenant['plan']): Tenant =>
     ({
@@ -36,5 +36,24 @@ describe('isKontalTenant', () => {
         expect(isKontalTenant(tenants, 't1')).toBe(false);
         expect(isKontalTenant(tenants, null)).toBe(false);
         expect(isKontalTenant(undefined, 't2')).toBe(false);
+    });
+});
+
+describe('isKontalOnlyUser', () => {
+    it('quem tem acesso ao Kontal e nenhum tenant no Presencia só tem o Kontal', () => {
+        expect(isKontalOnlyUser({ ...customer, hasKontalAccess: true }, [])).toBe(true);
+    });
+
+    it('com tenant no Presencia, ou sem acesso ao Kontal, não', () => {
+        expect(
+            isKontalOnlyUser({ ...customer, hasKontalAccess: true }, [tenant('t1', 'pro')]),
+        ).toBe(false);
+        expect(isKontalOnlyUser(customer, [])).toBe(false);
+    });
+
+    it('a cobrança interna continua indo ao Kontal', () => {
+        expect(
+            isKontalOnlyUser({ ...customer, platformRole: 'INTERNAL_BILLING' } as User, []),
+        ).toBe(true);
     });
 });

@@ -6,7 +6,11 @@ const { state, query, replace } = vi.hoisted(() => ({
         currentTenantId: 'c1',
         isLoading: false,
         isFirstLogin: false,
-        user: { platformRole: null } as { platformRole: null; isPlatformUser?: boolean },
+        user: { platformRole: null } as {
+            platformRole: null;
+            isPlatformUser?: boolean;
+            hasKontalAccess?: boolean;
+        },
         sessionInfo: { tenants: [] as Array<{ plan: string; tenantId: string }> },
     },
     query: { value: '' },
@@ -64,6 +68,14 @@ describe('retorno de login para convite Kontal', () => {
         LoginRightPanel();
         expect(replace).not.toHaveBeenCalled();
         expect(window.location.href).toBe('');
+    });
+});
+describe('convidado que só tem acesso ao Kontal', () => {
+    it('vai direto ao Kontal depois do login', () => {
+        state.user = { platformRole: null, hasKontalAccess: true };
+        state.sessionInfo = { tenants: [] };
+        LoginRightPanel();
+        expect(window.location.href).toBe('/api/kontal-redirect');
     });
 });
 describe('cliente do plano Kontal', () => {
