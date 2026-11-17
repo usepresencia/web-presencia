@@ -3,7 +3,7 @@
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
 export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING' | 'COPYWRITE';
 /** Mirrors the PlanCode enum in api-agendaflow's Prisma schema. */
-export type PlanCode = 'essential' | 'pro' | 'studio' | 'ouvidoria';
+export type PlanCode = 'essential' | 'pro' | 'studio' | 'ouvidoria' | 'kontal';
 
 export interface ApiSessionSuccess {
     user: {

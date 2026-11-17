@@ -6,8 +6,8 @@ const { state, query, replace } = vi.hoisted(() => ({
         currentTenantId: 'c1',
         isLoading: false,
         isFirstLogin: false,
-        user: { platformRole: null },
-        sessionInfo: { tenants: [] },
+        user: { platformRole: null } as { platformRole: null; isPlatformUser?: boolean },
+        sessionInfo: { tenants: [] as Array<{ plan: string; tenantId: string }> },
     },
     query: { value: '' },
     replace: vi.fn(),
@@ -28,6 +28,8 @@ beforeEach(() => {
     replace.mockClear();
     state.isLoading = false;
     state.isFirstLogin = false;
+    state.user = { platformRole: null };
+    state.sessionInfo = { tenants: [] };
     query.value = '';
     vi.stubGlobal('window', { location: { href: '' } });
 });
@@ -62,5 +64,34 @@ describe('retorno de login para convite Kontal', () => {
         LoginRightPanel();
         expect(replace).not.toHaveBeenCalled();
         expect(window.location.href).toBe('');
+    });
+});
+describe('cliente do plano Kontal', () => {
+    it('vai direto ao Kontal, sem passar pelo painel do Presencia', () => {
+        state.sessionInfo = { tenants: [{ plan: 'kontal', tenantId: 'c1' }] };
+        LoginRightPanel();
+        expect(window.location.href).toBe('/api/kontal-redirect');
+        expect(replace).not.toHaveBeenCalled();
+    });
+
+    it('na primeira entrada define a senha antes de seguir ao Kontal', () => {
+        state.sessionInfo = { tenants: [{ plan: 'kontal', tenantId: 'c1' }] };
+        state.isFirstLogin = true;
+        LoginRightPanel();
+        expect(replace).toHaveBeenCalledWith('/login?setup=1');
+        expect(window.location.href).toBe('');
+    });
+
+    it('equipe da plataforma não é desviada só porque existe um tenant kontal', () => {
+        state.user = { platformRole: null, isPlatformUser: true };
+        state.sessionInfo = { tenants: [{ plan: 'kontal', tenantId: 'c1' }] };
+        LoginRightPanel();
+        expect(window.location.href).toBe('');
+    });
+
+    it('mostra o carregando enquanto redireciona', () => {
+        state.sessionInfo = { tenants: [{ plan: 'kontal', tenantId: 'c1' }] };
+        const view = LoginRightPanel() as { props: { className?: string } } | null;
+        expect(view?.props.className).toContain('items-center');
     });
 });
