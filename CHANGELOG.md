@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.46](https://github.com/usepresencia/web-presencia/compare/v0.0.45...v0.0.46) (2026-11-17)
+
+### Features
+
+- **login:** leva o cliente do plano Kontal direto ao Kontal ([5dff049](https://github.com/usepresencia/web-presencia/commit/5dff049539da38564b2bcb8a93e66f6c38f7ed6b))
+
 ### [0.0.45](https://github.com/usepresencia/web-presencia/compare/v0.0.44...v0.0.45) (2026-11-08)
 
 ### Features
