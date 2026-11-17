@@ -15,6 +15,7 @@ export interface ApiSessionSuccess {
         isFounder: boolean;
         isPlatformUser?: boolean;
         platformRole?: PlatformRole | null;
+        hasKontalAccess?: boolean;
     };
     tenants: Array<{
         tenantId: string;
@@ -42,6 +43,8 @@ export interface User {
     avatarUrl?: string;
     isPlatformUser?: boolean;
     platformRole?: PlatformRole | null;
+    /** Tem acesso a alguma empresa do Kontal (vem da api-presencia). */
+    hasKontalAccess?: boolean;
 }
 
 export interface Tenant {

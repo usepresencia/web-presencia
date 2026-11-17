@@ -123,6 +123,7 @@ export function mapApiResponseToSessionInfo(
         avatarUrl: api.user.avatarUrl ?? undefined,
         isPlatformUser: api.user.isPlatformUser ?? false,
         platformRole: api.user.platformRole ?? null,
+        hasKontalAccess: api.user.hasKontalAccess === true,
     };
 
     const activeTenants = tenants.filter(t => t.isActive);

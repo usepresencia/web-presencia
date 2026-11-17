@@ -31,7 +31,7 @@ export function LoginRightPanel() {
     const returnToKontal = searchParams.get('next') === 'kontal';
     const needsPasswordSetup = searchParams.get('setup') === '1';
     const isInternal = isInternalUser(user);
-    const isKontalOnly = isKontalOnlyUser(user);
+    const isKontalOnly = isKontalOnlyUser(user, sessionInfo?.tenants);
     const isCopywriter = user?.platformRole === 'COPYWRITE';
     const isOuvidoria = hasOuvidoriaPlan(user, sessionInfo?.tenants);
     const isKontalClient = hasKontalPlan(user, sessionInfo?.tenants);

@@ -6,7 +6,7 @@ import { ProtectedShell } from './_components/ProtectedShell';
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
     const session = await getSession();
     if (!session) redirect('/login');
-    if (isKontalOnlyUser(session.user)) redirect('/api/kontal-redirect');
+    if (isKontalOnlyUser(session.user, session.tenants)) redirect('/api/kontal-redirect');
 
     // Tenant ouvidoria nunca opera dentro do web-presencia, nem selecionado por um
     // internal admin: manda pro app da ouvidoria em vez de renderizar o dashboard.
