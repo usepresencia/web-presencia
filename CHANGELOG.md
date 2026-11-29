@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.48](https://github.com/usepresencia/web-presencia/compare/v0.0.47...v0.0.48) (2026-11-29)
+
+### Features
+
+- **kontal:** assinar o rodapé do aviso ([#110](https://github.com/usepresencia/web-presencia/issues/110)) ([62dc6e9](https://github.com/usepresencia/web-presencia/commit/62dc6e9cf74fbc869451d0492fafe0689a2ca934))
+- **kontal:** avisar o novo acesso e levar ao login central ([#110](https://github.com/usepresencia/web-presencia/issues/110)) ([7ad529d](https://github.com/usepresencia/web-presencia/commit/7ad529d7a0756a3c6a610eec87755dbee8174c91))
+
 ### [0.0.47](https://github.com/usepresencia/web-presencia/compare/v0.0.46...v0.0.47) (2026-11-17)
 
 ### Features
