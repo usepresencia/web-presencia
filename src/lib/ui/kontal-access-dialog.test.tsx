@@ -34,6 +34,16 @@ describe('aviso do novo acesso ao Kontal', () => {
         expect(screen.queryByText('Agora não')).toBeNull();
     });
 
+    it.each([false, true])('assina o rodapé com o ano atual, centralizado (%s)', required => {
+        vi.useFakeTimers({ toFake: ['Date'] });
+        vi.setSystemTime(new Date('2027-03-01T12:00:00Z'));
+        render(<KontalAccessDialog required={required} />);
+        const rights = screen.getByText('© 2027 Grupo Presencia. Todos os direitos reservados.');
+        expect(rights.className).toContain('text-center');
+        expect(rights.parentElement?.lastElementChild).toBe(rights);
+        vi.useRealTimers();
+    });
+
     it('separa as ações com o divisor em gradiente, sem linha de borda a borda', () => {
         render(<KontalAccessDialog />);
         const divider = screen.getByRole('separator');

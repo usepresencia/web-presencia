@@ -113,6 +113,9 @@ export function KontalAccessDialog({ required = false, onClose }: KontalAccessDi
                             Sair
                         </button>
                     )}
+                    <p className="text-muted-foreground pt-2 text-center text-xs">
+                        © {new Date().getFullYear()} Grupo Presencia. Todos os direitos reservados.
+                    </p>
                 </div>
             </AlertDialogContent>
         </AlertDialog>
