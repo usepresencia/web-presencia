@@ -34,6 +34,15 @@ describe('aviso do novo acesso ao Kontal', () => {
         expect(screen.queryByText('Agora não')).toBeNull();
     });
 
+    it('separa as ações com o divisor em gradiente, sem linha de borda a borda', () => {
+        render(<KontalAccessDialog />);
+        const divider = screen.getByRole('separator');
+        expect(divider.className).toContain('from-transparent');
+        expect(divider.className).toContain('via-border');
+        expect(divider.className).toContain('to-transparent');
+        expect(divider.nextElementSibling?.className).not.toMatch(/\bborder-t\b|\bbg-/);
+    });
+
     it('leva ao login do Kontal, sem token no endereço', () => {
         render(<KontalAccessDialog />);
         expect(access()?.getAttribute('href')).toBe('https://kontal.test/api/auth/login');

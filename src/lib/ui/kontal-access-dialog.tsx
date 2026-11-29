@@ -15,6 +15,7 @@ import {
     AlertDialogDescription,
     AlertDialogTitle,
 } from '@/lib/ui/alert-dialog';
+import { Divider } from '@/lib/ui/divider';
 import { KontalLogoMark } from '@/lib/ui/kontal-logo-mark';
 import { ArrowRight, Check, X } from 'lucide-react';
 
@@ -86,7 +87,8 @@ export function KontalAccessDialog({ required = false, onClose }: KontalAccessDi
                         ))}
                     </ul>
                 </div>
-                <div className="bg-muted/40 space-y-3 border-t p-6 sm:px-8">
+                <Divider />
+                <div className="space-y-3 p-6 sm:px-8">
                     {url ? (
                         <a
                             href={url}
