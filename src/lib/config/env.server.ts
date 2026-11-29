@@ -2,7 +2,6 @@ import { z } from 'zod/v4';
 
 const schema = z.object({
     API_DOMAIN: z.string().min(1, 'API_DOMAIN é obrigatório'),
-    KONTAL_API_URL: z.url().optional(),
     APP_DOMAIN: z.string().optional(),
     FIREBASE_API_KEY: z.string().min(1, 'FIREBASE_API_KEY é obrigatório'),
     FIREBASE_PROJECT_ID: z.string().min(1, 'FIREBASE_PROJECT_ID é obrigatório'),
@@ -23,7 +22,6 @@ function parseServerEnv() {
     const result = schema.safeParse({
         API_DOMAIN: process.env.API_DOMAIN,
         APP_DOMAIN: process.env.APP_DOMAIN,
-        KONTAL_API_URL: process.env.KONTAL_API_URL || undefined,
         FIREBASE_API_KEY: process.env.FIREBASE_API_KEY,
         FIREBASE_PROJECT_ID: process.env.FIREBASE_PROJECT_ID,
         CLAIM_SESSION_SECRET: process.env.CLAIM_SESSION_SECRET,
