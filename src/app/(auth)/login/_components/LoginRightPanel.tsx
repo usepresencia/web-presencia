@@ -2,7 +2,7 @@
  * Painel direito do login que orquestra os passos de autenticação.
  *
  * Fluxo de ativação: /auth/claim?token → (ClaimHandler) → LoginForm → SetupPasswordForm → TenantSelector → /dashboard
- * Após autenticar, next=kontal retorna por /api/kontal-redirect; demais acessos seguem para TenantSelector → /dashboard.
+ * Após autenticar, quem vai ao Kontal vê o aviso do novo acesso; demais acessos seguem para TenantSelector → /dashboard.
  *
  * @module LoginRightPanel
  * @author presencia.com.br
@@ -17,6 +17,7 @@ import {
     isKontalOnlyUser,
 } from '@/lib/auth/auth.utils';
 import { useAuth } from '@/lib/providers/AuthProvider';
+import { KontalAccessDialog } from '@/lib/ui/kontal-access-dialog';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { LoginForm } from './LoginForm';
@@ -35,6 +36,11 @@ export function LoginRightPanel() {
     const isCopywriter = user?.platformRole === 'COPYWRITE';
     const isOuvidoria = hasOuvidoriaPlan(user, sessionInfo?.tenants);
     const isKontalClient = hasKontalPlan(user, sessionInfo?.tenants);
+    const goesToKontal =
+        isAuthenticated &&
+        !isFirstLogin &&
+        !isCopywriter &&
+        (returnToKontal || (!isOuvidoria && (isKontalClient || isKontalOnly)));
 
     useEffect(() => {
         if (isLoading) return;
@@ -43,24 +49,10 @@ export function LoginRightPanel() {
             window.location.href = '/api/admin-redirect';
             return;
         }
-        if (isAuthenticated && returnToKontal && !isFirstLogin) {
-            window.location.href = '/api/kontal-redirect';
-            return;
-        }
+        if (goesToKontal) return;
         // Funcionários da ouvidoria nunca veem a UI do web-presencia, redireciona pro ouvidoria-municipal.
         if (isAuthenticated && isOuvidoria) {
             window.location.href = '/api/ouvidoria-redirect';
-            return;
-        }
-        // Clientes do plano Kontal não têm ambiente no Presencia: vão direto ao Kontal (depois de
-        // definir a senha, na primeira entrada).
-        if (isAuthenticated && isKontalClient && !isFirstLogin) {
-            window.location.href = '/api/kontal-redirect';
-            return;
-        }
-        // Billing users have no Presencia environment: go straight to Kontal.
-        if (isAuthenticated && isKontalOnly && !isFirstLogin) {
-            window.location.href = '/api/kontal-redirect';
             return;
         }
         // Internal users always land on TenantSelector to choose tenant or admin panel.
@@ -83,13 +75,14 @@ export function LoginRightPanel() {
         isKontalOnly,
         isCopywriter,
         isOuvidoria,
-        isKontalClient,
+        goesToKontal,
     ]);
 
-    if (
-        isLoading ||
-        (isAuthenticated && (isCopywriter || isOuvidoria || (isKontalClient && !isFirstLogin)))
-    ) {
+    if (!isLoading && goesToKontal) {
+        return <KontalAccessDialog required />;
+    }
+
+    if (isLoading || (isAuthenticated && (isCopywriter || isOuvidoria))) {
         return (
             <div className="flex w-full max-w-md items-center justify-center py-12">
                 <div className="border-primary h-10 w-10 animate-spin rounded-full border-2 border-t-transparent" />
