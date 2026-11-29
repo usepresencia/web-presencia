@@ -17,7 +17,7 @@ import { validateTenantSelector } from '@/lib/config/schema/auth';
 import { showToast } from '@/lib/errors/handler';
 import { useAuth } from '@/lib/providers/AuthProvider';
 import { DropdownMenu } from '@/lib/ui/dropdown-menu';
-import { KontalLink } from '@/lib/ui/kontal-link';
+import { KontalAccessButton } from '@/lib/ui/kontal-access-button';
 import { Building2, LogOut, UserCog } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { type FormEvent, useEffect, useMemo, useRef, useState } from 'react';
@@ -85,9 +85,9 @@ export function TenantSelector() {
                             </a>
                         </div>
                         {canOpenKontal && (
-                            <KontalLink href="/api/kontal-redirect" markClassName="h-5 w-6">
+                            <KontalAccessButton markClassName="h-5 w-6">
                                 Acessar Kontal
-                            </KontalLink>
+                            </KontalAccessButton>
                         )}
                     </div>
                 </div>
@@ -214,7 +214,7 @@ export function TenantSelector() {
                         </div>
                     )}
 
-                    {canOpenKontal && <KontalLink href="/api/kontal-redirect">Kontal</KontalLink>}
+                    {canOpenKontal && <KontalAccessButton>Kontal</KontalAccessButton>}
                 </div>
             </form>
         </div>
