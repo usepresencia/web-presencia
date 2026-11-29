@@ -82,9 +82,13 @@ export function canAccessKontal(user: User | null): boolean {
     return isInternalAdmin(user) || isInternalBilling(user);
 }
 
-/** Indica se o Kontal é o único ambiente do usuário (INTERNAL_BILLING). */
-export function isKontalOnlyUser(user: User | null): boolean {
-    return isInternalBilling(user);
+/**
+ * Indica se o Kontal é o único ambiente do usuário: a cobrança interna (INTERNAL_BILLING) ou
+ * quem tem acesso ao Kontal e nenhum tenant no Presencia (ex.: convidado pelo próprio Kontal).
+ */
+export function isKontalOnlyUser(user: User | null, tenants: Tenant[] | undefined = []): boolean {
+    if (isInternalBilling(user)) return true;
+    return user?.hasKontalAccess === true && (tenants?.length ?? 0) === 0;
 }
 
 /**
@@ -126,4 +130,38 @@ export function isOuvidoriaTenant(
 ): boolean {
     if (!tenantId) return false;
     return tenants?.some(t => getTenantId(t) === tenantId && t.plan === 'ouvidoria') === true;
+}
+
+/**
+ * Indica se a sessão pertence a um cliente com plano Kontal.
+ *
+ * Como em hasOuvidoriaPlan, a equipe da plataforma fica de fora: ela recebe todos os tenants do
+ * banco e seria desviada para o Kontal a cada login só porque existe um cliente Kontal.
+ *
+ * @param user - Usuário atual.
+ * @param tenants - Lista de tenants da sessão.
+ * @returns true se algum tenant tem plan === 'kontal' e o usuário não é da plataforma.
+ */
+export function hasKontalPlan(
+    user: User | null | undefined,
+    tenants: Tenant[] | undefined,
+): boolean {
+    if (user?.isPlatformUser === true) return false;
+    return tenants?.some(t => t.plan === 'kontal') === true;
+}
+
+/**
+ * Indica se o tenant ATIVO da sessão tem plano Kontal. Vale também para a equipe da plataforma:
+ * quem opera um tenant Kontal selecionado não deve cair no painel do Presencia.
+ *
+ * @param tenants - Lista de tenants da sessão.
+ * @param tenantId - ID do tenant ativo (session.currentTenantId).
+ * @returns true se o tenant ativo tem plan === 'kontal'.
+ */
+export function isKontalTenant(
+    tenants: Tenant[] | undefined,
+    tenantId: string | null | undefined,
+): boolean {
+    if (!tenantId) return false;
+    return tenants?.some(t => getTenantId(t) === tenantId && t.plan === 'kontal') === true;
 }

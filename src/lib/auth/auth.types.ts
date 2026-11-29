@@ -3,7 +3,7 @@
 export type MembershipRole = 'ADMIN' | 'RECEPTION' | 'PROFESSIONAL' | 'CLIENT' | 'SUPPORT';
 export type PlatformRole = 'INTERNAL_ADMIN' | 'INTERNAL_SUPPORT' | 'INTERNAL_BILLING' | 'COPYWRITE';
 /** Mirrors the PlanCode enum in api-agendaflow's Prisma schema. */
-export type PlanCode = 'essential' | 'pro' | 'studio' | 'ouvidoria';
+export type PlanCode = 'essential' | 'pro' | 'studio' | 'ouvidoria' | 'kontal';
 
 export interface ApiSessionSuccess {
     user: {
@@ -15,6 +15,7 @@ export interface ApiSessionSuccess {
         isFounder: boolean;
         isPlatformUser?: boolean;
         platformRole?: PlatformRole | null;
+        hasKontalAccess?: boolean;
     };
     tenants: Array<{
         tenantId: string;
@@ -42,6 +43,8 @@ export interface User {
     avatarUrl?: string;
     isPlatformUser?: boolean;
     platformRole?: PlatformRole | null;
+    /** Tem acesso a alguma empresa do Kontal (vem da api-presencia). */
+    hasKontalAccess?: boolean;
 }
 
 export interface Tenant {

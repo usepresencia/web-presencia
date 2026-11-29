@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.47](https://github.com/usepresencia/web-presencia/compare/v0.0.46...v0.0.47) (2026-11-17)
+
+### Features
+
+- **login:** leva ao Kontal quem só tem acesso ao Kontal ([4620280](https://github.com/usepresencia/web-presencia/commit/4620280fa42109b3da5bac6aeef175f2ead38c99))
+
+### [0.0.46](https://github.com/usepresencia/web-presencia/compare/v0.0.45...v0.0.46) (2026-11-17)
+
+### Features
+
+- **login:** leva o cliente do plano Kontal direto ao Kontal ([5dff049](https://github.com/usepresencia/web-presencia/commit/5dff049539da38564b2bcb8a93e66f6c38f7ed6b))
+
+### [0.0.45](https://github.com/usepresencia/web-presencia/compare/v0.0.44...v0.0.45) (2026-11-08)
+
+### Features
+
+- **auth:** permite SSO de membros e convidados do Kontal ([68c7344](https://github.com/usepresencia/web-presencia/commit/68c7344f7ba9746390a7532d8f3bced8a7b0067a))
+
+### [0.0.44](https://github.com/usepresencia/web-presencia/compare/v0.0.43...v0.0.44) (2026-10-24)
+
+### Features
+
+- **login:** aplica a identidade visual do Kontal nos botões de acesso ([4a44342](https://github.com/usepresencia/web-presencia/commit/4a443427c7b788f6a063e390c0a8d49cc669c72e))
+
+### [0.0.43](https://github.com/usepresencia/web-presencia/compare/v0.0.42...v0.0.43) (2026-10-20)
+
+### Bug Fixes
+
+- **auth:** usa a origem pública no redirecionamento do Kontal sem sessão ([9d1b40d](https://github.com/usepresencia/web-presencia/commit/9d1b40d96bb5600dfba997fe96a5c76c2581082c))
+
 ### [0.0.42](https://github.com/usepresencia/web-presencia/compare/v0.0.41...v0.0.42) (2026-10-19)
 
 ### Features
