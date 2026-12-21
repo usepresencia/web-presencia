@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.49](https://github.com/usepresencia/web-presencia/compare/v0.0.48...v0.0.49) (2026-12-21)
+
+### Features
+
+- **login:** leva o cliente do plano Enterprise direto ao admin de formulários ([5e1b18a](https://github.com/usepresencia/web-presencia/commit/5e1b18a8953c5002c8cd1254dfc174f0a0eaf23d))
+
 ### [0.0.48](https://github.com/usepresencia/web-presencia/compare/v0.0.47...v0.0.48) (2026-11-29)
 
 ### Features
