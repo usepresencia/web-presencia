@@ -160,3 +160,21 @@ export function isKontalTenant(
     if (!tenantId) return false;
     return tenants?.some(t => getTenantId(t) === tenantId && t.plan === 'kontal') === true;
 }
+
+/**
+ * Indica se a sessão pertence a um cliente com plano Enterprise, que só usa o admin de formulários.
+ *
+ * Como em hasOuvidoriaPlan e hasKontalPlan, a equipe da plataforma fica de fora: ela recebe todos
+ * os tenants do banco e seria desviada para o admin a cada login só porque existe um cliente Enterprise.
+ *
+ * @param user - Usuário atual.
+ * @param tenants - Lista de tenants da sessão.
+ * @returns true se algum tenant tem plan === 'enterprise' e o usuário não é da plataforma.
+ */
+export function hasEnterprisePlan(
+    user: User | null | undefined,
+    tenants: Tenant[] | undefined,
+): boolean {
+    if (user?.isPlatformUser === true) return false;
+    return tenants?.some(t => t.plan === 'enterprise') === true;
+}
