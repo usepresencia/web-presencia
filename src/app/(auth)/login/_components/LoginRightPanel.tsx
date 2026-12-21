@@ -11,6 +11,7 @@
 'use client';
 
 import {
+    hasEnterprisePlan,
     hasKontalPlan,
     hasOuvidoriaPlan,
     isInternalUser,
@@ -36,6 +37,7 @@ export function LoginRightPanel() {
     const isCopywriter = user?.platformRole === 'COPYWRITE';
     const isOuvidoria = hasOuvidoriaPlan(user, sessionInfo?.tenants);
     const isKontalClient = hasKontalPlan(user, sessionInfo?.tenants);
+    const isEnterprise = hasEnterprisePlan(user, sessionInfo?.tenants);
     const goesToKontal =
         isAuthenticated &&
         !isFirstLogin &&
@@ -50,6 +52,11 @@ export function LoginRightPanel() {
             return;
         }
         if (goesToKontal) return;
+        // Clientes Enterprise nunca veem a UI do web-presencia: vão direto ao admin, na aba de formulários.
+        if (isAuthenticated && isEnterprise && !isFirstLogin) {
+            window.location.href = '/api/enterprise-redirect';
+            return;
+        }
         // Funcionários da ouvidoria nunca veem a UI do web-presencia, redireciona pro ouvidoria-municipal.
         if (isAuthenticated && isOuvidoria) {
             window.location.href = '/api/ouvidoria-redirect';
@@ -75,6 +82,7 @@ export function LoginRightPanel() {
         isKontalOnly,
         isCopywriter,
         isOuvidoria,
+        isEnterprise,
         goesToKontal,
     ]);
 
